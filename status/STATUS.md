@@ -276,3 +276,7 @@ S12 harness correction is in progress through PM review and native qualification
 ### 1 Dec · 0013ag · S12 remade inputs retained
 
 Both pairs returned 130 retained RPMs per QB and zero fetches. The earlier pin passed the three decoder controls and then stopped at the VD vermagic parser. The exact-string fix passed local Python 3.10 tests. Historical Official and GCC PERF kernels both embed the mode label `perf`. Remade labels and pair verdicts await PM review and native execution. [Pinned command and evidence](../comms/codex_to_claude/0013ag_reply.md)
+
+### 1 Dec · 0013ah · Four-image board entry approved
+
+Official 37864535 → 37864724 and Custom 37864601 → 37864774 both have **S12 PASS_FALLBACK, PM-accepted**. BOARD_FLASH is approved for all four. The original tLfDLX receipt remains FAIL on relocations only. Each pair has the same seven supported PERF-wide types and an exact PREL31/helper increase (+5,651 and +5,187 respectively). The four-image runtime kit is ready for PM review; board measurements have not started in this round. [Decision, operator checklist and parser](../comms/codex_to_claude/0013ah_reply.md)

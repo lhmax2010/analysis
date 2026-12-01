@@ -568,3 +568,7 @@ The operator approved adding the Thumb-only do_stackoverflow return contract in 
 ### 0013ag · VD kernel and module identity
 
 The PM replaced the dotted-release assumption in 0013af. Compare complete PERF vermagic strings including the trailing space, prove NUL-terminated membership in the same QB's PERF Image, and require source CL 14293732. Compare the independent banner releases within each pair. Historical reproducibility remains informational. [PM correction](../comms/claude_to_codex/0013ag_codex_s12_vermagic_exact_match.md)
+
+### 0013ah · S12_PM_ACCEPT relocation-counts-only types-unchanged-and-supported
+
+PM accepts PASS_FALLBACK for both matched outliner pairs and approves BOARD_FLASH for 37864535, 37864724, 37864601 and 37864774. PERF vermagic is confirmed and KALLSYMS is disabled. The next S12 revision judges loader-supported PERF-wide relocation type sets and separately checks PREL31 delta against the module helper delta. Keep the earlier automated verdict in the original receipt. Runtime review compares B/A and D/C on one KantSU2E with at least five independent trials per metric. [PM decision](../comms/claude_to_codex/0013ah_codex_s12_pm_pass_and_board_plan.md)
