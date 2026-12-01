@@ -1,0 +1,139 @@
+"""Qualify symbol measurements independently against the three retained PERF ELFs."""
+import json
+from pathlib import Path
+import re
+import runpy
+import struct
+import subprocess
+import zlib
+
+HERE=Path(__file__).resolve().parent
+K=runpy.run_path(str(HERE/"kallsyms.py.txt"))
+SECTIONS=runpy.run_path(str(HERE/"image_mode_scan.py.txt"))["secs_of"]
+EXPECTED={
+    "K0":("c947e4e12296014344d32c50e9ff70a511fe5538",8564600,0),
+    "K1":("63a81d71fc906163767d7b473bc669f1d2cfd206",8214312,20324),
+    "jEMVH7":("99518c24394ed1496461993969922d425986ddc5",8214312,20324),
+}
+
+
+def reference_table(rows, absolute=False):
+    """Construct a 6.12-format test vector from nm symbols for builds lacking kallsyms."""
+    rows=sorted(rows)
+    base=rows[0][0]
+    out=bytearray(struct.pack("<I",len(rows)))
+    def align():
+        out.extend(bytes(-len(out)%4))
+    markers=[]
+    for i,(_,name) in enumerate(rows):
+        if not i%256:
+            markers.append(len(out)-4)
+        n=len(name)
+        if not 0<n<0x4000:
+            raise ValueError("unsupported fixture name length")
+        out.extend([128|(n&127),n>>7] if n>127 else [n])
+        out.extend(name)
+    align()
+    for m in markers:out.extend(struct.pack("<I",m))
+    indices=[]; start=len(out)
+    for i in range(256):
+        indices.append(len(out)-start)
+        out.extend((bytes([i]) if 32<=i<127 else b"")+b"\0")
+    align()
+    out.extend(struct.pack("<256H",*indices))
+    for a,_ in rows:
+        off=(~(a-base))&0xffffffff if absolute else a-base
+        out.extend(struct.pack("<I",off))
+    out.extend(struct.pack("<I",base))
+    for i in sorted(range(len(rows)),key=lambda j:rows[j][1][1:]):
+        out.extend(i.to_bytes(3,"big"))
+    return bytes(out)
+
+
+def locations(temp, label):
+    job=temp/"pm0012-kernel.dkyJ0S/jobs/kernel-thumb"
+    ref=temp/"pm0012-kernel.RhOLRN/jobs/kernel-thumb"
+    if label=="K0":
+        for directory in (ref,job):
+            yield from directory.glob("symbols/*/K0/vmlinux")
+        jobs=[ref/"shared",ref/"K0",job/"K0"]
+    elif label=="K1":
+        receipt=temp/"pm0013i-read.a0Pmc0/lanes.json"
+        if receipt.is_file():
+            yield Path(json.loads(receipt.read_bytes())["lanes"]["K1"]["measurement"]["tree"])/"vmlinux"
+        jobs=[job/"K1"]
+    else:
+        jobs=[temp/"pm0013jk-build.jEMVH7"]
+    for d in jobs:
+        for root in (d/"GBS-ROOT/local/BUILD-ROOTS").glob("*armv7l*"):
+            yield from root.glob("var/tmp/pm0013*-evidence/*/vmlinux")
+            yield from root.glob("home/abuild/rpmbuild/BUILD/tztv-kernel-*/KANTSU2E/image/perf/vmlinux")
+            yield from root.glob("home/abuild/rpmbuild/BUILD/tztv-kernel-*/linux-*/vmlinux")
+
+
+def qualify(temp,label):
+    bid,text,helpers=EXPECTED[label]
+    note=struct.pack("<III",4,20,3)+b"GNU\0"+bytes.fromhex(bid)
+    for elf in dict.fromkeys(locations(temp,label)):
+        if not elf.is_file() or not elf.resolve().is_relative_to(temp.resolve()):
+            continue
+        ids=re.findall(rb"Build ID:\s*([0-9a-f]+)",subprocess.check_output(["readelf","-nW",elf]))
+        if set(ids)!={bid.encode()}:continue
+        blob=elf.read_bytes()
+        secs=dict(SECTIONS(blob))
+        if secs[".text"][5]!=text:
+            raise ValueError("ELF .text mismatch")
+        symbols=subprocess.check_output(["nm","-n","--defined-only",elf])
+        rows=[(int(a,16),t+n) for a,t,n in re.findall(rb"^([0-9a-fA-F]+) ([tT]) (\S+)$",symbols,re.M)]
+        if len({a for a,n in rows if K["HELPER"].fullmatch(n[1:])})!=helpers:
+            raise ValueError("ELF helper count mismatch")
+        # Prefer the boot image beside this ELF. An ELF-only retained symbol copy
+        # still carries the exact allocated .rodata bytes that go into the Image.
+        root=elf.parent
+        ro=secs[".rodata"]
+        data=blob[ro[4]:ro[4]+ro[5]]; source="ELF.rodata"
+        for raw in (root/"arch/arm/boot/Image",root/"Image"):
+            if raw.is_file():
+                candidate=raw.read_bytes()
+                if candidate.count(note)==1:
+                    data=candidate; source="Image";break
+        if source=="ELF.rodata":
+            for z in (root/"arch/arm/boot/zImage",root/"zImage"):
+                if not z.is_file():continue
+                packed=z.read_bytes()
+                for m in re.finditer(b"\x1f\x8b\x08",packed):
+                    de=zlib.decompressobj(31)
+                    try:candidate=de.decompress(packed[m.start():],64<<20)
+                    except zlib.error:continue
+                    if de.eof and candidate.count(note)==1:
+                        data=candidate; source="zImage/gzip";break
+                if source!="ELF.rodata":break
+        cfg=root/".config"
+        absolute=cfg.is_file() and b"CONFIG_KALLSYMS_ABSOLUTE_PERCPU=y" in cfg.read_bytes().splitlines()
+        try:
+            result=K["decode"](data,absolute)
+            method="SHIPPED_LAYOUT"
+        except K["NoTable"]:
+            if re.search(rb"\b[kK]allsyms_(?:token_index|names|num_syms)$",symbols,re.M):
+                raise ValueError("ELF has kallsyms labels but decoder did not find table")
+            result=K["decode"](reference_table(rows),False)
+            method="NM_REENCODED_NO_EMBEDDED_TABLE"
+        if (result["text"],result["helpers"])!=(text,helpers):
+            raise ValueError("decoder vs ELF mismatch "+repr(result))
+        return dict(label=label,build_id=bid,elf=str(elf),source=source,method=method,**result)
+    raise FileNotFoundError("matched retained ELF unavailable: "+label)
+
+
+def self_test():
+    rows=[(0xc0000000,b"T_stext"),(0xc0001000,b"T_etext")]
+    rows += [(0xc0000004+i*4,b"tunit_%04d"%i) for i in range(520)]
+    rows += [(0xc0000900,b"tOUTLINED_FUNCTION_1"),(0xc0000900,b"tOUTLINED_FUNCTION_1.alias"),
+             (0xc0000908,b"t"+b"x"*172)]
+    for absolute in (False,True):
+        data=reference_table(rows,absolute)
+        r=K["decode"](data,absolute)
+        if (r["text"],r["helpers"],r["symbols"])!=(4096,1,len(rows)):
+            raise ValueError("decoder self-test metrics")
+        try:K["decode"](data[:-3],absolute)
+        except ValueError:pass
+        else:raise ValueError("decoder accepted truncated sequence array")

@@ -1,0 +1,354 @@
+"""Read S12 captures in place. All new reports go into the launch workdir."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import struct
+import sys
+import zlib
+
+HERE = Path(__file__).resolve().parent
+legacy = runpy.run_path(str(HERE / "s12.py.txt"))
+cache = runpy.run_path(str(HERE / "capture.py.txt"))
+ks = runpy.run_path(str(HERE / "kallsyms.py.txt"))
+controls = runpy.run_path(str(HERE / "controls.py.txt"))
+need = legacy["need"]
+WS = legacy["WS"]
+CONFIG = "/usr/include/kernel_header/perf/.config"
+MANIFEST = {
+    "37836579":"fd09196442a48ac6c863b6c507b38545d0089a082cd10e44c6216ef13e22bb0f",
+    "37836654":"b26405398573d9da944ed17ab4c0aa694881b10fa3e48fd034b8b1517745eaae",
+    "37836693":"141e72885548f94b1a75472b9dd12f3ae69c88aed4e853e719977b89b9c987e8",
+    "37836727":"7bf8ea00078f1107bbd26ca9b8d1e561548a84039589857b48e9d96315bd5efc",
+    "37777148":"24efe90557f81836be57b06f052f3b5de6e13ad2c244a375eb9b3e7cdfe1b251",
+    "37777264":"b6780cf0a5274e7bf51ff9ca09b130b8e23df9f9624848b093085a42af80b8d9",
+}
+
+
+class LocalMetadata(cache["Capture"]):
+    def __init__(self, folder):
+        self.folder = folder
+        self.cache = folder / "s12"
+        source = json.loads((self.cache / "source.json").read_bytes())
+        self.url = source["product"]
+        need(folder.name == source["qb"]+"-"+cache["POLICY"]["current_product"](self.url),
+             "retained source conflicts with folder")
+        receipt = folder / "identity.json"
+        self.files = {}
+        if receipt.exists():
+            doc = json.loads(receipt.read_bytes())
+            need(doc["product"] == self.url and str(doc["qb_id_operator_supplied"]) == source["qb"], "capture identity")
+            self.files = doc["files"]
+
+    def data(self, name, url, limit, legacy=None):
+        if legacy in self.files and (self.folder/legacy).is_file():
+            path = cache["checked"](self.folder/legacy, self.files[legacy])
+        else:
+            digest = (self.cache/(name+".sha256")).read_text().strip()
+            path = cache["checked"](self.cache/name, digest)
+        return path.read_bytes()
+
+    def rpm(self, link, digest):
+        need(re.fullmatch("[0-9a-f]{64}",digest) and link.startswith(self.url), "invalid RPM metadata")
+        filename = digest[:16]+"-"+link.rsplit("/",1)[1]
+        for directory in (self.folder, self.cache):
+            p = directory / filename
+            if p.is_file():
+                return cache["checked"](p,digest)
+        raise FileNotFoundError("offline capture lacks "+filename)
+
+
+def inputs(qb, lane):
+    root = WS/"qb-evidence"
+    folders = [p.parent.parent for p in root.glob(qb+"-*/s12/inputs.json")]
+    need(len(folders)==1 and folders[0].resolve()==folders[0], "missing or ambiguous retained capture "+qb)
+    store = LocalMetadata(folders[0])
+    store.publication(legacy["lib"]["PREFIX"]+legacy["LANE_BASE"][lane])
+    rows, owners = legacy["inventory"](store.url,store.metadata)
+    manifest = (store.cache/"inputs.json").read_bytes()
+    digest = hashlib.sha256(manifest).hexdigest()
+    need(qb not in MANIFEST or digest == MANIFEST[qb], "retained manifest SHA-256 "+qb)
+    need(json.loads(manifest)==dict(qb=qb,product=store.url,rpms={k:list(v) for k,v in rows.items()},
+                                   module_paths={h:sorted(v) for h,v in owners.items()}),
+         "offline manifest vs repository metadata "+qb)
+    need("tztv-kernel-perf" in rows and "tztv-kernel-devel" in rows,"incomplete kernel capture")
+    paths = {name:store.rpm(link,sha) for name,(sha,link) in rows.items()}
+    print("S12_OFFLINE",qb,"rpms",len(paths),"fetched",0,"manifest_sha256",digest,flush=True)
+    return store.url, rows, owners, paths
+
+
+def vermagic(value):
+    match = re.match(r"^(\d+),\s*",value)
+    need(match, "missing source CL in vermagic "+repr(value))
+    releases = [s for s in value[match.end():].split() if re.fullmatch(r"\d+\.\d+\.\d+\S*",s)]
+    need(len(releases)==1,"ambiguous/missing release in "+repr(value))
+    return match[1], releases[0]
+
+
+def module_helpers(blob):
+    sections = legacy["elf_sections"](blob)
+    tabs = [s for _,s in sections if s[1]==2]
+    need(len(tabs)==1,"missing or ambiguous module SHT_SYMTAB")
+    sym = tabs[0]
+    need(sym[9]==16 and sym[5]%16==0 and sym[4]+sym[5]<=len(blob) and sym[6]<len(sections),"invalid ARM32 symtab")
+    strings = sections[sym[6]][1]
+    need(strings[1]==3 and strings[4]+strings[5]<=len(blob),"invalid linked strtab")
+    names = blob[strings[4]:strings[4]+strings[5]]
+    helpers=set()
+    code_symbols=0
+    for off in range(sym[4],sym[4]+sym[5],16):
+        name,value,size,info,other,idx = struct.unpack_from("<IIIBBH",blob,off)
+        if not (0<idx<len(sections) and sections[idx][1][2]&4) or (info&15) not in (0,2):
+            continue
+        end=names.find(b"\0",name)
+        need(name<len(names) and end>=name,"invalid module symbol name")
+        label=names[name:end]
+        if label and not label.startswith(b"$"):
+            code_symbols+=1
+        if ks["HELPER"].fullmatch(label):
+            helpers.add((idx,value&~1))
+    need(code_symbols or not any(s[2]&4 and s[5] for _,s in sections),
+         "executable module sections have no named code symbols")
+    return len(helpers)
+
+
+def config_value(config, key):
+    values = set()
+    for line in config.splitlines():
+        if line==b"# "+key+b" is not set": values.add(False)
+        if line==key+b"=y": values.add(True)
+        if line==key+b"=n": values.add(False)
+    need(len(values)==1, "unproved config "+key.decode())
+    return values.pop()
+
+
+def perf_config(image, from_devel):
+    configs = []
+    signature = b"IKCFG_ST\x1f\x8b\x08"
+    for m in re.finditer(signature,image):
+        decoder = zlib.decompressobj(31)
+        flat = decoder.decompress(image[m.start()+8:],2<<20)
+        need(decoder.eof and decoder.unused_data.startswith(b"IKCFG_ED"),"malformed embedded config")
+        configs.append(("IKCONFIG",flat))
+    if from_devel is not None:
+        configs.append(("perf-devel",from_devel))
+    need(configs and len({c for _,c in configs})==1,"missing/conflicting PERF config")
+    return "+".join(p for p,_ in configs),configs[0][1]
+
+
+def snapshot(qb, lane, work):
+    url, rows, owners, paths=inputs(qb,lane)
+    work.mkdir()
+    mods={}; boot={}; symvers={}; devel=None
+    for name,(digest,_) in rows.items():
+        def wanted(p):
+            return (legacy["selected"](name,p) or
+                    name=="tztv-kernel-perf" and p in ("/perf/uImage","/perf/zImage") or
+                    name in ("tztv-kernel-devel","tztv-kernel-perf-devel") and p==CONFIG or
+                    re.search(r"/Module\.symvers(?:\.(?:gz|xz|zst))?$",p) and
+                    not {"release","debug"}.intersection(p.split("/")))
+        files=legacy["extract"](paths[name],wanted,work)
+        need(owners.get(digest,set())=={p for p in files if legacy["selected"](name,p)}, "module coverage "+name)
+        for p,f in files.items():
+            key=name+"!"+p
+            if p==CONFIG:
+                data=f.read_bytes()
+                need(devel is None or devel==data,"conflicting packaged perf configs")
+                devel=data
+            elif p in ("/perf/uImage","/perf/zImage"):
+                boot[p]=f.read_bytes()
+            elif p in owners.get(digest,set()):
+                blob=legacy["lib"]["unpack"](f.read_bytes())
+                mod=legacy["module"](blob)
+                mod["cl"],mod["release"]=vermagic(mod["vermagic"])
+                if name=="tztv-kernel-perf":
+                    mod["helpers"]=module_helpers(blob)
+                mods[key]=mod
+            else:
+                crcs={}
+                for line in legacy["lib"]["unpack"](f.read_bytes()).decode().splitlines():
+                    parts=line.split()
+                    need(len(parts)>=3 and re.fullmatch(r"0x[0-9a-fA-F]+",parts[0]),"bad Module.symvers")
+                    k=parts[2]+"!"+parts[1]; crc=int(parts[0],16)
+                    need(k not in crcs or crcs[k]==crc,"conflicting CRC "+k)
+                    crcs[k]=crc
+                need(crcs,"empty Module.symvers"); symvers[key]=crcs
+    payload,bid=legacy["raw_kernel"](boot["/perf/uImage"],boot["/perf/zImage"])
+    release={m["release"] for m in mods.values()}
+    cl={m["cl"] for m in mods.values()}
+    need(len(release)==1 and release=={s.decode() for s in re.findall(rb"Linux version ([^ \x00\n]+) ",payload)},
+         "kernel banner/module release mismatch: "+repr(release))
+    need(cl=={"14293732"},"unexpected or mixed source CL "+repr(cl))
+    inventory=[v["helpers"] for k,v in mods.items() if k.startswith("tztv-kernel-perf!")]
+    need(len(inventory)==115,"expected exactly 115 shipped perf modules")
+    origin, cfg=perf_config(payload,devel)
+    enabled=config_value(cfg,b"CONFIG_KALLSYMS")
+    symbol_status="DECODED"
+    if enabled:
+        try:
+            metrics=ks["decode"](payload,b"CONFIG_KALLSYMS_ABSOLUTE_PERCPU=y" in cfg.splitlines())
+        except ks["NoTable"] as exc:
+            metrics={}
+            symbol_status="CONFIG_Y_NO_SUPPORTED_TABLE: "+str(exc)
+    else:
+        symbol_status="DISABLED_BY_PERF_CONFIG"
+        try:
+            ks["decode"](payload)
+        except ks["NoTable"]:
+            metrics={}
+        else:
+            raise ValueError("decoded table contradicts CONFIG_KALLSYMS=n")
+    result=dict(qb=qb,url=url,release=release.pop(),cl=cl.pop(),build_id=bid,config_source=origin,
+                config_sha256=hashlib.sha256(cfg).hexdigest(),kallsyms=enabled,symbol_status=symbol_status,metrics=metrics,
+                image=len(payload),zimage=len(boot["/perf/zImage"]),module_helpers=sum(inventory),
+                modules=mods,symvers=symvers)
+    (work/"snapshot.json").write_text(json.dumps(result,sort_keys=True))
+    print("S12_SNAPSHOT",qb,"CL",result["cl"],"release",result["release"],"build_id",bid,
+          "config",origin,result["config_sha256"],"KALLSYMS",int(enabled),metrics or symbol_status,
+          "perf_modules",len(inventory),"modules",len(mods),"symvers_sources",len(symvers),flush=True)
+    return result
+
+
+def compare(lane, ref, cand, calibrated):
+    reasons=[]; rows=[]
+    if ref["url"]==cand["url"]: reasons.append("identical publication")
+    if not all(x.get("build_id") for x in (ref,cand)) or ref["build_id"]==cand["build_id"]:
+        reasons.append("missing or unchanged build ID")
+    if ref["release"]!=cand["release"] or ref["cl"]!=cand["cl"] or ref["cl"]!="14293732":
+        reasons.append("release/source CL mismatch")
+    if not ref["symvers"] or ref["symvers"]!=cand["symvers"]:
+        reasons.append("Module.symvers unavailable or CRCs changed")
+    for key in sorted(ref["modules"].keys() | cand["modules"].keys()):
+        a,b=ref["modules"].get(key),cand["modules"].get(key)
+        changed=["module set"] if a is None or b is None else [
+            f for f in ("name","vermagic","signed","relocations") if a[f]!=b[f]]
+        rows.append(dict(module=key,reference=a,candidate=b,
+                         text_delta=b["text"]-a["text"] if a and b else None,reasons=changed))
+        reasons.extend(changed)
+    if ref["module_helpers"]!=0 or not isinstance(cand["module_helpers"],int) or cand["module_helpers"]<=0:
+        reasons.append("shipped perf-module helper evidence failed")
+    for k in ("image","zimage"):
+        if any(type(x.get(k))!=int or x[k]<=0 for x in (ref,cand)):
+            reasons.append("missing or invalid "+k)
+    a,b=ref["metrics"],cand["metrics"]
+    if ref["kallsyms"]!=cand["kallsyms"]:
+        reasons.append("KALLSYMS configuration changed")
+    for side in (ref,cand):
+        metrics=side["metrics"]
+        if metrics:
+            if not calibrated:reasons.append("three decoder controls incomplete")
+            if (type(metrics.get("text"))!=int or metrics["text"]<=0 or
+                    type(metrics.get("helpers"))!=int or metrics["helpers"]<0):
+                reasons.append("incomplete decoded metrics")
+        elif side.get("symbol_status","") not in ("DISABLED_BY_PERF_CONFIG",) and not (
+                side["kallsyms"] and side.get("symbol_status","").startswith("CONFIG_Y_NO_SUPPORTED_TABLE:")):
+            reasons.append("unexplained missing kernel symbol evidence")
+    if a and a.get("helpers")!=0:reasons.append("nonzero or unknown reference kernel helpers")
+    if b:
+        count=b.get("helpers")
+        if type(count)!=int or (abs(count-20324)*1000>20324 if lane=="Official" else count<10000):
+            reasons.append("candidate kernel helpers outside lane criterion")
+    if a and b:
+        method="KALLSYMS_AND_MODULES"
+        if lane=="Custom" and not reasons and b["text"]>=a["text"]:
+            reasons.append("Custom PERF text did not shrink")
+    else:
+        method="MODULES_AND_IMAGE_DIRECTION"
+        if not reasons and not (cand["image"]<ref["image"] and cand["zimage"]>ref["zimage"]):
+            reasons.append("fallback direction differs from K1: require Image smaller and zImage larger")
+    return method,rows,sorted(set(reasons))
+
+
+def k1_status(cand):
+    m=cand.get("metrics",{})
+    if any(m.get(k) is None for k in ("text","helpers")):return "UNAVAILABLE"
+    return "IDENTICAL" if (m["text"],m["helpers"])==(8214312,20324) else "DIFFERENT"
+
+
+def repro(ref,old):
+    missing=[]; diff=[]
+    for k in ("helpers","text"):
+        a,b=ref["metrics"].get(k),old["metrics"].get(k)
+        if a is None or b is None:missing.append(k)
+        elif a!=b:diff.append(k)
+    if set(ref["modules"])!=set(old["modules"]):diff.append("module set")
+    info = {k: ref[k]-old[k] for k in ("module_helpers","image","zimage")}
+    return ("DIFFERENT" if diff else "UNAVAILABLE" if missing else "IDENTICAL",
+            "different="+repr(diff),"unavailable="+repr(missing),"INFO_delta="+repr(info))
+
+
+def main(args):
+    work=Path.cwd()
+    need(work.parent==WS/"temp" and work.name.startswith("pm0013af-s12."),"native scratch directory required")
+    plan=legacy["pairs"](args)
+    need(all(q.isdecimal() for pair in plan.values() for q in pair),"supply retained QB IDs without URLs")
+    controls["self_test"]()
+    calibrated=True
+    evidence={}
+    for control in controls["EXPECTED"]:
+        try:
+            data=controls["qualify"](WS/"temp",control)
+            print("S12_DECODER_CONTROL",control,data["method"],data["source"],data["helpers"],data["text"],flush=True)
+        except legacy["ERRORS"] as exc:
+            data={"error":str(exc)}
+            calibrated=False
+            print("S12_DECODER_CONTROL",control,"UNAVAILABLE",str(exc)[:250],flush=True)
+        evidence[control]=data
+    (work/"decoder-controls.json").write_text(json.dumps(evidence,indent=2))
+    verdicts=[]
+    allrows={}
+    publications=set()
+    for lane,(r,c) in plan.items():
+        snaps={}; errors=[]
+        for qb in (r,c):
+            try:
+                s=snapshot(qb,lane,work/qb)
+                need(s["url"] not in publications,"duplicate primary Product publication")
+                publications.add(s["url"]); snaps[qb]=s
+            except legacy["ERRORS"] as exc:
+                errors.append(qb+" "+str(exc)[:250])
+        if lane=="Official":
+            candidate=snaps.get(c,{})
+            print("S12_K1_MATCH",k1_status(candidate),lane,candidate.get("metrics",{}),
+                  "INFO_build_id",candidate.get("build_id","UNAVAILABLE"),"K1_verification_build_id",legacy["K1_BUILD_ID"])
+        method="UNAVAILABLE"
+        if not errors:
+            ref,cand=snaps[r],snaps[c]
+            method,rows,errors=compare(lane,ref,cand,calibrated)
+            allrows[lane]=rows
+            print("S12_MODULE_HELPERS",lane,"ref="+str(ref["module_helpers"]),"cand="+str(cand["module_helpers"]),"perf_modules=115")
+            for k in ("image","zimage"):
+                print("S12_SIZE_INFO",lane,k,ref[k],cand[k],"delta",cand[k]-ref[k])
+            if lane=="Custom":
+                print("S12_CUSTOM_HELPERS",cand["metrics"].get("helpers","UNAVAILABLE"),
+                      "ref_text",ref["metrics"].get("text","UNAVAILABLE"),"cand_text",cand["metrics"].get("text","UNAVAILABLE"))
+            for row in sorted((v for v in rows if v["module"].startswith("tztv-kernel-perf!")),
+                              key=lambda v:-abs(v["text_delta"] or 0))[:5]:
+                print("S12_TEXT",lane,row["module"],row["text_delta"])
+        verdict="FAIL" if errors else "PASS_FALLBACK" if method=="MODULES_AND_IMAGE_DIRECTION" else "PASS"
+        summary = " ".join(role+"="+str(snaps[qb]["metrics"] or snaps[qb]["symbol_status"])
+                           for role,qb in (("ref",r),("candidate",c)) if qb in snaps)
+        print("S12_PAIR",lane,r,c,verdict,method,summary,"; ".join(errors),flush=True)
+        verdicts.append(verdict)
+        try:
+            old=legacy["HISTORY"][lane]
+            historical=snapshot(old,lane,work/old)
+            print("S12_REPRO",lane,*repro(snaps[r],historical))
+        except legacy["ERRORS"] as exc:
+            print("S12_REPRO",lane,"UNAVAILABLE",str(exc)[:250])
+    raw=json.dumps(allrows,sort_keys=True,separators=(",",":")).encode()
+    (work/"modules.json").write_bytes(raw)
+    packed=base64.b64encode(zlib.compress(raw,9)).decode()
+    packet=work/"module-packet.txt"
+    parts=[packed[i:i+6000] for i in range(0,len(packed),6000)]
+    packet.write_text("".join(f"S12_PART {i}/{len(parts)} {v}\n" for i,v in enumerate(parts,1)))
+    print("S12_PACKET",hashlib.sha256(raw).hexdigest(),"parts",len(parts),"READ_PART sed -n '1p'",packet)
+    overall="FAIL" if "FAIL" in verdicts else "PASS_FALLBACK" if "PASS_FALLBACK" in verdicts else "PASS"
+    print("S12",overall)
+    return overall=="FAIL"
+
+
+if __name__=="__main__":
+    sys.exit(main(sys.argv[1:]))

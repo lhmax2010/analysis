@@ -1,0 +1,60 @@
+chengkai@risc-v-Alienware-Aurora-R16:temp$ (
+set -eu
+pin=4d71d0e85fca85760f4065f4f40988ae6723f89e
+t=/home1/chengkai/vd-tree/workspace/temp
+read -r -a qbs -p "Finished QB(s), separated by spaces, as QB or QB=full-Product-URL: "
+(( ${#qbs[@]} > 0 ))
+d=$(mktemp -d "$t/pm0013aa-launcher.XXXXXX")
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/r0013y/read.sh.txt" -o "$d/run.sh"
+printf '%s  %s\n' a395c5a0382bb03185a24e03fcbecb0438e98de5608b07c0778ec2a11e527a72 "$d/run.sh" | sha256sum -c -
+bash "$d/run.sh" "$pin" s12 --retain "${qbs[@]}"
+)
+Finished QB(s), separated by spaces, as QB or QB=full-Product-URL: 37836579=http://repos.vd.sec.samsung.net/priv/168.219.246.249:81/PRV/builds/b944/19473944/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.1/ 37836654=http://repos.vd.sec.samsung.net/priv/168.219.246.222:81/PRV/builds/b977/19473977/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.2/ 37836693=http://repos.vd.sec.samsung.net/priv/168.219.246.234:81/PRV/builds/b001/19474001/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.4/ 37836727=http://repos.vd.sec.samsung.net/priv/168.219.236.22:81/PRV/builds/b018/19474018/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.3/
+/home1/chengkai/vd-tree/workspace/temp/pm0013aa-launcher.hHWZH0/run.sh: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013y-s12.jyZXDB
+source.py.txt: OK
+s12.py.txt: OK
+metadata.py.txt: OK
+image-repo-lib.py.txt: OK
+image_mode_scan.py.txt: OK
+kernel-size.py.txt: OK
+qb-retain.py.txt: OK
+product.py.txt: OK
+capture.py.txt: OK
+S12_RETAINED 37836579 /home1/chengkai/vd-tree/workspace/qb-evidence/37836579-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.1 rpms 130 local 0 fetched 130 manifest_sha256 fd09196442a48ac6c863b6c507b38545d0089a082cd10e44c6216ef13e22bb0f
+S12_RETAINED 37836654 /home1/chengkai/vd-tree/workspace/qb-evidence/37836654-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.2 rpms 130 local 0 fetched 130 manifest_sha256 b26405398573d9da944ed17ab4c0aa694881b10fa3e48fd034b8b1517745eaae
+S12_RETAINED 37836693 /home1/chengkai/vd-tree/workspace/qb-evidence/37836693-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.4 rpms 130 local 0 fetched 130 manifest_sha256 141e72885548f94b1a75472b9dd12f3ae69c88aed4e853e719977b89b9c987e8
+S12_RETAINED 37836727 /home1/chengkai/vd-tree/workspace/qb-evidence/37836727-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.3 rpms 130 local 0 fetched 130 manifest_sha256 7bf8ea00078f1107bbd26ca9b8d1e561548a84039589857b48e9d96315bd5efc
+S12_RETENTION COMPLETE
+chengkai@risc-v-Alienware-Aurora-R16:temp$ (
+set -eu
+pin=9af796c496ea1c84deb5994b2739aa693eb3b7c9
+t=/home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$t/pm0013ab-launcher.XXXXXX")
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 \
+  "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/r0013y/read.sh.txt" -o "$d/run.sh"
+printf '%s  %s\n' 74f707b7287660abd8882178e7c24830e8c14fef5d3a164db64162a9e3520dc2 "$d/run.sh" | sha256sum -c -
+bash "$d/run.sh" "$pin" s12 Official:37836579=37836693 Custom:37836654=37836727
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ab-launcher.hmxCZ2/run.sh: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013y-s12.Lw5lFM
+source.py.txt: OK
+s12.py.txt: OK
+metadata.py.txt: OK
+image-repo-lib.py.txt: OK
+image_mode_scan.py.txt: OK
+kernel-size.py.txt: OK
+qb-retain.py.txt: OK
+product.py.txt: OK
+capture.py.txt: OK
+S12_RETAINED 37836579 /home1/chengkai/vd-tree/workspace/qb-evidence/37836579-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.1 rpms 130 local 130 fetched 0 manifest_sha256 fd09196442a48ac6c863b6c507b38545d0089a082cd10e44c6216ef13e22bb0f
+S12_RETAINED 37836693 /home1/chengkai/vd-tree/workspace/qb-evidence/37836693-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.4 rpms 130 local 130 fetched 0 manifest_sha256 141e72885548f94b1a75472b9dd12f3ae69c88aed4e853e719977b89b9c987e8
+S12_RETAINED 37836654 /home1/chengkai/vd-tree/workspace/qb-evidence/37836654-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.2 rpms 130 local 130 fetched 0 manifest_sha256 b26405398573d9da944ed17ab4c0aa694881b10fa3e48fd034b8b1517745eaae
+S12_RETAINED 37836727 /home1/chengkai/vd-tree/workspace/qb-evidence/37836727-TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261128.3 rpms 130 local 130 fetched 0 manifest_sha256 7bf8ea00078f1107bbd26ca9b8d1e561548a84039589857b48e9d96315bd5efc
+S12_K1_MATCH UNAVAILABLE Official text=None expected=8214312 helpers=None expected=20324 build_id=None expected=99518c24394ed1496461993969922d425986ddc5
+S12_PAIR Official 37836579 37836693 FAIL  ref: kernel banner differs from module release; candidate: kernel banner differs from module release
+S12_REPRO Official UNAVAILABLE current 37836579 historical 37777148 same-day reference unavailable
+S12_PAIR Custom 37836654 37836727 FAIL  ref: kernel banner differs from module release; candidate: kernel banner differs from module release
+S12_REPRO Custom UNAVAILABLE current 37836654 historical 37777264 same-day reference unavailable
+S12 FAIL Official: ref: kernel banner differs from module release; Official: candidate: kernel banner differs from module release; Custom: ref: kernel banner differs from module release; Custom: candidate: kernel banner differs from module release
+chengkai@risc-v-Alienware-Aurora-R16:temp$
