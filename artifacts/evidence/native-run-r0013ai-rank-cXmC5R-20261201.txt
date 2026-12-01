@@ -1,0 +1,19 @@
+chengkai@risc-v-Alienware-Aurora-R16:temp$ (
+set -eu
+t=/home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$t/pm0013ai-rank.XXXXXX")
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 https://raw.githubusercontent.com/lhmax2010/analysis/c023f959fb8a0a8ecdbc5883791ab4944878e7ab/artifacts/scripts/r0013ah/board-kit.py -o "$d/kit.py"
+printf '%s  %s\n' b10c78221b608a9a41ee92c92b6afdb011db8d09c9be1f623973349cbe0fbb68 "$d/kit.py" | sha256sum -c -
+python3 -B "$d/kit.py" rank "$t/pm0013ag-s12.tLfDLX/modules.json"
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ai-rank.cXmC5R/kit.py: OK
+Custom  1       984     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/smb/client/cifs.ko
+Custom  2       944     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/net/wireless/cfg80211.ko
+Custom  3       875     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/ext4/ext4.ko
+Custom  4       371     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/sound/usb/snd-usb-audio.ko
+Custom  5       252     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/drivers/usb/core/usbcore.ko
+Official        1       1043    tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/smb/client/cifs.ko
+Official        2       1014    tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/net/wireless/cfg80211.ko
+Official        3       931     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/ext4/ext4.ko
+Official        4       384     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/sound/usb/snd-usb-audio.ko
+Official        5       270     tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/drivers/usb/core/usbcore.ko

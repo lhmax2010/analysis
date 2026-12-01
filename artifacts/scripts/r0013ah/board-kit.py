@@ -230,6 +230,15 @@ def record(a):
     save(a,a.boot,a.metric,a.value,p,a.start,a.end)
 
 
+def minimum(qb,metric,control_soaks):
+    candidate=IDS[qb][0] in ("B","D")
+    if metric=="soak_ok":
+        return int(candidate or qb in control_soaks)
+    if metric in ("trace_ok","resume_ok","resume_s") or metric.startswith(("module_","play_")):
+        return 3 if candidate else 1
+    return 5
+
+
 def report(root):
     groups=defaultdict(list); boards=set(); clocks={}; boot_runs={}; seen=set()
     for p in sorted((root/"records").glob("*/*/*.json")):
@@ -250,8 +259,11 @@ def report(root):
             for row in groups[q,metric]:
                 window=(row["boot"],row["start"],row["end"])
                 require(playback.setdefault(row["run"],window)==window,"playback trial window/boot differs")
+    # A recorded candidate functional failure opens a matched-control soak for triage.
+    control_soaks={a for a,b in PAIRS if any(r["value"]==0 for m,kind in METRICS.items()
+                  if kind=="functional" for r in groups[b,m])}
     out=io.StringIO();tsv=csv.writer(out,delimiter="\t",lineterminator="\n")
-    tsv.writerow(["qb","metric","n","median","min","max","IQR","status"])
+    tsv.writerow(["qb","metric","n","required","median","min","max","IQR","status"])
     stats={}
     for q in IDS:
         for m,kind in METRICS.items():
@@ -263,16 +275,26 @@ def report(root):
                 med=statistics.median(v)
                 quart=statistics.quantiles(v,method="inclusive") if len(v)>1 else [med]*3
                 stats[q,m]=(med,quart[2]-quart[0])
-            flag="MISSING" if len(v)<5 else "COMPLETE"
+            target=minimum(q,m,control_soaks)
+            flag="MISSING" if len(v)<target else "COMPLETE" if v else "NOT_SCHEDULED"
+            values=[""]*4 if not v else [med,min(v),max(v),quart[2]-quart[0]]
+            if m=="soak_ok":
+                values=[""]*4
+                if v:flag="OBSERVED_OK"
             if kind=="functional" and 0 in v:flag="FAIL"
-            tsv.writerow([q,m,len(v),*([""]*4 if not v else [med,min(v),max(v),quart[2]-quart[0]]),flag])
+            tsv.writerow([q,m,len(v),target,*values,flag])
     tsv.writerow(["ref","candidate","metric","absolute_delta","percent_delta","pair_status"])
     verdicts=[]
     for a,b in PAIRS:
         for m,kind in METRICS.items():
             ra,rb=groups[a,m],groups[b,m];delta=pct=""
+            if len(ra)<minimum(a,m,control_soaks) or len(rb)<minimum(b,m,control_soaks):
+                flag="MISSING"
+                verdicts.append(flag)
+            else:flag="OK"
             if kind=="functional" and any(r["value"]==0 for r in ra+rb):flag="FAIL"
-            elif min(len(ra),len(rb))<5:flag="MISSING"
+            elif flag=="MISSING":pass
+            elif m=="soak_ok":flag="OBSERVED_OK"
             else:
                 ma,spread=stats[a,m];mb,_=stats[b,m];delta=mb-ma
                 pct=100*delta/ma if ma else ""

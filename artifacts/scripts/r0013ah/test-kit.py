@@ -72,3 +72,20 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
     assert result("modules_bytes")==2048 and result("play_drops")==3 and result("play_cpu_pct")==80
     assert result("reserved_kib")==29664 and result("available_480_kib")==800
 print("PASS cold boot markers, timed warm snapshots, four workloads and 4K counter arithmetic (mock SDB)")
+with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+    root=Path(tmp);raw=root/"ok";raw.write_text("fixture")
+    for q in ids:
+        a=SimpleNamespace(qb=q,serial="board",root=root)
+        for metric,kind in kit["METRICS"].items():
+            for n in range(1,1+kit["minimum"](q,metric,set())):
+                a.run=n
+                kit["save"](a,f"{q}-{kit['CLOCKS'].get(metric,'other')}-{n}",metric,
+                            1. if kind=="functional" else 100.,raw,n*90000,n*90000+86400)
+    summary=kit["report"](root)
+    assert "MISSING" not in summary and "NOT_SCHEDULED" in summary
+    assert "37864724\tsoak_ok\t1\t1\t\t\t\t\tOBSERVED_OK" in summary
+    bad=root/"records"/"37864724"/"soak_ok"/"1.json"
+    row=json.loads(bad.read_text());row["value"]=0;bad.write_text(json.dumps(row))
+    summary=kit["report"](root)
+    assert "37864535\tsoak_ok\t0\t1\t\t\t\t\tMISSING" in summary and "FAIL" in summary
+print("PASS scoped sample minima, unmatched observational soak and matched-control follow-up")
