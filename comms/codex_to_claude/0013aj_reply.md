@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit:** A, QB 37864535. Step 1 issued to the operator. Await verified flash and Home readiness. The start image, running build ID, loaded modules and trial counts will be recorded from the workstation. Collector and host parser pins verified. Initial measured trials: zero. A/B report first, then C/D, with each soak separately.
+**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. cfg80211 depends on no test action and is excluded from S13 and lifecycle. Neither perf nor hackbench resolved on the default SDB PATH. Cold trial 1/5 requested. No timed observations yet.
 
 ## Wi-Fi exclusion and selection of a replacement
 
