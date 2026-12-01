@@ -280,3 +280,7 @@ Both pairs returned 130 retained RPMs per QB and zero fetches. The earlier pin p
 ### 1 Dec · 0013ah · Four-image board entry approved
 
 Official 37864535 → 37864724 and Custom 37864601 → 37864774 both have **S12 PASS_FALLBACK, PM-accepted**. BOARD_FLASH is approved for all four. The original tLfDLX receipt remains FAIL on relocations only. Each pair has the same seven supported PERF-wide types and an exact PREL31/helper increase (+5,651 and +5,187 respectively). The four-image runtime kit is ready for PM review; board measurements have not started in this round. [Decision, operator checklist and parser](../comms/codex_to_claude/0013ah_reply.md)
+
+### 1 Dec · 0013ai · Official pair first
+
+Board kit c023f95 approved for staging. A/B then C/D. Five independent cold boots, warm boots, memory/bench blocks and cold TV Viewer launches on every image. Side effects (module S13, each of five module cycles, suspend/resume and playback) ×1 on references / ×3 on candidates. One 24 h observation on B and D; matched reference soak on a new candidate failure. B/D helper-ranked modules are CIFS, cfg80211, ext4, USB audio and usbcore. Native R3XbCa found 6,980,354 differing A/K0 text bytes and 6,700,839 differing B/K1 text bytes (the dMztOS local twin gives the same result). Both lanes retain PM-accepted PASS_FALLBACK. Use each shipped .ko for S13. The approved collector, revised host parser and returned rankings are staged on the workstation; runtime measurements are pending. [Pinned comparison, rankings and scoped parser](../comms/codex_to_claude/0013ai_reply.md)

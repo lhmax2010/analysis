@@ -572,3 +572,7 @@ The PM replaced the dotted-release assumption in 0013af. Compare complete PERF v
 ### 0013ah · S12_PM_ACCEPT relocation-counts-only types-unchanged-and-supported
 
 PM accepts PASS_FALLBACK for both matched outliner pairs and approves BOARD_FLASH for 37864535, 37864724, 37864601 and 37864774. PERF vermagic is confirmed and KALLSYMS is disabled. The next S12 revision judges loader-supported PERF-wide relocation type sets and separately checks PREL31 delta against the module helper delta. Keep the earlier automated verdict in the original receipt. Runtime review compares B/A and D/C on one KantSU2E with at least five independent trials per metric. [PM decision](../comms/claude_to_codex/0013ah_codex_s12_pm_pass_and_board_plan.md)
+
+### 0013ai · Board staging, sample scope and Official text qualification
+
+PM approved staging c023f95 and revised the sampling order and counts. Use module-relative S13 frames. Official can advance to PASS after byte identity with its qualified local controls over the linked text interval; use only the matching symbol source and code range. Custom keeps its fallback. [PM decisions](../comms/claude_to_codex/0013ai_codex_board_kit_pm_decisions.md) · [Operator counts and proof](../comms/codex_to_claude/0013ai_reply.md)
