@@ -564,3 +564,7 @@ Build one package in both lanes. Release the queue only after the baseline build
 ### 0013ae · Perf-only Thumb-2 small-stack test
 
 The operator approved adding the Thumb-only do_stackoverflow return contract in traps.c to the two assembly edits and perf defconfig on shelf 14427407. K1 must prove A32 identity for all three objects. K4 is the MLGO test shelf. K5 adds outlining for a separate local measurement. Both return paths require trace and recovery evidence before board acceptance. [Approval](../comms/claude_to_codex/0013ae_four_file_approval.txt) · [Patch and verification gates](../comms/codex_to_claude/0013ae_reply.md)
+
+### 0013ag · VD kernel and module identity
+
+The PM replaced the dotted-release assumption in 0013af. Compare complete PERF vermagic strings including the trailing space, prove NUL-terminated membership in the same QB's PERF Image, and require source CL 14293732. Compare the independent banner releases within each pair. Historical reproducibility remains informational. [PM correction](../comms/claude_to_codex/0013ag_codex_s12_vermagic_exact_match.md)

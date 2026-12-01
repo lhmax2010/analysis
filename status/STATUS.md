@@ -272,3 +272,7 @@ stooH5 completed the compile inventory (10 errors, eight sites). Native 3rWNs0 m
 ### 1 Dec · 0013af · Offline S12
 
 S12 harness correction is in progress through PM review and native qualification. All four same-day QBs were retained (130 RPMs each); their Product URLs have expired. The original comparison failed while parsing the CL prefix in module vermagic. The replacement verifies retained inputs offline, reports kernel and module symbol evidence separately, and identifies size-direction fallback explicitly. Remade QBs await retention and S12 before board use. [Command and evidence](../comms/codex_to_claude/0013af_reply.md)
+
+### 1 Dec · 0013ag · S12 remade inputs retained
+
+Both pairs returned 130 retained RPMs per QB and zero fetches. The earlier pin passed the three decoder controls and then stopped at the VD vermagic parser. The exact-string fix passed local Python 3.10 tests. Historical Official and GCC PERF kernels both embed the mode label `perf`. Remade labels and pair verdicts await PM review and native execution. [Pinned command and evidence](../comms/codex_to_claude/0013ag_reply.md)
