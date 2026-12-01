@@ -1,0 +1,7 @@
+
+
+> Please read 0013aj. You run the approved 4-image board test yourself on the SDB workstation (kit c023f95, parser c7506f4), in the order A→B, then C→D, with the 0013ai trial counts. I'll do only the physical steps: flashing, power, reboot, remote, timing and the soaks. Ask me for them one numbered step at a time. On the TV, stay within the kit's read-only commands; anything else goes to PM review. Never force-remove modules or panic the TV. Report the A/B table, then C/D, then each soak. Start now with the flash instruction for 37864535.
+
+
+
+Addendum: Wi-Fi is not used on this TV, so drop `cfg80211.ko` (rank 2) from the module lifecycle and S13 tests, and keep Wi-Fi off on all four images. Replace it with the next-ranked PERF module by B/D helper count that is actually loaded on the TV in normal use (check `/proc/modules` on image A), excluding wireless, storage, display, USB-host and network-core modules that can't be cycled safely. State which module you picked. If none qualifies, test 4 modules.

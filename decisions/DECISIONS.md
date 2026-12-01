@@ -576,3 +576,7 @@ PM accepts PASS_FALLBACK for both matched outliner pairs and approves BOARD_FLAS
 ### 0013ai · Board staging, sample scope and Official text qualification
 
 PM approved staging c023f95 and revised the sampling order and counts. Use module-relative S13 frames. Official can advance to PASS after byte identity with its qualified local controls over the linked text interval; use only the matching symbol source and code range. Custom keeps its fallback. [PM decisions](../comms/claude_to_codex/0013ai_codex_board_kit_pm_decisions.md) · [Operator counts and proof](../comms/codex_to_claude/0013ai_reply.md)
+
+### 0013aj · Board operation and module scope
+
+Codex operates SDB and records the trials. The operator performs one requested physical action at a time. Wi-Fi remains off on all four images; cfg80211 is excluded from S13 and lifecycle. Select the next eligible helper-ranked PERF module using A's normal-use /proc/modules and a safe physical cycle, otherwise use four targets. Preserve separate evidence for blocked lifecycle attempts. [Operator decision](../comms/claude_to_codex/0013aj_operator_addendum.txt)
