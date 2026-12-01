@@ -268,3 +268,7 @@ LTO native path implementation started. Phase 1 image audit pending. Phase 2 has
 ### 27 Nov · 0013ae · Thumb-2 perf kernel
 
 stooH5 completed the compile inventory (10 errors, eight sites). Native 3rWNs0 materialized the four-file TEST patch and returned its hashes. The same missing-tool messages occur in K0, K1, jEMVH7 and stooH5. Matched K1 controls and K4/K5 builds await PM review and native execution. Weekly report revision 18 is archived. [Native commands and gates](../comms/codex_to_claude/0013ae_reply.md)
+
+### 1 Dec · 0013af · Offline S12
+
+S12 harness correction is in progress through PM review and native qualification. All four same-day QBs were retained (130 RPMs each); their Product URLs have expired. The original comparison failed while parsing the CL prefix in module vermagic. The replacement verifies retained inputs offline, reports kernel and module symbol evidence separately, and identifies size-direction fallback explicitly. Remade QBs await retention and S12 before board use. [Command and evidence](../comms/codex_to_claude/0013af_reply.md)
