@@ -1,0 +1,95 @@
+chengkai@risc-v-Alienware-Aurora-R16:temp$ (
+set -eu
+pin=da800b9694f81a0c07505b491c9fb8504b7ccf0c
+d=$(mktemp -d /home1/chengkai/vd-tree/workspace/temp/pm0013ag-get.XXXXXX)
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 \
+  "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/r0013ag/run.sh.txt" -o "$d/run.sh"
+printf '%s  %s\n' 2396cb2d6f1944923c3dfa0988aa302af12ba7e776b347d5e8ff4eade8b2095b "$d/run.sh" | sha256sum -c -
+bash "$d/run.sh" "$pin" Official:37864535=37864724 Custom:37864601=37864774
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ag-get.1bLAS6/run.sh: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013ag-s12.tLfDLX
+S12_FLAVOUR_CONTROL_INFO jEMVH7 debug 8e4e2fdf490baa1877e66a6dc97286fe7f944b02e65ef11afc332076992be28d []
+S12_FLAVOUR_CONTROL_INFO jEMVH7 perf 45af86f8fd2bc06dab9c1a4b1613eb8cacfe6b337b1a13b409d61abe23bf5dad []
+S12_FLAVOUR_CONTROL_INFO jEMVH7 release 923723ba4dac09ddf6f9042c99ede8720c7b01028efdf669ce5977d0aff2710e []
+S12_DECODER_CONTROL K0 NM_REENCODED_NO_EMBEDDED_TABLE ELF.rodata 0 8564600
+S12_DECODER_CONTROL K1 NM_REENCODED_NO_EMBEDDED_TABLE Image 20324 8214312
+S12_DECODER_CONTROL jEMVH7 NM_REENCODED_NO_EMBEDDED_TABLE zImage/gzip 20324 8214312
+S12_OFFLINE 37864535 rpms 130 fetched 0 manifest_sha256 e0554e0151a66aa352ca01caf8b297c9ea1a295241c0955d3cc411bbeaa92ed9
+S12_FLAVOUR_INFO 37864535 unqualified tztv-kernel!/include uImage,zImage [{'literal': '14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 11515460}]
+S12_FLAVOUR_INFO 37864535 perf tztv-kernel-perf!/perf uImage,zImage [{'literal': '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8578460}]
+S12_FLAVOUR_INFO 37864535 release tztv-kernel-release!/release uImage,zImage [{'literal': '14293732, release SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8278980}]
+S12_FLAVOUR_INFO 37864535 debug NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS
+S12_MODULE_VERMAGIC_INFO 37864535 PERF distinct 1 count_and_example [('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [115, 'tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko'])]
+S12_MODULE_VERMAGIC_INFO 37864535 external distinct 3 count_and_example [('14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', [101, 'EngineeringMode-driver!/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko']), ('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [82, 'EngineeringMode-driver-perf!/lib/modules/linux/kernel/drivers/misc/tzdev/perf/emdev.ko']), ('14293732, release SMP preempt mod_unload ARMv7 p2v8 ', [19, 'bluetooth_modules-lic-rel!/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm_lic_rel.ko'])]
+S12_VERMAGIC 37864535 '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ' CL 14293732 modules 115 sample tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko kernel tztv-kernel-perf!/perf/uImage matches 1 first_offset 8578460 INFO_banner 6.12.60
+S12_SNAPSHOT 37864535 CL 14293732 release 6.12.60 build_id 226428f8c699da0c5d6c31efa58c3d51a7c4849e config perf-devel 2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3 KALLSYMS 0 DISABLED_BY_PERF_CONFIG perf_modules 115 modules 317 symvers_sources 3
+S12_OFFLINE 37864724 rpms 130 fetched 0 manifest_sha256 95e03ba54c8617b34269ca1e48199fce99b4e4e46941bf6c7a0575d95292849a
+S12_FLAVOUR_INFO 37864724 unqualified tztv-kernel!/include uImage,zImage [{'literal': '14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 11515460}]
+S12_FLAVOUR_INFO 37864724 perf tztv-kernel-perf!/perf uImage,zImage [{'literal': '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8226204}]
+S12_FLAVOUR_INFO 37864724 release tztv-kernel-release!/release uImage,zImage [{'literal': '14293732, release SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 7947204}]
+S12_FLAVOUR_INFO 37864724 debug NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS
+S12_MODULE_VERMAGIC_INFO 37864724 PERF distinct 1 count_and_example [('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [115, 'tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko'])]
+S12_MODULE_VERMAGIC_INFO 37864724 external distinct 3 count_and_example [('14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', [101, 'EngineeringMode-driver!/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko']), ('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [82, 'EngineeringMode-driver-perf!/lib/modules/linux/kernel/drivers/misc/tzdev/perf/emdev.ko']), ('14293732, release SMP preempt mod_unload ARMv7 p2v8 ', [19, 'bluetooth_modules-lic-rel!/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm_lic_rel.ko'])]
+S12_VERMAGIC 37864724 '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ' CL 14293732 modules 115 sample tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko kernel tztv-kernel-perf!/perf/uImage matches 1 first_offset 8226204 INFO_banner 6.12.60
+S12_SNAPSHOT 37864724 CL 14293732 release 6.12.60 build_id 9625082e35700f01b5415fc83d6e2204704e0648 config perf-devel 2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3 KALLSYMS 0 DISABLED_BY_PERF_CONFIG perf_modules 115 modules 317 symvers_sources 3
+S12_K1_MATCH UNAVAILABLE Official {} INFO_build_id 9625082e35700f01b5415fc83d6e2204704e0648 K1_verification_build_id 99518c24394ed1496461993969922d425986ddc5
+S12_MODULE_HELPERS Official ref=0 cand=5651 perf_modules=115
+S12_SIZE_INFO Official image 11348644 10996388 delta -352256
+S12_SIZE_INFO Official zimage 5326504 5449408 delta 122904
+S12_TEXT Official tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/net/wireless/cfg80211.ko -55656
+S12_TEXT Official tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/ext4/ext4.ko -26056
+S12_TEXT Official tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/smb/client/cifs.ko -22692
+S12_TEXT Official tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/sound/usb/snd-usb-audio.ko -9428
+S12_TEXT Official tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/drivers/usb/core/usbcore.ko -3892
+S12_PAIR Official 37864535 37864724 FAIL MODULES_AND_IMAGE_DIRECTION ref=DISABLED_BY_PERF_CONFIG candidate=DISABLED_BY_PERF_CONFIG relocations
+S12_OFFLINE 37777148 rpms 130 fetched 0 manifest_sha256 24efe90557f81836be57b06f052f3b5de6e13ad2c244a375eb9b3e7cdfe1b251
+S12_FLAVOUR_INFO 37777148 unqualified tztv-kernel!/include uImage,zImage [{'literal': '14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 11515460}]
+S12_FLAVOUR_INFO 37777148 perf tztv-kernel-perf!/perf uImage,zImage [{'literal': '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8578460}]
+S12_FLAVOUR_INFO 37777148 release tztv-kernel-release!/release uImage,zImage [{'literal': '14293732, release SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8278980}]
+S12_FLAVOUR_INFO 37777148 debug NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS
+S12_MODULE_VERMAGIC_INFO 37777148 PERF distinct 1 count_and_example [('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [115, 'tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko'])]
+S12_MODULE_VERMAGIC_INFO 37777148 external distinct 3 count_and_example [('14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', [101, 'EngineeringMode-driver!/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko']), ('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [82, 'EngineeringMode-driver-perf!/lib/modules/linux/kernel/drivers/misc/tzdev/perf/emdev.ko']), ('14293732, release SMP preempt mod_unload ARMv7 p2v8 ', [19, 'bluetooth_modules-lic-rel!/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm_lic_rel.ko'])]
+S12_VERMAGIC 37777148 '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ' CL 14293732 modules 115 sample tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko kernel tztv-kernel-perf!/perf/uImage matches 1 first_offset 8578460 INFO_banner 6.12.60
+S12_SNAPSHOT 37777148 CL 14293732 release 6.12.60 build_id de1c600eee82b0fdebd9f2d1161d2271b2c9b4cc config perf-devel 2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3 KALLSYMS 0 DISABLED_BY_PERF_CONFIG perf_modules 115 modules 317 symvers_sources 3
+S12_REPRO Official UNAVAILABLE different=[] unavailable=['helpers', 'text'] INFO_delta={'module_helpers': 0, 'image': 0, 'zimage': 8}
+S12_OFFLINE 37864601 rpms 130 fetched 0 manifest_sha256 e0428d70274416bf6b66081ef9e0fb32fe5f2018396a94b033fd7f222e7cd31d
+S12_FLAVOUR_INFO 37864601 unqualified tztv-kernel!/include uImage,zImage [{'literal': '14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 11515460}]
+S12_FLAVOUR_INFO 37864601 perf tztv-kernel-perf!/perf uImage,zImage [{'literal': '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8328604}]
+S12_FLAVOUR_INFO 37864601 release tztv-kernel-release!/release uImage,zImage [{'literal': '14293732, release SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8037316}]
+S12_FLAVOUR_INFO 37864601 debug NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS
+S12_MODULE_VERMAGIC_INFO 37864601 PERF distinct 1 count_and_example [('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [115, 'tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko'])]
+S12_MODULE_VERMAGIC_INFO 37864601 external distinct 3 count_and_example [('14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', [101, 'EngineeringMode-driver!/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko']), ('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [82, 'EngineeringMode-driver-perf!/lib/modules/linux/kernel/drivers/misc/tzdev/perf/emdev.ko']), ('14293732, release SMP preempt mod_unload ARMv7 p2v8 ', [19, 'bluetooth_modules-lic-rel!/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm_lic_rel.ko'])]
+S12_VERMAGIC 37864601 '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ' CL 14293732 modules 115 sample tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko kernel tztv-kernel-perf!/perf/uImage matches 1 first_offset 8328604 INFO_banner 6.12.60
+S12_SNAPSHOT 37864601 CL 14293732 release 6.12.60 build_id 440d99961d61a0db6bc32dd6a7f0cabe09e78dde config perf-devel 2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3 KALLSYMS 0 DISABLED_BY_PERF_CONFIG perf_modules 115 modules 317 symvers_sources 3
+S12_OFFLINE 37864774 rpms 130 fetched 0 manifest_sha256 2583909d4bd8e148448b33025b135625df30f37f0706b556b77e5979e87dbd10
+S12_FLAVOUR_INFO 37864774 unqualified tztv-kernel!/include uImage,zImage [{'literal': '14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 11515460}]
+S12_FLAVOUR_INFO 37864774 perf tztv-kernel-perf!/perf uImage,zImage [{'literal': '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8037788}]
+S12_FLAVOUR_INFO 37864774 release tztv-kernel-release!/release uImage,zImage [{'literal': '14293732, release SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 7766980}]
+S12_FLAVOUR_INFO 37864774 debug NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS
+S12_MODULE_VERMAGIC_INFO 37864774 PERF distinct 1 count_and_example [('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [115, 'tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko'])]
+S12_MODULE_VERMAGIC_INFO 37864774 external distinct 3 count_and_example [('14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', [101, 'EngineeringMode-driver!/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko']), ('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [82, 'EngineeringMode-driver-perf!/lib/modules/linux/kernel/drivers/misc/tzdev/perf/emdev.ko']), ('14293732, release SMP preempt mod_unload ARMv7 p2v8 ', [19, 'bluetooth_modules-lic-rel!/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm_lic_rel.ko'])]
+S12_VERMAGIC 37864774 '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ' CL 14293732 modules 115 sample tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko kernel tztv-kernel-perf!/perf/uImage matches 1 first_offset 8037788 INFO_banner 6.12.60
+S12_SNAPSHOT 37864774 CL 14293732 release 6.12.60 build_id b1db341cd441a50e383c01d2ce8bcf09cf40226f config perf-devel 2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3 KALLSYMS 0 DISABLED_BY_PERF_CONFIG perf_modules 115 modules 317 symvers_sources 3
+S12_MODULE_HELPERS Custom ref=0 cand=5187 perf_modules=115
+S12_SIZE_INFO Custom image 11084916 10790004 delta -294912
+S12_SIZE_INFO Custom zimage 5222024 5329336 delta 107312
+S12_CUSTOM_HELPERS UNAVAILABLE ref_text UNAVAILABLE cand_text UNAVAILABLE
+S12_TEXT Custom tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/net/wireless/cfg80211.ko -50776
+S12_TEXT Custom tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/ext4/ext4.ko -26076
+S12_TEXT Custom tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/fs/smb/client/cifs.ko -23368
+S12_TEXT Custom tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/sound/usb/snd-usb-audio.ko -8852
+S12_TEXT Custom tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/drivers/usb/core/usbcore.ko -3352
+S12_PAIR Custom 37864601 37864774 FAIL MODULES_AND_IMAGE_DIRECTION ref=DISABLED_BY_PERF_CONFIG candidate=DISABLED_BY_PERF_CONFIG relocations
+S12_OFFLINE 37777264 rpms 130 fetched 0 manifest_sha256 b6780cf0a5274e7bf51ff9ca09b130b8e23df9f9624848b093085a42af80b8d9
+S12_FLAVOUR_INFO 37777264 unqualified tztv-kernel!/include uImage,zImage [{'literal': '14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 11515460}]
+S12_FLAVOUR_INFO 37777264 perf tztv-kernel-perf!/perf uImage,zImage [{'literal': '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8328604}]
+S12_FLAVOUR_INFO 37777264 release tztv-kernel-release!/release uImage,zImage [{'literal': '14293732, release SMP preempt mod_unload ARMv7 p2v8 ', 'offset': 8037316}]
+S12_FLAVOUR_INFO 37777264 debug NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS
+S12_MODULE_VERMAGIC_INFO 37777264 PERF distinct 1 count_and_example [('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [115, 'tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko'])]
+S12_MODULE_VERMAGIC_INFO 37777264 external distinct 3 count_and_example [('14293732, debug SMP preempt mod_unload ARMv7 p2v8 ', [101, 'EngineeringMode-driver!/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko']), ('14293732, perf SMP preempt mod_unload ARMv7 p2v8 ', [82, 'EngineeringMode-driver-perf!/lib/modules/linux/kernel/drivers/misc/tzdev/perf/emdev.ko']), ('14293732, release SMP preempt mod_unload ARMv7 p2v8 ', [19, 'bluetooth_modules-lic-rel!/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm_lic_rel.ko'])]
+S12_VERMAGIC 37777264 '14293732, perf SMP preempt mod_unload ARMv7 p2v8 ' CL 14293732 modules 115 sample tztv-kernel-perf!/lib/modules/perf/6.12.60/kernel/crypto/authenc.ko kernel tztv-kernel-perf!/perf/uImage matches 1 first_offset 8328604 INFO_banner 6.12.60
+S12_SNAPSHOT 37777264 CL 14293732 release 6.12.60 build_id 8f9c7262bfae0f13de8b1b13710cc4669398ba37 config perf-devel 2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3 KALLSYMS 0 DISABLED_BY_PERF_CONFIG perf_modules 115 modules 317 symvers_sources 3
+S12_REPRO Custom UNAVAILABLE different=[] unavailable=['helpers', 'text'] INFO_delta={'module_helpers': 0, 'image': 0, 'zimage': 0}
+S12_PACKET fc27659244aff8ddc0e2b7f618349e468a2268d6052c31478478c5266904e54d parts 5 READ_PART sed -n '1p' /home1/chengkai/vd-tree/workspace/temp/pm0013ag-s12.tLfDLX/module-packet.txt
+S12 FAIL

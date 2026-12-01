@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory() as d:
 
     def model(role,enabled):
         return dict(vermagic=value,url=role,build_id="abcdef"+role,release="6.12.60",cl="14293732",symvers={"table": {"module!api":1}},
-                    modules={"tztv-kernel-perf!/perf/mock.ko":dict(name="mock",vermagic="same",signed=True,relocations=[2],text=100)},
+                    loader_types=[2,42],modules={"tztv-kernel-perf!/perf/mock.ko":dict(name="mock",vermagic="same",signed=True,relocations=[2,42],reloc_counts={2:17,42:15 if role=="cand" else 3},text=100)},
                     module_helpers=12 if role=="cand" else 0,image=110 if role=="cand" else 120,
                     zimage=62 if role=="cand" else 60,kallsyms=enabled,
                     metrics=({"helpers":20324 if role=="cand" else 0,"text":8214312 if role=="cand" else 8564600} if enabled else {}),
@@ -122,6 +122,15 @@ with tempfile.TemporaryDirectory() as d:
             assert api["k1_status"](c)=="UNAVAILABLE"
             for x in [dict(zimage=59),dict(image=120),dict(symbol_status="unknown")]:
                 assert compare("Official",r,dict(c,**x))
+    r,c=model("ref",True),model("cand",True)
+    key=next(iter(c["modules"]))
+    for ids,counts in [([2,42],{2:99,42:14}),([42],{42:15}),([2,42,255],{2:99,42:15,255:1})]:
+        bad=deepcopy(c)
+        bad["modules"][key].update(relocations=ids,reloc_counts=counts)
+        assert api["reloc_verdict"](r,bad)[1]
+    c["modules"][key]["reloc_counts"][2]+=90
+    assert not api["reloc_verdict"](r,c)[1]
+    assert 10 not in api["loader_types"](b"") and 10 in api["loader_types"](b"CONFIG_THUMB2_KERNEL=y")
     print("PASS ARM module symbols; source CL; primary and fallback lane decisions; INFO-only K1 build ID")
 
     # Exercise the production offline metadata reader, including absent optional

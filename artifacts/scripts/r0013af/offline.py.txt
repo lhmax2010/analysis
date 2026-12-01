@@ -1,4 +1,5 @@
 """Read S12 captures in place. All new reports go into the launch workdir."""
+from collections import Counter
 import base64
 import hashlib
 import json
@@ -84,6 +85,56 @@ def inputs(qb, lane):
     return store.url, rows, owners, paths
 
 
+def module_reloc_counts(blob):
+    sections=legacy["elf_sections"](blob)
+    counts=Counter()
+    for _,section in sections:
+        if section[1] not in (4,9) or not sections[section[7]][1][2] & 2:
+            continue
+        stride=12 if section[1]==4 else 8
+        start,length=section[4:6]
+        need(section[9]==stride and length%stride==0 and start+length<=len(blob),
+             "invalid allocated relocation section")
+        for pos in range(start,start+length,stride):
+            counts[struct.unpack_from("<I",blob,pos+4)[0]&255]+=1
+    return counts
+
+
+def loader_types(cfg):
+    # Linux 6.12 arch/arm/kernel/module.c, apply_relocate; conditional cases
+    # must be compiled into this kernel to count as supported.
+    supported={0,1,2,3,28,29,38,40,42,43,44,45,46}
+    if b"CONFIG_THUMB2_KERNEL=y" in cfg.splitlines():
+        supported.update({10,30,47,48,49,50})
+    if b"CONFIG_ARM_HAS_GROUP_RELOCS=y" in cfg.splitlines():
+        supported.update({57,59,63})
+    return sorted(supported)
+
+
+def reloc_verdict(ref,cand):
+    totals=[]
+    issues=[]
+    for side in (ref,cand):
+        counts=Counter()
+        allowed=set(side["loader_types"])
+        for owner,mod in side["modules"].items():
+            unsupported=set(mod["relocations"])-allowed
+            if unsupported:
+                issues.append(f"unsupported loader relocation {sorted(unsupported)} in {owner}")
+            if owner.startswith("tztv-kernel-perf!"):
+                per_file={int(k):v for k,v in mod["reloc_counts"].items()}
+                need(set(per_file)==set(mod["relocations"]), "relocation count/type evidence disagrees")
+                counts.update(per_file)
+        totals.append(counts)
+    a,b=totals
+    if a.keys()!=b.keys():
+        issues.append("PERF relocation type set changed")
+    delta=b[42]-a[42]
+    if delta!=cand["module_helpers"]-ref["module_helpers"]:
+        issues.append("PERF PREL31 delta differs from helper delta")
+    return totals,issues
+
+
 def module_helpers(blob):
     sections = legacy["elf_sections"](blob)
     tabs = [s for _,s in sections if s[1]==2]
@@ -166,6 +217,7 @@ def snapshot(qb, lane, work):
                 mod["cl"]=vdmagic["source_cl"](mod["vermagic"])
                 if name=="tztv-kernel-perf":
                     mod["helpers"]=module_helpers(blob)
+                    mod["reloc_counts"]=module_reloc_counts(blob)
                 mods[key]=mod
             else:
                 crcs={}
@@ -207,7 +259,7 @@ def snapshot(qb, lane, work):
     result=dict(qb=qb,url=url,release=banners[0],cl=perf["cl"],vermagic=perf["vermagic"],perf_identity=perf,build_id=bid,config_source=origin,
                 config_sha256=hashlib.sha256(cfg).hexdigest(),kallsyms=enabled,symbol_status=symbol_status,metrics=metrics,
                 image=len(payload),zimage=len(boot["/perf/zImage"]),module_helpers=sum(inventory),
-                modules=mods,symvers=symvers)
+                modules=mods,symvers=symvers,loader_types=loader_types(cfg))
     (work/"snapshot.json").write_text(json.dumps(result,sort_keys=True))
     print("S12_SNAPSHOT",qb,"CL",result["cl"],"release",result["release"],"build_id",bid,
           "config",origin,result["config_sha256"],"KALLSYMS",int(enabled),metrics or symbol_status,
@@ -226,10 +278,17 @@ def compare(lane, ref, cand, calibrated):
         reasons.append("exact ref/candidate perf vermagic differs")
     if not ref["symvers"] or ref["symvers"]!=cand["symvers"]:
         reasons.append("Module.symvers unavailable or CRCs changed")
+    if all(type(x["module_helpers"])==int for x in (ref,cand)):
+        hist,issues=reloc_verdict(ref,cand)
+        reasons.extend(issues)
+        print("S12_RELOC_INFO",lane,"PERF_ref",dict(sorted(hist[0].items())),"PERF_cand",dict(sorted(hist[1].items())),
+              "PREL31_delta",hist[1][42]-hist[0][42],"helper_delta",cand["module_helpers"]-ref["module_helpers"])
     for key in sorted(ref["modules"].keys() | cand["modules"].keys()):
         a,b=ref["modules"].get(key),cand["modules"].get(key)
         changed=["module set"] if a is None or b is None else [
-            f for f in ("name","vermagic","signed","relocations") if a[f]!=b[f]]
+            f for f in ("name","vermagic","signed") if a[f]!=b[f]]
+        if a and b and not key.startswith("tztv-kernel-perf!") and set(a["relocations"])!=set(b["relocations"]):
+            changed.append("external module relocation type set changed")
         rows.append(dict(module=key,reference=a,candidate=b,
                          text_delta=b["text"]-a["text"] if a and b else None,reasons=changed))
         reasons.extend(changed)
