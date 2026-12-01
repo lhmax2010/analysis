@@ -13,11 +13,16 @@ HERE = Path(__file__).resolve().parent
 legacy = runpy.run_path(str(HERE / "s12.py.txt"))
 cache = runpy.run_path(str(HERE / "capture.py.txt"))
 ks = runpy.run_path(str(HERE / "kallsyms.py.txt"))
+vdmagic = runpy.run_path(str(HERE / "vermagic.py.txt"))
 controls = runpy.run_path(str(HERE / "controls.py.txt"))
 need = legacy["need"]
 WS = legacy["WS"]
 CONFIG = "/usr/include/kernel_header/perf/.config"
 MANIFEST = {
+    "37864535":"e0554e0151a66aa352ca01caf8b297c9ea1a295241c0955d3cc411bbeaa92ed9",
+    "37864724":"95e03ba54c8617b34269ca1e48199fce99b4e4e46941bf6c7a0575d95292849a",
+    "37864601":"e0428d70274416bf6b66081ef9e0fb32fe5f2018396a94b033fd7f222e7cd31d",
+    "37864774":"2583909d4bd8e148448b33025b135625df30f37f0706b556b77e5979e87dbd10",
     "37836579":"fd09196442a48ac6c863b6c507b38545d0089a082cd10e44c6216ef13e22bb0f",
     "37836654":"b26405398573d9da944ed17ab4c0aa694881b10fa3e48fd034b8b1517745eaae",
     "37836693":"141e72885548f94b1a75472b9dd12f3ae69c88aed4e853e719977b89b9c987e8",
@@ -79,14 +84,6 @@ def inputs(qb, lane):
     return store.url, rows, owners, paths
 
 
-def vermagic(value):
-    match = re.match(r"^(\d+),\s*",value)
-    need(match, "missing source CL in vermagic "+repr(value))
-    releases = [s for s in value[match.end():].split() if re.fullmatch(r"\d+\.\d+\.\d+\S*",s)]
-    need(len(releases)==1,"ambiguous/missing release in "+repr(value))
-    return match[1], releases[0]
-
-
 def module_helpers(blob):
     sections = legacy["elf_sections"](blob)
     tabs = [s for _,s in sections if s[1]==2]
@@ -141,11 +138,11 @@ def perf_config(image, from_devel):
 def snapshot(qb, lane, work):
     url, rows, owners, paths=inputs(qb,lane)
     work.mkdir()
-    mods={}; boot={}; symvers={}; devel=None
+    mods={}; boot={}; flavour_images={}; symvers={}; devel=None
     for name,(digest,_) in rows.items():
         def wanted(p):
             return (legacy["selected"](name,p) or
-                    name=="tztv-kernel-perf" and p in ("/perf/uImage","/perf/zImage") or
+                    vdmagic["boot_member"](name,p) or
                     name in ("tztv-kernel-devel","tztv-kernel-perf-devel") and p==CONFIG or
                     re.search(r"/Module\.symvers(?:\.(?:gz|xz|zst))?$",p) and
                     not {"release","debug"}.intersection(p.split("/")))
@@ -157,12 +154,16 @@ def snapshot(qb, lane, work):
                 data=f.read_bytes()
                 need(devel is None or devel==data,"conflicting packaged perf configs")
                 devel=data
-            elif p in ("/perf/uImage","/perf/zImage"):
-                boot[p]=f.read_bytes()
+            elif vdmagic["boot_member"](name,p):
+                member=Path(p)
+                flavour_images.setdefault((name,str(member.parent)),{})[member.name]=f
+                if name=="tztv-kernel-perf" and p in ("/perf/uImage","/perf/zImage"):
+                    boot[p]=f.read_bytes()
             elif p in owners.get(digest,set()):
                 blob=legacy["lib"]["unpack"](f.read_bytes())
                 mod=legacy["module"](blob)
-                mod["cl"],mod["release"]=vermagic(mod["vermagic"])
+                del mod["release"]  # The legacy reader puts the CL token here.
+                mod["cl"]=vdmagic["source_cl"](mod["vermagic"])
                 if name=="tztv-kernel-perf":
                     mod["helpers"]=module_helpers(blob)
                 mods[key]=mod
@@ -176,11 +177,14 @@ def snapshot(qb, lane, work):
                     crcs[k]=crc
                 need(crcs,"empty Module.symvers"); symvers[key]=crcs
     payload,bid=legacy["raw_kernel"](boot["/perf/uImage"],boot["/perf/zImage"])
-    release={m["release"] for m in mods.values()}
-    cl={m["cl"] for m in mods.values()}
-    need(len(release)==1 and release=={s.decode() for s in re.findall(rb"Linux version ([^ \x00\n]+) ",payload)},
-         "kernel banner/module release mismatch: "+repr(release))
-    need(cl=={"14293732"},"unexpected or mixed source CL "+repr(cl))
+    vdmagic["flavour_report"](qb,flavour_images,payload,legacy["raw_kernel"])
+    vdmagic["module_report"](qb,mods)
+    perf=vdmagic["perf_identity"](mods,payload)
+    banners=sorted({s.decode("ascii") for s in re.findall(rb"Linux version ([^ \x00\n]+) ",payload)})
+    need(len(banners)==1,"unavailable or ambiguous kernel banner release "+repr(banners))
+    print("S12_VERMAGIC",qb,repr(perf["vermagic"]),"CL",perf["cl"],"modules",perf["module_count"],
+          "sample",perf["sample"],"kernel",perf["kernel_member"],"matches",len(perf["offsets"]),
+          "first_offset",perf["offsets"][0],"INFO_banner",banners[0],flush=True)
     inventory=[v["helpers"] for k,v in mods.items() if k.startswith("tztv-kernel-perf!")]
     need(len(inventory)==115,"expected exactly 115 shipped perf modules")
     origin, cfg=perf_config(payload,devel)
@@ -200,7 +204,7 @@ def snapshot(qb, lane, work):
             metrics={}
         else:
             raise ValueError("decoded table contradicts CONFIG_KALLSYMS=n")
-    result=dict(qb=qb,url=url,release=release.pop(),cl=cl.pop(),build_id=bid,config_source=origin,
+    result=dict(qb=qb,url=url,release=banners[0],cl=perf["cl"],vermagic=perf["vermagic"],perf_identity=perf,build_id=bid,config_source=origin,
                 config_sha256=hashlib.sha256(cfg).hexdigest(),kallsyms=enabled,symbol_status=symbol_status,metrics=metrics,
                 image=len(payload),zimage=len(boot["/perf/zImage"]),module_helpers=sum(inventory),
                 modules=mods,symvers=symvers)
@@ -218,6 +222,8 @@ def compare(lane, ref, cand, calibrated):
         reasons.append("missing or unchanged build ID")
     if ref["release"]!=cand["release"] or ref["cl"]!=cand["cl"] or ref["cl"]!="14293732":
         reasons.append("release/source CL mismatch")
+    if not ref.get("vermagic") or ref["vermagic"]!=cand.get("vermagic"):
+        reasons.append("exact ref/candidate perf vermagic differs")
     if not ref["symvers"] or ref["symvers"]!=cand["symvers"]:
         reasons.append("Module.symvers unavailable or CRCs changed")
     for key in sorted(ref["modules"].keys() | cand["modules"].keys()):
@@ -273,6 +279,7 @@ def repro(ref,old):
         a,b=ref["metrics"].get(k),old["metrics"].get(k)
         if a is None or b is None:missing.append(k)
         elif a!=b:diff.append(k)
+    if ref["cl"]!=old["cl"]:diff.append("source CL")
     if set(ref["modules"])!=set(old["modules"]):diff.append("module set")
     info = {k: ref[k]-old[k] for k in ("module_helpers","image","zimage")}
     return ("DIFFERENT" if diff else "UNAVAILABLE" if missing else "IDENTICAL",
@@ -281,10 +288,11 @@ def repro(ref,old):
 
 def main(args):
     work=Path.cwd()
-    need(work.parent==WS/"temp" and work.name.startswith("pm0013af-s12."),"native scratch directory required")
+    need(work.parent==WS/"temp" and work.name.startswith(("pm0013ag-s12.","pm0013af-s12.")),"native scratch directory required")
     plan=legacy["pairs"](args)
     need(all(q.isdecimal() for pair in plan.values() for q in pair),"supply retained QB IDs without URLs")
     controls["self_test"]()
+    vdmagic["historical_flavours"](WS/"temp")
     calibrated=True
     evidence={}
     for control in controls["EXPECTED"]:

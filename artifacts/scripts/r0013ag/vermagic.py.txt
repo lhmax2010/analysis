@@ -1,0 +1,138 @@
+"""Samsung VD kernel/module identity. Keep the final space in .modinfo verbatim."""
+from collections import Counter
+import hashlib
+from pathlib import PurePosixPath
+import re
+import struct
+import zlib
+
+CL = "14293732"
+PERF = "tztv-kernel-perf"
+# INFO discovery is intentionally separate from the gate's exact module-derived value.
+VD_LITERAL = re.compile(rb"(?<![ -~])([0-9]+, [!-~]+ [ -~]{0,180}ARMv7[ -~]{0,64})\x00")
+
+
+def source_cl(value):
+    match = re.match(r"^([0-9]+),", value)
+    if match is None or match[1] != CL:
+        raise ValueError("unexpected VD source CL in "+repr(value))
+    return match[1]
+
+
+def kernel_offsets(payload, value):
+    needle = re.escape(value.encode("utf-8")+b"\0")
+    return [m.start() for m in re.finditer(rb"(?<![ -~])"+needle,payload)]
+
+
+def embedded_labels(payload):
+    return [{"literal":value.decode("ascii"), "offset":offset} for value,offset in
+            ((m[1],m.start()) for m in VD_LITERAL.finditer(payload))]
+
+
+def perf_identity(modules, payload):
+    perf = {key:row for key,row in modules.items() if key.startswith(PERF+"!")}
+    if len(perf)!=115:
+        raise ValueError(f"expected 115 perf RPM modules, found {len(perf)}")
+    for key in perf:
+        p = key.split("!",1)[1]
+        if not p.startswith(("/lib/modules/perf/","/usr/lib/modules/perf/")):
+            raise ValueError("unexpected perf module member path "+key)
+    counts = Counter(m["vermagic"] for m in perf.values())
+    if len(counts)!=1:
+        raise ValueError("mixed vermagic within perf RPM: "+repr(counts))
+    value = next(iter(counts))
+    offsets = kernel_offsets(payload,value)
+    if not offsets:
+        raise ValueError("perf module vermagic absent from same PERF Image: "+repr(value)+
+                         "; kernel literals="+repr(embedded_labels(payload)[:4]))
+    return dict(vermagic=value,cl=source_cl(value),offsets=offsets,module_count=len(perf),
+                sample=min(perf),kernel_member=PERF+"!/perf/uImage")
+
+
+def flavour_path(member):
+    labels = {"perf","release","debug"}.intersection(PurePosixPath(member).parts)
+    return next(iter(labels)) if len(labels)==1 else "unqualified"
+
+
+def boot_member(name, path):
+    return (name in (PERF,"tztv-kernel","tztv-kernel-release","tztv-kernel-debug")
+            and PurePosixPath(path).name in ("uImage","zImage","Image"))
+
+
+def info_payload(files, raw_kernel):
+    """Read a same-directory image pair, or verify/decompress a single boot member for INFO."""
+    if "uImage" in files and "zImage" in files:
+        return raw_kernel(files["uImage"].read_bytes(),files["zImage"].read_bytes())[0]
+    if "uImage" in files:
+        data=files["uImage"].read_bytes()
+        hdr=bytearray(data[:64])
+        if len(hdr)!=64 or hdr[:4]!=bytes.fromhex("27051956") or hdr[28:32]!=bytes((5,2,2,0)):
+            raise ValueError("unrecognized uImage")
+        crc,_,size,_,_,payload_crc=struct.unpack_from(">6I",hdr,4)
+        hdr[4:8]=bytes(4)
+        flat=data[64:64+size]
+        if size==0 or len(flat)!=size or zlib.crc32(flat)!=payload_crc or zlib.crc32(hdr)!=crc:
+            raise ValueError("uImage CRC or size mismatch")
+        return flat
+    if "Image" in files:
+        data=files["Image"].read_bytes()
+        if b"Linux version " in data:return data
+        raise ValueError("unrecognized Image")
+    data=files["zImage"].read_bytes()
+    hits=[]
+    for m in re.finditer(b"\x1f\x8b\x08",data):
+        decoder=zlib.decompressobj(31)
+        try:flat=decoder.decompress(data[m.start():],64<<20)
+        except zlib.error:continue
+        if decoder.eof and b"Linux version " in flat:hits.append(flat)
+    if len(hits)!=1:raise ValueError("no unique Linux payload in zImage")
+    return hits[0]
+
+
+def flavour_report(qb, groups, perf_payload, raw_kernel):
+    seen=set()
+    for (owner,directory),files in sorted(groups.items()):
+        label=flavour_path(directory)
+        seen.add(label)
+        members=",".join(sorted(files))
+        try:
+            flat=perf_payload if (owner,directory)==(PERF,"/perf") else info_payload(files,raw_kernel)
+            values=embedded_labels(flat)
+            print("S12_FLAVOUR_INFO",qb,label,owner+"!"+directory,members,repr(values[:6]) if values else "NO_VD_LITERAL")
+        except (ValueError,OSError,struct.error,zlib.error) as exc:
+            print("S12_FLAVOUR_INFO",qb,label,owner+"!"+directory,members,"UNAVAILABLE",str(exc)[:120])
+    for label in sorted({"perf","debug","release"}-seen):
+        print("S12_FLAVOUR_INFO",qb,label,"NO_FLAVOUR_PATH_IN_RETAINED_BOOT_MEMBERS")
+
+
+def module_report(qb, modules):
+    for label in ("PERF", "external"):
+        groups = {}
+        for key, mod in sorted(modules.items()):
+            if key.startswith(PERF+"!") != (label == "PERF"):
+                continue
+            group = groups.setdefault(mod["vermagic"], [0, key])
+            group[0] += 1
+        print("S12_MODULE_VERMAGIC_INFO", qb, label, "distinct", len(groups),
+              "count_and_example", repr(list(groups.items())[:5]))
+
+
+def historical_flavours(temp):
+    # Hashes recorded per flavour by the jEMVH7 KANTSU2E image-directory diagnostic.
+    root = (temp / "pm0013jk-build.jEMVH7/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0"
+            / "home/abuild/rpmbuild/BUILD/tztv-kernel-1/KANTSU2E/image")
+    pins = {
+        "debug": "8e4e2fdf490baa1877e66a6dc97286fe7f944b02e65ef11afc332076992be28d",
+        "perf": "45af86f8fd2bc06dab9c1a4b1613eb8cacfe6b337b1a13b409d61abe23bf5dad",
+        "release": "923723ba4dac09ddf6f9042c99ede8720c7b01028efdf669ce5977d0aff2710e",
+    }
+    for label, sha in pins.items():
+        member = root / label / "zImage"
+        try:
+            if hashlib.sha256(member.read_bytes()).hexdigest() != sha:
+                raise ValueError("zImage digest mismatch")
+            flat = info_payload({"zImage": member}, None)
+            values = embedded_labels(flat)
+            print("S12_FLAVOUR_CONTROL_INFO", "jEMVH7", label, sha, repr(values[:6]))
+        except (OSError, ValueError, zlib.error) as exc:
+            print("S12_FLAVOUR_CONTROL_INFO", "jEMVH7", label, "UNAVAILABLE", str(exc)[:180])
