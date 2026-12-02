@@ -1,5 +1,7 @@
 # 0013ak · Native commands for PM review
 
+**2 Dec update.** Phase 1 PM accepted. Both images have 26 RX R_ARM_RELATIVE sites in bt-service alone and zero local-exec TLS DSOs. IE/TPOFF families and per-path counts agree. Object attribution awaits native linker evidence. Phase 2 FatLTO fixture next. [Accepted Phase 1 result and package-owner follow-up](0013ak_phase1_result.md)
+
 ## 1. A32 control
 
 ```bash

@@ -604,3 +604,7 @@ The operator corrected the historical wiring record. Keep the original run intac
 ### 0013aj · Final board test condition
 
 Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no remote input during boot/idle, spontaneous TA_native-home and Home NO_SIGNAL. A warm 1/5 accepted at 115.670038 s; MemAvailable at 360, 420 and 480 s: 1,109,848 / 1,100,056 / 1,105,060 KiB. A cold 0/5 pending the first operator power cycle. B/C/D unmeasured. Original HDMI-connected cold 5/5 (median 113.61 s), previous TV Viewer warm and benchmark evidence are excluded from the baseline. Root focus, stable app-process list and Home NO_SIGNAL in the same boot qualify each idle observation. Preserve the boot cable state and signal line. Apply the same cabling to boot, bench and ordinary TV Viewer cold-process launches.
+
+### 0013ak · Phase 1 shipped-image audit, 2 Dec
+
+Phase 1 PM accepted. Both images have 26 RX R_ARM_RELATIVE sites in bt-service alone and zero local-exec TLS DSOs. IE/TPOFF families and per-path counts agree. Object attribution awaits native linker evidence. Phase 2 FatLTO fixture next. [Evidence and scope](../comms/codex_to_claude/0013ak_phase1_result.md)

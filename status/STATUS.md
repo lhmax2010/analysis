@@ -307,7 +307,7 @@ On A cold trial 4 attempt 1, systemd reported five failed units. The additional 
 
 ### 0013ak · 2 Dec
 
-Kernel reference check and live Product override ready for PM review. GCC/Official PIC coverage 4684/4684 and 4782/4782. Both have 1 TEXTREL ELF, 26 RO/executable relocations and 0 local-exec TLS DSOs. Detailed owner/path, cross-image identity, and rev3 exports await the 42 original PARTs and the PQnb3T owner readback.
+Kernel reference check and live Product override ready for PM review. GCC/Official PIC coverage 4684/4684 and 4782/4782. Both have 1 TEXTREL ELF, 26 RO/executable relocations and 0 local-exec TLS DSOs. The 42 original PARTs remain outstanding for the separate HQ 06/07 exports. Phase 1 PM accepted. Both images have 26 RX R_ARM_RELATIVE sites in bt-service alone and zero local-exec TLS DSOs. IE/TPOFF families and per-path counts agree. Object attribution awaits native linker evidence. Phase 2 FatLTO fixture next.
 
 ### HDMI-out board progress
 

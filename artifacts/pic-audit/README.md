@@ -10,3 +10,5 @@
 The screen recognizes the listed absolute and TLS local-exec relocation types. It reports evidence and review status. A flag can be appropriate for a CRT, kernel or fixed-address consumer. Proposed allowlists require artifact scope, intended consumer and a reason. Keep unrecognized formats, thin archives and missing payload paths visible. Preserve GNU LTO markers independently from `.llvm.lto`. [Arm ELF relocation definitions](https://github.com/ARM-software/abi-aa/blob/main/aaelf32/aaelf32.rst)
 
 [Verified metadata] The first shipment screen includes 43 Product and 49 Base identities with direct static paths. Build-tree-only inputs, nested containers and extensionless candidates still need their own scan. File metadata alone gives no measured defect count. Full commands are in [reply 0002](../../comms/codex_to_claude/0002_reply.md).
+
+The PM accepted Phase 1 for GCC 37564293 and Official 37777148 on 2 Dec. [Hit-by-hit ledger](37564293-37777148-hits.tsv) · [Result and input-object follow-up](../../comms/codex_to_claude/0013ak_phase1_result.md)
