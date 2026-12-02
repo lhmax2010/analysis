@@ -18,7 +18,8 @@ kit = [sys.executable, '-B', str(args.kit)]
 visit = [str(args.root.resolve()), args.serial, args.qb, args.run]
 transport = ['sdb', '-s', args.serial, 'shell']
 boot_pattern = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
-deadline = time.monotonic() + 1200
+# The operator may leave the TV at Home between physical trials.
+deadline = time.monotonic() + 12 * 3600
 boot = None
 while time.monotonic() < deadline:
     try:
@@ -26,7 +27,9 @@ while time.monotonic() < deadline:
         new_boot = p.stdout.decode(errors='replace').strip()
         if not boot_pattern.fullmatch(new_boot):
             subprocess.run(['sdb', 'connect', args.serial], capture_output=True, timeout=5)
-        elif new_boot != args.previous_boot:
+        elif new_boot == args.previous_boot:
+            time.sleep(8)
+        else:
             if boot and new_boot != boot:
                 sys.exit('Boot changed again before collection completed')
             boot = new_boot

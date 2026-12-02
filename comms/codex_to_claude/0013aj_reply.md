@@ -109,4 +109,4 @@ The reporting entry point verifies the final PM protocol, HDMI driver and same-b
 
 ### HDMI-out board progress
 
-HDMI-disconnected A cold 1/5 accepted (113.607450 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: operator cold cycle 2/5.
+HDMI-disconnected A cold 2/5 accepted (113.607450, 113.792195 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: operator cold cycle 3/5.
