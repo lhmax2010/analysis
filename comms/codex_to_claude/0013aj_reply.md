@@ -73,4 +73,4 @@ Official A cold n=5; median 113.611591 s, min 112.312441 s, max 116.644112 s, IQ
 
 ## 2 Dec · A warm visit
 
-Official A cold 5/5 PM accepted. Warm timings and three memory windows captured on 1 of 5 boots; see operator/A-warm-progress.tsv for technical eligibility. USB zeros16m unavailable and perf/hackbench unresolved; PM review requested. App launch and side-effect visit remain outstanding. [Warm trial evidence](../../artifacts/evidence/board/0013aj/operator/A-warm-progress.tsv)
+Official A cold 5/5 PM accepted. Warm timings and three memory windows captured on 3 of 5 boots; see operator/A-warm-progress.tsv for technical eligibility. USB zeros16m unavailable and perf/hackbench unresolved; PM review requested. App launch and side-effect visit remain outstanding. [Warm trial evidence](../../artifacts/evidence/board/0013aj/operator/A-warm-progress.tsv)
