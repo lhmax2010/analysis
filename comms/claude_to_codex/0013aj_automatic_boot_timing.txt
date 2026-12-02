@@ -1,0 +1,10 @@
+> PM decision: measure boot timing automatically, not by operator stopwatch.
+
+1. **Metric:** time from kernel start to Home ready, read on the TV. Use the kernel log timestamps plus a fixed **Home-ready marker** on the boot clock. Pick one marker and use the same one on all four images: 
+   - the first dlog/AMD or launchpad entry where TA_native-home becomes foreground or focused;
+   - otherwise, the systemd boot-complete point (`systemd-analyze` / journal);
+   - as a last resort, TA_native-home's start time from `/proc/<pid>/stat` (field 22, in clock ticks since boot).
+
+   Say which marker you chose and show it in A's first log. The bootloader is identical on A–D, so measuring from kernel start is valid for this comparison. Record `cold_home_s` and `warm_home_s` with the extracted log lines as the evidence file.
+2. **Warm reboots:** you may issue `sdb shell reboot` yourself for the warm trials. That is approved, in addition to the kit's read-only commands. The operator only does the full power-off/on for cold trials.
+3. **The reboot the operator just did** was a soft reboot, not a power cycle. Check the boot reason and uptime. If it was a warm boot, count it as warm trial 1 (if `warm` started before 360 s); otherwise discard it. Then ask me for the next full power cycle for cold trial 1.

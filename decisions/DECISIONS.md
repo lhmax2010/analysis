@@ -580,3 +580,7 @@ PM approved staging c023f95 and revised the sampling order and counts. Use modul
 ### 0013aj · Board operation and module scope
 
 Codex operates SDB and records the trials. The operator performs one requested physical action at a time. Wi-Fi remains off on all four images; cfg80211 is excluded from S13 and lifecycle. Select the next eligible helper-ranked PERF module using A's normal-use /proc/modules and a safe physical cycle, otherwise use four targets. Preserve separate evidence for blocked lifecycle attempts. [Operator decision](../comms/claude_to_codex/0013aj_operator_addendum.txt)
+
+### 0013aj · Automatic boot clock
+
+Use systemd manager FinishTimestampMonotonic in microseconds since kernel start for cold_home_s and warm_home_s on A–D. No focus event on a verified boot clock was available in A’s main or system dlog, and journalctl found no journal. A reports SystemState=degraded; retain the state on each trial. Codex may request warm reboots via SDB. The operator supplies physical power cycles for cold trials.

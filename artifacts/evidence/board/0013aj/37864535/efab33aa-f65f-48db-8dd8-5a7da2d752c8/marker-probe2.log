@@ -1,0 +1,16 @@
+efab33aa-f65f-48db-8dd8-5a7da2d752c8
+[0;1;39mNo journal files were found.[0m
+-- No entries --
+[get_focused_pid]
+[get_focused_pid] result: 486
+BUFFER main
+Start dlogutil(3325) by 3317
+Version: T-KSU2EJAKUC-0101-0830.20
+BUFFER system
+Start dlogutil(3327) by 3317
+Version: T-KSU2EJAKUC-0101-0830.20
+owner    3207    1  0 21:28 pts/0    00:00:00 /bin/sh -c (set -eu read -r up rest < /proc/uptime wait_s=$((360-${up%.*})) test "$wait_s" -le 0 || sleep "$wait_s" pid=$(aul_window get_focused_pid | awk '/result:/ {print $NF}') case "$pid" in ''|*[!0-9]*) exit 4;; esac test "$(cat /proc/$pid/comm)" = TA_native-home cat /proc/uptime cat /proc/meminfo echo MODULES cat /proc/modules ) && echo PM_BOARD_READ_OK
+owner    3209 3207  0 21:28 pts/0    00:00:00 /bin/sh -c (set -eu read -r up rest < /proc/uptime wait_s=$((360-${up%.*})) test "$wait_s" -le 0 || sleep "$wait_s" pid=$(aul_window get_focused_pid | awk '/result:/ {print $NF}') case "$pid" in ''|*[!0-9]*) exit 4;; esac test "$(cat /proc/$pid/comm)" = TA_native-home cat /proc/uptime cat /proc/meminfo echo MODULES cat /proc/modules ) && echo PM_BOARD_READ_OK
+owner    3317    1  2 21:28 pts/1    00:00:00 /bin/sh -c cat /proc/sys/kernel/random/boot_id; journalctl -b --no-pager -o short-monotonic -n 5 2>&1; aul_window get_focused_pid; for b in main system; do echo BUFFER "$b"; dlogutil -b "$b" -d -v threadtime 2>&1 | awk "NR<=2 || (tolower(\$0) ~ /native.home/ && tolower(\$0) ~ /focus|foreground|activate/) {if (++n<=22) print}"; done; ps -ef | grep -iE "native.home|HomeUI" | head -12; dmesg | grep -iE "boot.?reason|reboot.?reason|reset.?cause|reset.?reason" | head -15; cat /proc/sys/kernel/random/boot_id
+owner    3330 3317  0 21:28 pts/1    00:00:00 grep -iE native.home|HomeUI
+efab33aa-f65f-48db-8dd8-5a7da2d752c8

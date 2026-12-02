@@ -1,0 +1,67 @@
+"""Watch one operator power cycle from the SDB workstation and record the systemd clock."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+parser = argparse.ArgumentParser(description=__doc__)
+for name in ('kit', 'root'):
+    parser.add_argument(name, type=Path)
+for name in ('serial', 'qb', 'run', 'previous_boot'):
+    parser.add_argument(name)
+args = parser.parse_args()
+kit = [sys.executable, '-B', str(args.kit)]
+visit = [str(args.root.resolve()), args.serial, args.qb, args.run]
+transport = ['sdb', '-s', args.serial, 'shell']
+boot_pattern = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
+deadline = time.monotonic() + 1200
+boot = None
+while time.monotonic() < deadline:
+    try:
+        p = subprocess.run(transport + ['cat /proc/sys/kernel/random/boot_id'], capture_output=True, timeout=4)
+        new_boot = p.stdout.decode(errors='replace').strip()
+        if not boot_pattern.fullmatch(new_boot):
+            subprocess.run(['sdb', 'connect', args.serial], capture_output=True, timeout=5)
+        elif new_boot != args.previous_boot:
+            if boot and new_boot != boot:
+                sys.exit('Boot changed again before collection completed')
+            boot = new_boot
+            # Wait for /etc/prd_info.ini and the build-ID note before publishing any value.
+            ok = subprocess.run(kit + ['collect'] + visit + ['id'], capture_output=True)
+            if ok.returncode == 0:
+                print(ok.stdout.decode(), end='', flush=True)
+                break
+            if b'build ID mismatch' in ok.stderr:
+                sys.exit(ok.stderr.decode(errors='replace'))
+    except subprocess.TimeoutExpired:
+        pass
+    time.sleep(2)
+else:
+    sys.exit('No newly qualified boot within the observation window')
+
+subprocess.run(kit + ['collect'] + visit + ['boot'], check=True)
+folder = args.root / args.qb / boot
+# The manager reports 0 while initial jobs are still running.
+clock_query = ('cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; '
+               'systemctl show -p FinishTimestampMonotonic -p SystemState; '
+               'cat /proc/sys/kernel/random/boot_id')
+deadline = time.monotonic() + 480
+while time.monotonic() < deadline:
+    p = subprocess.run(transport + [clock_query], capture_output=True, timeout=15)
+    lines = p.stdout.decode(errors='replace').splitlines()
+    if not lines or lines[0] != boot or lines[-1] != boot:
+        sys.exit('Missing boot continuity for systemd clock')
+    match = re.search(rb'^FinishTimestampMonotonic=(\d+)\r?$', p.stdout, re.M)
+    uptime = float(lines[1].split()[0])
+    if match and 0 < int(match[1]) <= (uptime + 0.1) * 1e6:
+        seconds = int(match[1]) / 1e6
+        evidence = folder / f'cold-clock-{time.time_ns()}.log'
+        with evidence.open('xb') as out:
+            out.write(p.stdout)
+        subprocess.run(kit + ['record'] + visit + [boot, 'cold_home_s', f'{seconds:.6f}', str(evidence)], check=True)
+        break
+    time.sleep(5)
+else:
+    sys.exit('Missing systemd completion timestamp')

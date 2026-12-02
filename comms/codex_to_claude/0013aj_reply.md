@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. cfg80211 depends on no test action and is excluded from S13 and lifecycle. Neither perf nor hackbench resolved on the default SDB PATH. Cold trial 1/5 requested. No timed observations yet.
+**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. The loaded mt7668 driver holds cfg80211. Wi-Fi is excluded from the tests. Neither perf nor hackbench resolved on the default SDB PATH. The operator identified the next boot as soft. A warm timing 1/5 is 113.970885 s. Cold timing 0/5.
 
 ## Wi-Fi exclusion and selection of a replacement
 
@@ -20,3 +20,17 @@ printf '%s  %s\n' e9d219edf89577b946be022b7157b63d5f0302d4d6515ca888c740fc8ce690
 python3 -B "$d/roster.py"
 )
 ```
+
+## A warm trial 1
+
+The boot ID changed from `664d9784…` to `efab33aa…`. The operator confirmed a soft reboot. The cmdline, readable reset-reason locations and retained kernel ring supplied no independent hardware reset reason. The warm collector started at uptime 293.48 s.
+
+A's dlog supplied no Home focus event. The systemd manager exposes the monotonic completion time directly even though journalctl found no journal. The frozen boot metric uses that timestamp divided by 1,000,000 on all four images. An absent or zero value leaves the trial unmeasured. The physical Home response can precede or follow this marker. Preserve systemd state alongside every sample.
+
+```text
+UserspaceTimestampMonotonic=4386890
+FinishTimestampMonotonic=113970885
+SystemState=degraded
+```
+
+The pinned collector emits memory records even when reading the focused process name fails. Keep affected memory observations outside accepted totals. A’s available-memory readings remain archived for review. The separate automatic boot-time record uses the systemd property and the verified boot ID.

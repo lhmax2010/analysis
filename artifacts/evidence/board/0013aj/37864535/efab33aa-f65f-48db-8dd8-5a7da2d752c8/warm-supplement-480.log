@@ -1,0 +1,130 @@
+efab33aa-f65f-48db-8dd8-5a7da2d752c8
+480.61 1286.45
+[get_focused_pid]
+[get_focused_pid] result: 486
+MemTotal:        1601972 kB
+MemFree:          254480 kB
+MemAvailable:    1094744 kB
+Buffers:           12548 kB
+Cached:           834976 kB
+SwapCached:          608 kB
+Active:           581316 kB
+Inactive:         485192 kB
+Active(anon):     230068 kB
+Inactive(anon):        4 kB
+Active(file):     351248 kB
+Inactive(file):   485188 kB
+Unevictable:        7300 kB
+Mlocked:            7300 kB
+HighTotal:       1037568 kB
+HighFree:          63520 kB
+LowTotal:         564404 kB
+LowFree:          190960 kB
+SwapTotal:       1041012 kB
+SwapFree:         912200 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:        225708 kB
+Mapped:           214004 kB
+Shmem:              5376 kB
+Shmem_swapped:       524 kB
+KReclaimable:      39388 kB
+Slab:              91404 kB
+SReclaimable:      39388 kB
+SUnreclaim:        52016 kB
+KernelStack:        6164 kB
+On-demandKStack:     128 kB
+PageTables:        17056 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1841996 kB
+Committed_AS:    6576156 kB
+Percpu:              928 kB
+CmaTotal:         311296 kB
+CmaFree:           62140 kB
+CmaUsed-DMA:        2724 kB
+CmaUsed-USER:     246432 kB
+zram0: 126144 kB OrigDataSize, 26268 kB ComprDataSize, 38824 kB MemUsedTotal
+BG_Recompress: 16347 kB OrigDataSize, 14146 kB RecomprDataSize, 2201 kB SavedTotal
+BG_Merge: 0 kB Saved
+hid_logitech_hidpp 32768 0 - Live 0x00000000
+pms_proc_entry 12288 0 - Live 0x00000000 (O)
+uvcvideo 81920 0 - Live 0x00000000
+uvc 12288 1 uvcvideo, Live 0x00000000
+sim 151552 0 - Live 0x00000000 (O)
+exfat_fs 24576 1 - Live 0x00000000 (O)
+exfat_core 53248 1 exfat_fs, Live 0x00000000 (O)
+ecryptfs 65536 1 - Live 0x00000000 (O)
+emdev 12288 0 - Live 0x00000000 (O)
+smart_deadlock 16384 62 [permanent], Live 0x00000000 (O)
+xpad 36864 0 - Live 0x00000000
+mt7668 1978368 0 - Live 0x00000000 (O)
+hid_nintendo 28672 0 - Live 0x00000000
+tztv_jackident 12288 0 - Live 0x00000000 (O)
+hid_generic 12288 0 - Live 0x00000000
+hid_nvidia 12288 0 - Live 0x00000000
+tztv_hdmi_switch 151552 0 - Live 0x00000000 (PO)
+hid_amazon 12288 0 - Live 0x00000000
+hid_playstation 32768 0 - Live 0x00000000
+hid_microsoft 20480 0 - Live 0x00000000
+hid_sony 20480 0 - Live 0x00000000
+led_class 12288 4 xpad,hid_nintendo,hid_playstation,hid_sony, Live 0x00000000
+ff_memless 12288 5 xpad,hid_nintendo,hid_playstation,hid_microsoft,hid_sony, Live 0x00000000
+usbhid 20480 2 hid_logitech_hidpp,hid_sony, Live 0x00000000
+usb_storage 45056 1 - Live 0x00000000
+btusb 454656 1 - Live 0x00000000 (O)
+btpcm 45056 1 btusb, Live 0x00000000 (O)
+btsbc 12288 0 - Live 0x00000000 (O)
+usb_enable 24576 0 - Live 0x00000000
+mt7668_prealloc 12288 1 mt7668, Live 0x00000000 (O)
+cfg80211 544768 1 mt7668, Live 0x00000000
+ehci_hcd 53248 0 - Live 0x00000000
+phy_nvt_u2 16384 3 - Live 0x00000000
+ax88179_178a 20480 0 - Live 0x00000000
+asix 28672 0 - Live 0x00000000
+phylink 28672 1 asix,[permanent], Live 0x00000000
+usbnet 36864 2 ax88179_178a,asix, Live 0x00000000
+usbcore 167936 13 hid_logitech_hidpp,uvcvideo,xpad,mt7668,hid_sony,usbhid,usb_storage,btusb,ehci_hcd,ax88179_178a,asix,usbnet, Live 0x00000000
+tztv_hdmi_switch_api 376832 2 tztv_hdmi_switch, Live 0x00000000 (O)
+usb_common 12288 2 uvcvideo,usbcore, Live 0x00000000
+ndp_drm 425984 34 - Live 0x00000000 (O)
+ndp_hdmi 77824 9 tztv_hdmi_switch_api, Live 0x00000000 (O)
+ndp_misc 28672 1 - Live 0x00000000 (O)
+ndp_pq 3751936 22 - Live 0x00000000 (O)
+ndp_extin 49152 0 - Live 0x00000000 (O)
+ndp_tsd 450560 2 - Live 0x00000000 (O)
+ndp_codec 987136 1 ndp_drm, Live 0x00000000 (O)
+tztv_tuner_atsc 585728 1 - Live 0x00000000 (O)
+tztv_tuner_drv_atsc 139264 1 tztv_tuner_atsc, Live 0x00000000 (PO)
+ndp_demod 540672 4 ndp_extin,tztv_tuner_atsc, Live 0x00000000 (O)
+ndp_sbm 65536 5 ndp_tsd,ndp_codec, Live 0x00000000 (O)
+tztv_audio_amp 2445312 2 - Live 0x00000000 (O)
+ndp_video 2887680 7 ndp_drm,ndp_hdmi,ndp_pq,ndp_extin,ndp_codec, Live 0x00000000 (O)
+tztv_audio_amp_api 12288 1 tztv_audio_amp, Live 0x00000000 (O)
+kantsu2e_tcon 73728 0 - Live 0x00000000 (O)
+kantsu2e_frc 73728 0 - Live 0x00000000 (O)
+temperature_sensor 40960 0 - Live 0x00000000 (O)
+ndp_alsa 2359296 25 - Live 0x00000000 (O)
+ndp_khdmi 970752 5 ndp_hdmi,ndp_video, Live 0x00000000 (O)
+tztv_frc_tcon 90112 24 - Live 0x00000000 (O)
+tztv_frc_tcon_api 106496 65 kantsu2e_tcon,kantsu2e_frc,temperature_sensor,tztv_frc_tcon, Live 0x00000000 (O)
+ndp_led 65536 2 - Live 0x00000000 (O)
+ndp_tcon 307200 6 ndp_drm,ndp_hdmi,ndp_pq,ndp_video, Live 0x00000000 (O)
+tztv_battery 24576 0 - Live 0x00000000 (O)
+ndp_gfx 303104 2 ndp_drm,ndp_pq, Live 0x00000000 (O)
+mali_kbase 454656 23 - Live 0x00000000 (O)
+tzdev 139264 12 ecryptfs,emdev, Live 0x00000000 (O)
+system_drv 24576 31 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc,tztv_audio_amp,tztv_audio_amp_api, Live 0x00000000 (O)
+feature_config_driver 12288 15 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc, Live 0x00000000 (O)
+videobuf2_vmalloc 12288 5 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0x00000000
+videobuf2_v4l2 20480 4 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0x00000000
+videobuf2_memops 12288 1 videobuf2_vmalloc, Live 0x00000000
+videobuf2_common 45056 7 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec,videobuf2_vmalloc,videobuf2_v4l2,videobuf2_memops, Live 0x00000000
+tztv_micom 77824 22 tztv_hdmi_switch_api, Live 0x00000000 (O)
+tztv_eeprom 73728 108 - Live 0x00000000 (O)
+ndp_preinit 778240 20 ndp_drm,ndp_hdmi,ndp_misc,ndp_pq,ndp_extin,ndp_tsd,ndp_codec,ndp_demod,ndp_sbm,ndp_video,ndp_alsa,ndp_khdmi,ndp_led,ndp_tcon,ndp_gfx,tztv_micom, Live 0x00000000 (O)
+kfactory_drv 20480 21 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc,tztv_audio_amp,system_drv, Live 0x00000000 (O)
+logger 176128 118 - Live 0x00000000 (O)
+lwipc 16384 0 - Live 0x00000000 (O)

@@ -1,0 +1,28 @@
+efab33aa-f65f-48db-8dd8-5a7da2d752c8
+HOME_FOCUSED_PID 486
+cat: /proc/486/comm: Permission denied
+cat: /proc/486/stat: Permission denied
+250
+346.52 926.31
+UserspaceTimestampMonotonic=4386890
+FinishTimestampMonotonic=113970885
+SystemState=degraded
+Start dlogutil(3411) by 3397
+Version: T-KSU2EJAKUC-0101-0830.20
+Build: TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2 (perf)
+Dlog Config: plog(0) vlog(1) enable_apps(0) enable_public(1) vlog_size(32)
+Command: dlogutil -b main -d -v threadtime 
+
+argc 6, optind 6, Kb 16, rotate 4
+Exit successfully
+/dev/log_main: cyclic ring buffer is 2048Kb. Max read entry log payload size is 1Kb
+Start dlogutil(3413) by 3397
+Version: T-KSU2EJAKUC-0101-0830.20
+Build: TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2 (perf)
+Dlog Config: plog(0) vlog(1) enable_apps(0) enable_public(1) vlog_size(32)
+Command: dlogutil -b system -d -v threadtime 
+
+argc 6, optind 6, Kb 16, rotate 4
+Exit successfully
+/dev/log_system: cyclic ring buffer is 2048Kb. Max read entry log payload size is 1Kb
+efab33aa-f65f-48db-8dd8-5a7da2d752c8

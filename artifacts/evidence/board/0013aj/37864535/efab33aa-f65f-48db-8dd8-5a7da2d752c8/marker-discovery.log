@@ -1,0 +1,53 @@
+efab33aa-f65f-48db-8dd8-5a7da2d752c8
+Usage: dlogutil [options] [filterspecs]
+options include:
+  -s                     Set default filter to silent.
+                         Like specifying filterspec '*:s'
+  -f <filename>          Log to file. Default to stdout
+  -p <pid1>,<2>,...,<N>  Pid filter; Print only log with same pid with given one
+  -r [<kbytes>]          Rotate log every kbytes. (16 if unspecified). Requires -f
+  -n <count>             Sets max number of rotated logs to <count>, default 4
+  -v <format>            Sets the log print format, where <format> is one of:
+                         brief(by default) process tag thread raw time threadtime long
+  -c                     clear (flush) the entire log and exit, conflicts with '-g'
+  -d                     dump the log and then exit (don't block)
+  -t <count>             print only the most recent <count> lines (implies -d)
+  -g                     get the size of the log's ring buffer and exit, conflicts with '-c'
+  -q <kbytes>            Set the buffer size in kbytes used by sink thread
+                         If the buffer size set 0, sink thread will be disabled.
+  -b <buffer>            request alternate ring buffer
+                         ('main' (default), 'radio', 'system')
+
+  --start-from=<time>     Set time to start to read
+  --end-to=<time>         Set time to stop to read
+  [ Time format supported ]
+   1) Absolute time format
+      Time value in absolute expression. (system clock)
+      (example)
+      --start-from='100' --end-to='100.500'        // Read logs between 100.0 and 100.500
+      --start-from='123.4'                         // Read logs from 123.4
+   2) Relative time format
+      You can use special macro 'now' for relative expression.
+      It tells how much time range would be read based on now.
+      The pattern 'now' should be come at first when relative form is used.
+      (example)
+       --start-from='now - 5' --end-to='now + 5'   // Read logs from 5 sec before and after now
+       --start-from=now                            // Read logs from now on
+
+filterspecs are a series of 
+  <tag>[:priority]
+
+where <tag> is a log component tag (or * for all) and priority is:
+  V    Verbose
+  D    Debug
+  I    Info
+  W    Warn
+  E    Error
+  F    Fatal
+  S    Silent (supress all output)
+
+'*' means '*:D' and <tag> by itself means <tag>:V
+If no filterspec is found, filter defaults to '*:D'
+
+250
+efab33aa-f65f-48db-8dd8-5a7da2d752c8
