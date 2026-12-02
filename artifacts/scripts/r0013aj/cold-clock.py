@@ -43,6 +43,16 @@ else:
 
 subprocess.run(kit + ['collect'] + visit + ['boot'], check=True)
 folder = args.root / args.qb / boot
+# Some dmesg builds insert SGR resets between the timestamp and the message.
+# Keep the original log as the receipt and normalize display escapes only for matching.
+if not (args.root / 'records' / args.qb / 'kernel_init_s' / f'{args.run}.json').exists():
+    for log in sorted(folder.glob('dmesg-*.log'), reverse=True):
+        plain = re.sub(rb'\x1b\[[0-9;]*m', b'', log.read_bytes())
+        hits = re.findall(rb'^\[\s*([0-9.]+)\]\s+Run /\S+ as init process\s*$', plain, re.M)
+        if len(hits) == 1:
+            subprocess.run(kit + ['record'] + visit + [boot, 'kernel_init_s', hits[0].decode(), str(log)],
+                           check=True)
+            break
 # The manager reports 0 while initial jobs are still running.
 clock_query = ('cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; '
                'systemctl show -p FinishTimestampMonotonic -p SystemState; '
