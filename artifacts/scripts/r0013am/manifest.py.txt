@@ -1,0 +1,92 @@
+"""Stage a byte-exact shelves list, with a receipt for the ignored Cosmos shelf."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def split_manifest(data, expected):
+    rows = data.splitlines(keepends=True)
+    if not rows or digest(b''.join(rows[:-1])) != expected:
+        raise ValueError("removing exactly one physical line did not restore the pinned bytes")
+    match = re.fullmatch(rb'(//TIZEN/[^\s@#*]+?)/\.\.\.@([0-9]+)[ \t]*(?:\r?\n)?', rows[-1])
+    if not match:
+        raise ValueError("final line must name one scoped shelf")
+    return b''.join(rows[:-1]), match[1].decode(), match[2].decode()
+
+
+def qualify(scope, files, roster, inventory, scope_specs=None):
+    if not files or any(not f.startswith(scope + '/') for f in files):
+        raise ValueError("shelf is empty or includes a file outside its declared package root")
+    protected = set(roster) | {'libtvs-core', 'tvs-core'}
+    src = lambda r: r['srpm'].removesuffix('.src.rpm').rsplit('-', 2)[0]
+    protected.update(src(r) for r in inventory if r['name'] in protected)
+    owners = set()
+    for r in inventory:
+        vcs = (r.get('vcs') or '').split('#')[0].rstrip('/')
+        if not vcs.startswith('//'):
+            continue
+        if vcs == scope:
+            owners.add(src(r))
+        overlap = vcs == scope or vcs.startswith(scope+'/') or scope.startswith(vcs+'/')
+        if overlap and (src(r) in protected or r['name'] in protected):
+            raise ValueError('shelf overlaps measured source '+vcs)
+    if any(protected.intersection(f.split('/')) for f in files):
+        raise ValueError("affected depot path names a measured package")
+    if not owners and scope_specs:
+        # x86-only packages can be absent from the armv7l Product inventory.
+        # Resolve every spec in this exact depot scope, including shelved changes.
+        owners = set(scope_specs())
+    if len(owners) != 1 or owners & protected:
+        raise ValueError('need unique unrelated published source owner for '+scope+'; found '+str(sorted(owners)))
+    return owners.pop()
+
+
+def stage(path, expected, dest, roster, inventory, p4):
+    data = path.read_bytes()
+    original, scope, cl = split_manifest(data, expected)
+    result = subprocess.run([*p4, '-ztag', 'describe', '-S', '-s', cl],
+                            capture_output=True, text=True, timeout=90, check=True)
+    (dest/'excluded-shelf.describe').write_text(result.stdout)
+    fields = re.findall(r'^\.\.\. (\S+) (.+)$', result.stdout, re.M)
+    if [v for k,v in fields if k=='change'] != [cl] or result.stderr.strip() or any(k=='code' and v=='error' for k,v in fields):
+        raise ValueError("incomplete P4 response for shelf "+cl)
+    files = [v for k,v in fields if re.fullmatch(r'depotFile\d+', k)]
+    indices = [int(k[9:]) for k,v in fields if re.fullmatch(r'depotFile\d+', k)]
+    if sorted(indices) != list(range(len(files))):
+        raise ValueError("non-contiguous depot file list")
+    def scope_specs():
+        command = [*p4, 'files', '-e', scope+'/.../*.spec@'+cl]
+        listing = subprocess.run(command, capture_output=True, text=True, check=True, timeout=90)
+        if listing.stderr.strip():
+            raise ValueError("incomplete spec listing")
+        specs = {line.split('#',1)[0] for line in listing.stdout.splitlines()} | {f for f in files if f.endswith('.spec')}
+        names = set()
+        for spec in sorted(specs):
+            if not spec.startswith(scope+'/') or not spec.endswith('.spec'):
+                raise ValueError('unexpected spec path '+spec)
+            # Check both revisions if the shelf edits the package name.
+            revisions = ['@'+cl] if spec not in files else ['@='+cl, '@'+cl]
+            for rev in revisions:
+                result = subprocess.run([*p4, 'print', '-q', spec+rev], check=True,
+                                        capture_output=True, text=True, timeout=90)
+                declared = re.findall(r'^Name:[ \t]*([A-Za-z0-9_+.\-]+)[ \t]*$',result.stdout,re.M|re.I)
+                if len(declared)!=1:
+                    raise ValueError('cannot prove literal source-package name in '+spec)
+                names.update(declared)
+        return names
+    owner = qualify(scope, files, roster, inventory, scope_specs)
+    receipt = dict(manifest=str(path), mtime_ns=path.stat().st_mtime_ns, full_sha=digest(data),
+                   staged_sha=expected, excluded_cl=cl, scope=scope, owner=owner,
+                   affected_files=files, checked_packages=sorted(set(roster)))
+    target = dest / path.name
+    with target.open('xb') as out:
+        out.write(original)
+    (dest/'manifest-receipt.jsonl').write_text(json.dumps(receipt)+'\n')
+    print('SHELVES_VERIFIED', expected, 'EXCLUDED_CL', cl, 'OWNER', owner, 'FILES', len(files), flush=True)
+    return target

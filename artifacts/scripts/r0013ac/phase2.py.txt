@@ -26,7 +26,25 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
     table=read("phase2.tsv"); (W/"phase2.tsv").write_bytes(table)
     rows=list(csv.DictReader(table.decode().splitlines(),delimiter="\t"))
     inspect=runpy.run_path(str(W/"perf-relocations.py.txt"))["elf_review"]
-    cells={}; issues=[]; classifications=Counter()
+    import json
+    def diagnostics(directory, name):
+        q = subprocess.run(["sudo","-n","chroot",*user,"cat",directory+"/"+name],
+                           capture_output=True)
+        if q.returncode:
+            return {"read_error":q.stderr.decode(errors="replace")[-300:]}
+        data=q.stdout.decode(errors="replace")
+        return {"sha256":hashlib.sha256(q.stdout).hexdigest(), "lines":data.splitlines()}
+    # Return linker stderr and actual driver argv for the retained first run too.
+    old=Path("/home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0")
+    with (W/"link-diagnostics.summary").open("w") as output:
+        for row in rows:
+            name=row["log"]
+            if not re.fullmatch(r"(?:llvm-plugin|gnu-native|lld-native|gcc-driver)-(?:default|strict)-(?:pie|shared)-(?:pic|abs|writable|rel|mov|tls)\.log",name):
+                raise ValueError("unexpected log path")
+            for label,dirpath in ([("ICpjLa","/tmp/pm0013ac.713232")] if root==old else [])+[("rerun",dest)]:
+                print(json.dumps(dict(run=label,cell=name,**diagnostics(dirpath,name))),file=output)
+        print(json.dumps(dict(run="rerun",cell="gold-probes",**diagnostics(dest,"gold-probes.log"))),file=output)
+    cells={}; controls={}; issues=[]; classifications=Counter()
     for r in rows:
         key=r["route"],r["output"],r["input"]
         ok=r["rc"]=="0"
@@ -38,11 +56,16 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
             if r["policy"]=="strict" and hit:issues.append([key,"strict output has textrel"])
         else:hit=False
         if r["input"]=="pic" and (not ok or r["control_rc"]!="0"):issues.append([key,"PIC control",r["policy"]])
+        if r["input"]=="pic":
+            controls[(key[0],key[1],r["policy"])]=(ok and r["control_rc"]=="0" and not hit and
+                r["selection"]==("IR" if key[0]=="llvm-plugin" else "native"))
+            if not controls[(key[0],key[1],r["policy"])]:
+                issues.append([key,"control unqualified",r["policy"]])
         cells[key,r["policy"]]=ok,hit
     for key in {k for k,p in cells}:
         default,hit=cells[key,"default"]; strict,_=cells[key,"strict"]
         if not default and not strict:
-            control=cells[(key[0],key[1],"pic"),"default"][0]
+            control=all(controls.get((key[0],key[1],p),False) for p in ("default","strict"))
             classifications["rejected both policies" if control else "route/control unavailable"]+=1
         if default and hit and strict:issues.append([key,"strict accepted permissive textrel case"])
         if default and hit and not strict:classifications["strict rejected default textrel"]+=1

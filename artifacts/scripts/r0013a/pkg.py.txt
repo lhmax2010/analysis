@@ -311,6 +311,9 @@ def worker():
             for name in sorted(set(roster)-set(ranked)):
                 reason=next((r["status"] for r in rows if r["doc_source"]==name),"RANK_UNAVAILABLE")
                 print(json.dumps(dict(step=key,package=name,row_status=reason,runtime="pending board")),file=f)
+    manifest = WS.parent/"manifest/tizen10.0_shelves_1116_ffmpeg_seek_ltoexp2.txt"
+    shelves = lib("manifest")["stage"](manifest, ole["SHELVES"], HERE,
+        set(n4+n5) | {name for _,name in plan}, inv, gbs.P4)
     previous=None
     reviews=0
     print("PKG_PLAN",len(plan),"canary",canary,"unranked",unranked,flush=True)
@@ -335,7 +338,6 @@ def worker():
                 src,spec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),work)
             else:
                 check_credential(["p4", "login", "-s"], "p4-ticket")
-                shelves=gbs.pinned(WS.parent/"manifest/tizen10.0_shelves_1116_ffmpeg_seek_ltoexp2.txt",ole["SHELVES"])
                 try:
                     src,spec=ole["source_for"](gbs,repo,settings.stager,row,candidates,shelves,{},work)
                 except (OSError, ValueError, subprocess.SubprocessError):
