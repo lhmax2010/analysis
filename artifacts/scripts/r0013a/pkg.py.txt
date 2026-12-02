@@ -271,8 +271,16 @@ def worker():
     profile=cfg["general"]["profile"]
     urls=[cfg[n.strip()]["url"].rstrip("/")+"/" for n in cfg[profile]["repos"].split(",")]
     if urls!=[product,repo["PREFIX"]+"20261113.1/"]:raise ValueError("GBS repo/order disagrees with capture")
+    source_product = product
     template, product = dependency_product(template, product, urls[1], repo)
     inv=tracks["inventories"](HERE)  # retain the measured cohort's VCS/SRPM source pins
+    # A header-only source lookup must use the retained hash even after its
+    # publication expires. cached_rpm verifies that hash before reading VCS.
+    for r in inv:
+        if r["repo"] == "Product":
+            if not r["url"].startswith(source_product):
+                raise ValueError("Product inventory URL outside original publication")
+            r["url"] = product + r["url"][len(source_product):]
     def configure(gbs,data,root,url):
         if not root.resolve().is_relative_to(HERE) or root.exists():raise ValueError("root must be new and private")
         return re.sub(rb"(?m)^(\s*buildroot\s*=)[^\r\n]+",lambda m:m[1]+b" "+os.fsencode(root),data,count=1)
