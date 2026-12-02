@@ -1,0 +1,13 @@
+1eec0c9a-07e7-4ce1-b2f2-8105d5b22ce8
+65.83 97.67
+● smart-deadlock.service - Load smart-deadlock module (perf/rel)
+     Loaded: loaded (]8;;file://localhost/usr/lib/systemd/system/smart-deadlock.service/usr/lib/systemd/system/smart-deadlock.service]8;;; static; vendor preset: enabled)
+     Active: inactive (dead) since Wed 2026-12-02 05:31:26 PST; 52s ago
+    Process: 946 ExecStart=/usr/bin/smart-deadlock-mgr.sh --init (code=exited, status=0/SUCCESS)
+   Main PID: 946 (code=exited, status=0/SUCCESS)
+Result=success
+ExecMainCode=1
+ExecMainStatus=0
+ActiveState=inactive
+SubState=dead
+smart_deadlock 16384 57 [permanent], Live 0x00000000 (O)
