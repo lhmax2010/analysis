@@ -1,0 +1,12 @@
+PM update (the operator confirms we have permission on /root):
+1. Test input file: create zeros16m on the workstation (dd if=/dev/zero of=zeros16m bs=1048576 count=16, SHA-256 080acf35…643e), then sdb push zeros16m /root/zeros16m and check the SHA-256 on the TV. Run the bench block with --zeros /root/zeros16m. The kit's original gzip, xz and file-I/O tests then work unchanged.
+2. Before pushing, run df -h /root and record the free space. A reflash may erase /root, so push the file again after flashing each image and check the SHA every time.
+3. Scheduler: perf and hackbench are still unavailable, so keep the two dd replacements: syscall_s, from one million 1-byte reads of /dev/zero, and pipe_s, a 1-byte pipe between two dd processes. Run them identically on all four images, and record the protocol change.
+4. 4K clip: if it's also unreadable on the USB stick, and /root has enough free space, push the clip to /root as well and record its SHA. Otherwise tell me the size and the free space first.
+5. These pushes into /root are the only writes approved on the TV. Run nothing else from /root.
+
+PM decision: no operator Home press. After a soft reboot, the TV opens tv-viewer by itself; that is its normal post-boot state, so measure idle memory there.
+1. Idle state: the default focus after boot is tv-viewer, with no operator input at any point. A warm sample counts when, at 360, 420 and 480 s, (a) the focused process is tv-viewer (checked as root) and (b) the app-process list matches the first sample.
+2. Same rule on all four images. On every boot, record the input source and signal state that tv-viewer shows (for example "no signal", HDMI or antenna). Keep the antenna and HDMI connections physically identical for all four images.
+3. Re-classify the earlier warm boots that fit this rule (tv-viewer focused, no input). If an image ever comes up with a different default focus, count that boot as not comparable and tell me. Only then would we switch to an operator Home press, on all images.
+4. Record this as a protocol change. Home-focused idle (the 20 Nov method) is no longer used, so idle-memory figures from this test aren't directly comparable with the 20 Nov GCC-vs-LLVM numbers. Note that in the evidence.
