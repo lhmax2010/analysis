@@ -592,3 +592,11 @@ Use systemd manager FinishTimestampMonotonic in microseconds since kernel start 
 0013aj · PM approved temporary SDB root for warm trials A–D. Log every root command against a boot ID with its timestamp. Verify the original focused Home process and an unchanged running-app roster during each no-input idle window. Return to the observed SDK uid 5001 before each flash. [PM scope](../comms/claude_to_codex/0013aj_temporary_sdb_root.txt)
 
 0013aj · 2 December. PM selected normal unattended TV Viewer focus for 360/420/480 s memory across A–D. Verify the focused PID/comm and stable Tizen app roster, document source, signal and connection state for each boot, and keep an operator no-input receipt. A differing default focus is a functional observation and prevents pooling. The November 20 GCC/LLVM Home-idle results used a different foreground app. PM approved the verified 16 MiB zero input at /root/zeros16m, with pre-push filesystem capacity and post-push SHA on each image. Measure signed dd syscall and pipe workloads in place of the unavailable scheduler tools. The 4K clip may be staged as data after file identity and capacity verification. [PM decisions](../comms/claude_to_codex/0013aj_viewer_idle_and_bench.txt)
+
+### 0013aj · Screenshot, source and shared playback input
+
+Apply the PM display-and-clip decision on each image. Record the actual boot and capture uptime, query the input and signal using read-only evidence, and keep unknown values explicit. Pull, verify and delete the temporary PNG under /root. Reuse the archived clip digest on every lane. Require playback-log confirmation for hardware decode. Operator no-input and fixed cabling on warm A1–4 are recorded in the PM input.
+
+### 0013aj · HDMI-disconnected comparison
+
+The operator corrected the historical wiring record. Keep the original run intact. Compare measurements across images only within the same verified cable and foreground state. Follow the existing PM decision on changed default focus before admitting idle-memory data.

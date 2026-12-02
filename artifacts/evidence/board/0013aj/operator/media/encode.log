@@ -1,0 +1,27 @@
+Input #0, lavfi, from 'testsrc2=size=3840x2160:rate=30:duration=10':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 3840x2160 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 0xa926780] using SAR=1/1
+[libx264 @ 0xa926780] using cpu capabilities: none!
+[libx264 @ 0xa926780] profile High, level 5.1, 4:2:0, 8-bit
+[libx264 @ 0xa926780] 264 - core 164 r3191 4613ac3 - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=1 deblock=0:0:0 analyse=0:0 me=dia subme=0 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=1 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=60 keyint_min=31 scenecut=0 intra_refresh=0 rc_lookahead=0 rc=cbr mbtree=0 bitrate=20000 ratetol=1.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 vbv_maxrate=20000 vbv_bufsize=40000 nal_hrd=cbr filler=1 ip_ratio=1.40 aq=0
+Output #0, mp4, to 'motion10.mp4':
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(progressive), 3840x2160 [SAR 1:1 DAR 16:9], q=2-31, 20000 kb/s, 30 fps, 15360 tbn
+      Metadata:
+        encoder         : Lavc libx264
+      Side data:
+        cpb: bitrate max/min/avg: 20000000/0/20000000 buffer size: 40000000 vbv_delay: N/A
+[out#0/mp4 @ 0xa925540] video:25590KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.010010%
+frame=  300 fps= 24 q=32.0 Lsize=   25592KiB time=00:00:10.00 bitrate=20965.0kbits/s speed=0.802x    
+[libx264 @ 0xa926780] frame I:5     Avg QP:28.00  size:169005
+[libx264 @ 0xa926780] frame P:295   Avg QP:31.90  size: 85959
+[libx264 @ 0xa926780] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0xa926780] mb P  I16..4:  1.6%  0.0%  0.0%  P16..4:  6.7%  0.0%  0.0%  0.0%  0.0%    skip:91.7%
+[libx264 @ 0xa926780] 8x8 transform intra:0.0% inter:15.0%
+[libx264 @ 0xa926780] coded y,uvDC,uvAC intra: 7.3% 12.4% 10.8% inter: 3.8% 6.2% 5.7%
+[libx264 @ 0xa926780] i16 v,h,dc,p: 89%  7%  4%  1%
+[libx264 @ 0xa926780] i8c dc,h,v,p: 78% 10% 12%  0%
+[libx264 @ 0xa926780] kb/s:20962.38

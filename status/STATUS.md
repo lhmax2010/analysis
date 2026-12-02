@@ -291,4 +291,8 @@ Official A verified at Home on Product 20261130.2. A cold 5/5 qualified (112.312
 
 ### 2 Dec · A warm visit
 
-Official A cold 5/5 PM accepted. Warm timings and three memory windows captured on 3 of 5 boots; see operator/A-warm-progress.tsv for technical eligibility. USB zeros16m unavailable and perf/hackbench unresolved; PM review requested. App launch and side-effect visit remain outstanding.
+Official A QB 37864535 has five qualified cold timings and five qualified warm timings. All warm boots matched the four-unit reference and active zram profile. All 15 memory snapshots passed the technical gates. Warm 1–4 have an explicit operator no-input and unchanged-cabling receipt. Warm 5 lacks a separate contemporaneous operator receipt. All five bench blocks completed. The next operator action is one normal Back/Exit press for the TV Viewer cold-process precondition.
+
+### 2 Dec · HDMI correction
+
+A is on QB 37864535. The operator reported a previously connected HDMI device and its removal. The original A cold, warm and bench measurements are retained in their original cohort. Keep those with unknown cable history outside the HDMI-disconnected A–D comparison. First disconnected warm qualification started via SDB. Await new boot focus and three timed samples.

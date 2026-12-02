@@ -1,0 +1,100 @@
+0
+2788.20 8446.56
+Usage:
+	add    : add the rule to trace events (Usage: add [allow|deny] [RULE(iface=wl_touch and msg=down)]
+	remove  : remove the rule (Usage: remove [all|RULE_INDEX])
+	file    : add rules from file (Usage: file [RULE_FILE_PATH])
+  /usr/bin/enlightenment_info -screen_info 
+	geometry [ x][ y][ w][ h]     : change desktop screen given geometry
+	zoom     [zx][zy][cx][cy]     : scale desktop screen
+  /usr/bin/enlightenment_info -dump [Option..] [DIR]
+	topvwins     : Dump buffer commit on top visible clients
+	ns           : Dump native surfaces set on clients
+	hwc_wins     : Dump buffer displayed by hwc_windows
+  /usr/bin/enlightenment_info -dump_buffers   winfo -dump_buffers [ARG]...
+  winfo -dump_buffers 1                : start dump buffer (default - buffer_count:100, path:/tmp/dump_xxxx/
+  winfo -dump_buffers 1 -m             : start dump buffer with marking of various color
+  winfo -dump_buffers 1 -c 50          : start dump buffer with 50 buffers
+  winfo -dump_buffers 1 -p /tmp/test   : start dump buffer - the dump path is '/tmp/test/dump_xxxx'
+  winfo -dump_buffers 1 -c 60 -p /test : start dump buffer with 60 buffers to '/test/dump_xxxx' folder
+  winfo -dump_buffers 0                : stop dump buffer (store dump files to dump path)
+  winfo -dump_buffers 1 -s 0.5         : start dump buffer with 0.5 scale factor
+  winfo -dump_buffers 1 -w Wind_ID or server or client : start dump buffer with specific window or server or client
+  winfo -dump_selected_buffers Win_ID(from winfo -topvwins)   : dump Win_ID(store dump files to dump path)
+  /usr/bin/enlightenment_info -dump_memory file dumped under /tmp dir.
+  /usr/bin/enlightenment_info -dump_screen winfo -dump_screen -p /tmp/ -n xxx.png   :make dump /tmp/xxx.png
+  /usr/bin/enlightenment_info -dump_selected_buffers   winfo -dump_buffers [ARG]...
+  winfo -dump_buffers 1                : start dump buffer (default - buffer_count:100, path:/tmp/dump_xxxx/
+  winfo -dump_buffers 1 -m             : start dump buffer with marking of various color
+  winfo -dump_buffers 1 -c 50          : start dump buffer with 50 buffers
+  winfo -dump_buffers 1 -p /tmp/test   : start dump buffer - the dump path is '/tmp/test/dump_xxxx'
+  winfo -dump_buffers 1 -c 60 -p /test : start dump buffer with 60 buffers to '/test/dump_xxxx' folder
+  winfo -dump_buffers 0                : stop dump buffer (store dump files to dump path)
+  winfo -dump_buffers 1 -s 0.5         : start dump buffer with 0.5 scale factor
+  winfo -dump_buffers 1 -w Wind_ID or server or client : start dump buffer with specific window or server or client
+  winfo -dump_selected_buffers Win_ID(from winfo -topvwins)   : dump Win_ID(store dump files to dump path)
+	canvas   : updates canvas adding damage in fullscreen size
+  /usr/bin/enlightenment_info -move_resize_screen_limit [policy] [margin_l] [margin_r] [margin_t] [margin_b]
+  /usr/bin/enlightenment_info -remote_surface winfo -remote_surface (info | dump)
+	dump : on/off to dump provider's buffer by -dump_buffers [0:off, 1:on]
+	winfo -remote_surface dump 0
+	winfo -remote_surface dump 1
+	set     : Set the orientation of zone (Usage: set [zone-no] [rval(0|90|180|270)]
+	info    : Get the information of zone's rotation (Usage: info [zone-no]) (Not Implemented)
+	enable  : Enable the rotation of zone (Usage: enable [zone-no]
+	disable : Disable the rotation of zone (Usage: disable [zone-no]
+  /usr/bin/enlightenment_info -screen_rotation [0|90|180|270]
+  /usr/bin/enlightenment_info -screen_rotation_pre [0|90|180|270]
+	info    : Get the current information about the screen saver
+	enable  : Enable the screen saver function
+	disable : Disable the screen saver function
+	timeout : Set timeout period of the screen saver in seconds
+
+
+Usage: vlogutil [OPTION]... [FILTER]...
+
+Option:
+ -d              dump to default path (vlog_dump.txt in USB mount path or /var/log)
+ -z              compress log dump to zip file (append ".zip" to the file name)
+ -o <filename>   specify dump file name
+ -t <seconds>    print out the logs written for the last seconds
+ -v <format>     set time format as "kerneltime", "hwclock" or "nsec(default)"
+ -P <pid1>,<pid2>,...,<N>  process filter; print only logs written by the processes with the given pids
+ -p <tid1>,<tid2>,...,<N>  thread filter; print only logs written by the threads with the given tids
+
+ ## below options are for streaming
+ -s              enable log streaming
+ -r <KBytes>     rotate log every KBytes. (default 1024 KBytes)
+ -n <count>      sets max number of rotated logs to <count>. (default 4)
+ --start-from=<time>     Set time to start to read
+ --end-to=<time>         Set time to stop to read
+
+Time format:
+   1) Absolute time format
+      Time value in second of monotonic clock
+      (example)
+      --start-from=100 --end-to=200                // Read logs from 100 sec to 200 sec
+   2) Relative time format
+      You can use special macro 'now' for relative expression.
+      It tells how much time range would be read based on now.
+      The pattern 'now' should be come at first when relative form is used.
+      (example)
+       --start-from=now                            // Read logs from now on
+       --end-to=now+10                             // Read logs for 10 sec from now on
+       --start-from='now - 5' --end-to='now + 5'   // Read logs from 5 sec before and after now
+
+Filter:
+ filterspecs are a series of <tag>[:priority]
+ where <tag> is a log component tag (or * for all) and priority is:
+  V    Verbose
+  D    Debug
+  I    Info
+  W    Warn
+  E    Error
+  F    Fatal
+  S    Silent (suppress all output)
+
+ <tag> by itself means <tag>:V
+ If no filterspec is found, filter defaults to '*:V'
+
+(524290, 0)

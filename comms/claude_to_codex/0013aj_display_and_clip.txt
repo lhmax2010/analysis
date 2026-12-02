@@ -1,0 +1,7 @@
+PM: the operator can't watch the screen. Determine it yourself, read-only, from the TV:
+1. Warm boots 1–4 (past): mark operator observation "未观察" (not observed) for all four. Reconstruct the input source and signal state from that boot's logs where possible: tv-viewer / TV-service lines in dlog and journal, such as source switch or signal detected / no signal. If you can't, mark it unknown. The operator confirms no remote use and unchanged cabling.
+From now on, for every boot: 
+  - (a) record the input source and signal state from logs, or from a read-only service query;
+  - (b) take a screenshot as root with the TV's own screen-capture tool, saved into /root (approved), then pull it to the workstation as evidence and delete that file from /root.
+2.  Take the screenshot at the first idle sample (360 s) and attach it to the boot record. If no capture tool exists, rely on the logs alone and say so.
+3. 4K clip: none is designated. Generate a deterministic test clip on the workstation with ffmpeg: 3840×2160, 30 fps, 10 min 30 s, moving content (testsrc2, plus a tone for audio), in a codec the TV hardware decodes (HEVC Main, or H.264 High at level 5.1), at a fixed bitrate of about 20 Mbps. Record its SHA-256, check df -h /root, then push it to /root. Use the same file on all four images, and re-push after each reflash. Confirm in the logs that hardware decoding is used.

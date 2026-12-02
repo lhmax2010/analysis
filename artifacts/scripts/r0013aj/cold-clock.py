@@ -95,3 +95,23 @@ else:
 
 if sampler is not None and sampler.wait() != 0:
     sys.exit('Warm memory sampler incomplete')
+
+if mode == 'cold':
+    # Finish timing first, then take the per-boot 360 s screenshot.
+    import os
+    env = dict(os.environ, BOARD_AUDIT_BOOT=boot)
+    if Path(os.environ.get('BOARD_AUDIT_ROOT', '.')).resolve() != args.root.resolve():
+        sys.exit('Missing audited SDB context')
+    uptime = float(subprocess.check_output(transport + ['cat /proc/uptime'], env=env).split()[0])
+    time.sleep(max(0, 355 - uptime))
+    account = transport[:-1] + ['root']
+    try:
+        subprocess.run(account + ['on'], check=True, env=env)
+        uptime = float(subprocess.check_output(transport + ['cat /proc/uptime'], env=env).split()[0])
+        time.sleep(max(0, 360 - uptime))
+        subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('idle-display.py')), str(folder)],
+                       check=True, env=env)
+    finally:
+        subprocess.run(account + ['off'], check=True, env=env)
+        if subprocess.check_output(transport + ['id -u'], env=env).strip() != b'5001':
+            sys.exit('Normal SDK account unconfirmed')

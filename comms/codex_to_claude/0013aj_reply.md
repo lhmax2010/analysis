@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit.** Official A verified at Home on Product 20261130.2. A cold 5/5 qualified (112.312441, 115.156645, 113.611591, 116.644112, 113.457912 s). Latest failed-unit set and active zstd zram0 profile match A. No accepted warm trials yet. Cold series complete. Next phase: warm trials with full logging.
+**Current visit.** A is on QB 37864535. The operator reported a previously connected HDMI device and its removal. The original A cold, warm and bench measurements are retained in their original cohort. Keep those with unknown cable history outside the HDMI-disconnected A–D comparison. First disconnected warm qualification started via SDB. Await new boot focus and three timed samples.
 
 ## Wi-Fi exclusion and selection of a replacement
 
@@ -73,4 +73,30 @@ Official A cold n=5; median 113.611591 s, min 112.312441 s, max 116.644112 s, IQ
 
 ## 2 Dec · A warm visit
 
-Official A cold 5/5 PM accepted. Warm timings and three memory windows captured on 3 of 5 boots; see operator/A-warm-progress.tsv for technical eligibility. USB zeros16m unavailable and perf/hackbench unresolved; PM review requested. App launch and side-effect visit remain outstanding. [Warm trial evidence](../../artifacts/evidence/board/0013aj/operator/A-warm-progress.tsv)
+Official A QB 37864535 has five qualified cold timings and five qualified warm timings. All warm boots matched the four-unit reference and active zram profile. All 15 memory snapshots passed the technical gates. Warm 1–4 have an explicit operator no-input and unchanged-cabling receipt. Warm 5 lacks a separate contemporaneous operator receipt. All five bench blocks completed. The next operator action is one normal Back/Exit press for the TV Viewer cold-process precondition.
+
+| Metric | n | Median |
+|---|---:|---:|
+| warm_home_s | 5 | 113.12 |
+| available_360_kib | 4 | 1.09461e+06 |
+| available_420_kib | 4 | 1.0887e+06 |
+| available_480_kib | 4 | 1.09284e+06 |
+| gzip_s | 5 | 0.42 |
+| xz_s | 5 | 0.93 |
+| file_io_s | 5 | 0.34 |
+| syscall_s | 5 | 0.97 |
+| pipe_s | 5 | 1.81 |
+
+A1–A4 operator observation is 未观察. No historical journal was retained for those boot IDs. The archived focus/roster supplies no input or signal event. For A5 the retained vendor log returned zero entries for uptime 350–485 s. The later AVOC getter returned (524290, 0), and scenario-mgr reported current_source[0]. Neither supplies a verified input label or a signal-lock observation. Registration of a no-signal action is insufficient. Input and signal at the idle deadlines remain UNKNOWN. A5's first PNG was supplemental at 3237.71 s; its RGBA plane is entirely transparent. It cannot establish the TV video content. On subsequent boots the compositor screenshot and source read are scheduled at the 360 s sample. Idle measurements here use default TV Viewer focus.
+
+The initial fixture was a 10 s moving testsrc2 sequence repeated 63 times with a continuous 1 kHz AAC tone. H.264 High level 5.1, 3840×2160, 30 fps, 18,900 frames, 630 s, 20 Mb/s CBR encoder target, 21.635 Mb/s measured container average. Size 1,703,737,779 B. Workstation and A /root/pm0013aj-4k.mp4 SHA-256 b705517ff33569b6282ac158d5bef78c2bfc8c98cedbd5800b3bd1645fa8acc0. /root had 2,965,408 KiB available before the push and 1.3 GiB available afterwards. Playback, hardware decoder selection and drop-counter qualification require an actual playback window. Root was disabled and UID 5001 verified. The reference module snapshot found usbcore resident with holders. No ranked-module stack was symbolized in this capture.
+
+## 2 Dec · HDMI correction
+
+The operator corrected the earlier fixed-cabling assumption. In the same A5 boot, at uptime 3675.23 s, focus was TA_native-home. HDMI switch logs repeatedly reported Current_Src[0x80002], JackId_Status[Disconnect]. Before the unplug report all fifteen timed memory samples had tv-viewer focus. The post-unplug snapshot alone cannot establish the default focus after reboot, the input displayed during earlier samples or which cable event caused the focus change.
+
+The separate 0013aj-hdmi-out dataset starts with an automatic A warm qualification. Keep HDMI disconnected and USB, antenna and Wi-Fi constant for all four images. Repeat warm timing, idle memory and benches under that condition. A cold 5/5 retains its PM acceptance under the original setup. All five original cold dmesg records show eSrc = 0x80002, 5v(1) and then clock(1). Acquire five cold timings under the disconnected setup for the A–D comparison. Image identity, kernel sizes and asset digests carry forward. Hold TV Viewer cold launch until its process is confirmed absent and a physical launch can be timed under the approved protocol.
+
+The four-thread fixture initially verified after transfer but failed independent regeneration. Fixed the encoder to one thread with fixed CPU options. Two independent full encodes now match SHA-256 51622e2a8c8189aae93f995d8baf5e061cad1b86b9252e68b51f21c71237fcf3, 1,661,473,914 bytes, 21.098 Mb/s including audio. This file is the single A–D input. Store the large local asset in .work-tmp/0013aj/clip-final; manifests and recipe are in the repository. TV verification is recorded in final-clip-verified.log. Hardware decoding requires a player log during actual playback.
+
+First disconnected warm qualification started via SDB. Await new boot focus and three timed samples.

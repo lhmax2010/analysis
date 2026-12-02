@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -54,6 +55,10 @@ cat /proc/sys/kernel/random/boot_id'''
     lines = q.stdout.decode(errors='replace').splitlines()
     if q.returncode or lines[:1] != [args.boot] or lines[-1:] != [args.boot]:
         raise SystemExit('Boot continuity missing')
+    if target == 360:
+        capture = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('idle-display.py')), str(folder)],
+                                 capture_output=True, timeout=45)
+        (folder/'idle-display-status.log').write_bytes(str(capture.returncode).encode() + b'\n' + capture.stdout + capture.stderr)
     data = lines[lines.index('COMM_BEGIN')+1:lines.index('COMM_END')]
     processes = sorted(row.split('\t', 1) for row in data if '\t' in row)
     focus = [line.split(maxsplit=2) for line in lines if line.startswith('FOCUS ')]

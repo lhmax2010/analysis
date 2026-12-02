@@ -1,0 +1,57 @@
+_ZN13IVideoCapture11getInstanceEv
+libvideo-capture.so.0
+_ZN13IVideoCapture12OutputParamsC2Ev
+_ZN13IVideoCapture11InputParams11CopyOptionsC2Ev
+_ZN13IVideoCapture11InputParamsC2Ev
+/tmp/.screenshot.lock
+/tmp/.screenshot_only_for_debug.time
+capture failed(ret:%d)
+No image filename given
+[USAGE]
+  capture [options] FILENAME
+Set capture image file type. default is png type.
+Set width of capture image file. The unit is pixel.
+Set height of capture image file. The unit is pixel.
+Output this message.
+  FILENAME
+Filename of captured image.
+failed to get VideoCapture instance
+failed to remove output file(%s,err:%d)
+NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
+[0;1;39morg.freedesktop.DBus.Introspectable[0m interface -         -            
+-
+.Introspect                         method    -         s            -
+[0;1;39morg.freedesktop.DBus.Peer          [0m interface -         -            
+-
+.GetMachineId                       method    -         s            -
+.Ping                               method    -         -            -
+[0;1;39morg.freedesktop.DBus.Properties    [0m interface -         -            
+-
+.Get                                method    ss        v            -
+.GetAll                             method    s         a{sv}        -
+.Set                                method    ssv       -            -
+.PropertiesChanged                  signal    sa{sv}as  -            -
+[0;1;39msource_service.message             [0m interface -         -            
+-
+.SendMessage                        method    suss      sussa*       -
+.SendMessageWithBuffer              method    sussa*    sussa*       -
+NAME                                TYPE      SIGNATURE RESULT/VALUE FLAGS
+[0;1;39mcom.samsung.TVService.SignalIFace  [0m interface -         -            
+-
+.ATSC3Linkage                       signal    -         -            -
+.ATSC3Mpd                           signal    -         -            -
+.ATSC3Signalling                    signal    -         -            -
+.CopyProtectionInfo                 signal    -         -            -
+.Data                               signal    -         -            -
+.Dsm                                signal    -         -            -
+.ExPESData                          signal    -         -            -
+.Ht                                 signal    -         -            -
+.PESData                            signal    -         -            -
+.PipelineSignal                     signal    -         -            -
+.Program                            signal    -         -            -
+.Section                            signal    -         -            -
+.Signal                             signal    -         -            -
+.TextData                           signal    -         -            -
+[0;1;39morg.freedesktop.DBus.Introspectable[0m interface -         -            
+-
+.Introspect                         method    -         s            -
