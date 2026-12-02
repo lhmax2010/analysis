@@ -122,7 +122,7 @@ def scan(qb,parts,owners,official,tables06,mode):
     require(len(expected)==(4793 if qb==OFF else 4796),"census total "+qb)
     with (W/("pic-"+qb+".tsv")).open("w") as out:
         ledger=csv.writer(out,delimiter="\t",lineterminator="\n")
-        ledger.writerow(("partition","path","owner","file_sha256","type","flags","origin","relocation","address","load_segments_lo_hi_pflags"))
+        ledger.writerow(("partition","path","owner","file_sha256","type","flags","origin","relocation","address","load_segments_lo_hi_pflags","owner_basis"))
         for label in LABELS:
             rec=parts.get(qb+"/"+label,{})
             root=Path(rec.get("root","")).resolve()
@@ -138,7 +138,11 @@ def scan(qb,parts,owners,official,tables06,mode):
                 if path in expected and expected[path]!=digest:mismatches.append(path)
                 outer=path.split("!",1)[0]
                 choices=owners.get(outer,set())
-                rpm,source=official.get(path,("?","?")) if qb==OFF else next(iter(choices)) if len(choices)==1 else ("?","?")
+                if qb==OFF:
+                    rpm,source,basis=official.lookup(path,digest,data)
+                else:
+                    rpm,source=next(iter(choices)) if len(choices)==1 else ("?","?")
+                    basis="GCC_FILELIST" if rpm!="?" else "NO_UNIQUE_MATCH"
                 if source in tables06:
                     s=dict(sections(data) or [])
                     matched[source][path]=s[".text"][5] if ".text" in s else None
@@ -161,7 +165,7 @@ def scan(qb,parts,owners,official,tables06,mode):
                     counts["tls_le_dso"]+=int(any("DSO_TLS_LE_" in h[0] for h in hits))
                     if hits or {"DF_TEXTREL","DT_TEXTREL"} & issues.keys():hitowners[rpm]+=1
                     for why,origin,rel,addr,seg in hits or [("","","","","")]:
-                        ledger.writerow((label,path,rpm,digest,res["scope"],",".join(flags+[why]).strip(","),origin,rel,addr,seg))
+                        ledger.writerow((label,path,rpm,digest,res["scope"],",".join(flags+[why]).strip(","),origin,rel,addr,seg,basis))
                     if "UNSUPPORTED_PACKED_DYNAMIC_RELOCS" in issues or "DYNAMIC_TARGET_UNMAPPED" in issues:
                         errors.append((path,"unreconciled dynamic relocation"))
                     else:counts["scanned"]+=1
@@ -182,7 +186,7 @@ def main():
     mode=sys.argv[1]
     data=tables()
     require(mode in ("tables","audit","both"),"mode")
-    official={r["path"]:(r["rpm"],r["source"]) for r in data["installed-comment"]}
+    official=lib("owners")["index"](C)
     owners=defaultdict(set)
     owner_metadata=True
     try:owners=gcc_owners()

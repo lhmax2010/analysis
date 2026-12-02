@@ -1,0 +1,72 @@
+"""Compare flag tokens, dynamic relocation multisets and exact ELF bytes by guest path."""
+import csv
+from collections import Counter, defaultdict
+import hashlib
+import io
+import json
+from pathlib import Path
+import tarfile
+
+OFF, GCC = '37777148', '37564293'
+TAR_SHA = '0ca01798ff1d1be3f3a0d8fc8e8f108649cd0767aa8af29fb07aa2f95249b9e8'
+def read_bundle(path):
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=TAR_SHA:
+        raise ValueError("lFqRpQ archive digest")
+    result={}
+    with tarfile.open(path,'r:gz') as tar:
+        for q in (OFF,GCC):
+            result[q]=list(csv.DictReader(io.TextIOWrapper(tar.extractfile('pic-'+q+'.tsv')),delimiter='\t'))
+            coverage=json.load(tar.extractfile('coverage-'+q+'.json'))
+            if any(coverage[k] for k in ('missing','mismatch','errors','extra')):
+                raise ValueError("incomplete original audit "+q)
+    return result
+
+def signatures(rows):
+    result=Counter()
+    tags=set()
+    for r in rows:
+        flags=set(r['flags'].split(','))
+        tags.update(flags & {'DT_TEXTREL','DF_TEXTREL'})
+        if r['relocation']:
+            reasons=','.join(sorted(flags-{'DT_TEXTREL','DF_TEXTREL','PT_TLS','DF_STATIC_TLS',''}))
+            result[(reasons,r['origin'],r['relocation'],r['address'],r['load_segments_lo_hi_pflags'])]+=1
+    if tags:result[(','.join(sorted(tags)),'dynamic tag','','','')]=1
+    return result
+
+def compare(data,owners,markers,out):
+    by={}
+    for q,rows in data.items():
+        d=defaultdict(list)
+        for r in rows:d[r['path']].append(r)
+        by[q]=d
+    header=['path','GCC_owner','Official_owner','Official_owner_basis','GCC_sha256','Official_sha256',
+            'file_identity','Official_comment','finding','origin','relocation','target_va',
+            'PT_LOAD_lo_hi_pflags','GCC_count','Official_count','verdict']
+    with out.open('w') as f:
+        w=csv.writer(f,delimiter='\t',lineterminator='\n');w.writerow(header)
+        for p in sorted(set(by[GCC])|set(by[OFF])):
+            left,right=by[GCC][p],by[OFF][p]
+            a,b=signatures(left),signatures(right)
+            if not a and not b:continue
+            def field(rows,k):
+                vals={r[k] for r in rows}
+                if len(vals)>1:raise ValueError('inconsistent '+k+' '+p)
+                return next(iter(vals),'ABSENT')
+            x,y=field(left,'file_sha256'),field(right,'file_sha256')
+            owner,basis=owners.get(p,(field(right,'owner'),'original ledger'))
+            marker=markers.get(p,'UNKNOWN')
+            # Review a new hazard by relocation kind/segment permissions first.
+            # Changed target addresses remain visible in the detailed rows.
+            for s in sorted(a.keys()|b.keys()):
+                reason,origin,rel,va,segments=s
+                def family(k):
+                    return k[:3]+(tuple(seg[2] for seg in json.loads(k[4] or '[]')),)
+                na=sum(v for k,v in a.items() if family(k)==family(s))
+                nb=sum(v for k,v in b.items() if family(k)==family(s))
+                hazard=any(t in reason for t in ('TEXTREL','TARGET_READONLY','TARGET_EXECUTABLE','DSO_TLS_LE'))
+                if b[s]>a[s] and nb>na and hazard:
+                    verdict='OFFICIAL_EXCESS_CLANG_MARKER_REVIEW' if 'CLANG' in marker.upper() else 'OFFICIAL_EXCESS_PRODUCER_REVIEW'
+                elif a[s]==b[s]:verdict='MATCHED_ROW'
+                else:verdict='ROW_DIFF'
+                w.writerow([p,field(left,'owner'),owner,basis,x,y,'IDENTICAL' if x==y else 'DIFFERENT' if left and right else 'ONE_SIDE',
+                            marker,reason,origin,rel,va,segments,a[s],b[s],verdict])

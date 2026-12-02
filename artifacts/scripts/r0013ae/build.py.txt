@@ -133,11 +133,7 @@ def build(label, config, old, product, conf):
     # Save every textual reference, including header prototypes and indirect uses.
     refs = out(*GIT,"-C",src,"grep","-n","-w","-e","do_stackoverflow","-e","asm_store_regs_values","--","linux-6.12")
     (folder/"source-xrefs.txt").write_text(refs)
-    cross=[l for l in refs.splitlines() if "do_stackoverflow" in l]
-    need(len([l for l in cross if re.search(r":\s*bl\s+do_stackoverflow\b",l)])==1 and
-         all((":asmlinkage void do_stackoverflow(" in l or re.search(r"entry-armv\.S:\d+:\s*bl\s+do_stackoverflow\b",l))
-             for l in cross),"review additional do_stackoverflow declarations/references: "+str(cross[:8]))
-    print("SOURCE_CALLERS",cross,flush=True)
+    load("callers")["verify"](src, refs)
     patch = load("port")
     paths = [SPEC]
     if label!="K1-unpatched":

@@ -1,0 +1,75 @@
+chengkai@risc-v-Alienware-Aurora-R16:~$ (
+set -eu
+pin=5d731417b9f9526527c16a9eceaecd21efab4518
+t=/home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$t/pm0013-both-launcher.XXXXXX")
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/r0013ac/run.sh.txt" -o "$d/run.sh"
+printf '%s  %s\n' 45f80c62fc237e46fc345042275940365c6fccab70b80657fc5be134070a9b51 "$d/run.sh" | sha256sum -c -
+bash "$d/run.sh" "$pin" both
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013-both-launcher.8CA1Ck/run.sh: OK
+NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ
+READER 37564293 fsck.erofs ldd linux-vdso.so.1 (0x00007406694b5000) liblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x0000740669473000) liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x0000740669441000) libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000740669425000) libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x000074066936b000) libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000740669000000) /lib64/ld-linux-x86-64.so.2 (0x00007406694b7000)
+READER 37564293 fsck.erofs --version fsck.erofs (erofs-utils) 1.8.10 available decompressors: lz4, lz4hc, lzma, deflate, zlib, zstd
+READER 37564293 fsck.erofs -V fsck.erofs (erofs-utils) 1.8.10 available decompressors: lz4, lz4hc, lzma, deflate, zlib, zstd
+COMPRESSOR_HELP fsck.erofs ['following algorithms: lz4, lz4hc, lzma, deflate, zlib, zstd']
+READER 37564293 dump.erofs ldd linux-vdso.so.1 (0x00007f6f7b3b3000) liblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007f6f7b371000) liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f6f7b33f000) libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f6f7b323000) libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f6f7b269000) libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6f7b000000) /lib64/ld-linux-x86-64.so.2 (0x00007f6f7b3b5000)
+READER 37564293 dump.erofs --version dump.erofs (erofs-utils) 1.8.10
+READER 37564293 dump.erofs -V dump.erofs (erofs-utils) 1.8.10
+COMPRESSOR_HELP dump.erofs []
+READER 37564293 mkfs.erofs ldd linux-vdso.so.1 (0x000073679dce3000) libuuid.so.1 => /lib/x86_64-linux-gnu/libuuid.so.1 (0x000073679dcb9000) liblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x000073679dc97000) liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x000073679dc65000) libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000073679dc49000) libzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x000073679db8f000) libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000073679d800000) /lib64/ld-linux-x86-64.so.2 (0x000073679dce5000)
+READER 37564293 mkfs.erofs --version mkfs.erofs (erofs-utils) 1.8.10 available compressors: lz4, lz4hc, lzma, deflate, zlib, zstd
+READER 37564293 mkfs.erofs -V mkfs.erofs (erofs-utils) 1.8.10 available compressors: lz4, lz4hc, lzma, deflate, zlib, zstd
+COMPRESSOR_HELP mkfs.erofs ['[,dictsize=Z]      alternative compressors can be separated by colons(:)', '[:...]             supported compressors and their option ranges are:', 'zlib', '--hw-delegatable      encode zlib pclusters so that they can be handed over to a', '--ungzip[=X]          try to filter the tarball stream through gzip']
+PHASE 37564293 platform dd ['if=/home1/chengkai/vd-tree/workspace/usb/37564293/updateSU2E/platform.img', 'of=/home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/37564293-platform.wj5g_34i/partition']
+PHASE 37564293 platform /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/vendor-37564293/fsck.erofs ['--extract', '/home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/37564293-platform.wj5g_34i/partition']
+PHASE 37564293 platform /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/vendor-37564293/fsck.erofs ['--no-preserve-owner', '--preserve-perms']
+PHASE 37564293 platform /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/vendor-37564293/dump.erofs ['-S', '/home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/37564293-platform.wj5g_34i/partition']
+IMAGE_AVCONTROL 37564293 /usr/apps/org.tizen.AVControl/bin/AVControl 95b8a3ef3248cfcaa3964f646a6e52e0f911cf05a4ff358b361342209e553fe8 {"kind": "DYN", "mode": "THUMB", "basis": "cond", "arm_share": 0.016, "exec_bytes": 254336, "arm_bytes_est": 4083, "cond": 0.083, "symtab": 0, "markers": "GCC"}
+PHASE 37564293 prd dd ['if=/home1/chengkai/vd-tree/workspace/usb/37564293/updateSU2E/platform.img', 'of=/home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/37564293-prd.sow889b5/partition']
+PHASE 37564293 prd /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/vendor-37564293/fsck.erofs ['--extract', '/home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/37564293-prd.sow889b5/partition']
+PHASE 37564293 prd /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/vendor-37564293/fsck.erofs ['--no-preserve-owner', '--preserve-perms']
+PHASE 37564293 prd /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/vendor-37564293/dump.erofs ['-S', '/home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/37564293-prd.sow889b5/partition']
+PIC_AUDIT 37564293 textrel_elfs=1 ro_dyn_relocs=26 tls_le_dso=0 scanned=4684/4684 unknown_owner 136 gaps 0 extra_scanned 0 owners [('?', 8), ('capi-appfw-package-manager', 1), ('libgomp', 1), ('capi-base-common', 1), ('lib-opengl-es-g52-tv', 1), ('bluetooth-frwk-service', 1)]
+HQ06 NO_ELF_OR_ABSENT remote-management request-support smarthub-connection-test
+HQ06 COVERAGE_GAP lib-ndp-pq-interface-tv
+HQ07 480 new 0 gone historical rows 167 unknown_owner 382 modules 177
+RESULTS /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/results.tar.gz 0ca01798ff1d1be3f3a0d8fc8e8f108649cd0767aa8af29fb07aa2f95249b9e8 PARTS 42
+PAGE_COMMAND python3 -B /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.lFqRpQ/return.py.txt 1
+chengkai@risc-v-Alienware-Aurora-R16:~$ export PRODUCT_URL=http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+pm13ae() (
+  set -eu -o pipefail
+  pin=086b2463adb5e2d06733152e0df230f474b3e3e3
+  t=/home1/chengkai/vd-tree/workspace/temp
+  d=$(mktemp -d "$t/pm0013ae-get.XXXXXX")
+  curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/r0013ae/run.sh.txt" -o "$d/run.sh"
+  printf '%s  %s\n' a945cb8acfba63e9bb8d4fd226edf355e4ceea7fa9f273238554c8d02f77b08b "$d/run.sh" | sha256sum -c -
+  bash "$d/run.sh" "$pin" "$@"
+)
+pm13ae control
+/home1/chengkai/vd-tree/workspace/temp/pm0013ae-get.eTiHKR/run.sh: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.AZfTZb
+LOG K0 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.RhOLRN/jobs/kernel-thumb/K0/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG K0 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.RhOLRN/jobs/kernel-thumb/K0/GBS-ROOT/local/repos/qb1111/armv7l/logs/success/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG K1 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.dkyJ0S/jobs/kernel-thumb/K1/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG K1 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.dkyJ0S/jobs/kernel-thumb/K1/GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG jEMVH7 /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG jEMVH7 /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/repos/qb1111/armv7l/logs/success/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG stooH5 /home1/chengkai/vd-tree/workspace/temp/pm0013n-enum.stooH5/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG stooH5 /home1/chengkai/vd-tree/workspace/temp/pm0013n-enum.stooH5/GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+ENUM_PROVIDER secureboot-signer secureboot-signer http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+ENUM_PROVIDER vd-kernel-dtb-devel vd-kernel-dtb-devel http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+[sudo] password for chengkai:
+Traceback (most recent call last):
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.AZfTZb/build.py.txt", line 246, in <module>
+    main()
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.AZfTZb/build.py.txt", line 213, in main
+    a,b=[build(label,cfg,old,product,conf) for label in ("K1-unpatched","K1-patched")]
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.AZfTZb/build.py.txt", line 213, in <listcomp>
+    a,b=[build(label,cfg,old,product,conf) for label in ("K1-unpatched","K1-patched")]
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.AZfTZb/build.py.txt", line 137, in build
+    need(len([l for l in cross if re.search(r":\s*bl\s+do_stackoverflow\b",l)])==1 and
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.AZfTZb/build.py.txt", line 31, in need
+    raise ValueError(msg)
+ValueError: review additional do_stackoverflow declarations/references: ['linux-6.12/arch/arm/include/asm/traps.h:59:asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);', 'linux-6.12/arch/arm/kernel/entry-armv.S:362:\tbl\tdo_stackoverflow', 'linux-6.12/arch/arm/kernel/traps.c:2008: * do_stackoverflow - stack overflow handler', 'linux-6.12/arch/arm/kernel/traps.c:2015:asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)']
+chengkai@risc-v-Alienware-Aurora-R16:~$

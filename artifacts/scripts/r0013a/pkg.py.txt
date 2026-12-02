@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from urllib.error import HTTPError
 
 HERE=Path(__file__).resolve().parent
 WS=Path("/home1/chengkai/vd-tree/workspace")
@@ -235,9 +236,33 @@ def write_doc_row(result,work):
                          "pending board",work,result.get("error","")])
 
 
+DEFAULT_DEP_PRODUCT = ("http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/"
+                       "artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/")
+
+
+def dependency_product(template, old, base, repo):
+    url = os.environ.get("PRODUCT_URL") or DEFAULT_DEP_PRODUCT
+    policy = lib("product")
+    policy["current_product"](url)
+    try:
+        publication = repo["fetch"](url+"builddata/build.xml", 2<<20)
+        policy["check_publication"](publication, url, base)
+        repo["fetch"](url+"repos/product/armv7l/packages/repodata/repomd.xml", 2<<20)
+    except HTTPError as exc:
+        if exc.code == 404:
+            raise Stop("NEED new LLVM Official QB product URL") from exc
+        raise
+    pattern = rb"(?m)^([ \t]*url[ \t]*=[ \t]*)"+re.escape(old.rstrip("/").encode())+rb"/?([ \t]*\r?)$"
+    staged, count = re.subn(pattern, lambda m: m[1]+url.encode()+m[2], template)
+    if count != 1:
+        raise ValueError("expected exactly one capture Product line")
+    print("PRODUCT_SUBSTITUTED", old, "->", url, "BASE", base, flush=True)
+    (HERE/"dependency-build.xml").write_bytes(publication)
+    return staged, url
+
+
 def worker():
     tracks=lib("tracks"); ole=lib("olevel"); dev=lib("development"); repo=lib("image-repo-lib");scan=lib("image_mode_scan")
-    inv=tracks["inventories"](HERE)
     cap=tracks["CAP"]
     product,buildconf,_=ole["capture_identity"](cap)
     conf=WS.parent/"config/gbs_vd_llvm_11.16_qb37777148.conf"
@@ -246,6 +271,8 @@ def worker():
     profile=cfg["general"]["profile"]
     urls=[cfg[n.strip()]["url"].rstrip("/")+"/" for n in cfg[profile]["repos"].split(",")]
     if urls!=[product,repo["PREFIX"]+"20261113.1/"]:raise ValueError("GBS repo/order disagrees with capture")
+    template, product = dependency_product(template, product, urls[1], repo)
+    inv=tracks["inventories"](HERE)  # retain the measured cohort's VCS/SRPM source pins
     def configure(gbs,data,root,url):
         if not root.resolve().is_relative_to(HERE) or root.exists():raise ValueError("root must be new and private")
         return re.sub(rb"(?m)^(\s*buildroot\s*=)[^\r\n]+",lambda m:m[1]+b" "+os.fsencode(root),data,count=1)

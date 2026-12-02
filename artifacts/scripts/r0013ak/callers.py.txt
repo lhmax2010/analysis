@@ -1,0 +1,37 @@
+"""Classify all git-grep hits in the pinned, unmodified ARM source tree."""
+from collections import Counter
+import re
+
+NAME = "do_stackoverflow"
+ARM = "linux-6.12/arch/arm/"
+DECL = r"asmlinkage\s+void\s+do_stackoverflow\s*\(struct pt_regs \*regs, unsigned long far, unsigned int fsr\)"
+# Retain strings (including inline assembly) as potential code references.
+LEX = re.compile(r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|/\*.*?\*/|//[^\n]*""", re.S)
+
+def verify(src, grep):
+    counts = Counter()
+    files = {}
+    for raw in grep.splitlines():
+        if not re.search(r"\bdo_stackoverflow\b", raw):
+            continue
+        path, line, original = raw.split(":", 2)
+        if path not in files:
+            text = (src / path).read_text()
+            def mask(m):
+                return m[0] if m[1] else re.sub(r"[^\n]", " ", m[0])
+            files[path] = LEX.sub(mask, text).splitlines()
+        code = files[path][int(line)-1].strip()
+        if not re.search(r"\bdo_stackoverflow\b", code):
+            kind = "comment"
+        elif path == ARM+"kernel/entry-armv.S" and re.fullmatch(r"bl\s+do_stackoverflow",code):
+            kind = "call"
+        elif path == ARM+"kernel/traps.c" and re.fullmatch(DECL,code):
+            kind = "definition"
+        elif path == ARM+"include/asm/traps.h" and re.fullmatch(DECL+";",code):
+            kind = "prototype"
+        else:
+            raise ValueError("unreviewed source reference: "+raw)
+        counts[kind] += 1
+        print("SOURCE_CALLERS",kind,raw,flush=True)
+    if any(counts[k] != 1 for k in ("definition","prototype","call")):
+        raise ValueError("source reference counts: "+str(counts))

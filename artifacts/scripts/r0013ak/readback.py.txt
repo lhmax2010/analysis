@@ -1,0 +1,62 @@
+"""Offline follow-up over staged exports. Writes only under the new launcher directory."""
+from collections import Counter
+import base64
+import csv
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import zlib
+
+W=Path(__file__).resolve().parent
+T=Path('/home1/chengkai/vd-tree/workspace/temp')
+R=T/'pm0013ac-read.lFqRpQ'
+F=T/'pm0013f-review.HgSjf0'
+PQ=T/'pm0013l-static.PQnb3T/followup.tar.gz'
+def lib(folder,name):return runpy.run_path(str(folder/(name+'.py.txt')))
+def rows(path):
+    with path.open() as f:return list(csv.DictReader(f,delimiter='\t'))
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def run():
+    cmp=lib(W,'compare')
+    data=cmp['read_bundle'](R/'results.tar.gz')
+    for name,expected in [('images-audit','906e0145526355a530ab2a6fbc8fc0adbe5b1e8e730b0897bd664fac94be7fd6'),
+                          ('image-tree','f4d6fab86cd6446853337427289a3287e3bcf4628dbc62fdb1a64136f113b726')]:
+        if digest(R/(name+'.py.txt'))!=expected:raise ValueError('retained helper digest '+name)
+    check=lib(R,'images-audit')
+    # tables() validates the full PQnb3T archive digest before any owner joins.
+    prior=check['tables']()
+    owners=lib(W,'owners')['index'](PQ)
+    markers={r['path']:r['comment'] for r in prior['installed-comment']}
+    index=lib(R,'image-tree')['partitions'](T.parent/'usb/37564293/updateSU2E/platform.img')
+    if set(index)!={'platform','prd'}:raise ValueError('GCC GPT layout')
+    prd=R/'files-37564293-prd.tsv'
+    ref=F/prd.name
+    if not ref.exists():ref=T/'pm0013-bce.qp4O4m/image-37564293.tsv'
+    def paths(items):return {r['path']:r['sha256'] for r in items if r['path'].startswith('/prd/')}
+    a,b=paths(rows(prd)),paths(rows(ref))
+    g=cmp['GCC'];o=cmp['OFF']
+    scanned={r['path']:r['file_sha256'] for r in data[g] if r['partition']=='prd'}
+    if not a or a!=b or any(a.get(k)!=v for k,v in scanned.items()):
+        raise ValueError('prd census mismatch; hold GCC')
+    print('GCC_GPT_BYTE_RANGES',json.dumps(index),'PRD_EXACT_PATH_SHA',len(a),'PRD_ET_DYN',len(scanned))
+    extracted=json.loads((F/'partitions.json').read_bytes())
+    mapping={}
+    for label in ('platform','prd'):
+        root=Path(extracted[o+'/'+label]['root']).resolve(strict=True)
+        if not root.is_relative_to(F):raise ValueError(root)
+        wanted={r['path']:r['file_sha256'] for r in data[o] if r['partition']==label}
+        errors=[]
+        for path,blob in check['walk'](root,label,errors):
+            if path not in wanted:continue
+            h=hashlib.sha256(blob).hexdigest()
+            if h!=wanted.pop(path):raise ValueError('retained ELF differs '+path)
+            name,src,basis=owners.lookup(path,h,blob)
+            mapping[path]=(name,basis)
+        if wanted or errors:raise ValueError('Official coverage '+repr((len(wanted),errors[:3])))
+    print('OFFICIAL_OWNER_BASIS',dict(Counter(b for _,b in mapping.values())))
+    tsv=W/'pic-hit-comparison.tsv'
+    cmp['compare'](data,mapping,markers,tsv)
+    payload=tsv.read_bytes()
+    print('HITS_PACKET',hashlib.sha256(payload).hexdigest(),base64.b64encode(zlib.compress(payload,9)).decode())
+if __name__=='__main__':run()

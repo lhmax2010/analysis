@@ -1,0 +1,9 @@
+In parallel, please read 0013ak and archive the attached evidence (sha `d6a4d14d…`). Three items:
+
+1. The 0013ac/ad `both` run completed (lFqRpQ). Decode the 42 parts and send the GCC vs Official PIC_AUDIT comparison, the per-hit rows and the rev3 06/07 tables. Also check whether GCC's prd really comes from platform.img.
+2. 0013ae `control` stopped at an over-strict cross-reference check: it rejected a kernel-doc comment line, although there is exactly one `bl do_stackoverflow` call site. Fix the check and send a new pin; I'll re-run with the same PRODUCT_URL.
+3. The tier-2 pkg worker needs a PRODUCT_URL override, because its 37777148 product has expired. Send a new pin and command.
+
+
+
+Addendum to 0013ak: Official 37777148 `PIC_AUDIT textrel_elfs=1 ro_dyn_relocs=26 tls_le_dso=0 scanned=4782/4782`, the same counts as GCC, but `unknown_owner 4395` and all 13 hit owners are `?`. The owner join failed for Official; fix it using the PQnb3T census owner tables, which resolved them before. Then give a hit-by-hit GCC vs Official table: path, owner, file hash, relocation type, target segment. Confirm whether the TEXTREL file and the 26 read-only relocations are the same prebuilt or vendor binaries in both images. If any LLVM-built file has a hit that its GCC counterpart lacks, flag it as a native-path finding.

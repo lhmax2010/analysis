@@ -1,0 +1,53 @@
+"""Join the PQnb3T RPM payload inventory with Official image paths."""
+from collections import defaultdict
+import csv
+import io
+import hashlib
+import tarfile
+
+def index(archive):
+    names = ("installed-comment", "installed-file-owners", "fallback-owner-index", "published-comment")
+    with tarfile.open(archive, "r:gz") as tar:
+        rows = {n: list(csv.DictReader(io.TextIOWrapper(tar.extractfile(n+".tsv"), encoding="utf8"), delimiter="\t")) for n in names}
+    return OwnerIndex(rows)
+
+class OwnerIndex:
+    def __init__(self, rows):
+        self.paths = defaultdict(set)
+        self.prior = defaultdict(set)
+        for r in rows["installed-comment"]:
+            if r["rpm"] != "?":
+                self.prior[r["path"]].add((r["rpm"], r["source"]))
+        for table, fields in (("installed-file-owners", ("file","rpm","rpm_file_digest")),
+                              ("fallback-owner-index", ("path","name","digest"))):
+            for r in rows[table]:
+                path,rpm,digest = [r[k] for k in fields]
+                self.paths[path].add((rpm,r["srpm"].removesuffix(".src.rpm").rsplit("-",2)[0],digest.lower()))
+        # This is the exact PQnb3T published ELF/member location. Only retain
+        # RPMs present in the filtered owner inventory; preserve collisions.
+        admitted={rpm for entries in self.paths.values() for rpm,_,_ in entries}
+        self.members=defaultdict(set)
+        for r in rows["published-comment"]:
+            if r["rpm"] in admitted:
+                self.members[r["elf"]].add((r["rpm"],r["srpm_name"]))
+
+    def lookup(self,path,digest,raw=None):
+        outer=path.partition("!")[0]
+        candidates=self.paths.get(outer,())
+        direct=self.prior.get(path,set())
+        exact=set()
+        if outer==path:
+            hashes={digest}
+            if raw is not None and any(len(d) in (32,40) for _,_,d in candidates):
+                hashes.update((hashlib.md5(raw).hexdigest(),hashlib.sha1(raw).hexdigest()))
+            exact={(rpm,src) for rpm,src,d in candidates if d in hashes}
+        # Stop on contradicting qualified identities, rather than selecting the first.
+        qualified=exact|direct
+        if len(qualified)==1:
+            return (*next(iter(qualified)), "RPM_FILE_DIGEST" if exact else "PQ_CENSUS")
+        if qualified:
+            return ("?","?","CONFLICT")
+        choices={(rpm,src) for rpm,src,d in candidates}|self.members.get(path,set())
+        if len(choices)==1:
+            return (*next(iter(choices)), "PUBLISHED_PATH_ONLY")
+        return ("?","?","AMBIGUOUS" if choices else "NO_MATCH")

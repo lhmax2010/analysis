@@ -17,11 +17,12 @@ while read -r scope digest source dest; do
     get "$source" "$dest"
     printf '%s  %s\n' "$digest" "$dest" | sha256sum -c --status
 done <<'INPUTS'
+scan f31cb1762b08d8dd875b3efc59316f51cb1f88d69215dfde4291002c4a2bbe4f artifacts/scripts/r0013ak/owners.py.txt owners.py.txt
 all 806360db82edcf2123e37a61f01ffe5f7ee5730735c0fb72e90991a9285c2393 artifacts/scripts/r0009/perf-relocations.py.txt perf-relocations.py.txt
 all 97fbbb5a150251fc03544e1d3d2744d1194731fb56845be4b0ecbe0ca34c0f44 artifacts/scripts/r0013ac/return.py.txt return.py.txt
 fixture 8a8160c0f7e69036ba87a6de6a741db0429ca2299bd4c4bf86ad7e43c6ffcaa0 artifacts/scripts/r0013ac/phase2.py.txt phase2.py.txt
 fixture 49064727a03d74d23312f10357fd7cdfce1c757b0723b305abba4f8d14ba03e1 artifacts/scripts/r0013ac/fixture.sh.txt fixture.sh.txt
-scan 906e0145526355a530ab2a6fbc8fc0adbe5b1e8e730b0897bd664fac94be7fd6 artifacts/scripts/r0013ac/images-audit.py.txt images-audit.py.txt
+scan e8e39e36a1b988788eea690ef0eb53439649d4e6d04a96969920f45df16d9e52 artifacts/scripts/r0013ac/images-audit.py.txt images-audit.py.txt
 scan 68ed32805384d593441c91604c7de8154462e3c2dc2253a398abceec83ab44c5 artifacts/scripts/r0013ad/tables.py.txt tables.py.txt
 scan c00d68a1c378ba698c59b5adfb1478a31c14d7e1e34fa4d120b5b864a2f889dc artifacts/scripts/r0013f/review.py.txt review.py.txt
 scan 8737d9644cc54bb633f01d1ca2eff45af283e609b82be460f53df6df55e2e3e2 artifacts/scripts/r0013f/pilot.py.txt pilot.py.txt
