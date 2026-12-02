@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. The loaded mt7668 driver holds cfg80211. Wi-Fi is excluded from the tests. Neither perf nor hackbench resolved on the default SDB PATH. A cold 1/5 qualified at 112.312441 s. Four failed units after systemd completion form the A reference set. A warm 1 recorded 113.970885 s, missing failed-unit set; zero qualified warm comparisons. Warm 1 idle re-audit: 0/3 qualified. Operator no-input confirmed, contemporaneous comm and application rosters missing. Await A cold cycle 2/5.
+**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. The loaded mt7668 driver holds cfg80211. Wi-Fi is excluded from the tests. Neither perf nor hackbench resolved on the default SDB PATH. A cold 1/5 qualified at 112.312441 s. Four failed units after systemd completion form the A reference set. A warm 1 recorded 113.970885 s, missing failed-unit set; zero qualified warm comparisons. Warm 1 idle re-audit: 0/3 qualified. Operator no-input confirmed, contemporaneous comm and application rosters missing. Official A cold 2/5 qualified, 115.156645 s; cold 1 was 112.312441 s. Four identical failed units. A cold 2 has active zstd zram0 swap while kzram.service exited 255. Earlier LLVM 37600441 also recorded this failure; GCC comparison unknown. A warm 1 excluded and queued for a fresh repeat. Await cold cycle 3/5; keep USB in the same port.
 
 ## Wi-Fi exclusion and selection of a replacement
 
@@ -48,3 +48,17 @@ The target lacks systemd-analyze. The request, failure and the available per-uni
 | 480 | 480.79 | 1,094,944 | Unverified | Missing | Confirmed | No |
 
 The supplemental samples saw focused PID 486 at each time. Reads of its comm were denied. No app process lists were captured in that warm boot at these three times. The new rule applies on every image. Save the complete readable comm roster at each warm deadline, verify TA_native-home and compare the app lists against the first sample of that same boot. Keep insufficient visibility and unconfirmed operator input outside accepted totals.
+
+## KZRAM failure and active zram swap
+
+A cold 2, uptime 152.61 s: systemctl reports /usr/bin/kzram.sh exited 255/EXCEPTION. The journal contains no entries. The kernel lists /dev/zram0 as its only swap, size 1,041,012 KiB, used 152,996 KiB. Sysfs reports disksize 1,066,000,384 bytes and selected algorithm zstd. mm_stat reports original data 154,116,096 bytes, compressed data 36,104,649 bytes and allocated memory 46,915,584 bytes. free agrees with /proc/swaps at capture. The service and the active swap device are tracked separately.
+
+| Retained run | Service status | Swap evidence |
+|---|---|---|
+| Earlier LLVM QB 37600441, Product 20261115.1, board .26 | Failed, exit 255 | The archived script addresses /dev/kzram0 and /sys/block/kzram0. Both were absent. /dev/zram0 was active. |
+| Earlier Official LLVM 37736448, O1 | Service status unverified | /dev/zram0 active with the same disk capacity. |
+| Earlier Custom LLVM 37736427, C1 | Service status unverified | meminfo shows swap; backing device unverified. |
+| GCC 37564293, G1 | No matching unit result in retained G1 evidence or the 20 Nov backup | GCC specificity undetermined. |
+| Official LLVM 37864535, A | Failed in both timed cold boots; exit 255 confirmed in cold 2 | /dev/zram0 active with zstd in cold 2. |
+
+No compiler-specific attribution. The non-outlined A reference already reproduces the service failure. Record activity, device, configured size and algorithm per measured warm boot; retain usage counters as measurements. Label inactive cohorts and hold memory comparisons across differing or unknown profiles until all four images are checked. Keep the same USB stick in the same port. Treat the USB explanation on the current QB as a hypothesis. The superseded A warm timing and idle samples contribute zero trials; repeat warm 1 with all gates.

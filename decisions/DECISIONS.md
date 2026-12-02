@@ -586,3 +586,5 @@ Codex operates SDB and records the trials. The operator performs one requested p
 Use systemd manager FinishTimestampMonotonic in microseconds since kernel start for cold_home_s and warm_home_s on A–D. No focus event on a verified boot clock was available in A’s main or system dlog, and journalctl found no journal. A reports SystemState=degraded; retain the state on each trial. Codex may request warm reboots via SDB. The operator supplies physical power cycles for cold trials.
 
 0013aj PM revision. Compare boot times within the completed A failed-unit set. Track differing units as functional evidence. Idle memory requires contemporaneous Home comm, stable running-app roster and operator no-input. [Protocol and operator confirmation](../comms/claude_to_codex/0013aj_boot_cohort_idle_protocol.txt)
+
+0013aj PM decision. Record kzram unit failure independently from kernel swap activity. Qualify memory comparisons by the observed swap profile on all four images and label inactive memory metrics. Keep the USB stick in the same port throughout. Redo A warm trial 1. [Operator and PM input](../comms/claude_to_codex/0013aj_kzram_usb.txt)

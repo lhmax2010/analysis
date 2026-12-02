@@ -1,0 +1,25 @@
+{
+  "boot": "3802c0bc-6c91-4e67-8820-f23ee74a42b1",
+  "qb": "37864535",
+  "state": "zram active",
+  "swaps": [
+    "/dev/zram0"
+  ],
+  "devices": [
+    "/sys/block/zram0"
+  ],
+  "source": "zram-1796195879568790637.log",
+  "profile": {
+    "state": "zram active",
+    "swap_paths": [
+      "/dev/zram0"
+    ],
+    "devices": {
+      "/sys/block/zram0": {
+        "disksize_bytes": 1066000384,
+        "algorithm": "zstd"
+      }
+    }
+  },
+  "memory_profile_matches_A": true
+}

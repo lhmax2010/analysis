@@ -22,6 +22,13 @@ test "$gap" -le 0 || sleep "$gap"
 cat /proc/sys/kernel/random/boot_id
 cat /proc/uptime
 cat /proc/meminfo
+echo SWAPS_BEGIN
+cat /proc/swaps
+echo SWAPS_END
+for d in /sys/block/zram*; do
+    test -d "$d" || continue
+    printf 'ZRAM %s ' "$d"; cat "$d/disksize" "$d/comp_algorithm" "$d/mm_stat"
+done
 echo COMM_BEGIN
 for f in /proc/[0-9]*/comm; do
     if IFS= read -r c 2>/dev/null < "$f"; then printf '%s\\t%s\\n' "$f" "$c"

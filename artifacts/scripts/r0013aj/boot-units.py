@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -80,4 +81,8 @@ if 'SYSTEMD_ANALYZE_UNAVAILABLE' in lines:
     props = subprocess.run(['sdb', '-s', args.serial, 'shell', cmd], capture_output=True, timeout=60)
     (folder / f'activation-times-{stamp}.log').write_bytes(props.stdout)
     save_activation_table(props.stdout, f'activation-top20-{stamp}.tsv')
+zram = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('zram.py')),
+                       str(args.root), args.serial, args.qb, args.boot], capture_output=True, text=True)
+if zram.returncode:
+    print('Swap qualification unavailable: ' + zram.stderr.strip(), file=sys.stderr)
 print(verdict, json.dumps(result))

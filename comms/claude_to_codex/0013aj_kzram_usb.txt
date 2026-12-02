@@ -1,0 +1,11 @@
+> PM: `kzram.service` failing on A is a finding, not noise. In this boot, read-only:
+>
+> 1. Save `systemctl status kzram.service -l`, its journal lines (`journalctl -b -u kzram.service`), `/proc/swaps`, `/sys/block/zram*/disksize`, `comp_algorithm` and `mm_stat`, and `free`.
+> 2. State whether zram is active. If it isn't, label every memory metric "zram inactive". The comparison stays valid only if zram behaves the same on all four images.
+> 3. Check whether kzram also failed on the GCC image 37564293 or on earlier LLVM board runs, using the 20 Nov board logs if the failed-unit list was saved there. If it fails only on LLVM images, report the error text. That is a defect in the LLVM image, separate from `-moutline`.
+>
+> Also: `ses-usb-installer@sda1` is probably caused by our USB test stick. Keep the stick plugged in identically on all four images, so the failed-unit set stays comparable. Warm trial 1 for A: redo it later with the full logging (failed units plus the app-process list); don't count the old one.
+
+
+
+第 2 次已断电再上电

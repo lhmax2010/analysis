@@ -1,0 +1,10 @@
+207 /usr/bin/kzram.sh
+#!/bin/sh
+
+/usr/bin/echo 1 > /sys/block/kzram0/reset
+/usr/bin/echo 'lz4' > /sys/block/kzram0/comp_algorithm
+/usr/bin/echo "20M" > /sys/block/kzram0/disksize
+/sbin/mkswap /dev/kzram0
+/sbin/swapon /dev/kzram0
+
+END
