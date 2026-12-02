@@ -1,0 +1,26 @@
+	launch : aul_launch_app test
+		[usage] launch <app_id> <key1> <val1> <key2> <val2> ...
+	launch_async : aul_launch_app_async test
+                 - aulctl -
+ Application boot sequence management tool
+
+ usage: aulctl [cmd] [|args]
+
+ cmd list:
+
+  - list-apps [|uid]        : Print list of boot sequence apps.
+
+  - is-active [appid]       : Print whether the app is activated.([active|inactive])
+
+  - status [|appid]         : Print status of the boot sequence app.
+
+  - list-dependencies [|uid]: Print dependencies of boot sequence apps.
+
+  - reload [|uid]           : Reload the boot squence app's information.
+
+  - start [appid]           : Start the app according to the dependencies.
+
+  - stop [appid]            : Stop the app.
+
+/bin/sh: strings: command not found
+/bin/sh: strings: command not found

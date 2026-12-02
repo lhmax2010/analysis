@@ -1,0 +1,25 @@
+	get_defapp_mime : aul_get_defapp_from_mime test
+		[usage] get_defapp_mime <mime_type>
+		[usage] get_default_app <operation> <uri> <mime>
+	get_mime_content : aul_get_mime_from_content test
+		[usage] get_mime_content <content>
+	get_mime_desc : aul_get_mime_description test
+		[usage] get_mime_desc <mimetype>
+	get_mime_ext : aul_get_mime_extension test
+		[usage] get_mime_ext <mimetype>
+	get_mime_file : aul_get_mime_from_file test
+		[usage] get_mime_file <filename>
+	get_mime_icon : aul_get_mime_icon test
+		[usage] get_mime_icon <mimetype>
+	launch : aul_launch_app test
+	launch_async : aul_launch_app_async test
+	launch_async_for_uid : aul_launch_app_async_for_uid test
+	launch_for_uid : aul_launch_app_for_uid test
+	open_file : aul_open_file test
+		[usage] open_file <filename>
+	set_defapp_mime : aul_set_defapp_with_mime test
+		[usage] set_defapp_mime <mimetype> <appid>
+gio
+launch_app
+TA_native-home
+usbcore 167936 13 hid_logitech_hidpp,uvcvideo,xpad,mt7668,hid_sony,usbhid,usb_storage,btusb,ehci_hcd,ax88179_178a,asix,usbnet, Live 0xbf534000

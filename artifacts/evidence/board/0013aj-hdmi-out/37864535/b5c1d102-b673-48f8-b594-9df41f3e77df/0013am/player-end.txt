@@ -1,0 +1,45 @@
+[ 4549.361] vlog: Start vlogutil(2564) by 2560
+[ 4555.090] vlog: Write 68082 logs to STDOUT
+  OmxAudioThread:  4503.349649926 W/OMX_A   (P 3279, T  756): SDP_OMX_Adec.c: SDP_ADec_OutputBufferReturn(632) > Adec] [Inst:0] added EOS(drop frame)
+ render_thread-o:  4503.514355092 W/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: video_sink_sinkpad_event_cb(14279) > intercepted EOS event on the sinkpad of video sink element.
+ render_thread-o:  4503.514418676 D/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: __mmplayer_bus_sync_callback(39131) > thread[ 0xa9ae5798 ], msg[ 0xad747f30 / eos ] src[ player ]
+ render_thread-o:  4503.514532092 W/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: __mmplayer_bus_sync_callback(39184) > Got Eos message,video eos [0]
+      gst_msg_cb:  4503.514731926 W/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_gst_callback(7719) > thread[ 0xad774620 ], msg[ 0xad747f30 / eos ] src[ player ]
+      gst_msg_cb:  4503.514738009 D/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_gst_callback(7734) > GST_MESSAGE_EOS received
+      gst_msg_cb:  4503.514742259 W/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_drop_subtitle(2863) > failed [player->pipeline->textbin && player->pipeline->textbin[MMPLAYER_T_VIDEO_SINK].~
+      gst_msg_cb:  4503.514771342 D/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_gst_callback(7819) > receive EOS only set  player state to paused
+      gst_msg_cb:  4503.514789259 D/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_gst_callback(7823) > set eos_player_paused to TRUE
+      gst_msg_cb:  4503.514842092 D/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_handle_eos_delay(42626) > eos delay is zero. posting EOS now
+      gst_msg_cb:  4503.514848009 D/MM_PLAYER(P 3279, T  702): mm_player_priv.cpp: __mmplayer_handle_eos_delay(42632) > posting MM_MESSAGE_END_OF_STREAM to application
+     msg_cb_loop:  4503.514951592 W/TIZEN_N_PLAYER(P 3279, T 3337): legacy_player.c: __message_cb_loop(677) > (_1_) PLAYER_MESSAGE_EOS
+ cb_event_thread:  4503.515285342 I/TIZEN_N_PLAYER(P  859, T 3307): player.c: _player_event_job_function(1498) > e call callback:event:MUSE_PLAYER_EVENT_TYPE_COMPLETE,1
+ cb_event_thread:  4503.515298009 E/TIZEN_N_PLAYER(P  859, T 3307): player.c: __complete_cb_handler(497) > callback function be called, MUSE_PLAYER_EVENT_TYPE_COMPLETE
+ cb_event_thread:  4503.515315592 D/VIDEO_PLAYER(P  859, T 3307): MMVideoPlayCtrl.cpp: m_PlayCompleteCB(2128) > [32m[DEBUG]:[0m
+   mused:ipc:msg:  4503.606560759 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: __mmplayer_gst_set_state(24539) > (_1_) async state transition. not waiting for state complete.
+   mused:ipc:msg:  4503.609487842 I/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_videostream_cb(31613) > <ENTER>
+   mused:ipc:msg:  4503.609491509 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_videostream_cb(31626) > Stream cb Handle value is 0xad7014a0 : (nil)
+   mused:ipc:msg:  4503.609493842 I/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_videostream_cb(31628) > <LEAVE>
+   mused:ipc:msg:  4503.960299426 I/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_videostream_cb(31613) > <ENTER>
+   mused:ipc:msg:  4503.960302842 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_videostream_cb(31626) > Stream cb Handle value is 0xad7014a0 : (nil)
+   mused:ipc:msg:  4503.960313592 I/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_videostream_cb(31628) > <LEAVE>
+ video-player-tv:  4504.035501009 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x2][key:116][flags:0x0]complete to delete bo
+ video-player-tv:  4504.040561925 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x3][key:117][flags:0x0]complete to delete bo
+ video-player-tv:  4504.042873925 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x4][key:118][flags:0x0]complete to delete bo
+ video-player-tv:  4504.045431092 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0xA][key:121][flags:0x0]complete to delete bo
+ video-player-tv:  4504.047647009 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x8][key:119][flags:0x0]complete to delete bo
+ video-player-tv:  4504.049773175 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x9][key:120][flags:0x0]complete to delete bo
+ video-player-tv:  4504.052196592 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0xB][key:122][flags:0x0]complete to delete bo
+ video-player-tv:  4504.054472175 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0xC][key:123][flags:0x0]complete to delete bo
+ video-player-tv:  4504.085741592 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.086017175 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.102957842 I/TBMDRV  (P  859, T  859): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0xD][key:124][flags:0x0]complete to delete bo
+ video-player-tv:  4504.103881759 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.104464759 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.104799092 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.105132675 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.105460425 D/ELM_FLUX(P  859, T  859): elm_flux_tooltip.c: _del_cb(1008) > Tooltip delete complete
+ video-player-tv:  4504.109260675 I/VIDEO_PLAYER(P  859, T  859): main.cpp: UnloadPreloadedLibraries(144) > [32m[INFO]:Library unloading completed: 11/11 libraries unloaded successfully[0m
+   wl_egl_thread:  4504.110474675 I/TBMDRV  (P  859, T 1034): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x6][key:2][flags:0x80040001]complete to delete bo
+   wl_egl_thread:  4504.116740175 I/TBMDRV  (P  859, T 1034): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x7][key:3][flags:0x80040001]complete to delete bo
+   wl_egl_thread:  4504.146232509 I/TBMDRV  (P  859, T 1034): entry.c: _free_bo(432) > /org.tizen.video-player-tv/|[OUT][hndl:0x5][key:1][flags:0x80040001]complete to delete bo
+   wl_egl_thread:  4504.206717842 D/BUF_CTRL(P  859, T 1034): buffer_control_porting_loader.c: buffer_control_deinitialize(151) > /org.tizen.video-player-tv/|complete to unload lib[/prd/usr/lib/bufmgr/~

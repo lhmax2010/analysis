@@ -1,0 +1,71 @@
+0
+	'AdPlayer'	 'com.samsung.tv.adplayer'
+	'AI Bixby Viewer'	 'com.samsung.tv.aibixbyviewer'
+	'AI Bixby Viewer Nudge Callback Test'	 'com.samsung.tv.aibixbyviewer.nudgecallbacktest'
+	'AppInfoViewer'	 'com.samsung.tv.appinfoviewer'
+	'bbplayer'	 'com.samsung.tv.bbplayer'
+	'bixbycapsuleviewer'	 'com.samsung.tv.bixbycapsuleviewer'
+	'demo-player'	 'com.samsung.tv.demo-player'
+	'Mini Music Player'	 'com.samsung.tv.minimusicplayer'
+	'Photo-Player-Type-A'	 'com.samsung.tv.photo-player-type-a'
+	'STA2 Native Player'	 'com.samsung.tv.sta2-player'
+	'video-test'	 'com.samsung.video-test'
+	'NUIGadgetViewer'	 'org.tizen.NUIGadgetViewer'
+	'automation-viewer'	 'org.tizen.automation-viewer'
+	'factory-analysis-viewer'	 'org.tizen.factory-analysis-viewer'
+	'Photo player'	 'org.tizen.mycontent-photo-player-tv'
+	'MyContent Video Player'	 'org.tizen.mycontent-video-player-tv'
+	'Photo player'	 'org.tizen.photo-player-tv'
+	'pvrplayer'	 'org.tizen.pvrplayer'
+	'tv-viewer'	 'org.tizen.tv-viewer'
+	'tv-viewer-sub1'	 'org.tizen.tv-viewer-sub1'
+	'tv-viewer-sub2'	 'org.tizen.tv-viewer-sub2'
+	'tv-viewer-sub3'	 'org.tizen.tv-viewer-sub3'
+	'tv-viewer-sub4'	 'org.tizen.tv-viewer-sub4'
+	'tv-viewer-sub5'	 'org.tizen.tv-viewer-sub5'
+	'tv-viewer-sub6'	 'org.tizen.tv-viewer-sub6'
+	'Video Player'	 'org.tizen.video-player-tv'
+	'Widget Viewer for SDK'	 'org.tizen.widget_viewer_sdk'
+	'Test App Service'	 'photo-player-type-a-test-app'
+	'Test App Service'	 'video-player-test-app'
+exfat_fs 24576 1 - Live 0xbf44c000 (O)
+exfat_core 53248 1 exfat_fs, Live 0xbf9e3000 (O)
+dm_crypt 40960 0 - Live 0xbf9fd000
+hid_logitech_hidpp 32768 0 - Live 0xbf422000
+pms_proc_entry 12288 0 - Live 0xbed07000 (O)
+uvcvideo 81920 0 - Live 0xbf9ee000
+uvc 12288 1 uvcvideo, Live 0xbe60a000
+sim 151552 0 - Live 0xbf9bb000 (O)
+ecryptfs 65536 1 - Live 0xbf9b0000 (O)
+smart_deadlock 16384 63 [permanent], Live 0xbe4c0000 (O)
+emdev 12288 0 - Live 0xbe356000 (O)
+xpad 36864 0 - Live 0xbf6a7000
+mt7668 1978368 0 - Live 0xbf7ca000 (O)
+hid_nintendo 28672 0 - Live 0xbf7ae000
+hid_generic 12288 0 - Live 0xbf7a2000
+hid_nvidia 12288 0 - Live 0xbf796000
+hid_amazon 12288 0 - Live 0xbf78a000
+hid_playstation 32768 0 - Live 0xbf779000
+hid_microsoft 20480 0 - Live 0xbf76b000
+hid_sony 20480 0 - Live 0xbf75d000
+led_class 12288 4 xpad,hid_nintendo,hid_playstation,hid_sony, Live 0xbf74a000
+ff_memless 12288 5 xpad,hid_nintendo,hid_playstation,hid_microsoft,hid_sony, Live 0xbe60c000
+usbhid 20480 2 hid_logitech_hidpp,hid_sony, Live 0xbe3f3000
+usb_storage 45056 1 - Live 0xbe38f000
+btusb 454656 1 - Live 0xbf6cd000 (O)
+btpcm 45056 1 btusb, Live 0xbf6b9000 (O)
+btsbc 12288 0 - Live 0xbf6ad000 (O)
+usb_enable 24576 0 - Live 0xbf69e000
+mt7668_prealloc 12288 1 mt7668, Live 0xbf692000 (O)
+cfg80211 544768 1 mt7668, Live 0xbf603000
+tztv_jackident 12288 0 - Live 0xbf5f7000 (O)
+tztv_hdmi_switch 151552 0 - Live 0xbf5c7000 (PO)
+ehci_hcd 53248 0 - Live 0xbf5b3000
+phy_nvt_u2 16384 3 - Live 0xbf5a6000
+ax88179_178a 20480 0 - Live 0xbf598000
+/usr/bin/vlogutil
+3493.32 11684.35
+1796224364
+result: running
+[get_focused_pid]
+[get_focused_pid] result: 468

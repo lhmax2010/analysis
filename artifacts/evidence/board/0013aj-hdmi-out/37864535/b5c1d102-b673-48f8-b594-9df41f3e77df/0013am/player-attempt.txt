@@ -1,0 +1,132 @@
+3871.11 12921.00
+[aul_launch_app test] org.tizen.video-player-tv
+... test successful ret = 859
+result: running
+[ 3877.237] vlog: Start vlogutil(817) by 668
+[ 3884.374] vlog: Write 31833 logs to STDOUT
+ video-player-tv:  3872.282990409 I/APP_CORE(P  859, T  859): appcore-ui-plugin.c: __bundle_iterate_cb(1868) > key(http://tizen.org/appcontrol/operation/view), val(__APP_SVC_URI__)
+ video-player-tv:  3872.282993326 I/APP_CORE(P  859, T  859): appcore-ui-plugin.c: __bundle_iterate_cb(1868) > key(__APP_SVC_URI__), val(file:///root/pm0013aj-4k.mp4)
+ video-player-tv:  3872.282998326 I/APP_CORE(P  859, T  859): appcore-ui-plugin.c: __bundle_iterate_cb(1868) > key(file:///root/pm0013aj-4k.mp4), val(__APP_SVC_MIME__)
+ video-player-tv:  3872.284231493 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_caller(846) > Failed to find caller appid. error(-126)
+ video-player-tv:  3872.284235993 E/VIDEO_PLAYER(P  859, T  859): main.cpp: GetAppCaller(173) > [31m[ERROR]:Can't get caller id[0m
+ video-player-tv:  3872.284331326 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: application_control
+ video-player-tv:  3872.284336159 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:application_control,fail[0m
+ video-player-tv:  3872.284376326 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: init
+ video-player-tv:  3872.284380743 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:init,fail[0m
+ video-player-tv:  3872.284418076 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: init_dmr
+ video-player-tv:  3872.284421826 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:init_dmr,fail[0m
+ video-player-tv:  3872.284720826 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_caller(846) > Failed to find caller appid. error(-126)
+ video-player-tv:  3872.284724826 E/VIDEO_PLAYER(P  859, T  859): main.cpp: GetAppCaller(173) > [31m[ERROR]:Can't get caller id[0m
+ video-player-tv:  3872.284728409 I/VIDEO_PLAYER(P  859, T  859): main.cpp: LaunchVideoPlayerByURL(557) > [32m[INFO]:File Path:file:///root/pm0013aj-4k.mp4[0m
+ video-player-tv:  3872.284793993 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_caller(846) > Failed to find caller appid. error(-126)
+ video-player-tv:  3872.284797493 E/VIDEO_PLAYER(P  859, T  859): main.cpp: GetAppCaller(173) > [31m[ERROR]:Can't get caller id[0m
+ video-player-tv:  3872.288434826 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: accessibility-item
+ video-player-tv:  3872.288439909 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:accessibility-item,fail[0m
+ video-player-tv:  3872.288476659 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: type
+ video-player-tv:  3872.288480493 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:type,fail[0m
+ video-player-tv:  3872.288516576 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: launchby
+ video-player-tv:  3872.288526493 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:launchby,fail[0m
+ video-player-tv:  3872.288568076 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: player_control_command
+ video-player-tv:  3872.288571826 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:player_control_command,fail[0m
+ video-player-tv:  3872.288608576 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: player_control_command_seek_time
+ video-player-tv:  3872.288612326 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:player_control_command_seek_time,fail[0m
+ video-player-tv:  3872.288647326 E/CAPI_APPFW_APP_CONTROL(P  859, T  859): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: repeat_option
+ video-player-tv:  3872.288650993 W/VIDEO_PLAYER(P  859, T  859): main.cpp: GetExtraData(191) > [33m[WARNING]:Get ExtraKey:repeat_option,fail[0m
+ video-player-tv:  3872.318106826 I/VIDEO_PLAYER(P  859, T  859): MMViewManager.cpp: m_RequestPlayBack(207) > [32m[INFO]:[0m
+ video-player-tv:  3872.318109993 D/VTRACE  (P  859, T  859): [VideoPlayer] Start m_RequestPlayBack
+ video-player-tv:  3872.323911409 E/LOGGER_NEW(P  859, T  859): Logger2.cpp: AddEventLogAsync(467) > Terms aren't agreed, but always return LOGGER_ERROR_NONE to avoid market issue related to KPI error
+ video-player-tv:  3872.326268076 W/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: PlayerUnprepare(722) > [33m[WARNING]:player_unprepare error[0m
+ video-player-tv:  3872.331452909 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 4[0m
+ video-player-tv:  3872.438745076 D/VD_WIN_UTIL(P  859, T  859): Key_Mode.c: KeyRouter_Add_Key(901) > XF86PlayBack's keycode 252
+ buxton2d_worker:  3872.477019576 D/BXT_CACHE(P  220, T  220): cache.c: cache_get_ref(395) > [BASE cache] get_ref (db/video-player-tv/serdes_error_status)/size(32)
+ buxton2d_worker:  3872.477048326 I/BXT     (P  220, T  220): direct.c: direct_get_priv(1840) > priv found key db/video-player-tv/serdes_error_status (system)
+ buxton2d_worker:  3872.477058993 D/BXT_CACHE(P  220, T  220): cache.c: cache_get_ref(395) > [BASE cache] get_ref (db/video-player-tv/serdes_error_status)/size(32)
+ buxton2d_worker:  3872.477113576 D/BXT_CACHE(P  220, T  220): cache.c: cache_get_ref(395) > [NORMAL cache] get_ref (db/video-player-tv/serdes_error_status)/size(32)
+ buxton2d_worker:  3872.477141576 I/BXT     (P  220, T  220): direct.c: set_raw(801) > (db/video-player-tv/serdes_error_status)-layer(0)-(/var/lib/buxton2/system.db)
+ buxton2d_worker:  3872.477146159 I/BXT     (P  220, T  220): direct.c: direct_set_shm_val(819) > shm cache set (db/video-player-tv/serdes_error_status:0)
+ buxton2d_worker:  3872.477509493 I/BXT     (P  220, T  220): direct.c: direct_set(990) > set operation (db/video-player-tv/serdes_error_status: system)
+ buxton2d_worker:  3872.477515409 I/BXT     (P  220, T  220): daemon.c: proc_set(417) > (db/video-player-tv/serdes_error_status) done - shm(808:1)
+ buxton2d_worker:  3872.477610826 I/BXT     (P  220, T  220): daemon.c: send_notis(334) > (db/video-player-tv/serdes_error_status)-(2341:0x2122630) done
+ buxton2d_worker:  3872.477615743 I/BXT     (P  220, T  220): daemon.c: proc_msg(1292) > [1]-(db/video-player-tv/serdes_error_status)-(561)us-latency(598)us
+ video-player-tv:  3872.478122743 I/BXT_LIB (P  859, T  859): vconf.c: vconf_set_int(1616) > [0]-(db/video-player-tv/serdes_error_status:0)-(1732)us
+ video-player-tv:  3872.478155993 D/VTRACE  (P  859, T  859): [VideoPlayer] End m_RequestPlayBack
+ usb-launcher-se:  3872.485876993 D/BXT_LIB (P 2341, T 2341): buxton2.c: find_noti(456) > lykey = system	db/video-player-tv/serdes_error_status
+ usb-launcher-se:  3872.485974576 I/BXT_LIB (P 2341, T 2341): vconf.c: _print_cb_info(251) > call cb added {db/video-player-tv/serdes_error_status:0}
+ usb-launcher-se:  3872.486005993 I/BXT_LIB (P 2341, T 2341): vconf.c: _print_cb_info(251) > call cb added {db/video-player-tv/serdes_error_status:0}
+ usb-launcher-se:  3872.486039409 I/BXT_LIB (P 2341, T 2341): vconf.c: call_noti_cb(858) > call cb for db/video-player-tv/serdes_error_status (0x4265a9)
+ video-player-tv:  3872.493586993 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 1[0m
+ video-player-tv:  3872.494050159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 1[0m
+ video-player-tv:  3872.494062159 I/VIDEO_PLAYER(P  859, T  859): MMPlayIndexMgr.cpp: MoveToIndex(78) > [32m[INFO]:nCurIndex = 0,nIndex = 0,m_nTotalCount = 1[0m
+ video-player-tv:  3872.494158243 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 4[0m
+ video-player-tv:  3872.494208576 D/VIDEO_PLAYER(P  859, T  859): MMViewManager.cpp: m_StartPlayback(3949) > [32m[DEBUG]:[0m
+ video-player-tv:  3872.494210659 I/VIDEO_PLAYER(P  859, T  859): MMViewManager.cpp: m_StartPlayback(3950) > [32m[INFO]:[AutoTestLog] CMMViewManager::m_StartPlayback[0m
+ video-player-tv:  3872.494230409 D/VTRACE  (P  859, T  859): [VideoPlayer] Start m_StartPlayback
+ video-player-tv:  3872.494311159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: SetPlayInfo(412) > [32m[INFO]:start playback[0m
+    async_worker:  3872.495573326 D/BXT     (P  220, T  264): sqlite.c: set_value(416) > set (db/video-player-tv/serdes_error_status:/var/lib/buxton2/system.db) done
+    async_worker:  3872.495578743 I/BXT     (P  220, T  264): async_worker.c: _set_value_sync(85) > set_value done (db/video-player-tv/serdes_error_status)
+ video-player-tv:  3872.497106826 I/TIZEN_N_PLAYER(P  859, T  859): player.c: player_set_uri(2618) > player address:[0x9a9d08]: uri:0xc87c98
+ video-player-tv:  3872.497112576 I/TIZEN_N_PLAYER(P  859, T  859): player.c: player_set_uri(2626) > ENTER uri:file:///root/pm0013aj-4k.mp4
+   mused:ipc:msg:  3872.503099993 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_set_next_uri(40727) > add original path : /root/pm0013aj-4k.mp4
+ video-player-tv:  3872.514049826 I/VIDEO_PLAYER(P  859, T  859): MMVconfig.cpp: SetConfigString(35) > [32m[INFO]:strKey=db/video-player-tv/file_path strValue=file:///root/pm0013aj-4k.mp4[0m
+ buxton2d_worker:  3872.514968576 I/BXT     (P  220, T  220): direct.c: direct_set_shm_val(815) > shm cache set (db/video-player-tv/file_path:file:///root/pm0013aj-4k.mp4)
+ buxton2d_worker:  3872.514997826 I/BXT     (P  220, T  220): ShmVconfServer.cpp: SetStr(599) > (db/video-player-tv/file_path:file:///root/pm0013aj-4k.mp4)/id(4058)/prev(121088)/new(64128)
+ video-player-tv:  3872.515204659 I/BXT_LIB (P  859, T  859): vconf.c: vconf_set_str(1686) > [0]-(db/video-player-tv/file_path:file:///root/pm0013aj-4k.mp4)-(1126)us
+ video-player-tv:  3872.515332076 E/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: SetPictureSize(1243) > [31m[ERROR]:SetPictureSize 0[0m
+   mused:ipc:msg:  3872.575531993 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_realize(30204) > [player_profiler]Before Checking gst-instruments (/root/pm0013aj-4k.mp4)
+   mused:ipc:msg:  3872.575536159 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_realize(30219) > [player_profiler]AFTER Checking gst-instruments (/root/pm0013aj-4k.mp4)
+   mused:ipc:msg:  3872.575795909 D/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: __mmfplayer_parse_profile(28116) > [SECURE_LOG] incomming uri : /root/pm0013aj-4k.mp4
+   mused:ipc:msg:  3872.575844409 E/MM_PLAYER(P 3279, T 3305): mm_player_priv.cpp: _mmplayer_print_info(30134) > not streaming case:/root/pm0013aj-4k.mp4
+ video-player-tv:  3872.588820243 I/VIDEO_PLAYER(P  859, T  859): MMViewManager.cpp: m_StartPlayback(4003) > [32m[INFO]:player_prepare_async successfully called[0m
+ video-player-tv:  3872.588891409 E/VIDEO_PLAYER(P  859, T  859): MMSubtitleDataView.cpp: SetFirstSubtitleOnState(1523) > [31m[ERROR]:subtile switch=0[0m
+ video-player-tv:  3872.588899993 D/VTRACE  (P  859, T  859): [VideoPlayer] End m_StartPlayback
+ video-player-tv:  3872.595980493 E/CSF-COMMON(P  859, T  859): csf_extensionlist.cpp: GetExtensionFromApp(26) > [31mget extension from App fail, use default extension[0m
+ video-player-tv:  3872.597874993 E/CSF-LOCAL(P  859, T  859): csf_mcf_wrapper.cpp: GetStorageId(1053) > [31mm_GetStorageId param error[0m
+ video-player-tv:  3872.599051076 E/CSF-LOCAL(P  859, T  859): csf_local_agent.cpp: GetStorageId(1240) > [31mGetStorageId faild[0m
+ video-player-tv:  3872.835395159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 1[0m
+ video-player-tv:  3873.575879159 W/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetVideoStreamInfo(1106) > [33m[WARNING]:fail to get track count,stream type = 2[0m
+ video-player-tv:  3873.580794576 E/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: SetPictureSize(1243) > [31m[ERROR]:SetPictureSize 0[0m
+ video-player-tv:  3873.587992909 E/LOGGER_NEW(P  859, T  859): Logger2.cpp: AddEventLogAsync(467) > Terms aren't agreed, but always return LOGGER_ERROR_NONE to avoid market issue related to KPI error
+ video-player-tv:  3873.588042159 E/LOGGER_NEW(P  859, T  859): Logger2.cpp: AddEventLogAsync(467) > Terms aren't agreed, but always return LOGGER_ERROR_NONE to avoid market issue related to KPI error
+ video-player-tv:  3873.588171992 I/VIDEO_PLAYER(P  859, T  859): MMVconfig.cpp: SetConfigString(35) > [32m[INFO]:strKey=memory/video-player/content_title strValue=pm0013aj-4k.mp4[0m
+ buxton2d_worker:  3873.589060576 I/BXT     (P  220, T  220): direct.c: direct_set_shm_val(815) > shm cache set (memory/video-player/content_title:pm0013aj-4k.mp4)
+ buxton2d_worker:  3873.589081742 I/BXT     (P  220, T  220): ShmVconfServer.cpp: SetStr(599) > (memory/video-player/content_title:pm0013aj-4k.mp4)/id(4051)/prev(120896)/new(25216)
+ video-player-tv:  3873.589484659 I/BXT_LIB (P  859, T  859): vconf.c: vconf_set_str(1686) > [0]-(memory/video-player/content_title:pm0013aj-4k.mp4)-(1287)us
+ video-player-tv:  3873.591834659 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3873.592376159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3873.604699992 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3873.605254826 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3873.615825242 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 1[0m
+ video-player-tv:  3873.615846576 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 0[0m
+ video-player-tv:  3873.615853992 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 1[0m
+ video-player-tv:  3873.615867909 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3873.615925826 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3873.617107326 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3873.618762742 I/TIZEN_N_PLAYER(P  859, T  859): player_product.c: player_get_playback_rate(662) > player address:[0x9a9d08]
+ video-player-tv:  3873.619495409 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackSpeed(938) > [32m[INFO]:dSpeed = 1.000000,enPlaybackSpeed = 1[0m
+ video-player-tv:  3873.620525492 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3873.620530326 I/TIZEN_N_PLAYER(P  859, T  859): player_product.c: player_get_playback_rate(662) > player address:[0x9a9d08]
+ video-player-tv:  3873.620748492 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackSpeed(938) > [32m[INFO]:dSpeed = 1.000000,enPlaybackSpeed = 1[0m
+ video-player-tv:  3873.628525076 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 0[0m
+ video-player-tv:  3873.694198159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3873.694205076 I/TIZEN_N_PLAYER(P  859, T  859): player_product.c: player_get_playback_rate(662) > player address:[0x9a9d08]
+ video-player-tv:  3873.707098159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackSpeed(938) > [32m[INFO]:dSpeed = 1.000000,enPlaybackSpeed = 1[0m
+ video-player-tv:  3873.798505409 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3873.798510659 I/TIZEN_N_PLAYER(P  859, T  859): player_product.c: player_get_playback_rate(662) > player address:[0x9a9d08]
+ video-player-tv:  3873.798710576 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackSpeed(938) > [32m[INFO]:dSpeed = 1.000000,enPlaybackSpeed = 1[0m
+         kiomond:  3874.150190409 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4   736KB    2740us  28786us 2395us
+         kiomond:  3874.150195326 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4  1280KB    9585us  21615us  110us
+         kiomond:  3874.150198909 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4 18192KB  130316us 284108us 1025us
+         kiomond:  3874.150271576 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4   896KB    9021us  10261us 1453us
+ video-player-tv:  3875.308338575 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3875.312218242 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3875.312658492 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3875.509019242 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3875.531203825 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3875.531672242 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3875.706347075 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+ video-player-tv:  3875.713396242 I/VIDEO_PLAYER(P  859, T  859): MMPlayDataItem.cpp: GetPlayBackAvailability(853) > [32m[INFO]:enPlaybackFun = 5[0m
+ video-player-tv:  3875.713852159 I/VIDEO_PLAYER(P  859, T  859): MMVideoPlayCtrl.cpp: GetPlayBackStatus(887) > [32m[INFO]:Playback status 3[0m
+         kiomond:  3876.164212575 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4   256KB     676us  31842us   14us
+         kiomond:  3876.164218242 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4  4608KB   39446us 214413us  231us
+         kiomond:  3876.164226325 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4   384KB   14313us  38352us   39us
+         kiomond:  3878.180130075 I/KIOMOND (P   47, T   47):   (R)          pm0013aj-4k.mp4  5168KB   32344us  46091us  283us

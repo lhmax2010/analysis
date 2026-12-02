@@ -1,0 +1,19 @@
+OLD 3701
+TERMINATE 3732.07
+	 Terminate appId: org.tizen.tv-viewer
+PRELAUNCH_PID 
+START 3732.62
+... successfully launched pid = 3795 with debug 0
+FINAL_PID
+3795
+[ 3737.235] vlog: Start vlogutil(3855) by 3780
+[ 3744.022] vlog: Write 35112 logs to STDOUT
+    app_launcher:  3733.238624609 W/AUL     (P 3784, T 3784): app_request.cc: Send(107) > Request cmd(133:APP_TERMINATE): appid(org.tizen.tv-viewer), target_uid(0)
+             amd:  3733.672907026 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2503) > req : org.tizen.tv-viewer
+             amd:  3733.673298776 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2520) > (native) org.tizen.tv-viewer
+             amd:  3733.676578859 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [PROC_PRELAUNCH] org.tizen.tv-viewer|org.tizen.tv-viewer|1536|0|capp
+             amd:  3733.686209192 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [APP_LAUNCH_REQUEST_SIGNAL] 3795|org.tizen.tv-viewer|org.tizen.tv-viewer|uiapp
+    app_launcher:  3733.800053109 W/AUL     (P 3796, T 3796): app_request.cc: Send(107) > Request cmd(0:APP_START): appid(org.tizen.tv-viewer), target_uid(0)
+             amd:  3734.718136192 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2503) > req : org.tizen.tv-viewer
+             amd:  3734.720563859 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2520) > (native) org.tizen.tv-viewer
+       tv-viewer:  3735.336280442 W/CAPI_APPFW_APPLICATION(P 3795, T 3795): app_main.cc: OnResume(118) > ui_app_resume

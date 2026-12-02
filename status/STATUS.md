@@ -312,3 +312,7 @@ Kernel reference check and live Product override ready for PM review. GCC/Offici
 ### HDMI-out board progress
 
 Official A 37864535, HDMI disconnected. Cold 5/5, median 113.372 s. Warm 5/5. Idle observations at 360/420/480 s: 5/5/5 of 5 each. Gzip/xz/file I/O/syscall/pipe trials: 5/5/5/5/5 of 5 each. B/C/D unmeasured. App launch preparation: Home focused (PID 468), TV Viewer resident (PID 358); normal application exit required. Board SDK uid 5001 restored.
+
+### 0013al / 0013am · Overnight A handoff
+
+A at Home, root off (UID 5001). Six cold-process launch attempts excluded due to earlier AMD prelaunch. Hardware 4K decode to EOS confirmed; video drop measurement open. S13 lacks module section bases. No physical work overnight. Both native transcripts verified. HQ06/07 rev3 and Phase 2 matrix decoded. GNU native and GCC-driver ABS32-in-text accepted by default for both output types and rejected by strict policy. Pkg and fixture pin 8837c21 awaiting PM review. No A32_RECEIPT received. [Evidence, tables and morning queue](../comms/codex_to_claude/0013am_reply.md)

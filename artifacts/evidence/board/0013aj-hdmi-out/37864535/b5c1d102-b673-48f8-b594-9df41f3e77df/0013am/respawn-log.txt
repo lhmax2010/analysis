@@ -1,0 +1,140 @@
+3550.43 11865.10
+ls: cannot access /usr/bin/*app*control*: No such file or directory
+-rwxr-xr-x 1 root  root   43280 Nov 30 06:25 /usr/bin/app_launcher
+-rwxr-xr-x 1 root  root   13800 Nov 30 06:25 /usr/bin/devzone-launcher
+-rwxr-xr-x 1 root  root   13844 Nov 30 06:25 /usr/bin/dotnet-launcher
+-rwxr-xr-x 1 root  root   13844 Nov 30 06:25 /usr/bin/dotnet-launcher-inhouse
+-rwxr-xr-x 1 root  root    1180 Nov 30 02:53 /usr/bin/dotnet_init_and_launch_preload_apps.sh
+-rwxr-xr-x 1 root  root   18012 Nov 30 06:25 /usr/bin/elementary_quicklaunch
+-rwxr-xr-x 1 root  root     157 Nov 30 02:31 /usr/bin/fms_bt_monitor_launch.sh
+-rwxr-xr-x 1 root  root   30708 Nov 30 06:25 /usr/bin/gst-launch-1.0
+-rwxr-xr-x 1 root  root   13812 Nov 30 06:25 /usr/bin/launch_app
+-rwxr-xr-x 1 root  root   13896 Nov 30 06:25 /usr/bin/launch_debug
+-rwxr-xr-x 1 root  root     534 Nov 30 04:28 /usr/bin/launch_floating_menu.sh
+-rwxr-xr-x 1 root  root    3439 Nov 30 02:53 /usr/bin/launch_root_app.sh
+-rwxr-xr-x 1 root  root    1070 Nov 30 02:53 /usr/bin/launch_splash.sh
+-rwxr-xr-x 1 root  root   26304 Nov 30 06:25 /usr/bin/launchpad-loader
+-rwxr-xr-x 1 root  root  326496 Nov 30 06:25 /usr/bin/launchpad-process-pool
+-rwxr-xr-x 1 root  root     801 Nov 30 04:38 /usr/bin/launchpad-process-pool.sh
+-rwxr-xr-x 1 root  root     467 Nov 30 02:00 /usr/bin/niu_app_launcher.sh
+-rwxr-x--- 1 root  root    1018 Nov 30 02:18 /usr/bin/non_boost_launcher.sh
+-rwxr-xr-x 1 root  root    9616 Nov 30 06:25 /usr/bin/team-launcher
+-rwxr-xr-x 1 root  root  116884 Nov 30 06:25 /usr/bin/tizen-action-plugin-launcher
+lrwxrwxrwx 1 root  root      18 Nov 30 05:35 /usr/bin/ug-launcher -> /usr/bin/ug-client
+-rwxr-xr-x 1 root  root   88088 Nov 30 06:25 /usr/bin/usb-launcher-service
+-rwx------ 1 owner users  55120 Nov 30 06:25 /usr/bin/usdmanagerlauncher
+-rwxr-xr-x 1 root  root   25448 Nov 30 06:25 /usr/bin/wrt-service-launcher
+-rwxr-x--- 1 root  root   40126 Nov 30 02:49 /usr/bin/zone-template-launcher
+1554 (tv-viewer) S 299 1554 1554 0 -1 4194560 11995 0 62 0 243 63 0 0 20 0 23 0 877459 278499328 8655 4294967295 4345856 11012028 3184105376 0 0 0 0 4096 92743 0 0 0 17 3 0 0 0 0 0 11014144 11062356 11288576 3184106216 3184108285 3184108285 3184111568 0
+[ 3550.480] vlog: Start vlogutil(1850) by 1842
+[ 3555.570] vlog: Write 102718 logs to STDOUT
+       tv-viewer:  3512.243741079 D/PEPPER_EFL(P 1554, T 1554): create pepper-efl output
+       tv-viewer:  3512.244345995 I/tv-viewer-api(P 1554, T 1554): ViewerHost.cpp: CViewerHost(58) > pepper_efl_compositor_create done(tv-viewer-compositor)
+       tv-viewer:  3512.245069079 D/VTRACE  (P 1554, T 1554): [tv-viewer] end CreatePepperEFLCompositor
+       tv-viewer:  3512.245090995 I/tv-viewer(P 1554, T 1554): TvEventListener.cpp: Start(47) > begin
+       tv-viewer:  3512.245095829 D/VTRACE  (P 1554, T 1554): [tv-viewer] begin CTvEventListener::Start
+       tv-viewer:  3512.248624495 D/TVS_API (P 1554, T 1554): TVServiceAPI.cpp: CreateSignalSubscriber(233) > callback= 0x0x7bfa54, pSignalSubscriber=0xf4e838
+       tv-viewer:  3512.248634829 D/TVS_API (P 1554, T 1593): GdbusConnection.cpp: m_Connect(392) > [API_LITE][START] DbusThread, m_Connect
+       tv-viewer:  3512.248658579 I/tv-viewer(P 1554, T 1554): TvEventListener.cpp: Start(51) > tvs,D[3]
+       tv-viewer:  3512.248742162 D/VTRACE  (P 1554, T 1593): [Lwipc] LwipcWaitEvent: + /tmp/dbus_launch
+       tv-viewer:  3512.249325245 D/VTRACE  (P 1554, T 1554): [tv-viewer] end CTvEventListener::Start
+       tv-viewer:  3512.249331912 I/tv-viewer(P 1554, T 1554): TvEventListener.cpp: Start > end
+       tv-viewer:  3512.256969495 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.257112495 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+ ISessionControl:  3512.261718329 E/TVS_LITE(P  695, T  710): SessionControl.cpp: m_Open(129) > TVS started, sessionId(com.samsung.TVService.Signal.tvs1.tvs406), progName(tv-viewer), pid(1554), termina~
+       tv-viewer:  3512.265681995 I/tv-viewer(P 1554, T 1554): SharedStorage.cpp: m_PrintLog(220) > GetValue idle_target_start : 0
+       tv-viewer:  3512.267320245 E/tv-viewer(P 1554, T 1598): AppViewerInit.cpp: m_CreateViewerHost(615) > before wait /tmp/dbus_launch_user
+       tv-viewer:  3512.267346829 D/VTRACE  (P 1554, T 1598): [tv-viewer] before wait /tmp/dbus_launch_user
+       tv-viewer:  3512.267355079 D/VTRACE  (P 1554, T 1598): [Lwipc] LwipcWaitEvent: + /tmp/dbus_launch_user
+       tv-viewer:  3512.267503329 D/VTRACE  (P 1554, T 1598): [tv-viewer] after wait /tmp/dbus_launch_user
+       tv-viewer:  3512.267506579 E/tv-viewer(P 1554, T 1598): AppViewerInit.cpp: m_CreateViewerHost(619) > after wait /tmp/dbus_launch_user
+       tv-viewer:  3512.267509579 E/tv-viewer(P 1554, T 1598): AppViewerInit.cpp: m_CreateViewerHost(630) > before wait /run/.amd_ready
+       tv-viewer:  3512.267575745 E/tv-viewer(P 1554, T 1598): AppViewerInit.cpp: m_CreateViewerHost(642) > /run/.amd_ready is created after waiting 0 * 0.1s
+       tv-viewer:  3512.267584245 E/tv-viewer(P 1554, T 1598): AppViewerInit.cpp: m_CreateViewerHost(649) > after wait /run/.amd_ready
+       tv-viewer:  3512.267770829 W/RPC_PORT(P 1554, T 1598): rpc-port.cc: rpc_port_stub_create(378) > handle=0xaee00b84
+       tv-viewer:  3512.267805662 I/tv-viewer(P 1554, T 1599): AppViewerInit.cpp: m_CheckSystemStatus(660) > wait for FILE_FLAG_IDLE_TARGET_START,D[0]
+       tv-viewer:  3512.267815245 D/VTRACE  (P 1554, T 1599): [Lwipc] LwipcWaitEvent: + /tmp/idle_target_start
+       tv-viewer:  3512.267943995 I/tv-viewer(P 1554, T 1599): SharedStorage.cpp: m_PrintLog(220) > SetValue idle_target_start : 1
+       tv-viewer:  3512.268592412 W/AUL     (P 1554, T 1598): app_request.cc: SendSimply(131) > Request cmd(165:RPC_PORT_CREATE): target_uid(5001)
+       tv-viewer:  3512.268664495 D/VTRACE  (P 1554, T 1554): [tv-viewer] end m_Create
+       tv-viewer:  3512.268731245 E/tv-viewer(P 1554, T 1554): AppViewer.cpp: m_Create > end,D[432]
+       tv-viewer:  3512.268963995 I/PKGMGR_INFO(P 1554, T 1554): pkgmgrinfo_appinfo.cc: PkgMgrInfoGetAppInfo(101) > Read from ShmAppReader start
+       tv-viewer:  3512.269563912 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __on_create(1315) > end appid(org.tizen.tv-viewer)
+       tv-viewer:  3512.270228079 D/VTRACE  (P 1554, T 1554): [wl2_disp] _ecore_wl2_init_wait START
+       tv-viewer:  3512.270515912 I/tv-viewer(P 1554, T 1598): TVViewerAppApiHost.cpp: create(17) > host create
+       tv-viewer:  3512.270532662 I/tv-viewer(P 1554, T 1598): BroadcastActionHost.cpp: create(16) > begin
+       tv-viewer:  3512.270612162 W/RPC_PORT(P 1554, T 1598): rpc-port.cc: rpc_port_stub_create(378) > handle=0xaee01924
+       tv-viewer:  3512.271043912 W/AUL     (P 1554, T 1598): app_request.cc: SendSimply(131) > Request cmd(165:RPC_PORT_CREATE): target_uid(5001)
+   tvctx-manager:  3512.272408079 I/tvctx-manager(P  748, T  748): task-mgr.c: lifecycle_state_changed(1059) > lifecycle state changed. org.tizen.tv-viewer 1554 CREATED unfocus
+  rscmgr-service:  3512.273529495 I/RSC_MNG_SERVER(P  692, T  692): CAppLifeCycle.cpp: AppLifeCycleChangedCb(73) > [40000D32] (1554:org.tizen.tv-viewer)/(created:0)
+       tv-viewer:  3512.276026495 I/tv-viewer(P 1554, T 1598): BroadcastActionHost.cpp: create(31) > TizenActionBroadcast stub is listening
+       tv-viewer:  3512.276033245 I/tv-viewer(P 1554, T 1598): BroadcastActionHost.cpp: create > end
+       tv-viewer:  3512.276171579 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __do_start(1940) > appid(org.tizen.tv-viewer) launch requested by tvctx-manager(748), no_raise_window((null))
+       tv-viewer:  3512.276175245 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __do_start(1942) > lower_show_below((null)), activate_show_above((null)), rpc_port((null)), bg_action((null))
+       tv-viewer:  3512.276247662 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __bundle_iterate_cb(1868) > key(__K_CONTEXT_MGR_INTERNAL_LAUNCH_TYPE), val(recovery)
+       tv-viewer:  3512.276261329 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __bundle_iterate_cb(1868) > key(__AUL_STARTTIME__), val(3509/829984495)
+       tv-viewer:  3512.276318745 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __handle_bg_state(1854) > __K_BG_ACTION : NULL, __K_BG_LAUNCH : NULL
+       tv-viewer:  3512.276428995 D/BXT_LIB (P 1554, T 1595): buxton2.c: find_noti(456) > lykey = memory	memory/rct-service/launch_ug_rct
+       tv-viewer:  3512.276868245 D/BXT_LIB (P 1554, T 1595): buxton2.c: add_noti(596) > added_noti : memory	memory/rct-service/launch_ug_rct
+       tv-viewer:  3512.276878412 I/BXT_LIB (P 1554, T 1595): vconf.c: _vconf_notify_key_changed(1441) > (456)us-(memory/rct-service/launch_ug_rct)-(0x7bfcc8)
+       tv-viewer:  3512.276983329 D/APP_CORE(P 1554, T 1554): app_core_base.cc: OnReceive(389) > [APP 1554]     AUL event: AUL_START
+       tv-viewer:  3512.277092579 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __on_control(1325) > start appid(org.tizen.tv-viewer)
+       tv-viewer:  3512.277372912 D/LAUNCH  (P 1554, T 1554): app_core_ui_base.cc: OnControl(850) > [org.tizen.tv-viewer:Application:reset:start]
+       tv-viewer:  3512.277520412 D/LAUNCH  (P 1554, T 1554): app_core_ui_base.cc: OnControl(853) > [org.tizen.tv-viewer:Application:reset:done]
+       tv-viewer:  3512.279101912 I/BXT_LIB (P 1554, T 1554): vconf.c: vconf_get_bool(2062) > shm cache(1)-(21)us-(memory/tv-viewer/restart_foreground:0)
+       tv-viewer:  3512.279112412 I/tv-viewer(P 1554, T 1554): CommonConfig.cpp: GetVConfBoolKey(175) > key:memory/tv-viewer/restart_foreground, value:0,D[1]
+       tv-viewer:  3512.279602495 E/tv-viewer(P 1554, T 1554): AppViewer.cpp: m_Service(412) > Ignore first launch command.
+       tv-viewer:  3512.282125329 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.285823579 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.286819662 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.289712495 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.290520912 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.291190079 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.292451579 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.293356829 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.297229495 I/APP_CORE(P 1554, T 1554): appcore-ui-plugin.c: __init_wayland(651) > wait wm_ready start
+       tv-viewer:  3512.297426162 D/VTRACE  (P 1554, T 1554): [wl2_disp] _ecore_wl2_init_wait START
+       tv-viewer:  3512.297790329 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.305507329 D/BUF_IMPL(P 1554, T 1554): int_vddrm.c: internal_vddrm_create_hndl(438) > tv-viewer|[DRM_SDP_GEM_CREATE][flag:0x1][size:0x7E9000]
+       tv-viewer:  3512.308608079 I/TPL     (P 1554, T 1554): tpl_wl_egl_thread.c: _wl_egl_buffer_create(2870) > [0;42m[WL_EGL_BUFFER_CREATE][0m wl_egl_surface(0xc6ed68) wl_egl_buffer(0xf5faa8) tbm_s~
+       tv-viewer:  3512.320251745 W/AUL     (P 1554, T 1554): aul_launch.c: __dispatch_request(460) > [-1] APP_CONNECT:171
+       tv-viewer:  3512.325238495 D/VTRACE  (P 1554, T 1554): [wl2_disp] _ecore_wl2_init_wait START
+       tv-viewer:  3512.325470829 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xc64~
+       tv-viewer:  3512.325514662 E/EFL     (P 1554, T 1554): ecore_wl2<1554> ../src/lib/ecore_wl2/ecore_wl2_window.c:1314 _ecore_wl2_window_surface_create() _ecore_wl2_window_surface_create, win 0xe32~
+      mbr-daemon:  3512.331763162 I/tv-viewer-api(P 1662, T 1662): BaseDbus.cpp: m_NameOwnerChangedCallback(602) > Create proxy for :1.405 on obj /org/tizen/tvviewer/CommunicationChannel/mbr
+       tv-viewer:  3512.337339412 I/tv-viewer-api(P 1554, T 1554): BaseDbus.cpp: m_NameOwnerChangedCallback(602) > Create proxy for :1.169 on obj /org/tizen/tvviewer/CommunicationChannel/mbr
+             amd:  3512.345439412 W/AMD     (P  712, T  712): app_status_manager.cc: Update(1154) > pid=1554|STATUS_LAUNCHING:0 -> STATUS_BG:4|app=org.tizen.tv-viewer pkg=org.tizen.tv-viewer
+       tv-viewer:  3512.349449662 I/DEVICED_LIB(P 1554, T 1595): power.c: device_power_subscribe_state_changed_event(2150) > start (0x007bea14)
+       tv-viewer:  3512.349509495 D/VTRACE  (P 1554, T 1595): [Lwipc] LwipcWaitEvent: + /tmp/dbus_launch
+       tv-viewer:  3512.349884079 I/DEVICED_LIB(P 1554, T 1595): power.c: device_power_subscribe_pre_state_changed(1928) > start (0x007bf170)
+   AppController:  3512.351024745 I/slive-tvplus(P 1690, T 1998): FCTVPlusControllerTizenApp.cpp: t_OnEvent(279) > App[org.tizen.tv-viewer], state[3][0:undefined, 1:launch, 2:FG, 3:BG, 4:Focus]
+       tv-viewer:  3512.351183662 E/CAF_API (P 1554, T 1595): CAFServiceAPI.cpp: InitService(328) > [tv-viewer] Start CAF InitService
+       tv-viewer:  3512.351287579 W/AUL     (P 1554, T 1554): aul_launch.c: __dispatch_request(460) > [99] APP_SUSPEND:59
+   AppController:  3512.355282912 I/slive-tvplus(P 1690, T 1998): FCTVPlusControllerTizenApp.cpp: t_OnEvent(279) > App[org.tizen.tv-viewer], state[0][0:undefined, 1:launch, 2:FG, 3:BG, 4:Focus]
+       tv-viewer:  3512.368465245 I/AVOC-API(P 1554, T 1595): avoc_proxy.c: avoc_init_gdbus_object(104) > [tv-viewer]Start request dbus
+       tv-viewer:  3512.380804995 I/AVOC-API(P 1554, T 1595): avoc_proxy.c: avoc_init_gdbus_object(162) > [tv-viewer]Created proxy for dbus object (org.tizen.tv.avoc), proxy(0xac248b20)[0.0ms][0.4ms][1~
+       tv-viewer:  3512.381191329 I/SOURCE_API(P 1554, T 1595): SourceTCServer.cpp: CreateDBusServer(56) > [CreateDBusServer:56] m_CreateDBus type: 2
+       tv-viewer:  3512.381228662 I/SOURCE_API(P 1554, T 1595): SourceTCServer.cpp: CreateDBusServer(73) > [CreateDBusServer:73] Get dbus connection success : 0xac204030
+       tv-viewer:  3512.381231745 E/SOURCE_API(P 1554, T 1595): SourceAPI.cpp: m_CreateDbusConnection(703) > [m_CreateDbusConnection:703] Created source API dbus connection!
+       tv-viewer:  3512.381247745 I/SOURCE_API(P 1554, T 1595): SourceAPI.cpp: m_CreateDbusConnection(715) > [m_CreateDbusConnection:715] Initialize Source Map
+       tv-viewer:  3512.381663995 I/SOURCE_API(P 1554, T 1595): SourceAPI.cpp: m_CreateDbusConnection(719) > [m_CreateDbusConnection:719] Subscribe for signal :: [0]
+       tv-viewer:  3515.258158245 I/tv-viewer(P 1554, T 1554): SystemFlagConfig.cpp: IsSmartHomeAutoStart(599) > begin
+       tv-viewer:  3515.258199911 I/BXT_LIB (P 1554, T 1554): vconf.c: vconf_get_int(2001) > shm cache(1)-(27)us-(db/menu/smart_hub/ontvsetting/auto_start:1)
+       tv-viewer:  3515.258234578 I/tv-viewer(P 1554, T 1554): CommonConfig.cpp: GetVConfIntKey(214) > key:db/menu/smart_hub/ontvsetting/auto_start, value:1,D[0]
+       tv-viewer:  3515.258242911 I/tv-viewer(P 1554, T 1554): SystemFlagConfig.cpp: IsSmartHomeAutoStart > end
+       tv-viewer:  3521.030559910 W/AUL     (P 1554, T 1554): aul_launch.c: __dispatch_request(460) > [100] APP_SUSPEND:59
+ scenario-mgr-tv:  3521.048715660 I/IPA     (P 1314, T 1314): app_monitor.cpp: app_launch_log(351) > [IPA] Launch -> BG : org.tizen.tv-viewer pid:1554
+             amd:  3537.134956073 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [PROC_PRELAUNCH] org.tizen.tvcontrol-notify-manager|org.tizen.tv-viewer|1552|0|capp
+ launchpad-proce:  3537.135552406 D/LAUNCHPAD(P  299, T  299): launchpad.cc: PrintAppInfo(111) > [SECURE_LOG] app_path: /usr/apps/org.tizen.tv-viewer/bin/tvcontrol-notify-manager
+             amd:  3537.142633989 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [APP_LAUNCH_REQUEST_SIGNAL] 1743|org.tizen.tvcontrol-notify-manager|org.tizen.tv-viewer|svcapp
+ tvcontrol-notif:  3537.538867323 D/SEC_SECURE-STORAGE(P 1743, T 1743): client.cpp: validate(2551) > Validate start. P:{tvcontrol-notify-manager} S:{User::Pkg::org.tizen.tv-viewer} D:{SSO_PUBLICDATA_ID}.
+ls: cannot access /sys/module/usbcore/sections: No such file or directory
+[<0>] 0xc0247978
+[<0>] 0xc0247f40
+[<0>] 0xc01f7738
+[<0>] 0xc01f75bc
+[<0>] 0xc01cbaf4
+[<0>] 0xc01cc140
+[<0>] 0xc01cc1b0
+[<0>] 0xc0008320
+/dev/sda1 /opt/media/USBDriveA1 exfat rw,dirsync,nosuid,noexec,noatime,gid=10001,fmask=0000,dmask=0000,shrink_batch=0,allow_utime=0022,codepage=cp437,iocharset=utf8,namecase=0,errors=remount-ro 0 0

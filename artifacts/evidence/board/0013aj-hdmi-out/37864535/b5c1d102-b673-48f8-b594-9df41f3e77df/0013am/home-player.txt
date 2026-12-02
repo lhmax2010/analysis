@@ -1,0 +1,64 @@
+	 Terminate appId: org.tizen.tv-viewer
+[get_focused_pid]
+[get_focused_pid] result: 468
+	add_proc_group : aul_proc_group_add test
+		[usage] add_proc_group <pid>
+	app_is_running_async : aul_app_is_running_async test
+		[usage] app_is_running_async <appid>
+	bt : aul_backtrace_print test
+		[usage] bt <pid>
+	disable_alias_info : aul_disable_alias_info test
+		[usage] disable_alias_info <appid>
+	enable_alias_info : aul_enable_alias_info test
+		[usage] enable_alias_info <appid>
+	foreach_proc_group : aul_proc_group_foreach test
+		[usage] foreach_proc_group
+	get_app_bypid : aul_app_get_appid_bypid test
+		[usage] get_app_bypid <pid>
+	get_app_lifecycle : aul_app_lifecycle_get_state test
+		[usage] get_app_lifecycle <appid>
+	get_appid_bypid_async : aul_app_get_appid_bypid_async test
+		[usage] get_appid_bypid_async <pid>
+	get_cpu_usage : aul_cpu_monitor_get_cpu_usage test
+		[usage] get_cpu_usage <pid>
+	get_defapp_mime : aul_get_defapp_from_mime test
+		[usage] get_defapp_mime <mime_type>
+	get_default_app : aul_get_default_app test
+		[usage] get_default_app <operation> <uri> <mime>
+	get_last_caller_pid : aul_app_get_last_caller_pid test
+		[usage] get_last_caller_pid <pid>
+	get_last_caller_pid_for_uid : aul_app_get_last_caller_pid_for_uid test
+		[usage] get_last_caller_pid_for_uid <pid> <uid>
+	get_mime_content : aul_get_mime_from_content test
+		[usage] get_mime_content <content>
+	get_mime_desc : aul_get_mime_description test
+		[usage] get_mime_desc <mimetype>
+	get_mime_ext : aul_get_mime_extension test
+		[usage] get_mime_ext <mimetype>
+	get_mime_file : aul_get_mime_from_file test
+		[usage] get_mime_file <filename>
+	get_mime_icon : aul_get_mime_icon test
+		[usage] get_mime_icon <mimetype>
+	get_pid : aul_app_get_pid test
+		[usage] get_pid <appid>
+                 - aulctl -
+ Application boot sequence management tool
+
+ usage: aulctl [cmd] [|args]
+
+ cmd list:
+
+  - list-apps [|uid]        : Print list of boot sequence apps.
+
+  - is-active [appid]       : Print whether the app is activated.([active|inactive])
+
+  - status [|appid]         : Print status of the boot sequence app.
+
+  - list-dependencies [|uid]: Print dependencies of boot sequence apps.
+
+  - reload [|uid]           : Reload the boot squence app's information.
+
+  - start [appid]           : Start the app according to the dependencies.
+
+  - stop [appid]            : Stop the app.
+

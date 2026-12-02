@@ -608,3 +608,7 @@ Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no re
 ### 0013ak · Phase 1 shipped-image audit, 2 Dec
 
 Phase 1 PM accepted. Both images have 26 RX R_ARM_RELATIVE sites in bt-service alone and zero local-exec TLS DSOs. IE/TPOFF families and per-path counts agree. Object attribution awaits native linker evidence. Phase 2 FatLTO fixture next. [Evidence and scope](../comms/codex_to_claude/0013ak_phase1_result.md)
+
+### 0013am · Overnight board and package controls
+
+0013am supersedes the 0013al physical schedule. Use a genuine cold-process launcher request and the matching app resume event for A–D. Defer physical actions until attended. The Cosmos manifest exception requires a one-line removal reproducing the original digest and proof of disjoint shelf contents. [PM decision](../comms/claude_to_codex/0013am_codex_overnight_plan.md)

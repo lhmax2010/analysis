@@ -1,0 +1,152 @@
+OLD 1554
+3625.21 12122.34
+	 Terminate appId: org.tizen.tv-viewer
+START 3625.46
+... successfully launched pid = 2062 with debug 0
+NEW
+2062
+result: running
+[ 3629.985] vlog: Start vlogutil(2167) by 2037
+[ 3634.418] vlog: Write 28278 logs to STDOUT
+    app_launcher:  3626.374685551 D/PKGMGR_INFO(P 2049, T 2049): pkgmgrinfo_appinfo.cc: __get_real_appid(200) > Real appid = org.tizen.tv-viewer
+    app_launcher:  3626.375168718 D/PKGMGR_INFO(P 2049, T 2049): shm_app_reader.cc: Init(249): E_PMINFO_APPINFO_PROP_APP_ID filter : org.tizen.tv-viewer
+             amd:  3626.377071801 D/AMD     (P  712, T  712): amd_app_status.cc: DispatchAppIsRunning(653) > [SECURE_LOG] APP_IS_RUNNING : org.tizen.tv-viewer : 1554
+    app_launcher:  3626.377360718 W/AUL     (P 2049, T 2049): app_request.cc: Send(107) > Request cmd(133:APP_TERMINATE): appid(org.tizen.tv-viewer), target_uid(0)
+             amd:  3626.377944218 W/AMD     (P  712, T  712): app_status_manager.cc: Update(1154) > pid=1554|STATUS_BG:4 -> STATUS_DYING:5|app=org.tizen.tv-viewer pkg=org.tizen.tv-viewer
+             amd:  3626.378090885 W/AMD     (P  712, T  712): amd_launch.cc: DispatchAppTerminate(1086) > [APP_TERMINATE] appid: org.tizen.tv-viewer, instance_id: , pid: 1554, result: 0
+             amd:  3626.379996468 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [APP_TERMINATE_REQUEST_SIGNAL] 1554|org.tizen.tv-viewer|org.tizen.tv-viewer|uiapp
+             amd:  3626.384129718 W/AMD     (P  712, T  712): app_status_manager.cc: Update(1154) > pid=1554|STATUS_DYING:5 -> STATUS_DYING:5|app=org.tizen.tv-viewer pkg=org.tizen.tv-viewer
+             amd:  3626.384156051 E/AMD     (P  712, T  712): app_status_manager.cc: Update(1159) > org.tizen.tv-viewer is STATUS_DYING
+             amd:  3626.387146968 W/AMD_RPC_PORT(P  712, T  712): port_info.cc: ~PortInfo(91) > app_id(org.tizen.tv-viewer), port_name(TizenActionBroadcast), port_path(/run/aul/rpcport/.5001@8a6f6a1bd0d355~
+ launchpad-proce:  3626.567275051 E/LAUNCHPAD(P  299, T  299): launchpad.cc: OnSigchldReceived(958) > pid=1554, appid=org.tizen.tv-viewer
+             amd:  3626.567639885 E/AMD     (P  712, T  712): app_status_manager.cc: OnSigchldEvent(1344) > appid(org.tizen.tv-viewer), pid(1554), status(0)
+    LaunchpadGC+:  3626.567669968 D/AMD     (P  712, T  740): launchpad.cc: Do(54) > pid=1554, appid=org.tizen.tv-viewer
+             amd:  3626.567694385 W/AMD_SCREEN_RESOLUTION(P  712, T  712): tizen_app_registry.cc: UnregisterAppId(71) > appid: org.tizen.tv-viewer
+             amd:  3626.567957968 W/AMD_APP_GROUP_TV(P  712, T  712): app-group.c: __window_table_remove(91) > inst_id(15278f78-2a53-4075-8417-385206e3041b:org.tizen.tv-viewer)
+             amd:  3626.568023551 W/AMD_RPC_PORT(P  712, T  712): port_info.cc: ~PortInfo(91) > app_id(org.tizen.tv-viewer), port_name(TVViewerAppApi), port_path(/run/aul/rpcport/.5001@c4c4214c599d9dfd0430~
+             amd:  3626.568343801 W/AMD_APP_GROUP(P  712, T  712): app_group.c: __app_group_node_remove_full(847) > App group leader. 15278f78-2a53-4075-8417-385206e3041b:org.tizen.tv-viewer:1554
+             amd:  3626.568441218 D/AMD     (P  712, T  712): app_status_manager.cc: RemovePackageStatus(940) > ~STATUS_SERVICE: appid(org.tizen.tv-viewer)
+             amd:  3626.568479968 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __remove_callerid(377) > remove callerid(org.tizen.tv-viewer) : tvctx-manager
+             amd:  3626.568537801 D/AMD     (P  712, T  712): restart_manager.cc: CanRestartApp(139) > appid(org.tizen.tv-viewer)
+             amd:  3626.572558218 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2503) > req : org.tizen.tv-viewer
+    LaunchpadGC+:  3626.572577385 W/AMD     (P  712, T  740): launchpad.cc: Do(66) > security_manager_cleanup_app() ++ org.tizen.tv-viewer(1554)
+             amd:  3626.572685468 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/application/android
+             amd:  3626.572773551 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/launch.in.container
+             amd:  3626.572874385 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/no_use_process_pool
+             amd:  3626.572995885 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/use.uwe
+             amd:  3626.572999051 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2520) > (native) org.tizen.tv-viewer
+             amd:  3626.573107301 W/AMD     (P  712, T  712): launch_manager.cc: StartApp(44) > StartApp: appid=org.tizen.tv-viewer caller_pid=748 caller_uid=0
+             amd:  3626.573336885 D/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_prepare(3237) > (native) org.tizen.tv-viewer
+             amd:  3626.575504551 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __is_boosting_available(564) > [Boost Down] org.tizen.tv-viewer(-1) has metadata http://developer.samsung.com/tizen/metadata/~
+    LaunchpadGC+:  3626.575568468 W/AMD     (P  712, T  740): launchpad.cc: Do(68) > security_manager_cleanup_app() -- org.tizen.tv-viewer(1554)
+             amd:  3626.575775051 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/launch.in.container
+             amd:  3626.575849135 W/AMD_SCREEN_RESOLUTION(P  712, T  712): tizen_app_registry.cc: RegisterAppId(60) > appid: org.tizen.tv-viewer
+             amd:  3626.576828885 W/AMD     (P  712, T  712): amd_launch.cc: _launch_start_app(1744) > Pending request. appid: org.tizen.tv-viewer, request_id: 1774
+             amd:  3626.577574718 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [PROC_PRELAUNCH] org.tizen.tv-viewer|org.tizen.tv-viewer|1536|0|capp
+ launchpad-proce:  3626.578634135 D/LAUNCHPAD(P  299, T  299): launchpad.cc: PrintAppInfo(110) > [SECURE_LOG] appid: org.tizen.tv-viewer
+ launchpad-proce:  3626.578637135 D/LAUNCHPAD(P  299, T  299): launchpad.cc: PrintAppInfo(111) > [SECURE_LOG] app_path: /usr/apps/org.tizen.tv-viewer/bin/tv-viewer
+ launchpad-proce:  3626.578677468 W/LAUNCHPAD(P  299, T  299): launchpad.cc: ForkProcessing(517) > appid: org.tizen.tv-viewer
+ launchpad-proce:  3626.581228801 W/LAUNCHPAD(P  299, T  299): launchpad.cc: ForkProcessing(526) > appid: org.tizen.tv-viewer, pid: 2062
+ launchpad-proce:  3626.581291968 W/LAUNCHPAD(P  299, T  299): launchpad.cc: HandleLaunchRequest(765) > [PAD_CMD_LAUNCH] appid: org.tizen.tv-viewer, result: 2062
+             amd:  3626.581548385 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __is_boosting_available(564) > [Boost Down] org.tizen.tv-viewer(2062) has metadata http://developer.samsung.com/tizen/metadat~
+             amd:  3626.581769718 W/AMD     (P  712, T  712): launch_manager.cc: OnAppLaunched(119) > request id: 1774, appid: org.tizen.tv-viewer, result: 2062
+             amd:  3626.581884551 W/AMD_SCREEN_RESOLUTION(P  712, T  712): tizen_app_registry.cc: LaunchApp(90) > appid: org.tizen.tv-viewer, pid: 2062
+             amd:  3626.582965635 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [AppLaunch] 2062:org.tizen.tv-viewer
+      boot-gMain:  3626.584497468 I/BOOST   (P  269, T  272): bstr-daemon.cpp: amd_app_launch_handler(245) > bstrmon:RCV:amd_launch [     uiapp][  2062][org.tizen.tv-viewer]
+             amd:  3626.584861718 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __on_launch_complete_end(867) > set callerid(org.tizen.tv-viewer) : tvctx-manager
+             amd:  3626.585240385 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [APP_LAUNCH_REQUEST_SIGNAL] 2062|org.tizen.tv-viewer|org.tizen.tv-viewer|uiapp
+             amd:  3626.585408468 D/AMD_APP_GROUP(P  712, T  712): app_group.c: __app_group_add(985) > [SECURE_LOG] [__APP_GROUP__] leader(cae7086c-067d-4d82-a176-ac25f62b719f:org.tizen.tv-viewer:2062), len~
+             amd:  3626.585435801 I/AMD_APP_GROUP(P  712, T  712): app_group.c: __on_launch_complete_end(2414) > [SECURE_LOG] Add app group cae7086c-067d-4d82-a176-ac25f62b719f:org.tizen.tv-viewer:2062
+             amd:  3626.585458885 W/AMD     (P  712, T  712): amd_launch.cc: HandleAppLaunchedEvent(1597) > reqid=1774 cmd=65 pid=2062 pending=Y app=org.tizen.tv-viewer
+ launchpad-proce:  3626.596553468 D/VTRACE  (P 2062, T 2062): 2062|after calling fork(). org.tizen.tv-viewer
+ launchpad-proce:  3626.600373801 D/LAUNCHPAD_PLUGIN(P 2062, T 2062): main.cpp: LAUNCHPAD_PLUGIN_PREPARE_APP(168) > LAUNCHPAD_PLUGIN_PREPARE_APP: org.tizen.tv-viewer
+ launchpad-proce:  3626.601771551 W/LAUNCHPAD(P 2062, T 2062): app_executor.cc: StepSecurityPrepareApp(327) > security_manager_prepare_app2 ++ org.tizen.tv-viewer
+ launchpad-proce:  3626.601871968 W/SECURITY_MANAGER_CLIENT(P 2062, T 2062): client-security-manager.cpp: prepareApp(1611) > security_manager_prepare_app2() called for app org.tizen.tv-viewer
+    app_launcher:  3626.639208218 W/AUL     (P 2064, T 2064): app_request.cc: Send(107) > Request cmd(0:APP_START): appid(org.tizen.tv-viewer), target_uid(0)
+             amd:  3626.640794718 W/AMD     (P  712, T  712): request_manager.cc: CheckStatus(393) > org.tizen.tv-viewer is waiting to be started. request_id: 1774, pid: 2062
+             amd:  3626.640915968 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __is_boosting_available(564) > [Boost Down] org.tizen.tv-viewer(2062) has metadata http://developer.samsung.com/tizen/metadat~
+ launchpad-proce:  3626.645666051 W/LAUNCHPAD(P 2062, T 2062): app_executor.cc: StepSecurityPrepareApp(329) > security_manager_prepare_app2 -- org.tizen.tv-viewer
+    boot-netlink:  3626.646165885 I/BOOST   (P  269, T  276): TaskInfoManager.cpp: updateProcComm(321) > update comm [launchpad-proce] to [tv-viewer] pid:2062
+ launchpad-proce:  3626.647833468 D/LAUNCHPAD(P 2062, T 2062): app_executor.cc: OnExecution(197) > [SECURE_LOG] input argument 0 : /usr/apps/org.tizen.tv-viewer/bin/tv-viewer##
+       tv-viewer:  3626.647981801 E/LAUNCHPAD(P 2062, T 2062): app_executor.cc: OnExecution(213) > [SECURE_LOG] Execute application(/usr/apps/org.tizen.tv-viewer/bin/tv-viewer)
+       tv-viewer:  3627.469698218 W/CAPI_APPFW_APPLICATION(P 2062, T 2062): app_main.cc: OnCreate(59) > ui_app_create()
+             amd:  3627.472011134 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2503) > req : org.tizen.tv-viewer
+             amd:  3627.473161301 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/application/android
+             amd:  3627.473305551 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/launch.in.container
+             amd:  3627.473409134 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/no_use_process_pool
+             amd:  3627.473546634 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __has_metadata(1419) > org.tizen.tv-viewer doesn't have http://samsung.com/tv/metadata/use.uwe
+             amd:  3627.473550134 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_requested(2520) > (native) org.tizen.tv-viewer
+             amd:  3627.473664134 W/AMD     (P  712, T  712): launch_manager.cc: StartApp(44) > StartApp: appid=org.tizen.tv-viewer caller_pid=2064 caller_uid=0
+             amd:  3627.473850301 D/APPMANAGER_TV(P  712, T  712): launch_check.c: __on_launch_prepare(3237) > (native) org.tizen.tv-viewer
+             amd:  3627.474772384 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __is_boosting_available(564) > [Boost Down] org.tizen.tv-viewer(2062) has metadata http://developer.samsung.com/tizen/metadat~
+             amd:  3627.474874634 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __remove_callerid(377) > remove callerid(org.tizen.tv-viewer) : tvctx-manager
+             amd:  3627.474912218 I/AMD_APP_STATUS_TV(P  712, T  712): app-status.c: __on_launch_complete_end(867) > set callerid(org.tizen.tv-viewer) : (null)
+             amd:  3627.475291301 I/AMD_APP_GROUP(P  712, T  712): app_group.c: __on_launch_complete_end(2419) > [SECURE_LOG] Restart app group  cae7086c-067d-4d82-a176-ac25f62b719f:org.tizen.tv-viewer:2062
+             amd:  3627.475320968 W/AMD     (P  712, T  712): amd_launch.cc: HandleAppLaunchedEvent(1597) > reqid=1776 cmd=0 pid=2062 pending=N app=org.tizen.tv-viewer
+             amd:  3627.475916718 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [APP_RESUME_REQUEST_SIGNAL] 2062|org.tizen.tv-viewer|org.tizen.tv-viewer|uiapp
+      RuaWorker+:  3627.481780301 D/AMD_RUA (P  712, T  919): amd_rua.c: __rua_add_history_cb(526) > [SECURE_LOG] RUA history added. app_id(org.tizen.tv-viewer) app_path(/usr/apps/org.tizen.tv-viewer/b~
+             amd:  3627.943980134 W/AMD_RPC_PORT(P  712, T  712): port_info.cc: PortInfo(86) > app_id(org.tizen.tv-viewer), port_name(TVViewerAppApi), port_path(/run/aul/rpcport/.5001@c4c4214c599d9dfd0430c~
+             amd:  3627.948538801 W/AMD_RPC_PORT(P  712, T  712): port_info.cc: PortInfo(86) > app_id(org.tizen.tv-viewer), port_name(TizenActionBroadcast), port_path(/run/aul/rpcport/.5001@8a6f6a1bd0d3552~
+       tv-viewer:  3627.948631884 W/CAPI_APPFW_APPLICATION(P 2062, T 2062): app_main.cc: OnControl(72) > ui_app_control()
+       tv-viewer:  3627.950240051 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: cmd
+       tv-viewer:  3627.950561884 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: show
+       tv-viewer:  3627.950601218 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: change_source
+             amd:  3627.974975301 D/AMD_SCREEN_CONNECTOR(P  712, T  712): amd_screen_connector.c: _screen_connector_add_app_screen(720) > pid(2062), appid(org.tizen.tv-viewer), surf(11), uid(5001)
+             amd:  3627.974988634 W/AMD_APP_GROUP_TV(P  712, T  712): app-group.c: __window_table_insert(83) > inst_id(cae7086c-067d-4d82-a176-ac25f62b719f:org.tizen.tv-viewer), wid(11)
+             amd:  3627.975377301 W/AMD_APP_GROUP_TV(P  712, T  712): app-group.c: __window_table_insert(83) > inst_id(cae7086c-067d-4d82-a176-ac25f62b719f:org.tizen.tv-viewer), wid(11)
+       tv-viewer:  3627.992538468 W/CAPI_APPFW_APPLICATION(P 2062, T 2062): app_main.cc: OnControl(72) > ui_app_control()
+       tv-viewer:  3627.992895134 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: recover_sub_source
+       tv-viewer:  3627.992937218 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: ttx_exit
+       tv-viewer:  3627.992976968 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: number_key_long
+       tv-viewer:  3627.993016884 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: cc_appdata
+       tv-viewer:  3627.993057134 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: storage
+       tv-viewer:  3627.993095301 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: hbbtv_state
+       tv-viewer:  3627.993134968 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: auto_remocon
+       tv-viewer:  3627.993175301 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: discrete
+       tv-viewer:  3627.993214301 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: picture_demo
+       tv-viewer:  3627.993253801 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: loading
+       tv-viewer:  3627.993294051 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: svcid
+       tv-viewer:  3627.993334801 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: show
+       tv-viewer:  3627.993374051 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: test
+       tv-viewer:  3627.993419718 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: cmd
+       tv-viewer:  3627.993510884 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data_array(771) > Failed to get extra data array. error(-126)
+       tv-viewer:  3627.993549134 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: enable
+       tv-viewer:  3627.993588134 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data_array(771) > Failed to get extra data array. error(-126)
+       tv-viewer:  3627.993622384 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: disable
+       tv-viewer:  3627.993656134 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: multiview_mode
+       tv-viewer:  3627.993736634 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: plugin
+       tv-viewer:  3627.993771134 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: language
+       tv-viewer:  3627.993805218 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: change_source
+       tv-viewer:  3627.993839384 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: hide
+       tv-viewer:  3627.993873884 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: tvs_hint
+       tv-viewer:  3627.993907718 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: init
+       tv-viewer:  3627.994105718 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: tune_channel_pip
+       tv-viewer:  3627.994141384 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: major
+       tv-viewer:  3627.994177884 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: tune_channel_main
+       tv-viewer:  3627.994211968 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: tune_channel
+       tv-viewer:  3627.994275218 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: __K_RPC_PORT
+       tv-viewer:  3627.994309634 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: button
+       tv-viewer:  3627.994344051 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: event
+       tv-viewer:  3627.994406384 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_caller(846) > Failed to find caller appid. error(-126)
+       tv-viewer:  3627.994440718 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: called_app
+       tv-viewer:  3627.994641634 E/CAPI_APPFW_APP_CONTROL(P 2062, T 2062): stub.cc: app_control_get_extra_data(740) > Failed to get extra data. error(KeyNotFound). key: power_on_by_key
+             amd:  3628.028278634 W/AMD     (P  712, T  712): app_status_manager.cc: Update(1154) > pid=2062|STATUS_LAUNCHING:0 -> STATUS_VISIBLE:3|app=org.tizen.tv-viewer pkg=org.tizen.tv-viewer
+             amd:  3628.028344468 D/AMD_APP_GROUP(P  712, T  712): app_group.c: __app_group_send_status(1391) > Send FG signal org.tizen.tv-viewer
+             amd:  3628.030644384 W/AMD     (P  712, T  731): dbus_broker.cc: SendSignalSync(120) > [APP_STATUS_CHANGE_SIGNAL] 2062|org.tizen.tv-viewer|org.tizen.tv-viewer|fg|uiapp
+       tv-viewer:  3628.032966718 W/CAPI_APPFW_APPLICATION(P 2062, T 2062): app_main.cc: OnResume(118) > ui_app_resume
+       tv-viewer:  3628.033125051 I/tv-viewer(P 2062, T 2062): AppViewerInit.cpp: m_CheckSMPSOnResume(562) > begin
+       tv-viewer:  3628.033189718 I/tv-viewer(P 2062, T 2062): AppViewerInit.cpp: m_CheckSMPSOnResume(566) > memory vconf value on Resume: 0,D[0]
+       tv-viewer:  3628.033192884 I/tv-viewer(P 2062, T 2062): AppViewerInit.cpp: m_CheckSMPSOnResume > end
+             amd:  3628.043668218 I/AMD_RUA (P  712, T  712): amd_rua.c: __on_launch_status(657) > [SECURE_LOG] [__RUA_INFO__] Updated. pkg_name(org.tizen.tv-viewer), comp_id((null))
+             amd:  3628.044371968 W/AMD     (P  712, T  712): app_status_manager.cc: Update(1154) > pid=2062|STATUS_VISIBLE:3 -> STATUS_VISIBLE:3|app=org.tizen.tv-viewer pkg=org.tizen.tv-viewer
+             amd:  3628.044675968 D/LAUNCH  (P  712, T  712): amd_launch.cc: AppStatusHandler(403) > [org.tizen.tv-viewer:Application:Launching:done]
+             amd:  3628.051074718 D/AMD     (P  712, T  712): amd_app_status.cc: _app_status_get_appid_bypid(460) > [SECURE_LOG] App ID of 2062 is org.tizen.tv-viewer
+             amd:  3628.053729051 D/AMD_SCREEN_CONNECTOR(P  712, T  712): amd_screen_connector.c: __screen_connector_focus_app_screen(910) > focus pid(2062), appid(org.tizen.tv-viewer), surf(11), uid(5001)
+             amd:  3628.060381968 D/AMD     (P  712, T  712): amd_app_status.cc: _app_status_get_appid_bypid(460) > [SECURE_LOG] App ID of 2062 is org.tizen.tv-viewer
+             amd:  3628.079771968 D/AMD     (P  712, T  712): amd_app_status.cc: _app_status_get_appid_bypid(460) > [SECURE_LOG] App ID of 2062 is org.tizen.tv-viewer
+             amd:  3628.084398634 I/BXT_LIB (P  712, T  712): vconf.c: _print_cb_info(247) > call cb added {memory/appfw/current_fullscreen_appid:org.tizen.tv-viewer}
+             amd:  3628.084422218 I/BXT_LIB (P  712, T  712): vconf.c: _print_cb_info(247) > call cb added {memory/appfw/current_fullscreen_appid:org.tizen.tv-viewer}
+             amd:  3628.087092218 I/APPMANAGER_TV(P  712, T  712): launch_check.c: __current_fullscreen_appid_changed(447) > current fullscreen appid is org.tizen.tv-viewer
+             amd:  3628.121183301 D/AMD     (P  712, T  712): amd_app_status.cc: _app_status_get_appid_bypid(460) > [SECURE_LOG] App ID of 2062 is org.tizen.tv-viewer
+      RuaWorker+:  3628.158553718 D/AMD_RUA (P  712, T  919): amd_rua.c: __rua_add_history_cb(526) > [SECURE_LOG] RUA history added. app_id(org.tizen.tv-viewer) app_path(/usr/apps/org.tizen.tv-viewer/b~
+       tv-viewer:  3629.431935051 I/tv-viewer(P 2062, T 2062): SharedStorage.cpp: m_PrintLog(220) > GetValue launched_by_reset : 0

@@ -1,0 +1,122 @@
+3937.64 13121.78
+cpu  119875 9454 233559 3280448 1642 0 110921 0 0 0
+[get_focused_pid]
+[get_focused_pid] result: 859
+[ 3937.729] vlog: Start vlogutil(1106) by 1090
+[ 3941.715] vlog: Write 114185 logs to STDOUT
+      qse-daemon:  3870.557412660 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375300]
+      qse-daemon:  3871.573195660 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375400]
+   typefind-sink:  3872.616925076 E/MM_PLAYER(P 3279, T  713): mm_player_priv.cpp: __mmplayer_gst_element_added(21231) > player->ini.video_decoder_type:0
+      qse-daemon:  3872.623975159 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375500]
+ ffdemux_mov_mp4:  3872.858360076 D/MM_PLAYER(P 3279, T  719): mm_player_priv.cpp: __mmplayer_gst_decode_autoplug_select(19668) > (_1_) decoder_type = 0
+ ffdemux_mov_mp4:  3872.867055243 D/MM_PLAYER(P 3279, T  719): mm_player_priv.cpp: __mmplayer_gst_decode_autoplug_select(19668) > (_1_) decoder_type = 0
+ ffdemux_mov_mp4:  3872.893825743 I/MM_PLAYER(P 3279, T  719): mm_player_utils.cpp: print_state_changed_message(1475) > (_1_) msg[0xb4f5bf78], old[NULL], new[READY], pending[  PAUSED] src[a_decoder_bin]
+ ffdemux_mov_mp4:  3872.896442909 D/MM_PLAYER(P 3279, T  719): mm_player_priv.cpp: __mmplayer_get_resource(40271) > Use normal decoder's resolution
+ ffdemux_mov_mp4:  3873.121863159 I/MM_PLAYER(P 3279, T  719): mm_player_utils.cpp: print_state_changed_message(1475) > (_1_) msg[0xb4f66770], old[NULL], new[READY], pending[  PAUSED] src[v_decoder_bin]
+ pool-muse-serve:  3873.132018576 D/MM_PLAYER(P 3279, T  722): mm_player_priv.cpp: __mmplayer_gst_decode_autoplug_select(19668) > (_1_) decoder_type = 0
+ multiqueue0-src:  3873.132567409 D/MM_PLAYER(P 3279, T  722): mm_player_priv.cpp: __mmplayer_get_resource(40271) > Use normal decoder's resolution
+ pool-muse-serve:  3873.133778909 D/MM_PLAYER(P 3279, T  723): mm_player_priv.cpp: __mmplayer_gst_decode_autoplug_select(19668) > (_1_) decoder_type = 0
+ multiqueue0-src:  3873.133997993 D/MM_PLAYER(P 3279, T  723): mm_player_priv.cpp: __mmplayer_get_resource(40271) > Use normal decoder's resolution
+  rms_msg_thread:  3873.137708909 I/RSC_MNG_SERVER(P  692, T  705): CVideoDecoderStrategy.cpp: isAllocatableResource(74) > [19820004] > cat(1012)/vid(132) device id(52)
+  rms_msg_thread:  3873.138544743 I/RSC_MNG_SERVER(P  692, T  705): CResourceDB.cpp: HasAvailableDecoder(330) > [19820004] active(0)/n_dec(0)/max(2)
+  rms_msg_thread:  3873.138549159 I/RSC_MNG_SERVER(P  692, T  705): CVideoDecoderStrategy.cpp: isAllocatableResource(108) > [19820004] > cat(1012)/vid(132) device id(52) allocatable
+ multiqueue0-src:  3873.139100576 I/TV_RSC_INFO(P 3279, T  722): CResourceInfoDB.cpp: GetOmxCompName(433) > DEVICE ID : 52, OMX COMPONENT NAME : OMX.SDP.video_decoder.dvde0
+ multiqueue0-src:  3873.139112826 I/RSC_MNG (P 3279, T  722): rm_api.cpp: rm_allocate_resources(243) > [1] cat(3)/opt(1012)/dev(52:/dev/video60:OMX.SDP.video_decoder.dvde0)
+ multiqueue0-src:  3873.139174576 E/MM_PLAYER(P 3279, T  722): mm_player_asm.cpp: Add(149) > resource type[3]deviceId[52]omx plugin name[OMX.SDP.video_decoder.dvde0] has been added.
+ multiqueue0-src:  3873.141309909 I/OMX_C   (P 3279, T  722): SDP_OMX_Component_Register.c: SDP_OMX_ComponentLoad(321) > UNDEF] SDP_OSAL_dlopen(libOMX.SDP.DVDE.Decoder.so) took 0 ms
+ multiqueue0-src:  3873.141682993 I/OMX_V   (P 3279, T  722): SDP_OMX_DvdeDec.c: SDP_OMX_ComponentInit(2793) > Dvde] [0] CompInit: successful : OMX.SDP.video_decoder.dvde0
+ multiqueue0-src:  3873.141689576 I/OMX_C   (P 3279, T  722): SDP_OMX_Core.c: SDP_OMX_GetHandle(268) > CORE] GetHandle (OMX.SDP.video_decoder.dvde0): Success
+ multiqueue0-src:  3873.141910326 D/MM_PLAYER(P 3279, T  722): mm_player_priv.cpp: __mmplayer_gst_element_added(20373) > (_1_) new elem klass: Codec/Decoder/Video, factory_name: omx_uhd_videodec, new el~
+ multiqueue0-src:  3873.144786409 I/OMX_V   (P 3279, T  722): SDP_OMX_Vdec.c: VidDecCheckExtraData(1007) > VDec] EXTRA : 01 64 00 33 FF E1 00 26 67 64 00 33 AC B4 01 E0 02 1F 60 22 00 00 03 00 02 00 00~
+ multiqueue0-src:  3873.144789659 I/OMX_V   (P 3279, T  722): SDP_OMX_Vdec.c: VidDecCheckExtraData(1007) > VDec] EXTRA : C9 40 00 26 25 A0 00 13 12 DC D4 40 0F 18 32 A0 01 00 04 68 EE 3C B0 FD F8 F8 00
+         omx_msg:  3873.145412993 I/OMX_C   (P 3279, T  727): SDP_OMX_BaseComponent.c: SDP_OMX_ComponentStateSet(404) > BaseComp] [OMX.SDP.video_decoder.dvde0] currentState: 1, destState: 2
+         omx_msg:  3873.145476743 I/OMX_C   (P 3279, T  727): SDP_OMX_BaseComponent.c: SDP_Change_State_To_Idle(161) > BaseComp] [OMX.SDP.video_decoder.dvde0] State:1->2
+         omx_msg:  3873.145543826 D/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecOpen(113) > Dvde] ++In
+         omx_msg:  3873.145933493 I/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecOpen(169) > Dvde] [0] [SECUSE_DMABUF] Open: Get DMA_BUF FD(30)
+         omx_msg:  3873.145966493 I/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecOpen(207) > Dvde] [0] FD(29) is opened, FMT(0x7)
+         omx_msg:  3873.145969493 D/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecOpen(212) > Dvde] --Out
+         omx_msg:  3873.146128243 I/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecSetBasicExtCtrls(441) > Dvde] [0] S_EXT_CTRLS (2 : 57 40 0)
+         omx_msg:  3873.146274993 D/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecStart(278) > Dvde] ++In
+         omx_msg:  3873.173370326 I/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecStart(312) > Dvde] [0] END: STREAMON
+         omx_msg:  3873.173376826 D/OMX_V   (P 3279, T  727): SDP_OMX_DvdeDec.c: DvdeCodecStart(315) > Dvde] --Out
+         omx_msg:  3873.174271159 I/OMX_V   (P 3279, T  757): SDP_OMX_Vdec.c: SDP_OMX_OutputBufferThread(381) > VDec] omx_outbuffer thread start: id 2820653248
+         omx_msg:  3873.174491826 I/OMX_C   (P 3279, T  727): SDP_OMX_BaseComponent.c: SDP_Change_State_To_Idle(231) > BaseComp] [OMX.SDP.video_decoder.dvde0] State LOAD(1)->IDLE(2)
+        omx_poll:  3873.174513909 I/OMX_V   (P 3279, T  760): SDP_OMX_Vdec.c: SDP_OMX_PollThread(437) > VDec] omx_poll thread start: id 2816450752
+         omx_msg:  3873.182748576 I/OMX_V   (P 3279, T  758): SDP_OMX_Vdec.c: SDP_OMX_InputBufferThread(326) > VDec] omx_inbuffer thread start: id 2818552000
+         omx_msg:  3873.194941409 I/OMX_C   (P 3279, T  727): SDP_OMX_BaseComponent.c: SDP_OMX_ComponentStateSet(404) > BaseComp] [OMX.SDP.video_decoder.dvde0] currentState: 2, destState: 3
+         omx_msg:  3873.194966826 I/OMX_C   (P 3279, T  727): SDP_OMX_BaseComponent.c: SDP_Change_State_To_Executing(278) > BaseComp] [OMX.SDP.video_decoder.dvde0] State IDLE(2)->EXECUTING(3)
+ multiqueue0-src:  3873.195086493 I/OMX_C   (P 3279, T  722): SDP_OMX_BasePort.c: SDP_OMX_FillThisBuffer(581) > PERF] [OMX.SDP.video_decoder.dvde0]first FillThisbuffer
+ multiqueue0-src:  3873.195668659 I/OMX_C   (P 3279, T  722): SDP_OMX_BasePort.c: SDP_OMX_EmptyThisBuffer(461) > PERF] [OMX.SDP.video_decoder.dvde0]first EmptyThisBuffer
+ pool-muse-serve:  3873.219637159 D/MM_PLAYER(P 3279, T  763): mm_player_priv.cpp: __mmplayer_gst_decode_pad_added(10548) > elem[ a_decoder_bin ], count :2
+ pool-muse-serve:  3873.275366243 D/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: __mmplayer_gst_decode_pad_added(10364) > caller[ v_decoder_bin ], given caps_name[ video/x-raw ], its class is: 'Codec/~
+ pool-muse-serve:  3873.275377159 D/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: __mmplayer_gst_decode_pad_added(10530) > got pad v_decoder_bin:src_0 from video decoder bin.  videosink_linked[ 0 ]
+ render_thread-o:  3873.275455743 D/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: __mmplayer_gst_decode_callback(12392) > the preceding element is: 'v_decoder_bin', its class is: 'Generic/Bin/Decoder'.
+ render_thread-o:  3873.345067576 D/MM_PLAYER(P 3279, T  764): mm_player_priv.cpp: __mmplayer_gst_decode_callback(12658) > LINK [ v_decoder_bin:src_0 ]TO PAD[ videobin:sink ]
+      qse-daemon:  3873.776533992 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375600]
+      qse-daemon:  3874.842772659 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375700]
+        ira_main:  3875.477378659 D/VTRACE  (P 1645, T  792): [D/SOC_KMLBX]total_recv_drop_count         : 0
+        ira_main:  3875.484265742 D/VTRACE  (P 1645, T  792): [D/SOC_KMLBX]total_recv_drop_count         : 0
+      qse-daemon:  3875.870459992 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375800]
+      qse-daemon:  3876.880701242 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [375900]
+      qse-daemon:  3877.890614075 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376000]
+      qse-daemon:  3878.908410491 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376100]
+      qse-daemon:  3879.921298574 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376200]
+      qse-daemon:  3880.932042991 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376300]
+      qse-daemon:  3881.952000657 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376400]
+      qse-daemon:  3882.976012824 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376500]
+      qse-daemon:  3883.992859573 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376600]
+      qse-daemon:  3885.008038323 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376700]
+      qse-daemon:  3886.025427406 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376800]
+      qse-daemon:  3887.045551406 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [376900]
+      qse-daemon:  3888.056552489 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377000]
+      qse-daemon:  3889.071566239 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377100]
+      qse-daemon:  3890.088661739 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377200]
+      qse-daemon:  3891.112110572 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377300]
+      qse-daemon:  3892.128028488 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377400]
+      qse-daemon:  3893.145740571 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377500]
+      qse-daemon:  3894.159886821 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377600]
+      qse-daemon:  3895.175326487 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377700]
+      qse-daemon:  3896.207210404 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377800]
+      qse-daemon:  3897.236970570 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [377900]
+      qse-daemon:  3898.250718403 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378000]
+      qse-daemon:  3899.275487070 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378100]
+      qse-daemon:  3900.298716736 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378200]
+      qse-daemon:  3901.309578069 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378300]
+      qse-daemon:  3902.330083569 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378400]
+      qse-daemon:  3903.365135735 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378500]
+      qse-daemon:  3904.397849818 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378600]
+      qse-daemon:  3905.410246985 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378700]
+      qse-daemon:  3906.430266235 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378800]
+      qse-daemon:  3907.451493651 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [378900]
+      qse-daemon:  3908.469693151 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379000]
+      qse-daemon:  3909.478932817 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379100]
+      qse-daemon:  3910.490668067 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379200]
+      qse-daemon:  3911.502807483 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379300]
+      qse-daemon:  3912.516869567 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379400]
+      qse-daemon:  3913.535704566 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379500]
+      qse-daemon:  3914.553575149 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379600]
+      qse-daemon:  3915.564997066 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379700]
+      qse-daemon:  3916.578354316 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379800]
+      qse-daemon:  3917.603543649 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [379900]
+      qse-daemon:  3918.616577982 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380000]
+      qse-daemon:  3919.627499898 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380100]
+      qse-daemon:  3920.640814815 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380200]
+      qse-daemon:  3921.671749398 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380300]
+      qse-daemon:  3922.696130064 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380400]
+      qse-daemon:  3923.708013314 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380500]
+      qse-daemon:  3924.726334897 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380600]
+      qse-daemon:  3925.741007980 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380700]
+      qse-daemon:  3926.750937146 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380800]
+      qse-daemon:  3927.762221896 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [380900]
+      qse-daemon:  3928.773969729 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381000]
+      qse-daemon:  3929.796906229 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381100]
+      qse-daemon:  3930.814895645 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381200]
+      qse-daemon:  3931.828907979 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381300]
+      qse-daemon:  3932.855983228 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381400]
+      qse-daemon:  3933.874473145 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381500]
+      qse-daemon:  3934.892199895 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381600]
+        ira_main:  3935.484278228 D/VTRACE  (P 1645, T 1085): [D/SOC_KMLBX]total_recv_drop_count         : 0
+        ira_main:  3935.491116644 D/VTRACE  (P 1645, T 1085): [D/SOC_KMLBX]total_recv_drop_count         : 0
+      qse-daemon:  3935.910406061 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381700]
+      qse-daemon:  3936.925230311 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381800]
+      qse-daemon:  3937.949406060 I/SOC_LIB_IR(P 1641, T 2753): ZipIRDecoder.c: t_ir_read_thread_ext(1748) > No data [381900]

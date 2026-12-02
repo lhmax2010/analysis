@@ -1,0 +1,29 @@
+	 Terminate appId: org.tizen.tv-viewer
+result: running
+1554
+[get_focused_pid]
+[get_focused_pid] result: 468
+Usage:
+  app_launcher [OPTION?]
+
+Help Options:
+  -h, --help                            Show help options
+  --help-all                            Show all help options
+  --help-option                         Additional options
+
+Additional Options:
+  -d, --debug                           Activate debug mode
+  -w, --web-debug                       Activate web debug mode, Use only for webapps
+  -u, --user=USER ID                    Specify the user ID
+  -R, --resinfo                         Enable resinfo feature, Use only for fast launch
+
+Application Options:
+  -l, --list                            Show installed application list
+  -S, --status                          Show the running application information
+  -s, --start=APPLICATION ID            Execute the application
+  -k, --kill=APPLICATION ID             Kill the running application
+  -t, --terminate=APPLICATION ID        Terminte the running application
+  -r, --is-running=APPLICATION ID       Check whether the application is running or Not
+  -f, --fast-start=APPLICATION ID       [Deprecated] Execute the application quickly
+  -e, --direct-start=APPLICATION ID     Execute the application without the loader
+
