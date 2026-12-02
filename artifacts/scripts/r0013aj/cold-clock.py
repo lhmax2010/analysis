@@ -1,5 +1,6 @@
 """Witness a new cold or warm boot from the workstation and record its systemd clock."""
 import argparse
+import json
 import os
 from pathlib import Path
 import re
@@ -93,9 +94,20 @@ while time.monotonic() < deadline:
                                  str(args.root), args.serial, args.qb, boot], check=True,
                                 stdout=subprocess.PIPE, text=True)
         print(cohort.stdout, flush=True)
-        if not cohort.stdout.startswith('MATCH_A '):
-            sys.exit('Timing held for failed-unit set difference')
-        subprocess.run(kit + ['record'] + visit + [boot, f'{mode}_home_s', f'{seconds:.6f}', str(evidence)], check=True)
+        comparable = cohort.stdout.startswith('MATCH_A ')
+        if comparable:
+            subprocess.run(kit + ['record'] + visit + [boot, f'{mode}_home_s', f'{seconds:.6f}', str(evidence)], check=True)
+        else:
+            # Preserve the early kernel receipts outside the comparable report.
+            for metric in ('kernel_code_kib', 'reserved_kib', 'kernel_init_s'):
+                path = args.root / 'records' / args.qb / metric / f'{args.run}.json'
+                if path.is_file() and json.loads(path.read_text())['boot'] == boot:
+                    target = folder / 'excluded-receipts' / metric / path.name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    if target.exists():
+                        sys.exit('Excluded receipt already exists: ' + str(target))
+                    path.rename(target)
+            print('Timing held; continuing scheduled display evidence', flush=True)
         break
     time.sleep(5)
 else:
@@ -124,3 +136,6 @@ if mode == 'cold':
             sys.exit('Normal SDK account unconfirmed')
     from hdmi_protocol import write_condition
     write_condition(folder)
+
+if not comparable:
+    sys.exit('Timing held for failed-unit set difference')

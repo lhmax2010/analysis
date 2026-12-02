@@ -107,6 +107,10 @@ Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no re
 
 The reporting entry point verifies the final PM protocol, HDMI driver and same-boot Home signal evidence. Memory receipts must trace to the accepted Home-focused sample. The positive fixture is A warm 1. The earlier cohort failed the final-protocol check as expected. TV Viewer cold-process launch remains a separate timed workload on the same cabling.
 
+### A reference service failure · cold trial 4 attempt 1
+
+On A cold trial 4 attempt 1, systemd reported five failed units. The additional unit smart-deadlock.service ran smart-deadlock-mgr.sh --init and exited 1. The kernel logged a successful smart_deadlock module initcall and /proc/modules listed it Live. The unit journal had no entries establishing why the script returned 1. The original clock, failed-unit set, module logs and screenshot are retained under boot c04d053c-75c4-44b0-bc15-1ee25bdb97ce. The three early kernel receipts for this attempt are retained under that boot's excluded-receipts directory.
+
 ### HDMI-out board progress
 
-HDMI-disconnected A cold 3/5 accepted (113.607450, 113.792195, 113.372120 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: operator cold cycle 4/5.
+HDMI-disconnected A cold 3/5 accepted. Cold trial 4 attempt 1 (114.620473 s) excluded: added smart-deadlock.service; redo trial 4. A warm 1/5 accepted. B/C/D unmeasured.

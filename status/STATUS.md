@@ -301,6 +301,10 @@ A is on QB 37864535. The operator reported a previously connected HDMI device an
 
 Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no remote input during boot/idle, spontaneous TA_native-home and Home NO_SIGNAL. A warm 1/5 accepted at 115.670038 s; MemAvailable at 360, 420 and 480 s: 1,109,848 / 1,100,056 / 1,105,060 KiB. A cold 0/5 pending the first operator power cycle. B/C/D unmeasured. Original HDMI-connected cold 5/5 (median 113.61 s), previous TV Viewer warm and benchmark evidence are excluded from the baseline.
 
+### A reference service failure · cold trial 4 attempt 1
+
+On A cold trial 4 attempt 1, systemd reported five failed units. The additional unit smart-deadlock.service ran smart-deadlock-mgr.sh --init and exited 1. The kernel logged a successful smart_deadlock module initcall and /proc/modules listed it Live. The unit journal had no entries establishing why the script returned 1. The original clock, failed-unit set, module logs and screenshot are retained under boot c04d053c-75c4-44b0-bc15-1ee25bdb97ce. The three early kernel receipts for this attempt are retained under that boot's excluded-receipts directory.
+
 ### HDMI-out board progress
 
-HDMI-disconnected A cold 3/5 accepted (113.607450, 113.792195, 113.372120 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: operator cold cycle 4/5.
+HDMI-disconnected A cold 3/5 accepted. Cold trial 4 attempt 1 (114.620473 s) excluded: added smart-deadlock.service; redo trial 4. A warm 1/5 accepted. B/C/D unmeasured.

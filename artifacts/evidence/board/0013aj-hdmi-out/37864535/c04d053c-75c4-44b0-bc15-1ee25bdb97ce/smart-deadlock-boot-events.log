@@ -1,0 +1,50 @@
+c04d053c-75c4-44b0-bc15-1ee25bdb97ce
+217.55 588.04
+smart_deadlock 16384 60 [permanent], Live 0x00000000 (O)
+[  217.572] vlog: Start vlogutil(3269) by 3264
+[  219.143] vlog: Write 150724 logs to STDOUT
+ common-daemon-b:   105.164669307 I/KPI_LOGGING(P  828, T  828): kpi_logging.c: notify_smart_deadlock(954) > Smart Deadlock Notify Status:0
+       webserver:   105.630288307 I/WEB_SERVER(P 2586, T 2586): <main.cpp:notify_callback(66)>smart_deadlock_watchdog_notify()
+         p2p-asm:   106.169723974 I/WFD_ASM (P 1130, T 1130): SMTVUtil.cpp: NotifyAliveToWatchdog(682) > Notified alive status to smart-deadlock
+   SdNotifyTimer:   106.586091557 I/COMSS   (P 1747, T 1918): main.cpp: __sd_notify(41) > [0;33msmart_deadlock_watchdog_notify: return value = [0][0;m
+   enlightenment:   107.139633557 I/MONITOR_HELPER(P  313, T  313): e_mod_monitor.c: NotifySmartDeadlock(148) >   [105.049831] sending smart_deadlock_watchdog_notify.
+   enlightenment:   107.139646640 I/MONITOR_HELPER(P  313, T  313): e_mod_monitor.c: NotifySmartDeadlock(162) > [105.049831] sent smart-deadlock_watchdog_notify!
+ slive-provider-:   107.185344557 E/slive-daemon(P 1683, T 1683): main.cpp: notify_callback(448) > [slive-daemon]called smart_deadlock_watchdog_notify() : begin
+ slive-provider-:   107.185384223 E/slive-daemon(P 1683, T 1683): main.cpp: notify_callback(452) > [slive-daemon]called smart_deadlock_watchdog_notify() : end - ret = 0 TVPlus service version : [2.9.99927]
+      bt-service:   107.219057140 I/BT_FRWK_SVC(P  745, T  745): bt-service-main.c: __bt_notify_callback(89) > bt-service success noti smart-deadlock: 0
+      boot-gMain:   107.460755223 F/BOOST   (P  264, T  269): bstr-daemon.cpp: watchdog_notify_callback(359) > smart_deadlock_watchdog_notify success tid[269] by CB
+   tvctx-manager:   107.480594723 I/tvctx-manager(P  738, T  738): context-manager.cc: WatchdogNotifiedCallback(72) > [watchdog] called smart_deadlock_watchdog_notify() : Proc : context-manager(738) .
+      tvs-daemon:   108.008223390 F/TVS_MAINLOOP(P  690, T  690): MainSmartDeadlock.cpp: watchdogNotify(20) > 157 | [BEGIN]
+      tvs-daemon:   108.008242890 F/TVS_MAINLOOP(P  690, T  690): MainSmartDeadlock.cpp: watchdogNotify(22) > 158 | [END]
+  source-service:   108.103754223 E/SOURCE_SERVICE(P 1688, T 1688): 1.23.1004 SourceServiceDaemon.cpp: WatchDogAlarmCallBack(335) > Notify smart deadlock!
+           dseal:   108.166203306 I/dseal   (P 1633, T 1633): main.cpp: notify_callback(43) > 1.2.24 ServiceMain: smart_deadlock_watchdog_notify[7]
+        ecs_avoc:   108.255307890 I/AVOC    (P  755, T  755): avocd_init_event.cpp: on_watchdog_notify_cb(1106) > [smart-deadlock debug] smart_deadlock_watchdog_notify() : Proc : avoc-daemon(755)
+ contentservicem:   108.892745640 I/ContentServiceManager(P 1725, T 1725): HomeSectionService.cpp: smartdeadlock_notify_callback(47) > [Debug], [smartdeadlock_notify_callback:47] smart deadlock watchdog notify
+      bt-monitor:   111.263041722 I/BT_MONITOR(P 1617, T 1617): main.cpp: __bt_notify_callback(170) > Calling smart_deadlock_watchdog_notify to send alive status
+       webserver:   111.632479056 I/WEB_SERVER(P 2586, T 2586): <main.cpp:notify_callback(66)>smart_deadlock_watchdog_notify()
+   enlightenment:   112.139594555 I/MONITOR_HELPER(P  313, T  313): e_mod_monitor.c: NotifySmartDeadlock(148) >   [110.049831] sending smart_deadlock_watchdog_notify.
+   enlightenment:   112.139607805 I/MONITOR_HELPER(P  313, T  313): e_mod_monitor.c: NotifySmartDeadlock(162) > [110.049831] sent smart-deadlock_watchdog_notify!
+      tvs-daemon:   113.008312555 F/TVS_MAINLOOP(P  690, T  690): MainSmartDeadlock.cpp: watchdogNotify(20) > 159 | [BEGIN]
+      tvs-daemon:   113.008337222 F/TVS_MAINLOOP(P  690, T  690): MainSmartDeadlock.cpp: watchdogNotify(22) > 160 | [END]
+    allshare-svc:   113.810396805 E/ASF_SERVICE(P 1614, T 1614): asf_service_main.cpp: callback_watchdog_notify(119) > [31mbefore smart_deadlock_watchdog_notify()[0m
+    allshare-svc:   113.810434055 E/ASF_SERVICE(P 1614, T 1614): asf_service_main.cpp: callback_watchdog_notify(124) > [31mafter smart_deadlock_watchdog_notify() ret[0][0m
+     pvodservice:   114.166022222 I/NFX_SVC (P 2818, T 2818): PvodService.cpp: notify_watchdog(437) > Smart deadlock notify called in case of standby_cb and ret :: [0]
+ settings-servic:   114.649080722 I/settings-service(P 1682, T 1682): SettingsService.cpp: m_OnWatchdogAlarm(198) > [m_OnWatchdogAlarm:198] smart_deadlock_notify!
+ common-daemon-b:   115.166705638 I/KPI_LOGGING(P  828, T  828): kpi_logging.c: notify_smart_deadlock(954) > Smart Deadlock Notify Status:0
+   SdNotifyTimer:   115.828552138 E/WAS     (P 2585, T 2658): WASCore.cpp: m_SdNotify(701) > [0;33mcall smart_deadlock_watchdog_notify[0;m
+   SdNotifyTimer:   115.828590388 E/WAS     (P 2585, T 2658): WASCore.cpp: m_SdNotify(703) > [0;33msmart_deadlock_watchdog_notify: return value = [0][0;m
+   vd-net-config:   116.157726138 I/NET_VDCONFIG(P 1030, T 1030): main.c: notify_callback(90) > Notified alive status to smart-deadlock (0x1c45bf0)
+   enlightenment:   117.139584471 I/MONITOR_HELPER(P  313, T  313): e_mod_monitor.c: NotifySmartDeadlock(148) >   [115.049830] sending smart_deadlock_watchdog_notify.
+   enlightenment:   117.139597054 I/MONITOR_HELPER(P  313, T  313): e_mod_monitor.c: NotifySmartDeadlock(162) > [115.049831] sent smart-deadlock_watchdog_notify!
+ slive-provider-:   117.194382471 E/slive-daemon(P 1683, T 1683): main.cpp: notify_callback(448) > [slive-daemon]called smart_deadlock_watchdog_notify() : begin
+ slive-provider-:   117.194417971 E/slive-daemon(P 1683, T 1683): main.cpp: notify_callback(452) > [slive-daemon]called smart_deadlock_watchdog_notify() : end - ret = 0 TVPlus service version : [2.9.99927]
+      bt-service:   117.219131054 I/BT_FRWK_SVC(P  745, T  745): bt-service-main.c: __bt_notify_callback(89) > bt-service success noti smart-deadlock: 0
+   tvctx-manager:   117.490278638 I/tvctx-manager(P  738, T  738): context-manager.cc: WatchdogNotifiedCallback(72) > [watchdog] called smart_deadlock_watchdog_notify() : Proc : context-manager(738) .
+       webserver:   117.636592721 I/WEB_SERVER(P 2586, T 2586): <main.cpp:notify_callback(66)>smart_deadlock_watchdog_notify()
+      tvs-daemon:   118.008405221 F/TVS_MAINLOOP(P  690, T  690): MainSmartDeadlock.cpp: watchdogNotify(20) > 161 | [BEGIN]
+      tvs-daemon:   118.008424721 F/TVS_MAINLOOP(P  690, T  690): MainSmartDeadlock.cpp: watchdogNotify(22) > 162 | [END]
+  source-service:   118.105381887 E/SOURCE_SERVICE(P 1688, T 1688): 1.23.1004 SourceServiceDaemon.cpp: WatchDogAlarmCallBack(335) > Notify smart deadlock!
+           dseal:   118.166516971 I/dseal   (P 1633, T 1633): main.cpp: notify_callback(43) > 1.2.24 ServiceMain: smart_deadlock_watchdog_notify[8]
+        ecs_avoc:   118.255522554 I/AVOC    (P  755, T  755): avocd_init_event.cpp: on_watchdog_notify_cb(1106) > [smart-deadlock debug] smart_deadlock_watchdog_notify() : Proc : avoc-daemon(755)
+ contentservicem:   118.893390471 I/ContentServiceManager(P 1725, T 1725): HomeSectionService.cpp: smartdeadlock_notify_callback(47) > [Debug], [smartdeadlock_notify_callback:47] smart deadlock watchdog notify
+ tvcontrol-notif:   119.692144970 E/SMART_DEADLOCK(P 3045, T 3045): smart-deadlock.c: smart_deadlock_unregister_watchdog_service(396) > [libsmart-deadlock][Service unregistered successfully]

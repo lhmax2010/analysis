@@ -1,0 +1,20 @@
+c04d053c-75c4-44b0-bc15-1ee25bdb97ce
+173.59 437.21
+[0;1;31m●[0m smart-deadlock.service - Load smart-deadlock module (perf/rel)
+     Loaded: loaded (]8;;file://localhost/usr/lib/systemd/system/smart-deadlock.service/usr/lib/systemd/system/smart-deadlock.service]8;;; static; vendor preset: enabled)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Wed 2026-12-02 05:04:54 PST; 2min 36s ago
+    Process: 1300 ExecStart=/usr/bin/smart-deadlock-mgr.sh --init [0;1;31m(code=exited, status=1/FAILURE)[0m
+   Main PID: 1300 (code=exited, status=1/FAILURE)
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=1
+ActiveState=failed
+SubState=failed
+[0;1;39mNo journal files were found.[0m
+-- No entries --
+[0;1;31mkzram.service                 [0m loaded [0;1;31mfailed failed[0m Load KZRAM module                          
+[0;1;31msecurity-emdaemon.service     [0m loaded [0;1;31mfailed failed[0m Start the TrustZone Engineering Mode daemon
+[0;1;31mses-usb-installer@sda1.service[0m loaded [0;1;31mfailed failed[0m Tizen SES usb installer                    
+[0;1;31msmart-deadlock.service        [0m loaded [0;1;31mfailed failed[0m Load smart-deadlock module (perf/rel)      
+[0;1;31mvdca-update.service           [0m loaded [0;1;31mfailed failed[0m Check emp update of vdca.pem               
