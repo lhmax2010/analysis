@@ -21,6 +21,8 @@ gap=$(({target}-${{up%.*}}))
 test "$gap" -le 0 || sleep "$gap"
 cat /proc/sys/kernel/random/boot_id
 cat /proc/uptime
+pid=$(aul_window get_focused_pid | awk '/result:/ {{print $NF}}')
+case "$pid" in ''|*[!0-9]*) echo FOCUS_INVALID;; *) printf 'FOCUS %s ' "$pid"; cat "/proc/$pid/comm";; esac
 cat /proc/meminfo
 echo SWAPS_BEGIN
 cat /proc/swaps
@@ -38,6 +40,12 @@ for f in /proc/[0-9]*/comm; do
     elif test -d "${{f%/comm}}"; then echo "UNREADABLE $f"; fi
 done
 echo COMM_END
+echo CGROUP_BEGIN
+for f in /proc/[0-9]*/cgroup; do
+    d=${{f%/cgroup}}
+    while IFS= read -r group; do printf '%s\\t%s\\n' "${{d##*/}}" "$group"; done 2>/dev/null < "$f"
+done
+echo CGROUP_END
 cat /proc/uptime
 cat /proc/sys/kernel/random/boot_id'''
     q = subprocess.run(['sdb', '-s', args.serial, 'shell', cmd], capture_output=True, timeout=target+30)
@@ -48,6 +56,9 @@ cat /proc/sys/kernel/random/boot_id'''
         raise SystemExit('Boot continuity missing')
     data = lines[lines.index('COMM_BEGIN')+1:lines.index('COMM_END')]
     processes = sorted(row.split('\t', 1) for row in data if '\t' in row)
+    focus = [line.split(maxsplit=2) for line in lines if line.startswith('FOCUS ')]
+    focused = len(focus)==1 and len(focus[0])==3 and focus[0][2]=='TA_native-home' and (
+        [f'/proc/{focus[0][1]}/comm', 'TA_native-home'] in processes)
     home = any(name == 'TA_native-home' for _, name in processes)
     if baseline is None:
         baseline = processes
@@ -55,7 +66,7 @@ cat /proc/sys/kernel/random/boot_id'''
     # visibility is complete. Changes need application-level review of the raw rows.
     results.append(dict(target=target, uptime=lines[1], end_uptime=lines[-2],
                         in_window=all(abs(float(up.split()[0])-target)<=5 for up in [lines[1],lines[-2]]),
-                        home_observed=home, identical_visible_roster=processes==baseline,
+                        home_observed=home, home_focused=focused, identical_visible_roster=processes==baseline,
                         unreadable=[line for line in data if line.startswith('UNREADABLE ')],
                         source=label+'.log'))
 (folder / f'memory-roster-review-{time.time_ns()}.json').write_text(json.dumps(results, indent=2)+'\n')

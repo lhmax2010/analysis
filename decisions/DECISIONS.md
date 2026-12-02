@@ -588,3 +588,5 @@ Use systemd manager FinishTimestampMonotonic in microseconds since kernel start 
 0013aj PM revision. Compare boot times within the completed A failed-unit set. Track differing units as functional evidence. Idle memory requires contemporaneous Home comm, stable running-app roster and operator no-input. [Protocol and operator confirmation](../comms/claude_to_codex/0013aj_boot_cohort_idle_protocol.txt)
 
 0013aj PM decision. Record kzram unit failure independently from kernel swap activity. Qualify memory comparisons by the observed swap profile on all four images and label inactive memory metrics. Keep the USB stick in the same port throughout. Redo A warm trial 1. [Operator and PM input](../comms/claude_to_codex/0013aj_kzram_usb.txt)
+
+0013aj · PM approved temporary SDB root for warm trials A–D. Log every root command against a boot ID with its timestamp. Verify the original focused Home process and an unchanged running-app roster during each no-input idle window. Return to the observed SDK uid 5001 before each flash. [PM scope](../comms/claude_to_codex/0013aj_temporary_sdb_root.txt)

@@ -1,0 +1,8 @@
+PM approval: temporary SDB root (`sdb root on`) for the warm-boot trials on A–D, with these limits:
+
+1. As root, run only `reboot` plus the kit's read-only commands: identity, `/proc`, `/sys`, `systemctl status`/`--failed`, journal reads, `free`, `/proc/swaps`, the app-process list, the focus check, and the bench block. No writes, settings, module, mount or vconf changes.
+2. Log every command run as root, with a timestamp, in the evidence for that boot.
+3. With root, the original focus check (`aul_window` focused PID → `comm` = TA_native-home) becomes readable. Use it **together with** the process-list rule, on all four images. A warm sample counts only if both pass.
+4. Run `sdb root off` at the end of each image's session, and confirm the account is back to normal before asking for the next flash.
+
+A cold 5/5 accepted: median 113.61 s (range 112.31–116.64, IQR 1.70), with the same failed units on every boot and zram active. Continue with A warm 1–5, the bench block and app launch, then A's single side-effect pass.
