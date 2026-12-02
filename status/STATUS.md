@@ -305,6 +305,10 @@ Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no re
 
 On A cold trial 4 attempt 1, systemd reported five failed units. The additional unit smart-deadlock.service ran smart-deadlock-mgr.sh --init and exited 1. The kernel logged a successful smart_deadlock module initcall and /proc/modules listed it Live. The unit journal had no entries establishing why the script returned 1. The original clock, failed-unit set, module logs and screenshot are retained under boot c04d053c-75c4-44b0-bc15-1ee25bdb97ce. The three early kernel receipts for this attempt are retained under that boot's excluded-receipts directory.
 
+### 0013ak · 2 Dec
+
+Kernel reference check and live Product override ready for PM review. GCC/Official PIC coverage 4684/4684 and 4782/4782. Both have 1 TEXTREL ELF, 26 RO/executable relocations and 0 local-exec TLS DSOs. Detailed owner/path, cross-image identity, and rev3 exports await the 42 original PARTs and the PQnb3T owner readback.
+
 ### HDMI-out board progress
 
 Official A 37864535, HDMI disconnected. Cold 5/5, median 113.372 s. Warm 5/5. Idle observations at 360/420/480 s: 5/5/5 of 5 each. Gzip/xz/file I/O/syscall/pipe trials: 5/5/5/5/5 of 5 each. B/C/D unmeasured. App launch preparation: Home focused (PID 468), TV Viewer resident (PID 358); normal application exit required. Board SDK uid 5001 restored.
