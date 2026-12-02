@@ -600,3 +600,7 @@ Apply the PM display-and-clip decision on each image. Record the actual boot and
 ### 0013aj · HDMI-disconnected comparison
 
 The operator corrected the historical wiring record. Keep the original run intact. Compare measurements across images only within the same verified cable and foreground state. Follow the existing PM decision on changed default focus before admitting idle-memory data.
+
+### 0013aj · Final board test condition
+
+Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no remote input during boot/idle, spontaneous TA_native-home and Home NO_SIGNAL. A warm 1/5 accepted at 115.670038 s; MemAvailable at 360, 420 and 480 s: 1,109,848 / 1,100,056 / 1,105,060 KiB. A cold 0/5 pending the first operator power cycle. B/C/D unmeasured. Original HDMI-connected cold 5/5 (median 113.61 s), previous TV Viewer warm and benchmark evidence are excluded from the baseline. Root focus, stable app-process list and Home NO_SIGNAL in the same boot qualify each idle observation. Preserve the boot cable state and signal line. Apply the same cabling to boot, bench and ordinary TV Viewer cold-process launches.

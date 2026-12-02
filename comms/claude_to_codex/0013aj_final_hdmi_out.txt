@@ -1,0 +1,6 @@
+PM decision: the single test condition for all trials on A–D is HDMI disconnected, antenna as now, the USB stick in the same port, no remote use. The TV settles on Home by itself (TA_native-home focused, SOURCE_STATE_NO_SIGNAL in the Home log).
+1. Idle memory: a 360/420/480 s sample counts when the focus is TA_native-home (root check), the app-process list is unchanged, and the Home log shows NO_SIGNAL for that boot. Count this round's three samples as A warm 1 under this rule. Keep the earlier tv-viewer-state warm samples as a separate, excluded set; don't mix them.
+2. Redo A's 5 cold boots with HDMI disconnected. The earlier five (median 113.61 s) used HDMI connected; keep them as a labelled side set, not as the A baseline. Every image's cold, warm, bench and app-launch trials must use this one cabling state.
+3. On every boot, record the cabling state (HDMI out) and the NO_SIGNAL line, so it is part of the evidence.
+4. App launch of TV Viewer still runs, cold process, and will show no signal; that is fine and identical on all images.
+5. Record this as the final protocol and update the parser and STATUS.md. Nothing about B, C or D has been measured yet, so they need no change.

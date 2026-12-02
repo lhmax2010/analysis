@@ -1,5 +1,6 @@
 """Witness a new cold or warm boot from the workstation and record its systemd clock."""
 import argparse
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -42,7 +43,11 @@ while time.monotonic() < deadline:
 else:
     sys.exit('No newly qualified boot within the observation window')
 
+os.environ['BOARD_AUDIT_BOOT'] = boot
 folder = args.root / args.qb / boot
+hdmi = subprocess.check_output(transport + [r'cat /proc/sys/kernel/random/boot_id; dmesg | grep -Ei "ENUM_INPUT:|JackId_Status|\[KANTSU2E\].*eSrc" | tail -60'])
+(folder/'hdmi-early.log').write_bytes(hdmi)
+
 mode = 'warm' if args.warm else 'cold'
 sampler = None
 if args.warm:
@@ -98,7 +103,6 @@ if sampler is not None and sampler.wait() != 0:
 
 if mode == 'cold':
     # Finish timing first, then take the per-boot 360 s screenshot.
-    import os
     env = dict(os.environ, BOARD_AUDIT_BOOT=boot)
     if Path(os.environ.get('BOARD_AUDIT_ROOT', '.')).resolve() != args.root.resolve():
         sys.exit('Missing audited SDB context')
@@ -115,3 +119,5 @@ if mode == 'cold':
         subprocess.run(account + ['off'], check=True, env=env)
         if subprocess.check_output(transport + ['id -u'], env=env).strip() != b'5001':
             sys.exit('Normal SDK account unconfirmed')
+    from hdmi_protocol import write_condition
+    write_condition(folder)

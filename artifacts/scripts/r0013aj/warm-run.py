@@ -62,6 +62,7 @@ def run(n):
                                                            method='/usr/sbin/reboot'))+'\n')
     if remote('id -u')!='5001': account('off','5001')
     subprocess.run(kitcmd+['collect']+visit+['id'],check=True)
+    (folder/'hdmi-early.log').write_text(remote('cat /proc/sys/kernel/random/boot_id; dmesg | grep -Ei "ENUM_INPUT:|JackId_Status|eSrc.*disconnect" | tail -60')+'\n')
     until=time.monotonic()+300
     while time.monotonic()<until:
         clock=remote('cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; systemctl show -p FinishTimestampMonotonic -p SystemState; cat /proc/sys/kernel/random/boot_id')
@@ -83,6 +84,7 @@ def run(n):
     print('WARM_SAMPLER',n,boot,up,flush=True)
     subprocess.run([sys.executable,'-B',str(here/'warm-roster.py'),str(root),serial,qb,boot],check=True)
     account('off','5001')
+    subprocess.run([sys.executable,'-B',str(here/'record-idle.py'),str(kit),str(root),qb,boot],check=True)
     print('WARM_CAPTURED',n,boot,'SDK_UID_5001',flush=True)
 try:
     for trial in range(first,last+1):run(trial)

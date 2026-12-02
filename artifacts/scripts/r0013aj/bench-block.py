@@ -43,7 +43,9 @@ def privilege(mode,expected):
         time.sleep(1)
     raise RuntimeError('Account transition failed')
 if uid()!=b'5001':sys.exit('Expected SDK uid 5001 before bench')
-focus=kit['FOCUS'].replace('= TA_native-home','= tv-viewer || exit 44')
+from hdmi_protocol import write_condition
+write_condition(a.root/a.qb/boot)
+focus=kit['FOCUS']+' || exit 44'
 bench=kit['BENCH']
 first=bench.index('case "$scheduler" in')
 end=bench.index('workload()',first)

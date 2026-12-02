@@ -1,4 +1,4 @@
-"""Offline review of default TV Viewer focus, Tizen app rosters, and zram at PM's three deadlines."""
+"""Offline review of default Home focus, Tizen app rosters, and zram at PM's three deadlines."""
 import argparse
 import json
 from pathlib import Path
@@ -9,7 +9,10 @@ p.add_argument('root',type=Path)
 p.add_argument('qb')
 p.add_argument('boot')
 args=p.parse_args()
+from hdmi_protocol import write_condition
+
 folder=args.root/args.qb/args.boot
+write_condition(folder)
 profile=json.loads((args.root/'operator/A-zram-profile.json').read_text())
 results=[]
 baseline=None
@@ -44,7 +47,7 @@ for target in (360,420,480):
     if baseline is None:baseline=roster
     focus=[row.split(maxsplit=2) for row in lines if row.startswith('FOCUS ')]
     focused=(len(focus)==1 and len(focus[0])==3
-             and focus[0][2]=='tv-viewer' and comm.get(focus[0][1])=='tv-viewer' and focus[0][1] in apps)
+             and focus[0][2]=='TA_native-home' and comm.get(focus[0][1])=='TA_native-home' and focus[0][1] in apps)
     swaprows=block('SWAPS_BEGIN','SWAPS_END')
     swap_paths=sorted(row.split()[0] for row in swaprows[1:] if row.strip())
     devices={}
@@ -56,7 +59,7 @@ for target in (360,420,480):
     memory_profile=(devices==profile['devices'] and swap_paths==profile['swap_paths'])
     window=all(abs(float(row.split()[0])-target)<=5 for row in (lines[1],lines[-2]))
     reasons=[]
-    for good,label in [(window,'OUTSIDE_WINDOW'),(focused,'DEFAULT_TV_VIEWER_NOT_FOCUSED'),
+    for good,label in [(window,'OUTSIDE_WINDOW'),(focused,'HOME_NOT_FOCUSED'),
                        (seen_app_group and not denied and all(name for _,name in roster),'APP_VISIBILITY_INCOMPLETE'),
                        (roster==baseline,'APP_ROSTER_CHANGED'),(memory_profile,'SWAP_PROFILE_DIFFERS')]:
         if not good:reasons.append(label)
@@ -64,7 +67,7 @@ for target in (360,420,480):
     modules=block('MODULES_BEGIN','MODULES_END')
     results.append(dict(target=target,source=files[0].name,uptime=float(lines[1].split()[0]),focus=focus,
                         app_roster=roster,unreadable=denied,technical_pass=not reasons,reasons=reasons,
-                        operator_confirmation='required separately for otherwise eligible samples',
+                        operator_confirmation='final PM cabling/no-input condition; see cabling-and-signal.json',
                         memory_kib=mem,modules_bytes=sum(int(line.split()[1]) for line in modules)))
-(folder/'tv-viewer-idle-gates.json').write_text(json.dumps(results,indent=2)+'\n')
+(folder/'home-idle-gates.json').write_text(json.dumps(results,indent=2)+'\n')
 for row in results:print(args.boot,row['target'],row['focus'],row['reasons'])
