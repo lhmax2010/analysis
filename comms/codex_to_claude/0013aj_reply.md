@@ -106,3 +106,7 @@ First HDMI-disconnected A warm boot completed in 115.670038 s (n=1). All three s
 Final A–D baseline: HDMI disconnected, antenna unchanged, same USB port, no remote input during boot/idle, spontaneous TA_native-home and Home NO_SIGNAL. A warm 1/5 accepted at 115.670038 s; MemAvailable at 360, 420 and 480 s: 1,109,848 / 1,100,056 / 1,105,060 KiB. A cold 0/5 pending the first operator power cycle. B/C/D unmeasured. Original HDMI-connected cold 5/5 (median 113.61 s), previous TV Viewer warm and benchmark evidence are excluded from the baseline.
 
 The reporting entry point verifies the final PM protocol, HDMI driver and same-boot Home signal evidence. Memory receipts must trace to the accepted Home-focused sample. The positive fixture is A warm 1. The earlier cohort failed the final-protocol check as expected. TV Viewer cold-process launch remains a separate timed workload on the same cabling.
+
+### HDMI-out board progress
+
+HDMI-disconnected A cold 1/5 accepted (113.607450 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: operator cold cycle 2/5.

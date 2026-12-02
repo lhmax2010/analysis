@@ -15,7 +15,10 @@ def boot_condition(folder):
     check_root(folder.parent.parent)
     boot = folder.name
     early = (folder/'hdmi-early.log').read_text()
-    if boot not in early.splitlines() or not re.search(r'eSrc\[0x80002\]\s*:\s*disconnect|Current_Src\[0x80002\], JackId_Status\[Disconnect\]', re.sub(r'\x1b\[[0-9;]*m', '', early), re.I):
+    plain=re.sub(r'\x1b\[[0-9;]*m', '', early)
+    if re.search(r'eSrc\s*=\s*0x[0-9a-f]+,\s*5v\(1\)|JackId_Status\[Connect(?:ed)?\]', plain, re.I):
+        raise ValueError(f'{boot}: HDMI signal conflicts with unplugged baseline')
+    if boot not in early.splitlines() or not re.search(r'eSrc\[0x80002\]\s*:\s*disconnect|Current_Src\[0x80002\], JackId_Status\[Disconnect\]', plain, re.I):
         raise ValueError(f'{boot}: missing boot-matched HDMI disconnect')
     logs = list(folder.glob('pm0013aj-*-360-*.png.log'))
     for path in logs:
