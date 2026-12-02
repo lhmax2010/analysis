@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit.** A is on QB 37864535. The operator reported a previously connected HDMI device and its removal. The original A cold, warm and bench measurements are retained in their original cohort. Keep those with unknown cable history outside the HDMI-disconnected A–D comparison. First disconnected warm qualification started via SDB. Await new boot focus and three timed samples.
+**Current visit.** A is on QB 37864535. The operator reported a previously connected HDMI device and its removal. The original A cold, warm and bench measurements are retained in their original cohort. Keep those with unknown cable history outside the HDMI-disconnected A–D comparison. First HDMI-disconnected A warm boot completed in 115.670038 s (n=1). All three samples focused TA_native-home, PID 467, with the same app roster and active zram. MemAvailable at 360/420/480 s was 1109848/1100056/1105060 KiB. The 361.71 s screenshot shows Smart Hub Home and No Signal; the Home service logged SOURCE_STATE_NO_SIGNAL. Hold these memory samples pending PM selection of the four-image Home protocol. The SDK account was restored to UID 5001.
 
 ## Wi-Fi exclusion and selection of a replacement
 
@@ -99,4 +99,4 @@ The separate 0013aj-hdmi-out dataset starts with an automatic A warm qualificati
 
 The four-thread fixture initially verified after transfer but failed independent regeneration. Fixed the encoder to one thread with fixed CPU options. Two independent full encodes now match SHA-256 51622e2a8c8189aae93f995d8baf5e061cad1b86b9252e68b51f21c71237fcf3, 1,661,473,914 bytes, 21.098 Mb/s including audio. This file is the single A–D input. Store the large local asset in .work-tmp/0013aj/clip-final; manifests and recipe are in the repository. TV verification is recorded in final-clip-verified.log. Hardware decoding requires a player log during actual playback.
 
-First disconnected warm qualification started via SDB. Await new boot focus and three timed samples.
+First HDMI-disconnected A warm boot completed in 115.670038 s (n=1). All three samples focused TA_native-home, PID 467, with the same app roster and active zram. MemAvailable at 360/420/480 s was 1109848/1100056/1105060 KiB. The 361.71 s screenshot shows Smart Hub Home and No Signal; the Home service logged SOURCE_STATE_NO_SIGNAL. Hold these memory samples pending PM selection of the four-image Home protocol. The SDK account was restored to UID 5001.
