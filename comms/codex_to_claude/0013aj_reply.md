@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. The loaded mt7668 driver holds cfg80211. Wi-Fi is excluded from the tests. Neither perf nor hackbench resolved on the default SDB PATH. The operator identified the next boot as soft. A warm timing 1/5 is 113.970885 s. Cold timing 0/5.
+**Current visit.** Official A verified at Home on Product 20261130.2, PERF, running build ID 226428f8c699da0c5d6c31efa58c3d51a7c4849e. Post-flash boot 664d9784-7de9-42d7-b53f-1401fc5a5057 excluded from trials. Home inventory has 81 loaded modules. The loaded mt7668 driver holds cfg80211. Wi-Fi is excluded from the tests. Neither perf nor hackbench resolved on the default SDB PATH. A cold 1/5 qualified at 112.312441 s. Four failed units after systemd completion form the A reference set. A warm 1 recorded 113.970885 s, missing failed-unit set; zero qualified warm comparisons. Warm 1 idle re-audit: 0/3 qualified. Operator no-input confirmed, contemporaneous comm and application rosters missing. Await A cold cycle 2/5.
 
 ## Wi-Fi exclusion and selection of a replacement
 
@@ -34,3 +34,17 @@ SystemState=degraded
 ```
 
 The pinned collector emits memory records even when reading the focused process name fails. Keep affected memory observations outside accepted totals. A’s available-memory readings remain archived for review. The separate automatic boot-time record uses the systemd property and the verified boot ID.
+
+## PM protocol revision and A cold 1
+
+Compare a completed boot only when its complete failed-unit set matches the A reference. A cold trial 1 finished in 112.312441 s. At uptime 103.02 s the manager was still starting and listed three failed units. After completion it listed four. The reference comprises kzram.service, security-emdaemon.service, ses-usb-installer@sda1.service and vdca-update.service. Report any added or missing unit on B, C or D as a functional difference. A warm 1 preceded this rule. Its 113.970885 s receipt remains archived outside the comparison dataset.
+
+The target lacks systemd-analyze. The request, failure and the available per-unit activation timestamps are archived. activation-top20.tsv orders observed InactiveExit-to-ActiveEnter intervals as a supplementary diagnostic. Cold 1's early kernel Memory and init lines had rolled out by capture.
+
+| A warm 1 sampling point | Actual uptime (s) | MemAvailable (KiB) | Home comm | Comparable app roster | Operator no-input | Accepted |
+|---|---:|---:|---|---|---|---|
+| 360 | 361.09 | 1,092,536 | Unverified | Missing | Confirmed | No |
+| 420 | 420.41 | 1,089,012 | Unverified | Missing | Confirmed | No |
+| 480 | 480.79 | 1,094,944 | Unverified | Missing | Confirmed | No |
+
+The supplemental samples saw focused PID 486 at each time. Reads of its comm were denied. No app process lists were captured in that warm boot at these three times. The new rule applies on every image. Save the complete readable comm roster at each warm deadline, verify TA_native-home and compare the app lists against the first sample of that same boot. Keep insufficient visibility and unconfirmed operator input outside accepted totals.

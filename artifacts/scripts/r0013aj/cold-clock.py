@@ -60,6 +60,12 @@ while time.monotonic() < deadline:
         evidence = folder / f'cold-clock-{time.time_ns()}.log'
         with evidence.open('xb') as out:
             out.write(p.stdout)
+        cohort = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('boot-units.py')),
+                                 str(args.root), args.serial, args.qb, boot], check=True,
+                                stdout=subprocess.PIPE, text=True)
+        print(cohort.stdout, flush=True)
+        if not cohort.stdout.startswith('MATCH_A '):
+            sys.exit('Timing held for failed-unit set difference')
         subprocess.run(kit + ['record'] + visit + [boot, 'cold_home_s', f'{seconds:.6f}', str(evidence)], check=True)
         break
     time.sleep(5)

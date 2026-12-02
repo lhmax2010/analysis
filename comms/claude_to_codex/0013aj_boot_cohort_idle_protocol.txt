@@ -1,0 +1,15 @@
+> PM decisions:
+>
+> 1. **Boot metric (systemd FinishTimestamp) accepted,** with one condition. A reports `SystemState=degraded`, which means some unit failed. For every boot on every image, also save `systemctl --failed` (unit names) and `systemd-analyze blame | head -20`. Times are only comparable when the failed-unit set is the same as on A. If B, C or D fails a different set of units, flag it: that would be a functional difference, not a timing one.
+> 2. **Idle-memory gate: replace the focus check.** SDB can't read the focused app, so count a 360/420/480 s sample when all three hold:&#x20;
+>    - (a) the TA_native-home process exists (readable from `/proc/*/comm`);
+>    - (b) the list of running app processes at the sample matches the list at the warm boot's first sample, so no other app was launched;
+>    - (c) the operator didn't touch the remote. I confirm (c) now for A warm 1.
+>
+>    &#x20;Recount A warm 1's three samples under this rule, and use the same rule on all four images. Record it as a protocol change in the evidence.
+
+
+
+
+
+已断电再上
