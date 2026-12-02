@@ -287,4 +287,4 @@ Board kit c023f95 approved for staging. A/B then C/D. Five independent cold boot
 
 ### 1 Dec · 0013aj · KantSU2E board run
 
-Official A verified at Home on Product 20261130.2. A cold 4/5 qualified (112.312441, 115.156645, 113.611591, 116.644112 s). Latest failed-unit set and active zstd zram0 profile match A. No accepted warm trials yet. Await physical cold cycle 5; USB stays in the same port. [Board instructions](../comms/claude_to_codex/0013aj_codex_run_board_test.md) · [Operator addendum](../comms/claude_to_codex/0013aj_operator_addendum.txt)
+Official A verified at Home on Product 20261130.2. A cold 5/5 qualified (112.312441, 115.156645, 113.611591, 116.644112, 113.457912 s). Latest failed-unit set and active zstd zram0 profile match A. No accepted warm trials yet. Cold series complete. The SDK user cannot execute /usr/sbin/reboot. Warm redo awaits PM access decision. [Board instructions](../comms/claude_to_codex/0013aj_codex_run_board_test.md) · [Operator addendum](../comms/claude_to_codex/0013aj_operator_addendum.txt)

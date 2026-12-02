@@ -1,4 +1,4 @@
-"""Watch one operator power cycle from the SDB workstation and record the systemd clock."""
+"""Witness a new cold or warm boot from the workstation and record its systemd clock."""
 import argparse
 from pathlib import Path
 import re
@@ -11,6 +11,7 @@ for name in ('kit', 'root'):
     parser.add_argument(name, type=Path)
 for name in ('serial', 'qb', 'run', 'previous_boot'):
     parser.add_argument(name)
+parser.add_argument('--warm', action='store_true', help='Start PM memory sampling on a new soft boot')
 args = parser.parse_args()
 kit = [sys.executable, '-B', str(args.kit)]
 visit = [str(args.root.resolve()), args.serial, args.qb, args.run]
@@ -41,18 +42,28 @@ while time.monotonic() < deadline:
 else:
     sys.exit('No newly qualified boot within the observation window')
 
-subprocess.run(kit + ['collect'] + visit + ['boot'], check=True)
 folder = args.root / args.qb / boot
-# Some dmesg builds insert SGR resets between the timestamp and the message.
-# Keep the original log as the receipt and normalize display escapes only for matching.
-if not (args.root / 'records' / args.qb / 'kernel_init_s' / f'{args.run}.json').exists():
-    for log in sorted(folder.glob('dmesg-*.log'), reverse=True):
-        plain = re.sub(rb'\x1b\[[0-9;]*m', b'', log.read_bytes())
-        hits = re.findall(rb'^\[\s*([0-9.]+)\]\s+Run /\S+ as init process\s*$', plain, re.M)
-        if len(hits) == 1:
-            subprocess.run(kit + ['record'] + visit + [boot, 'kernel_init_s', hits[0].decode(), str(log)],
-                           check=True)
-            break
+mode = 'warm' if args.warm else 'cold'
+sampler = None
+if args.warm:
+    current = subprocess.check_output(transport + ['cat /proc/uptime'], timeout=15)
+    if float(current.split()[0]) >= 360:
+        sys.exit('Late start of warm sampler')
+    (folder / 'warm-sampler-start.log').write_bytes(current)
+    sampler = subprocess.Popen([sys.executable, '-B', str(Path(__file__).with_name('warm-roster.py')),
+                                str(args.root), args.serial, args.qb, boot])
+else:
+    subprocess.run(kit + ['collect'] + visit + ['boot'], check=True)
+    # Some dmesg builds insert SGR resets between the timestamp and the message.
+    # Keep the original log as the receipt and normalize display escapes only for matching.
+    if not (args.root / 'records' / args.qb / 'kernel_init_s' / f'{args.run}.json').exists():
+        for log in sorted(folder.glob('dmesg-*.log'), reverse=True):
+            plain = re.sub(rb'\x1b\[[0-9;]*m', b'', log.read_bytes())
+            hits = re.findall(rb'^\[\s*([0-9.]+)\]\s+Run /\S+ as init process\s*$', plain, re.M)
+            if len(hits) == 1:
+                subprocess.run(kit + ['record'] + visit + [boot, 'kernel_init_s', hits[0].decode(), str(log)],
+                               check=True)
+                break
 # The manager reports 0 while initial jobs are still running.
 clock_query = ('cat /proc/sys/kernel/random/boot_id; cat /proc/uptime; '
                'systemctl show -p FinishTimestampMonotonic -p SystemState; '
@@ -67,7 +78,7 @@ while time.monotonic() < deadline:
     uptime = float(lines[1].split()[0])
     if match and 0 < int(match[1]) <= (uptime + 0.1) * 1e6:
         seconds = int(match[1]) / 1e6
-        evidence = folder / f'cold-clock-{time.time_ns()}.log'
+        evidence = folder / f'{mode}-clock-{time.time_ns()}.log'
         with evidence.open('xb') as out:
             out.write(p.stdout)
         cohort = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('boot-units.py')),
@@ -76,8 +87,11 @@ while time.monotonic() < deadline:
         print(cohort.stdout, flush=True)
         if not cohort.stdout.startswith('MATCH_A '):
             sys.exit('Timing held for failed-unit set difference')
-        subprocess.run(kit + ['record'] + visit + [boot, 'cold_home_s', f'{seconds:.6f}', str(evidence)], check=True)
+        subprocess.run(kit + ['record'] + visit + [boot, f'{mode}_home_s', f'{seconds:.6f}', str(evidence)], check=True)
         break
     time.sleep(5)
 else:
     sys.exit('Missing systemd completion timestamp')
+
+if sampler is not None and sampler.wait() != 0:
+    sys.exit('Warm memory sampler incomplete')

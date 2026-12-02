@@ -29,6 +29,9 @@ for d in /sys/block/zram*; do
     test -d "$d" || continue
     printf 'ZRAM %s ' "$d"; cat "$d/disksize" "$d/comp_algorithm" "$d/mm_stat"
 done
+echo MODULES_BEGIN
+cat /proc/modules
+echo MODULES_END
 echo COMM_BEGIN
 for f in /proc/[0-9]*/comm; do
     if IFS= read -r c 2>/dev/null < "$f"; then printf '%s\\t%s\\n' "$f" "$c"

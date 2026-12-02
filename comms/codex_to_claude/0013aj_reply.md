@@ -1,6 +1,6 @@
 # 0013aj · KantSU2E board log
 
-**Current visit.** Official A verified at Home on Product 20261130.2. A cold 4/5 qualified (112.312441, 115.156645, 113.611591, 116.644112 s). Latest failed-unit set and active zstd zram0 profile match A. No accepted warm trials yet. Await physical cold cycle 5; USB stays in the same port.
+**Current visit.** Official A verified at Home on Product 20261130.2. A cold 5/5 qualified (112.312441, 115.156645, 113.611591, 116.644112, 113.457912 s). Latest failed-unit set and active zstd zram0 profile match A. No accepted warm trials yet. Cold series complete. Next phase: warm trials with full logging.
 
 ## Wi-Fi exclusion and selection of a replacement
 
@@ -66,3 +66,7 @@ No compiler-specific attribution. The non-outlined A reference already reproduce
 ## A cold trial 3
 
 The verified boot ef963bab-afce-46b5-82d6-b912d1c2f4b1 matched the four-unit reference set. systemd completed at 113.611591 s. The captured early kernel line reports 8,363 KiB kernel code and 29,920 KiB reserved. Normalizing display color escapes on the workstation recovered the original /sbin/iniz event at 0.349262 s on trial 2 and 0.349904 s on trial 3. The archived logs and the pinned collector retain their original bytes.
+
+## A cold boot series
+
+Official A cold n=5; median 113.611591 s, min 112.312441 s, max 116.644112 s, IQR 1.698733 s. All five qualified against the same four failed units. Warm 1 redo has no new boot ID: the SDK user received “Need to be root.” from /usr/sbin/reboot. Requested PM review of temporary SDB root for ordinary reboot and roster reads. Board remains on A.
