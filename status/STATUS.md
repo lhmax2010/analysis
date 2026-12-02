@@ -288,3 +288,7 @@ Board kit c023f95 approved for staging. A/B then C/D. Five independent cold boot
 ### 1 Dec · 0013aj · KantSU2E board run
 
 Official A verified at Home on Product 20261130.2. A cold 5/5 qualified (112.312441, 115.156645, 113.611591, 116.644112, 113.457912 s). Latest failed-unit set and active zstd zram0 profile match A. No accepted warm trials yet. Cold series complete. A cold 5/5 accepted by PM. Warm redo 1 issued by audited SDB reboot; new boot ID 9d452e6f-585a-4c61-add3-4e25094795c6. Warm trials in progress. [Board instructions](../comms/claude_to_codex/0013aj_codex_run_board_test.md) · [Operator addendum](../comms/claude_to_codex/0013aj_operator_addendum.txt)
+
+### 2 Dec · A warm visit
+
+Official A cold 5/5 PM accepted. Warm timings and three memory windows captured on 1 of 5 boots; see operator/A-warm-progress.tsv for technical eligibility. USB zeros16m unavailable and perf/hackbench unresolved; PM review requested. App launch and side-effect visit remain outstanding.

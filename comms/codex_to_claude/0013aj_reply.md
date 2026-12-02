@@ -70,3 +70,7 @@ The verified boot ef963bab-afce-46b5-82d6-b912d1c2f4b1 matched the four-unit ref
 ## A cold boot series
 
 Official A cold n=5; median 113.611591 s, min 112.312441 s, max 116.644112 s, IQR 1.698733 s. All five qualified against the same four failed units. Warm 1 redo has no new boot ID: the SDK user received “Need to be root.” from /usr/sbin/reboot. Requested PM review of temporary SDB root for ordinary reboot and roster reads. Board remains on A.
+
+## 2 Dec · A warm visit
+
+Official A cold 5/5 PM accepted. Warm timings and three memory windows captured on 1 of 5 boots; see operator/A-warm-progress.tsv for technical eligibility. USB zeros16m unavailable and perf/hackbench unresolved; PM review requested. App launch and side-effect visit remain outstanding. [Warm trial evidence](../../artifacts/evidence/board/0013aj/operator/A-warm-progress.tsv)
