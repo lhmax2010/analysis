@@ -1,0 +1,34 @@
+32b8ad73-d2e9-450f-92b8-fe751363fd54
+134.80 300.47
+STATUS
+* kzram.service - Load KZRAM module
+     Loaded: loaded (/usr/lib/systemd/system/kzram.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Wed 2026-12-02 06:06:29 PST; 2min 3s ago
+    Process: 829 ExecStart=/usr/bin/kzram.sh (code=exited, status=255/EXCEPTION)
+   Main PID: 829 (code=exited, status=255/EXCEPTION)
+STATUS_RC=3
+JOURNAL
+[0;1;39mNo journal files were found.[0m
+-- No entries --
+JOURNAL_RC=0
+SWAPS
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	1041012		146880		-2
+SWAPS_RC=0
+DEVICES
+DEVICE /sys/block/zram0 MAJ_MIN 253:0
+/sys/block/zram0/disksize
+1066000384
+READ_RC=0
+/sys/block/zram0/comp_algorithm
+lz4 [zstd] 
+READ_RC=0
+/sys/block/zram0/mm_stat
+147185664 34578135 44437504        0 45727744      277        0       45       46        0        0        0
+READ_RC=0
+FREE
+               total        used        free      shared  buff/cache   available
+Mem:         1601972      485232      297888        5816      865944     1116740
+Swap:        1041012      146880      894132
+FREE_RC=0
+32b8ad73-d2e9-450f-92b8-fe751363fd54

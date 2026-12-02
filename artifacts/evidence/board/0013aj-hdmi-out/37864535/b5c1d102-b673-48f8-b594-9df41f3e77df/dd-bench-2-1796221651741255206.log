@@ -1,0 +1,53 @@
+set -eu
+export LC_ALL=C
+pid=$(aul_window get_focused_pid | awk '/result:/ {print $NF}')
+case "$pid" in ''|*[!0-9]*) exit 4;; esac
+test "$(cat /proc/$pid/comm)" = TA_native-home || exit 44
+zeros=/root/zeros16m
+
+test -f "$zeros"
+test "$(wc -c < "$zeros")" -eq 16777216
+hash=$(sha256sum "$zeros"); test "${hash%% *}" = 080acf35a507ac9849cfcba47dc2ad83e01b75663a516279c8b9d243b719643e
+for t in dd taskset gzip xz; do sha256sum "$(command -v "$t")"; done
+workload() {
+ case "$1" in
+ gzip) taskset -c 0 gzip -n -6 -c "$zeros" >/dev/null;;
+ xz) taskset -c 0 xz -T1 -3 -c "$zeros" >/dev/null;;
+ file_io) i=0; while test "$i" -lt 16; do dd if="$zeros" of=/dev/null bs=65536 2>/dev/null || return 1; i=$((i+1)); done;;
+ syscall) dd if=/dev/zero of=/dev/null bs=1 count=1000000;;
+ pipe) dd if=/dev/zero bs=1 count=1000000 | dd bs=1 of=/dev/null;;
+ esac
+}
+for item in gzip xz file_io syscall pipe; do
+ read -r begin rest < /proc/uptime
+ workload "$item"
+ read -r end rest < /proc/uptime
+ echo "TIME $item $begin $end"
+done
+
+pid=$(aul_window get_focused_pid | awk '/result:/ {print $NF}')
+case "$pid" in ''|*[!0-9]*) exit 4;; esac
+test "$(cat /proc/$pid/comm)" = TA_native-home || exit 44
+echo PM_BENCH_OK
+THERMAL
+
+OUTPUT
+b03083fa8c02c1804f632428135144cf7a7533ac5a4877acfbff0949f9177eb8  /usr/bin/dd
+9786c252f72fb76be0205a959915ad7d1055b15a7055773bff5f7c51d2812704  /usr/bin/taskset
+fe6a443d37bde52f0700f60da644bc446d6caa63e003dddffe0560797fd659a3  /usr/bin/gzip
+c8a5e0947aa944a0253994670d772be2f70387024f67b63d964051682da7811c  /usr/bin/xz
+TIME gzip 611.58 612.00
+TIME xz 612.00 612.92
+TIME file_io 612.92 613.22
+1000000+0 records in
+1000000+0 records out
+1000000 bytes (1.0 MB) copied, 0.943774 s, 1.1 MB/s
+TIME syscall 613.22 614.17
+1000000+0 records in
+1000000+0 records out
+1000000+0 records in
+1000000+0 records out
+1000000 bytes (1.0 MB) copied1000000 bytes (1.0 MB) copied, 1.66634 s, 600 kB/s
+, 1.66633 s, 600 kB/s
+TIME pipe 614.17 615.84
+PM_BENCH_OK

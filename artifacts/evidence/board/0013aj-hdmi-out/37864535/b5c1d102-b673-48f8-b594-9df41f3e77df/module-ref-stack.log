@@ -1,0 +1,85 @@
+b5c1d102-b673-48f8-b594-9df41f3e77df
+hid_logitech_hidpp 32768 0 - Live 0xbf422000
+pms_proc_entry 12288 0 - Live 0xbed07000 (O)
+uvcvideo 81920 0 - Live 0xbf9ee000
+uvc 12288 1 uvcvideo, Live 0xbe60a000
+exfat_fs 24576 1 - Live 0xbebe4000 (O)
+exfat_core 53248 1 exfat_fs, Live 0xbf9e3000 (O)
+sim 151552 0 - Live 0xbf9bb000 (O)
+ecryptfs 65536 1 - Live 0xbf9b0000 (O)
+smart_deadlock 16384 58 [permanent], Live 0xbe4c0000 (O)
+emdev 12288 0 - Live 0xbe356000 (O)
+xpad 36864 0 - Live 0xbf6a7000
+mt7668 1978368 0 - Live 0xbf7ca000 (O)
+hid_nintendo 28672 0 - Live 0xbf7ae000
+hid_generic 12288 0 - Live 0xbf7a2000
+hid_nvidia 12288 0 - Live 0xbf796000
+hid_amazon 12288 0 - Live 0xbf78a000
+hid_playstation 32768 0 - Live 0xbf779000
+hid_microsoft 20480 0 - Live 0xbf76b000
+hid_sony 20480 0 - Live 0xbf75d000
+led_class 12288 4 xpad,hid_nintendo,hid_playstation,hid_sony, Live 0xbf74a000
+ff_memless 12288 5 xpad,hid_nintendo,hid_playstation,hid_microsoft,hid_sony, Live 0xbe60c000
+usbhid 20480 2 hid_logitech_hidpp,hid_sony, Live 0xbe3f3000
+usb_storage 45056 1 - Live 0xbe38f000
+btusb 454656 1 - Live 0xbf6cd000 (O)
+btpcm 45056 1 btusb, Live 0xbf6b9000 (O)
+btsbc 12288 0 - Live 0xbf6ad000 (O)
+usb_enable 24576 0 - Live 0xbf69e000
+mt7668_prealloc 12288 1 mt7668, Live 0xbf692000 (O)
+cfg80211 544768 1 mt7668, Live 0xbf603000
+tztv_jackident 12288 0 - Live 0xbf5f7000 (O)
+tztv_hdmi_switch 151552 0 - Live 0xbf5c7000 (PO)
+ehci_hcd 53248 0 - Live 0xbf5b3000
+phy_nvt_u2 16384 3 - Live 0xbf5a6000
+ax88179_178a 20480 0 - Live 0xbf598000
+asix 28672 0 - Live 0xbf588000
+phylink 28672 1 asix,[permanent], Live 0xbf578000
+usbnet 36864 2 ax88179_178a,asix, Live 0xbf566000
+usbcore 167936 13 hid_logitech_hidpp,uvcvideo,xpad,mt7668,hid_sony,usbhid,usb_storage,btusb,ehci_hcd,ax88179_178a,asix,usbnet, Live 0xbf534000
+usb_common 12288 2 uvcvideo,usbcore, Live 0xbf528000
+tztv_hdmi_switch_api 376832 2 tztv_hdmi_switch, Live 0xbf4c3000 (O)
+ndp_drm 425984 33 - Live 0xbf452000 (O)
+ndp_hdmi 77824 8 tztv_hdmi_switch_api, Live 0xbf436000 (O)
+ndp_misc 28672 1 - Live 0xbf428000 (O)
+ndp_extin 49152 0 - Live 0xbf413000 (O)
+ndp_pq 3751936 19 - Live 0xbf07a000 (O)
+tztv_audio_amp 2445312 2 - Live 0xbee1e000 (O)
+tztv_audio_amp_api 12288 1 tztv_audio_amp, Live 0xbee18000 (O)
+ndp_tsd 450560 2 - Live 0xbeda1000 (O)
+tztv_tuner_atsc 585728 1 - Live 0xbed09000 (O)
+ndp_codec 987136 1 ndp_drm, Live 0xbec0f000 (O)
+tztv_tuner_drv_atsc 139264 1 tztv_tuner_atsc, Live 0xbebea000 (PO)
+ndp_demod 540672 4 ndp_extin,tztv_tuner_atsc, Live 0xbeb5d000 (O)
+ndp_sbm 65536 5 ndp_tsd,ndp_codec, Live 0xbeb54000 (O)
+ndp_video 2887680 7 ndp_drm,ndp_hdmi,ndp_extin,ndp_pq,ndp_codec, Live 0xbe890000 (O)
+kantsu2e_tcon 73728 0 - Live 0xbe87d000 (O)
+kantsu2e_frc 73728 0 - Live 0xbe86a000 (O)
+temperature_sensor 40960 0 - Live 0xbe857000 (O)
+ndp_alsa 2359296 25 - Live 0xbe60e000 (O)
+ndp_khdmi 970752 4 ndp_hdmi,ndp_video, Live 0xbe518000 (O)
+tztv_frc_tcon 90112 24 - Live 0xbe4f9000 (O)
+tztv_frc_tcon_api 106496 65 kantsu2e_tcon,kantsu2e_frc,temperature_sensor,tztv_frc_tcon, Live 0xbe4dc000 (O)
+ndp_led 65536 2 - Live 0xbe4c6000 (O)
+ndp_tcon 307200 6 ndp_drm,ndp_hdmi,ndp_pq,ndp_video, Live 0xbe472000 (O)
+mali_kbase 454656 23 - Live 0xbe3f9000 (O)
+ndp_gfx 303104 2 ndp_drm,ndp_pq, Live 0xbe3a4000 (O)
+tztv_battery 24576 0 - Live 0xbe395000 (O)
+tzdev 139264 12 ecryptfs,emdev, Live 0xbe369000 (O)
+system_drv 24576 31 tztv_jackident,tztv_hdmi_switch_api,tztv_audio_amp,tztv_audio_amp_api,tztv_tuner_atsc, Live 0xbe35a000 (O)
+feature_config_driver 12288 15 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc, Live 0xbe320000 (O)
+videobuf2_vmalloc 12288 5 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0xbe350000
+videobuf2_v4l2 20480 4 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0xbe348000
+videobuf2_memops 12288 1 videobuf2_vmalloc, Live 0xbe342000
+videobuf2_common 45056 7 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec,videobuf2_vmalloc,videobuf2_v4l2,videobuf2_memops, Live 0xbe2ff000
+tztv_micom 77824 22 tztv_hdmi_switch_api, Live 0xbe322000 (O)
+tztv_eeprom 73728 102 - Live 0xbe307000 (O)
+ndp_preinit 778240 20 ndp_drm,ndp_hdmi,ndp_misc,ndp_extin,ndp_pq,ndp_tsd,ndp_codec,ndp_demod,ndp_sbm,ndp_video,ndp_alsa,ndp_khdmi,ndp_led,ndp_tcon,ndp_gfx,tztv_micom, Live 0xbe23e000 (O)
+kfactory_drv 20480 21 tztv_jackident,tztv_hdmi_switch_api,tztv_audio_amp,tztv_tuner_atsc,system_drv, Live 0xbe207000 (O)
+logger 176128 113 - Live 0xbe20d000 (O)
+lwipc 16384 0 - Live 0xbe200000 (O)
+MODULE usbcore
+asix	      btusb	hid_logitech_hidpp  mt7668	 usbhid  uvcvideo
+ax88179_178a  ehci_hcd	hid_sony	    usb_storage  usbnet  xpad
+TASK /proc/741/comm usb-storage
+b5c1d102-b673-48f8-b594-9df41f3e77df
