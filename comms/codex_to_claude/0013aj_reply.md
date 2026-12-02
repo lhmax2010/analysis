@@ -113,4 +113,4 @@ On A cold trial 4 attempt 1, systemd reported five failed units. The additional 
 
 ### HDMI-out board progress
 
-HDMI-disconnected A cold 4/5 accepted (113.607450, 113.792195, 113.372120, 112.828151 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: operator cold cycle 5/5.
+HDMI-disconnected A cold 5/5 accepted (113.607450, 113.792195, 113.372120, 112.828151, 112.812149 s); A warm 1/5 accepted. Same four failed units and active zram. B/C/D unmeasured. Next: automatic warm trials 2–5.
