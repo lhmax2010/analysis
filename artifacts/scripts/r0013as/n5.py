@@ -118,17 +118,24 @@ def check(folder,lanes,out=None):
             proof['relevant_links']>0 and proof['treated_links']==proof['relevant_links'])
         data[label]=dict(ok=ok,argv=args,kinds=langs,cu=records,gaps=gaps)
     left,ls=foreign['baseline'];right,rs=foreign['treatment']
-    holds=[];fixed=[]
+    holds=[];fixed=[];sqlite_evidence={}
     for k in sorted(left.keys()|right.keys()):
         match=sorted(ls.get(k[2:],set()) & rs.get(k[2:],set()))
+        if not match and left[k]==right[k]==1 and k[:3]==('org.tizen.webserver','/usr/apps/org.tizen.webserver/bin/liblighttpd.so','sqlite3.c'):
+            from sqlite import compare
+            try:
+                sqlite_evidence=compare(folder,k,out,read_units)
+                match=[('linked sqlite3.o '+sqlite_evidence['kind'],sqlite_evidence['sha256'])]
+            except (ValueError,OSError,subprocess.SubprocessError) as exc:
+                sqlite_evidence={'hold':str(exc)}
         if left[k]!=right[k] or not match:holds.append([k,left[k],right[k],match])
         else:fixed.append([k,match])
     scope_diff=[(k,scope['baseline'][k],scope['treatment'][k]) for k in sorted(scope['baseline'].keys()|scope['treatment'].keys()) if scope['baseline'][k]!=scope['treatment'][k]]
     ok=not scope_diff and all(row['ok'] for row in data.values()) and outputs['baseline']==outputs['treatment'] and not holds
-    report=dict(lanes=data,scope_diff=scope_diff,invariant_inputs=fixed,unproved_inputs=holds,passed=ok)
+    report=dict(lanes=data,sqlite=sqlite_evidence,scope_diff=scope_diff,invariant_inputs=fixed,unproved_inputs=holds,passed=ok)
     (out/'n5-cu-proof.json').write_text(json.dumps(report,indent=1))
     return {'pass':ok,'lanes':{label:{k:v for k,v in row.items() if k!='cu'} for label,row in data.items()},
-            'cu_scope_differences':len(scope_diff),'matched_foreign':len(fixed),'held_foreign':len(holds),'proof':str(out/'n5-cu-proof.json')}
+            'sqlite':sqlite_evidence,'cu_scope_differences':len(scope_diff),'matched_foreign':len(fixed),'held_foreign':len(holds),'proof':str(out/'n5-cu-proof.json')}
 
 
 if __name__=='__main__':
@@ -141,6 +148,7 @@ if __name__=='__main__':
     result=check(folder,lanes,out)
     print('WORKDIR',out)
     print('N5_RETAINED',result['pass'],'paired_inputs',result['matched_foreign'],'unproved',result['held_foreign'])
+    print("SQLITE",json.dumps(result["sqlite"],sort_keys=True))
     import base64,zlib
     raw=(out/'n5-cu-proof.json').read_bytes()
     packet=base64.b64encode(zlib.compress(raw,9)).decode()
