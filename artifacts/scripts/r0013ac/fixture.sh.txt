@@ -2,10 +2,44 @@
 # In an idle, retained Official armv7l GBS root as abuild.
 set -eu -o pipefail
 export PATH=/usr/bin:/bin LC_ALL=C
+plugin_files() {
+    for so in /usr/lib/LLVMgold.so /usr/lib/bfd-plugins/LLVMgold.so; do
+        if ! test -e "$so" && ! test -L "$so"; then echo "PLUGIN_FILE $so MISSING"; continue; fi
+        typ=regular
+        target=-
+        if test -L "$so"; then
+            typ=symlink
+            target=$(readlink "$so") || target=UNKNOWN
+        elif test "$(stat -c %h "$so")" -gt 1; then
+            typ=hardlink
+        fi
+        echo "PLUGIN_FILE $so $typ target=$target"
+        stat -c 'LSTAT device=%d inode=%i nlink=%h size=%s mtime=%y' "$so"
+        stat -Lc 'REFERENT device=%d inode=%i nlink=%h size=%s mtime=%y' "$so" || :
+        sha256sum "$so" || :
+        readelf -h "$so" | grep -E "Class:|Machine:" || :
+        if value=$(LC_ALL=C rpm -qf --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' "$so" 2>&1); then
+            echo "PLUGIN_OWNER $so OWNED $value"
+        else
+            case "$value" in
+                *"not owned by any package"*) echo "PLUGIN_OWNER $so UNOWNED" ;;
+                *) echo "PLUGIN_OWNER $so RPM_QUERY_ERROR $value" ;;
+            esac
+        fi
+    done
+    if test /usr/lib/LLVMgold.so -ef /usr/lib/bfd-plugins/LLVMgold.so; then
+        echo PLUGIN_SAME_REFERENT yes
+    else
+        echo PLUGIN_SAME_REFERENT no
+    fi
+}
+if test "$1" = --inspect-plugins; then plugin_files; exit; fi
+
+trap 'echo "FIXTURE_FAILED line=$LINENO rc=$? cmd=$BASH_COMMAND" >&2' ERR
 cd "$1"
 cc=armv7l-tizen-linux-gnueabi-clang
 gcc=armv7l-tizen-linux-gnueabi-gcc
-for t in "$cc" "$gcc" ld.bfd ld.lld objcopy readelf grep awk sha256sum rpm sed cat; do
+for t in "$cc" "$gcc" ld.bfd ld.lld objcopy readelf grep awk sha256sum rpm sed cat stat readlink; do
     command -v "$t" >/dev/null || { echo "MISSING $t"; exit 2; }
 done
 version=$(rpm -q --qf '%{VERSION}-%{RELEASE}' clang)
@@ -51,14 +85,7 @@ sha256sum *.c *.o
 printf 'route\tpolicy\toutput\tinput\trc\tselection\ttextrel\tcontrol_rc\tlog\n' >phase2.tsv
 # Record the implicit path independently of both explicit BFD load operations.
 "$cc" -### -flto -fuse-ld=bfd -shared pic.o route.o >plugin-probes.log 2>&1
-for so in /usr/lib/LLVMgold.so /usr/lib/bfd-plugins/LLVMgold.so; do
-    if test -r "$so"; then
-        rpm -qf --qf '%{NAME} %{VERSION}-%{RELEASE} %{ARCH}\n' "$so" >> plugin-probes.log
-        sha256sum "$so" >>plugin-probes.log
-    else
-        echo "MISSING $so" >>plugin-probes.log
-    fi
-done
+plugin_files >>plugin-probes.log
 for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-driver; do
  for policy in default strict; do
   for kind in shared pie; do

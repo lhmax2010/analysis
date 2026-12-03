@@ -19,7 +19,14 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
     if not re.fullmatch("/tmp/pm0013ac\.[A-Za-z0-9]+",dest):raise ValueError("fixture path")
     print("FIXTURE",root,dest,flush=True)
     with (W/"fixture.sh.txt").open("rb") as script,(W/"matrix.log").open("wb") as log:
-        inroot(*user,"/bin/bash","-s","--",dest,stdin=script,stdout=log,stderr=subprocess.STDOUT)
+        try:
+            inroot(*user,"/bin/bash","-s","--",dest,stdin=script,stdout=log,stderr=subprocess.STDOUT)
+        except subprocess.CalledProcessError:
+            for name in ("plugin-probes.log","phase2.tsv"):
+                retained=subprocess.run(["sudo","-n","chroot",*user,"cat",dest+"/"+name],capture_output=True)
+                if retained.returncode==0:
+                    (W/("partial-"+name+".summary")).write_bytes(retained.stdout)
+            raise
     # rsync/copy is unnecessary. Read only this job's files as abuild.
     def read(name):
         return inroot(*user,"cat",dest+"/"+name,capture_output=True).stdout
