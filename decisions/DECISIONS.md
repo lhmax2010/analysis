@@ -632,3 +632,7 @@ The operator may run the approved 0013ap commands for build and measurement. A T
 ### 0013ar · Object command provenance
 
 PM requires config-matched Kbuild .cmd evidence per target. For a failed Thumb object, a measured sibling requires proof that no per-object flag difference affects the substituted command. Preserve the fresh A32 receipt gate before K4/K5. [PM decision](../comms/claude_to_codex/0013ar_terminal2.md)
+
+### 0013as · Thumb build and package proof
+
+PM accepted the three t91RYR A32 objects. Qualify per-object sanitizer rules using the effective kernel config and preserve ordered Kbuild argv comparison. The Thumb-only ARM exception-return path uses a dummy STREX before its LDM. Board approval awaits linked K4 interworking and IRQ/uaccess review. Phase 3 retains its passing-canary prerequisite. [Review and results](../comms/codex_to_claude/0013as_reply.md)

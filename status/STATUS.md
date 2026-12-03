@@ -336,3 +336,7 @@ PM approved b138ce6/4836670 for builds and measurements. Board flash remains on 
 ### 0013ar · 3 December
 
 FiPrSQ stopped before object compilation (0/6). The new pin uses perf-scoped Kbuild commands. The unversioned libir duplicate accounts for 60,570 regular-file bytes in Official. Native receipt, K4/K5, terminal 1 fixture and canary remain open. [Re-pinned command and evidence](../comms/codex_to_claude/0013ar_reply.md)
+
+### 0013as · 3 December
+
+t91RYR passed the three A32 object checks and stopped at the K4 KASAN rule (3/6). ZynOHK delivered -Os on 134/134 package driver calls and 77/77 Clang CU records. Five GCC C records triggered the old gate. L9iaOT returned 168 cells and six default-TEXTREL/strict-reject pairs. GCC libir imports the loader guard; the full-image hardening comparison awaits native evidence. The new kernel and package pins await PM review. [Commands and matrix](../comms/codex_to_claude/0013as_reply.md)
