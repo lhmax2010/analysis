@@ -1,0 +1,76 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013at-get.XXXXXX"); cd "$d"
+p=4a94e6ab8d0ca1798f8af1531fac229a61026e5d
+get() {
+    curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/$1" -o "$2"
+    printf '%s  %s\n' "$3" "$2" | sha256sum -c -
+}
+get r0013at/guard-sample.sh run 37899bd1465d2a1dd3df4e4a043a5c8e34d2f8afa545b03015dc4b8c7d6e3d3a
+bash run "$p"
+)
+run: OK
+[sudo] password for chengkai:
+PKG_ADMISSION free=225GiB mem_available=75GiB lane=pm0013at-stage.wucItE
+PRODUCT_SUBSTITUTED http://repos.vd.sec.samsung.net/priv/168.219.236.43:81/PRV/builds/b567/19437567/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261125.1/ -> http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/ BASE http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/
+Traceback (most recent call last):
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013at-stage.wucItE/guard-sample.py", line 116, in <module>
+    main()
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013at-stage.wucItE/guard-sample.py", line 83, in main
+    raise ValueError('Base RPM cat does not match the measured image')
+ValueError: Base RPM cat does not match the measured image
+chengkai@risc-v-Alienware-Aurora-R16:src$
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013at-get.XXXXXX"); cd "$d"
+p=83535486846f0f660bcf760db0fb2f5040dbe4c7
+get() {
+    curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/$1" -o "$2"
+    printf '%s  %s\n' "$3" "$2" | sha256sum -c -
+}
+get r0013at/causes.sh run 2ceba6226a0b040ef5c0e6574f6db264ec085aeeaf54b650a3c21d03713ebd82
+bash run "$p"
+)
+run: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013at-causes.tmv9puch
+CAUSE_DWARF 37564293 coreutils 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37564293 pulseaudio 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37564293 util-linux 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37564293 abseil-cpp 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37564293 systemd 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37564293 soc-ir-interface 1 ELFs {} unmatched_debug 1 rpm_errors 0
+CAUSE_DWARF 37777148 coreutils 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37777148 pulseaudio 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37777148 util-linux 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37777148 abseil-cpp 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37777148 systemd 3 ELFs {} unmatched_debug 3 rpm_errors 0
+CAUSE_DWARF 37777148 soc-ir-interface 1 ELFs {} unmatched_debug 1 rpm_errors 0
+RETAINED_LOG_OR_SOURCE coreutils 1 argv_logs 0 source_files 1
+SOURCE_EXAMPLE coreutils /home1/chengkai/vd-tree/workspace/temp/o957/specs/coreutils/coreutils.spec [(63, 'export CFLAGS+=" -fPIC -fvisibility=hidden -flto "'), (64, 'export LDFLAGS+=" -Wl,-z,relro -pie -fvisibility=hidden -flto "')]
+RETAINED_LOG_OR_SOURCE pulseaudio 0 argv_logs 0 source_files 0
+RETAINED_LOG_OR_SOURCE util-linux 1 argv_logs 0 source_files 1
+SOURCE_EXAMPLE util-linux /home1/chengkai/vd-tree/workspace/temp/o957/specs/util-linux/util-linux.spec [(180, 'export CFLAGS+=" -Wno-error=implicit-function-declaration "'), (181, 'export CFLAGS+=" -fPIE -flto "')]
+RETAINED_LOG_OR_SOURCE abseil-cpp 4 argv_logs 0 source_files 4
+SOURCE_EXAMPLE abseil-cpp /home1/chengkai/vd-tree/workspace/temp/o957/specs/abseil-cpp/abseil-cpp.spec [(52, 'CXXFLAGS+=" -std=c++14"')]
+RETAINED_LOG_OR_SOURCE systemd 0 argv_logs 0 source_files 0
+RETAINED_LOG_OR_SOURCE soc-ir-interface 0 argv_logs 0 source_files 0
+CAUSES c7a63dbb6eca4cc0d9e3cf1a66cde31d41673e8f4c4556704e104207f5df4da6 parts 1 read: sed -n '1p' /home1/chengkai/vd-tree/workspace/temp/pm0013at-causes.tmv9puch/causes.packet
+CU_EXAMPLE 37564293/coreutils None
+CU_EXAMPLE 37564293/pulseaudio None
+CU_EXAMPLE 37564293/util-linux None
+CU_EXAMPLE 37564293/abseil-cpp None
+CU_EXAMPLE 37564293/systemd None
+CU_EXAMPLE 37564293/soc-ir-interface None
+CU_EXAMPLE 37777148/coreutils None
+CU_EXAMPLE 37777148/pulseaudio None
+CU_EXAMPLE 37777148/util-linux None
+CU_EXAMPLE 37777148/abseil-cpp None
+CU_EXAMPLE 37777148/systemd None
+CU_EXAMPLE 37777148/soc-ir-interface None
+BUILD_CONF 37564293 5e78db500271042c3d3d58c5f6933e6ef8365aaf1a039af45b9259bdbba20ba0 ['320 Preinstall: gcc-warning-build-env', '321 RunScripts: gcc-warning-build-env', '382 %define __global_cflags -O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed']
+BUILD_CONF 37777148 98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03 ['210 %__optflags_toolchain_clang -Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict %{?___optflags_toolchain_clang:%{___optflags_toolchain_clang}}', '217 %__optflags_toolchain_gcc -O2 -fno-inline-functions -fstack-protector-strong %{?___optflags_toolchain_gcc:%{___optflags_toolchain_gcc}}', '397 Preinstall: gcc-warning-build-env', '398 RunScripts: gcc-warning-build-env', '459 %define __optflags %{__optflags_toolchain} -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed']
+ROOT_POLICY /home1/chengkai/vd-tree/workspace/temp/pm0005-gbs-thumb.urkj5m2l/official/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0 {'usr/bin/clang.cfg': '2ec8547a7279', 'usr/bin/g++': 'bb2e17d2a1d3', 'usr/bin/gcc': 'cd4dd6659623', 'usr/bin/gcc-force-options-only': '139da00a0d51'}
+ROOT_POLICY /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.2nlPFS/000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0 {'usr/bin/clang.cfg': '2ec8547a7279', 'usr/bin/gcc-force-options-only': '139da00a0d51'}
+chengkai@risc-v-Alienware-Aurora-R16:src$

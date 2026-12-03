@@ -274,6 +274,7 @@ def worker():
         return re.sub(rb"(?m)^(\s*buildroot\s*=)[^\r\n]+",lambda m:m[1]+b" "+os.fsencode(root),data,count=1)
     if len(re.findall(rb"(?m)^\s*buildroot\s*=",template))!=1:raise ValueError("ambiguous GBS root in template")
     gbs=SimpleNamespace(**lib("gbs-mlgo-t7"));gbs.execute=run_owned;gbs.available=admit_lane
+    gbs.plain_p4_print = os.environ.get("P4_UTF8_FALLBACK") == "1"
     ole["configure_gbs"]=configure
     settings=SimpleNamespace(gbs=gbs,lib=repo,scan=scan,ole=ole,stager=lib("thumb-qb-sample"),thumb=lib("gbs-thumb"),
        inventories={k:[r for r in inv if r["repo"]==k] for k in ("Product","Base")},config=template,product=product,buildconf=buildconf)
@@ -339,6 +340,8 @@ def worker():
                     pg=lib("p4-gate")
                     selector=json.loads((work/"source-selector.json").read_bytes())
                     manifest=pg["expected"](gbs.P4,selector["depot"],selector["revision"],selector["shelves"],settings.stager["local_name"])
+                    if gbs.plain_p4_print:
+                        pg["restore_utf8"](p4tree,manifest,work)
                     pg["check"](p4tree,manifest,work)
                     pins={selector["binary_sha256"]}
                     pinfile=WS/"qb-evidence"/"source-rpm-sha256.tsv"

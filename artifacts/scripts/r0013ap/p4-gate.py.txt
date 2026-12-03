@@ -7,6 +7,7 @@ import re
 import shutil
 import stat
 import subprocess
+import tempfile
 
 
 def records(p4, args):
@@ -52,6 +53,40 @@ def expected(p4, depot, revision, shelves, decode):
                 elif path not in seen:raise ValueError('missing shelved digest '+path)
         if not seen and not actions:raise ValueError('empty fstat '+expr)
     return manifest
+
+
+def restore_utf8(root, manifest, work):
+    """Remove one client-added BOM only when the remaining bytes match P4."""
+    receipt = []
+    for name, row in manifest.items():
+        if row['headType'].partition('+')[0] != 'utf8':
+            continue
+        path = root / name
+        if path.parent.resolve() != path.parent or not path.is_relative_to(root):
+            raise ValueError('unexpected staging parent '+name)
+        if path.is_symlink() or not path.is_file():
+            continue   # the full manifest gate diagnoses missing files and type changes
+        st = path.stat()
+        if st.st_size != row['size'] + 3:
+            continue
+        with path.open('rb') as f:
+            if f.read(3) != bytes.fromhex('efbbbf'):
+                continue
+            payload = f.read()
+        if len(payload) != row['size'] or hashlib.md5(payload).hexdigest() != row['md5']:
+            continue
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+            tmp = Path(out.name)
+            try:
+                out.write(payload)
+                out.flush()
+                os.fchmod(out.fileno(), stat.S_IMODE(st.st_mode))
+                os.replace(tmp, path)
+            finally:
+                tmp.unlink(missing_ok=True)
+        receipt.append({'path':name,'type':row['headType'],'bytes':len(payload),'md5':row['md5']})
+    (work/'p4-utf8-restored.json').write_text(json.dumps(receipt, sort_keys=True))
+    print('P4_UTF8_RESTORED',len(receipt),flush=True)
 
 
 def check(root, manifest, work):
