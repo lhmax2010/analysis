@@ -49,37 +49,23 @@ ldso=/lib/ld-linux.so.3
 test -x "$ldso"
 sha256sum *.c *.o
 printf 'route\tpolicy\toutput\tinput\trc\tselection\ttextrel\tcontrol_rc\tlog\n' >phase2.tsv
-# Find the plugin/load method that actually claims a fat input in this root.
-# Native and embedded definitions have different names in route.o.
-plugin=()
-gold_ready=no
-try_gold() {
-    local result=gold-probe.so
-    printf '%q ' "$@" >>gold-probes.log
-    printf '\n' >>gold-probes.log
-    "$@" -shared pic.o route.o -o "$result" >>gold-probes.log 2>&1 || return 1
-    readelf -sW "$result" >gold-probe.symbols || return 1
-    awk '$7!="UND" && $8=="pm_route_ir" {ir=1} $7!="UND" && $8=="pm_route_native" {native=1}
-         END {exit !(ir && !native)}' gold-probe.symbols || return 1
-    plugin=("$@")
-    gold_ready=yes
-}
-if ! try_gold "$cc" -v -flto -ffat-lto-objects -fuse-ld=gold; then
-    printed=$("$cc" -print-file-name=LLVMgold.so)
-    for so in "$printed" /usr/lib/LLVMgold.so /usr/lib*/bfd-plugins/LLVMgold.so /usr/lib/llvm*/lib/LLVMgold.so /emul/usr/lib/LLVMgold.so; do
-        test -r "$so" || continue
-        sha256sum "$so" >>gold-probes.log
-        if try_gold "$cc" -v -fno-lto -fuse-ld=gold "-Wl,-plugin,$so"; then break; fi
-    done
-fi
-for route in llvm-plugin gnu-native lld-native gcc-driver; do
+# Record the implicit path independently of both explicit BFD load operations.
+"$cc" -### -flto -fuse-ld=bfd -shared pic.o route.o >plugin-probes.log 2>&1
+for so in /usr/lib/LLVMgold.so /usr/lib/bfd-plugins/LLVMgold.so; do
+    if test -r "$so"; then
+        rpm -qf --qf '%{NAME} %{VERSION}-%{RELEASE} %{ARCH}\n' "$so" >> plugin-probes.log
+        sha256sum "$so" >>plugin-probes.log
+    else
+        echo "MISSING $so" >>plugin-probes.log
+    fi
+done
+for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-driver; do
  for policy in default strict; do
   for kind in shared pie; do
    control_ok=no
    for input in pic abs writable rel mov tls; do
     out=$route-$policy-$kind-$input
-    if { test "$route" = llvm-plugin && test "$gold_ready" != yes; } ||
-       { test "$input" != pic && test "$control_ok" != yes; }; then
+    if test "$input" != pic && test "$control_ok" != yes; then
       printf 'SKIPPED: %s %s %s control unqualified\n' "$route" "$policy" "$kind" > "$out.log"
       printf '%s\t%s\t%s\t%s\tSKIP\tunproved\tNA\tNA\t%s.log\n' "$route" "$policy" "$kind" "$input" "$out" >>phase2.tsv
       continue
@@ -87,7 +73,10 @@ for route in llvm-plugin gnu-native lld-native gcc-driver; do
     objs=("$input.o" route.o)
     if test "$kind" = pie; then objs+=(main.o); fi
     case "$route" in
-    llvm-plugin) argv=("${plugin[@]}" "-$kind");;
+    llvm-plugin-*)
+      so=/usr/lib/LLVMgold.so
+      if test "$route" = llvm-plugin-bfd-dir; then so=/usr/lib/bfd-plugins/LLVMgold.so; fi
+      argv=("$cc" -v -fno-lto -fuse-ld=bfd "-Wl,-plugin,$so" "-$kind");;
     gnu-native|lld-native)
       ld=ld.bfd; if test "$route" = lld-native; then ld=ld.lld; fi
       argv=("$ld" "-$kind")
@@ -107,7 +96,18 @@ for route in llvm-plugin gnu-native lld-native gcc-driver; do
     argv+=(-o "$out" "${objs[@]}" ./libprovider.so)
     printf '%q ' "${argv[@]}" > "$out.argv"
     rc=0; selected=unproved; textrel=NA; runrc=NA
-    "${argv[@]}" > "$out.log" 2>&1 || rc=$?
+    if test "$out" = gnu-native-default-shared-pic; then
+      LD_DEBUG=files "${argv[@]}" > "$out.log" 2>&1 || rc=$?
+      if grep -F 'LLVMgold.so' "$out.log" >>plugin-probes.log; then
+        echo NATIVE_LOADER_MENTIONS_LLVMGOLD >>plugin-probes.log
+      elif grep -E 'calling init|generating link map' "$out.log" >/dev/null; then
+        echo NATIVE_LOADER_NO_LLVMGOLD >>plugin-probes.log
+      else
+        echo NATIVE_LOADER_TRACE_UNAVAILABLE >>plugin-probes.log
+      fi
+    else
+      "${argv[@]}" > "$out.log" 2>&1 || rc=$?
+    fi
     if test "$rc" = 0; then
       readelf -sW "$out" > "$out.symbols"
       if awk '$7!="UND" && $8=="pm_route_ir" {ok=1} END {exit !ok}' "$out.symbols"; then selected=IR; fi
@@ -125,7 +125,7 @@ for route in llvm-plugin gnu-native lld-native gcc-driver; do
         fi
       fi
     fi
-    expected=native; if test "$route" = llvm-plugin; then expected=IR; fi
+    expected=native; case "$route" in llvm-plugin-*) expected=IR;; esac
     if test "$input" = pic && test "$runrc" = 0 && test "$selected" = "$expected" && test "$textrel" = no; then
         control_ok=yes
     fi

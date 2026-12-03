@@ -1,0 +1,51 @@
+chengkai@risc-v-Alienware-Aurora-R16:~$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013ak-get.XXXXXX")
+p=2d7039bdd0fedb3b2b5b49cecf9b11ab3f5c402e
+export PRODUCT_URL="${PRODUCT_URL:-http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/}"
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013ae/run.sh.txt" -o "$d/run"
+printf '%s  %s\n' 25022198e2411d5a6b2fda63f983226fe5930071339acbb81c4655c957c997bb "$d/run" | sha256sum -c -
+bash "$d/run" "$p" control
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ak-get.XyGXCi/run: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg
+LOG K0 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.RhOLRN/jobs/kernel-thumb/K0/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG K0 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.RhOLRN/jobs/kernel-thumb/K0/GBS-ROOT/local/repos/qb1111/armv7l/logs/success/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG K1 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.dkyJ0S/jobs/kernel-thumb/K1/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG K1 /home1/chengkai/vd-tree/workspace/temp/pm0012-kernel.dkyJ0S/jobs/kernel-thumb/K1/GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG jEMVH7 /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG jEMVH7 /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/repos/qb1111/armv7l/logs/success/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG stooH5 /home1/chengkai/vd-tree/workspace/temp/pm0013n-enum.stooH5/gbs.log {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+LOG stooH5 /home1/chengkai/vd-tree/workspace/temp/pm0013n-enum.stooH5/GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/tztv-kernel-1-1/log.txt {'gcc-warning-build-env.post/find': 1, 'gcc-warning-build-env.post/xargs': 2, 'gcc-force-options-only/find': 5}
+ENUM_PROVIDER secureboot-signer secureboot-signer http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+ENUM_PROVIDER vd-kernel-dtb-devel vd-kernel-dtb-devel http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+[sudo] password for chengkai:
+SOURCE_CALLERS prototype linux-6.12/arch/arm/include/asm/traps.h:59:asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);
+SOURCE_CALLERS call linux-6.12/arch/arm/kernel/entry-armv.S:362:        bl      do_stackoverflow
+SOURCE_CALLERS comment linux-6.12/arch/arm/kernel/traps.c:2008: * do_stackoverflow - stack overflow handler
+SOURCE_CALLERS definition linux-6.12/arch/arm/kernel/traps.c:2015:asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
+GBS_START K1-unpatched /home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/K1-unpatched/gbs.log
+GBS_EXIT K1-unpatched 0 DIAGNOSTICS /home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/K1-unpatched/link-diagnostics.txt
+RESULT K1-unpatched {'text': 8214312, 'Image': 10996388, 'zImage': 5449304, 'helpers': 20324, 'config': '2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3'} PASS
+SOURCE_CALLERS prototype linux-6.12/arch/arm/include/asm/traps.h:59:asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);
+SOURCE_CALLERS call linux-6.12/arch/arm/kernel/entry-armv.S:362:        bl      do_stackoverflow
+SOURCE_CALLERS comment linux-6.12/arch/arm/kernel/traps.c:2008: * do_stackoverflow - stack overflow handler
+SOURCE_CALLERS definition linux-6.12/arch/arm/kernel/traps.c:2015:asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
+GBS_START K1-patched /home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/K1-patched/gbs.log
+GBS_EXIT K1-patched 0 DIAGNOSTICS /home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/K1-patched/link-diagnostics.txt
+RESULT K1-patched {'text': 8214312, 'Image': 10996388, 'zImage': 5449304, 'helpers': 20324, 'config': '2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3'} PASS
+OBJECT arch/arm/kernel/entry-armv.o original whole 81ef25dd47c00a7d67c6b649f865296e95e2c4a59bec19f1a70262d8200efcec .text [120, '1106e6ecd0df5a18f58a2d7a18e4bb2b994696a4e70b14ed2d93c3a18052a9bf'] all_exec_sections 8
+OBJECT arch/arm/kernel/entry-armv.o patched whole 6600e721bd78fe9864d26dbcf5546137f6ac72fe7fcc43462827e3fe3008e261 .text [120, '1106e6ecd0df5a18f58a2d7a18e4bb2b994696a4e70b14ed2d93c3a18052a9bf'] all_exec_sections 8
+OBJECT arch/arm/lib/backtrace-clang.o original whole bbfa01fd7a05a3b3db684aac6d8e813ba6dced45f16aed4ec3b7028af6cd43a2 .text [272, '5291e5660e85917e870a24ddd13371c1e02964754361fb924c7664b2f0c8acb8'] all_exec_sections 1
+OBJECT arch/arm/lib/backtrace-clang.o patched whole bbfa01fd7a05a3b3db684aac6d8e813ba6dced45f16aed4ec3b7028af6cd43a2 .text [272, '5291e5660e85917e870a24ddd13371c1e02964754361fb924c7664b2f0c8acb8'] all_exec_sections 1
+OBJECT arch/arm/kernel/traps.o original whole 73c35743bb3a44dfe4020b5a5219ee42946f80f50ecd8a5503e9772883434115 .text [6776, '47b42130ba15798b50bdb361e7b2aabf4fe7087675322304cd50582ec3452505'] all_exec_sections 4
+OBJECT arch/arm/kernel/traps.o patched whole 73c35743bb3a44dfe4020b5a5219ee42946f80f50ecd8a5503e9772883434115 .text [6776, '47b42130ba15798b50bdb361e7b2aabf4fe7087675322304cd50582ec3452505'] all_exec_sections 4
+Traceback (most recent call last):
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/build.py.txt", line 242, in <module>
+    main()
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/build.py.txt", line 215, in main
+    need(a["objects"]==b["objects"] and a["config"]==b["config"] and
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg/build.py.txt", line 31, in need
+    raise ValueError(msg)
+ValueError: A32 controls differ

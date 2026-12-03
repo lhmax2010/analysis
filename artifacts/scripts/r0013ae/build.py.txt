@@ -78,7 +78,7 @@ def stage_spec(data, lane):
     return data
 
 
-def measure(root, lane, log):
+def measure(root, lane, log, evidence=None):
     q = load("matched-qb")
     rpms = [p for p in (root/"local/repos").glob("**/tztv-kernel-perf-*.armv7l.rpm")
             if p.is_file() and not p.is_symlink() and q["query"](p,"%{NAME}")=="tztv-kernel-perf"]
@@ -96,7 +96,7 @@ def measure(root, lane, log):
     need(config == want,"effective perf config differs")
     xrefs=tree/"xrefs.txt"
     need(xrefs.is_file(),"missing reference inventory")
-    shutil.copyfile(xrefs,log.parent/"object-xrefs.txt")
+    shutil.copyfile(xrefs,(evidence or log.parent)/"object-xrefs.txt")
     objects = {}
     for obj in OBJS:
         p = tree/obj
@@ -178,7 +178,7 @@ def build(label, config, old, product, conf):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("stage",choices=("control","thumb"))
+    parser.add_argument("stage",choices=("control","thumb","receipt"))
     parser.add_argument("--receipt",type=Path)
     args=parser.parse_args()
     need(W.parent==T and W.name.startswith("pm0013ae-") and sys.stdin.isatty(),"attended native workspace required")
@@ -186,18 +186,24 @@ def main():
     cfg, urls = E["provenance"]()
     old = urls["repo.product_NikeM"]
     product = urls["repo.product_NikeM"] = os.environ.get("PRODUCT_URL") or load("product")["DEFAULT_PRODUCT"]
-    E["check_inputs"](urls)
+    if args.stage!="receipt": E["check_inputs"](urls)
     conf, = (T.parent/"qb-evidence").glob("37777148-*/published-build.conf")
     need(sha(conf)==BUILD_CONF,"published build.conf pin")
     policy = dict(revision=REV,config=sha(cfg),product=product,build_conf=BUILD_CONF,
-                  port=sha(W/"port.py.txt"),runner=sha(W/"build.py.txt"))
+                  port=sha(W/"port.py.txt"),runner=sha(W/"build.py.txt"),criterion=sha(W/"identity.py.txt"))
     if args.stage=="thumb":
         p=args.receipt.resolve(strict=True)
-        need(p.parent.parent==T and p.parent.name.startswith("pm0013ae-control.") and p.name=="identity.json","control receipt path")
+        need(p.parent.parent==T and p.parent.name.startswith(("pm0013ae-control.","pm0013ae-receipt.")) and p.name=="identity.json","control receipt path")
         r=json.loads(p.read_text())
         need(r["inputs"]==policy and r["pass"] and r["objects"] and r["text"]==8214312 and r["helpers"]==20324,"control did not pass")
+        need(set(r["measurements"])=={"K1-patched","K1-unpatched"} and sha(p.parent/"sections.json")==r["sections_sha256"],"incomplete section receipt")
+        ref=r["reference"]
         for label,digest in r["measurements"].items():
-            need(sha(p.parent/label/"measurement.json")==digest,"changed control measurement")
+            m=p.parent/label/"measurement.json"
+            need(sha(m)==digest,"changed control measurement")
+            if label=="K1-patched":
+                measured=json.loads(m.read_bytes())
+                need({k:measured[k] for k in ("text","helpers","Image","zImage","uImage")}==ref,"K1 reference mismatch")
     with ExitStack() as locks:
         for path in ("pm0012-queue.lock","pm0004-native-lock/heavy.lock","pm0005-native-lock/heavy.lock"):
             fd=locks.enter_context((T/path).open("a"))
@@ -205,26 +211,41 @@ def main():
         subprocess.run(["sudo","-v"],check=True)
         keep=subprocess.Popen(["bash","-c","while sleep 50; do sudo -n -v || exit 1; done"])
         try:
-            if args.stage=="control":
+            if args.stage=="receipt":
+                src=T/"pm0013ae-control.jIM2Eg"
+                need(sha(src/"build.py.txt")=="da00bb5637f4c9721bd506481fe0b004c07065c1c511ca85cb3dac517b77d2fc" and sha(src/"port.py.txt")==policy["port"],"control runner identity")
+                rows=[]
+                for label in ("K1-unpatched","K1-patched"):
+                    original=src/label
+                    dest=W/label
+                    dest.mkdir()
+                    expected=E["staged_config"](cfg,old,product,original/"GBS-ROOT").replace(str(J/"K4/empty-repo"),str(original/"empty-repo"))
+                    need((original/"gbs.conf").read_text()==expected and out(*GIT,"-C",original/"vdlinux","rev-parse","HEAD^").strip()==REV,"retained input policy")
+                    prior=json.loads((original/"measurement.json").read_bytes())
+                    row=measure(original/"GBS-ROOT","K1",original/"gbs.log",dest)
+                    for k in ("tree","config","rpm","elf","objects","text","helpers","Image","uImage","zImage"):
+                        need(prior[k]==row[k],"retained measurement changed: "+k)
+                    need(prior["argv"]["verdict"]==row["argv"]["verdict"]=="PASS","argv proof")
+                    row["original_measurement_sha256"]=sha(original/"measurement.json")
+                    write(dest/"measurement.json",row)
+                    rows.append(row)
+                load("identity")["generate"](rows,policy,W,SECTIONS,write,sha)
+            elif args.stage=="control":
                 a,b=[build(label,cfg,old,product,conf) for label in ("K1-unpatched","K1-patched")]
                 for obj in OBJS:
                     for key, row in (("original",a),("patched",b)):
                         ob=row["objects"][obj]
                         print("OBJECT",obj,key,"whole",ob["whole"],".text",ob["code"].get(".text","ABSENT"),
                               "all_exec_sections",len(ob["code"]),flush=True)
-                need(a["objects"]==b["objects"] and a["config"]==b["config"] and
-                     a["text"]==b["text"]==8214312 and a["helpers"]==b["helpers"]==20324,"A32 controls differ")
-                ms={k:sha(W/k/"measurement.json") for k in ("K1-unpatched","K1-patched")}
-                write(W/"identity.json",dict(inputs=policy,**{"pass":True},objects=a["objects"],text=a["text"],helpers=a["helpers"],measurements=ms))
-                print("A32_RECEIPT",W/"identity.json",sha(W/"identity.json"))
+                load("identity")["generate"]([a,b],policy,W,SECTIONS,write,sha)
             else:
                 baseline=json.loads((J/"kernel-matrix.json").read_bytes())["K0"]
                 k0img=baseline.get("images",{})
                 for lane in ("K4","K5"):
                     r=build(lane,cfg,old,product,conf)
-                    print("DELTAS",lane,"text_vs_K0",r["text"]-baseline["sizes"][".text"],"text_vs_K1",r["text"]-8214312,
-                          "zImage_vs_K0",r["zImage"]-k0img["zImage"][0],"zImage_vs_K1",r["zImage"]-5449312,
-                          "Image_vs_K0",r["Image"]-11348644,"Image_vs_K1",r["Image"]-10996388,"helpers_vs_K0",r["helpers"],"helpers_vs_K1",r["helpers"]-20324)
+                    print("DELTAS",lane,"text_vs_K0",r["text"]-baseline["sizes"][".text"],"text_vs_K1",r["text"]-ref["text"],
+                          "zImage_vs_K0",r["zImage"]-k0img["zImage"][0],"zImage_vs_K1",r["zImage"]-ref["zImage"],
+                          "Image_vs_K0",r["Image"]-11348644,"Image_vs_K1",r["Image"]-ref["Image"],"helpers_vs_K0",r["helpers"],"helpers_vs_K1",r["helpers"]-ref["helpers"])
                     peer = Path(baseline["symbols"]["directory"])
                     if lane=="K5":
                         peer=Path(json.loads((W/"K4/measurement.json").read_text())["tree"])

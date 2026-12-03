@@ -1,0 +1,101 @@
+"""Compare allocated ARM ELF sections, masking only independently located build metadata."""
+import hashlib
+import re
+import struct
+import subprocess
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def require(ok,message):
+    if not ok:
+        raise ValueError(message)
+
+def symbol(path,name):
+    hits=[]
+    for line in subprocess.check_output(['nm','-S','--defined-only',path],text=True).splitlines():
+        fields=line.split()
+        if len(fields)==4 and fields[3]==name:
+            hits.append((int(fields[0],16),int(fields[1],16)))
+    require(len(hits)==1,'missing or ambiguous '+name)
+    return hits[0]
+
+def timestamp(blob,section_va,symbol_va,symbol_size,name):
+    start=symbol_va-section_va
+    require(0<=start and symbol_size>0 and start+symbol_size<=len(blob),'symbol bounds '+name)
+    body=blob[start:start+symbol_size]
+    pattern=rb'(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [ 0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-5][0-9] UTC [0-9]{4}'
+    matches=list(re.finditer(pattern,body))
+    require(len(matches)==1,'timestamp multiplicity '+name)
+    m=matches[0]
+    field=body[:m.start()].rsplit(b'\0',1)[-1]
+    require(b'PREEMPT' in field and (b'Linux version ' in field if name=='linux_banner' else field.startswith(b'#')), 'UTS field '+name)
+    return start+m.start(),start+m.end(),m[0].decode()
+
+def build_id(notes):
+    pos=0; matches=[]
+    while pos<len(notes):
+        require(pos+12<=len(notes),'note header')
+        ns,ds,kind=struct.unpack_from('<III',notes,pos); pos+=12
+        name=notes[pos:pos+ns]; pos+=(ns+3)&~3
+        require(pos+ds<=len(notes),'note descriptor bounds')
+        if name==b'GNU\0' and kind==3:
+            require(ds==20,'unexpected GNU build-id size')
+            matches.append((pos,pos+ds,notes[pos:pos+ds].hex()))
+        pos+=(ds+3)&~3
+    require(pos==len(notes) and len(matches)==1,'GNU note identity')
+    return matches[0]
+
+def details(path,sections):
+    data=path.read_bytes()
+    require(data[:6]==b'\x7fELF\x01\x01' and data[18:20]==b'\x28\0','ARM ELF32 LE')
+    records={}; stamps={}
+    for name,h in sections(data):
+        if not h[2]&2:continue
+        require(name not in records,'duplicate allocated section '+name)
+        # SHT_NOBITS has a virtual size but occupies no file bytes.
+        body=b'' if h[1]==8 else data[h[4]:h[4]+h[5]]
+        require(h[1]==8 or len(body)==h[5],'truncated '+name)
+        normalized=body; exception=None
+        if name in ('.rodata','.data','.notes'):
+            if name=='.notes': lo,hi,value=build_id(body)
+            else:
+                sym='linux_banner' if name=='.rodata' else 'init_uts_ns'
+                lo,hi,value=timestamp(body,h[3],*symbol(path,sym),sym)
+                stamps[name]=value
+            normalized=body[:lo]+bytes(hi-lo)+body[hi:]
+            exception=dict(offset=lo,size=hi-lo,value=value)
+        records[name]=dict(type=h[1],flags=h[2],address=h[3],size=h[5],sha256=sha(body),
+                           normalized=sha(normalized),exception=exception)
+    require('.notes' in records and set(stamps)=={'.data','.rodata'} and len(set(stamps.values()))==1,'inconsistent UTS stamps')
+    return records
+
+def compare(a,b):
+    require(a.keys()==b.keys(),'allocated section set differs')
+    for name,x in a.items():
+        y=b[name]
+        for key in ('type','flags','address','size','normalized'):
+            require(x[key]==y[key],name+' differs: '+key)
+        if x['exception']:
+            for k in ('offset','size'): require(x['exception'][k]==y['exception'][k],name+' exception moved')
+
+def generate(rows,policy,target,sections,write,sha_file):
+    a,b=rows
+    objects={p:r['code'] for p,r in a['objects'].items()}
+    require(objects=={p:r['code'] for p,r in b['objects'].items()} and len(objects)==3,'executable object sections differ')
+    require(a['config']==b['config'] and a['text']==b['text']==8214312 and a['helpers']==b['helpers']==20324,'control measurements')
+    from pathlib import Path
+    records=[]; image_hashes={}
+    for row in rows:
+        tree=Path(row['tree']);records.append(details(tree/'vmlinux',sections))
+        image_hashes[row['tree']]={n:sha_file(tree/'arch/arm/boot'/n) for n in ('Image','zImage')}
+    compare(*records)
+    write(target/'sections.json',dict(unpatched=records[0],patched=records[1],images=image_hashes))
+    labels=('K1-unpatched','K1-patched')
+    r=dict(inputs=policy,objects=objects,config=b['config'],text=b['text'],helpers=b['helpers'],
+           reference={key:b[key] for key in ('text','helpers','Image','zImage','uImage')},
+           measurements={k:sha_file(target/k/'measurement.json') for k in labels},
+           sections_sha256=sha_file(target/'sections.json'))
+    r['pass']=True
+    write(target/'identity.json',r)
+    print('A32_RECEIPT',target/'identity.json',sha_file(target/'identity.json'),flush=True)

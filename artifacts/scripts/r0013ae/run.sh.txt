@@ -3,7 +3,7 @@ set -eu -o pipefail
 pin=${1:?full commit}
 mode=${2:?control, thumb or read}
 [[ $pin =~ ^[0-9a-f]{40}$ ]]
-case "$mode" in control|read) [[ $# == 2 ]];; thumb) [[ $# == 3 ]];; *) exit 2;; esac
+case "$mode" in control|read|receipt) [[ $# == 2 ]];; thumb) [[ $# == 3 ]];; *) exit 2;; esac
 base=/home1/chengkai/vd-tree/workspace/temp
 work=$(mktemp -d "$base/pm0013ae-$mode.XXXXXX")
 cd "$work"
@@ -14,9 +14,10 @@ while read -r sum path; do
     curl -fsSL --retry 4 --retry-all-errors --max-time 180 --connect-timeout 15 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/$path" -o "$file"
     printf '%s  %s\n' "$sum" "$file" | sha256sum -c --status
 done <<'PINS'
+200c0fd62cd213565c9fde8f26a1049a1cf4152d08746080151cb3a750cb2096 artifacts/scripts/r0013an/identity.py.txt
 ec451591b50479e6092f244dfa337e8153dc2a09ad781935e6da93f6516933ad artifacts/scripts/r0013ak/callers.py.txt
 8a459b568b22274da25e82417f0df203eeaf56fe34c6f9e95de7a413e4b71ed2 artifacts/scripts/r0013ae/context.py.txt
-da00bb5637f4c9721bd506481fe0b004c07065c1c511ca85cb3dac517b77d2fc artifacts/scripts/r0013ae/build.py.txt
+19fd2fe7a1dd9aba7228fbe6cdedb7504c293a608cddfbfc5f84853e15c55047 artifacts/scripts/r0013ae/build.py.txt
 3e57f290800c0b62a5d782bbf377f1a5fe689e960ff04abf8293a45ba9a66b13 artifacts/scripts/r0013ae/port.py.txt
 a7a95d35260fd05f9faa1eceb1990f441ecf2960a3c4df8434a08d4f7fc95400 artifacts/scripts/r0013ae/static.py.txt
 22d46ca18f9ea2be2a5e7723f2de1dfebf51b5a74a9e329527965abee19ff028 artifacts/scripts/r0013x/enumerate.py.txt
@@ -31,6 +32,7 @@ d945885592c82702703a70136807894e69a1380d452c5de706d588631db4b544 artifacts/scrip
 966ba4f5da0880c51e7231b8ee1fffa106d40c7ab9dacf0de977ff7f8f290644 artifacts/scripts/r0013q/effects.py.txt
 PINS
 case "$mode" in
+    receipt) exec python3 -Bu build.py.txt receipt;;
     read) python3 -Bu context.py.txt > context.log; head -250 context.log;;
     control) python3 -Bu context.py.txt > context.log; grep '^LOG ' context.log | head -25; exec python3 -Bu build.py.txt control;;
     thumb) exec python3 -Bu build.py.txt thumb --receipt "$3";;

@@ -1,0 +1,120 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013am-get.XXXXXX")
+p=8837c21ea4d7433601ad0a95a38d9ae5f7be666f
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013ac/run.sh.txt" -o "$d/run"
+printf '%s  %s\n' f800493e89f50e1c886e6460b56af11780ace4b778b3482df397e1dfdaa6a945 "$d/run" | sha256sum -c -
+bash "$d/run" "$p" fixture
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013am-get.cmSPLL/run: OK
+NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.a6InTO
+[sudo] password for chengkai:
+Sorry, try again.
+[sudo] password for chengkai:
+FIXTURE /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0 /tmp/pm0013ac.693708
+PHASE2 96 {'route/control unavailable': 12, 'strict rejected default textrel': 4, 'rejected both policies': 14} review 8 logs /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/tmp/pm0013ac.693708
+00d13ca6116c2972420f2528c6355fd3135c5a24448636b6f2827efee9f658b8  main.o
+59dfd81a86c4476a76b5b0ff2a0ecb0fc57ada364a01706cdbbb14c2a5eab46e  mov.o
+4b41fba7c5408a06cd9d18e993a764c31f4457ece7618dfd8b36f4bd416031f9  pic.o
+48474eb8f11a130c38897225c5ebc77953a899defeb5671a33bdb9c5f4ee7ec3  rel.o
+48873f275da881b5d918c97d257170ecf308a36d38e75a3170eae75f029aac22  route.o
+aa8979479d429f385143303bcf34aba178d06428838a0e922ac84c1d8e644c94  selector.o
+f48a631934070c9abf5560a788ed75925ba2acf6f4e2a001e6db0d99362dd669  tls.o
+19ad568b88c942bb977489d55dc597f2e447b9548d0c2c443b5d3d1d67c06c63  writable.o
+RESULTS /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.a6InTO/results.tar.gz c2a5e32879fccc5159ad0e1d279e128cf7cf9ddb3deb4e072babb49534b68c31 PARTS 2
+PAGE_COMMAND python3 -B /home1/chengkai/vd-tree/workspace/temp/pm0013ac-read.a6InTO/return.py.txt 1
+chengkai@risc-v-Alienware-Aurora-R16:src$
+chengkai@risc-v-Alienware-Aurora-R16:~$ ( set -eu
+W=/home1/chengkai/vd-tree/workspace/temp/pm0013ae-control.jIM2Eg
+python3 -I - "$W" <<'PY'
+import hashlib, json, struct, sys
+from pathlib import Path
+def sections(path):
+    d = Path(path).read_bytes()
+    assert d[:4] == b"\x7fELF" and d[4] == 1 and d[5] == 1, path
+    shoff, = struct.unpack_from("<I", d, 32)
+    ent, num, stri = struct.unpack_from("<HHH", d, 46)
+    hs = [struct.unpack_from("<IIIIIIIIII", d, shoff + i * ent) for i in range(num)]
+    so = hs[stri][4]; out = {}
+    for h in hs:
+        n = d[so + h[0]:d.index(b"\0", so + h[0])].decode()
+        body = b"" if h[1] == 8 else d[h[4]:h[4] + h[5]]
+        out.setdefault(n, []).append((h[1], h[2], h[5], hashlib.sha256(body).hexdigest()))
+    return out
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+W = Path(sys.argv[1])
+a, b = [json.loads((W / k / "measurement.json").read_text()) for k in ("K1-unpatched", "K1-patched")]
+ta, tb = Path(a["tree"]), Path(b["tree"])
+print("ZIMAGE_SHA_SAME", ta.name == tb.name, ta.name[:16], tb.name[:16])
+for f in ("arch/arm/boot/Image", "arch/arm/boot/zImage", "vmlinux"):
+    x, y = sha(ta / f), sha(tb / f); print("FILE", f, "SAME" if x == y else "DIFF", x[:16], y[:16])
+for k in ("rpm", "elf", "zImage", "uImage", "Image", "text", "helpers", "config"):
+    print("MEAS", k, "SAME" if a[k] == b[k] else "DIFF")
+for obj in sorted(a["objects"]):
+    ca, cb = a["objects"][obj]["code"], b["objects"][obj]["code"]
+    bad = sorted(n for n in set(ca) | set(cb) if ca.get(n) != cb.get(n))
+    print("EXEC", obj, len(ca), len(cb), "SAME" if not bad else "DIFF " + ",".join(bad))
+    sa, sb = sections(ta / obj), sections(tb / obj)
+    diff = [(n, sa.get(n, [(0,0,0,"")])[0][2], sb.get(n, [(0,0,0,"")])[0][2],
+             "X" if any(t[1] & 4 for t in sa.get(n, []) + sb.get(n, [])) else "-")
+            for n in sorted(set(sa) | set(sb)) if sa.get(n) != sb.get(n)]
+    print("SECTIONS_DIFF", obj, len(diff), " ".join("%s:%d>%d%s" % t for t in diff))
+va, vb = sections(ta / "vmlinux"), sections(tb / "vmlinux")
+alloc = [n for n in sorted(set(va) | set(vb)) if any(t[1] & 2 for t in va.get(n, []) + vb.get(n, []))]
+vd = [n for n in alloc if va.get(n) != vb.get(n)]
+print("VMLINUX_ALLOC_SECTIONS", len(alloc), "DIFF", len(vd), " ".join(vd[:20]))
+nd = [n for n in sorted(set(va) | set(vb)) if n not in alloc and va.get(n) != vb.get(n)]
+print("VMLINUX_NONALLOC_DIFF", len(nd), " ".join(nd[:20]))
+PY
+)
+ZIMAGE_SHA_SAME False a20caef01667711c 1c79019cd158b8b6
+FILE arch/arm/boot/Image DIFF e22d2251bfc7f96f 9d7452d46b0da70a
+FILE arch/arm/boot/zImage DIFF a20caef01667711c 1c79019cd158b8b6
+FILE vmlinux DIFF f02075db9a3c47e5 f44056e438ec6e35
+MEAS rpm DIFF
+MEAS elf DIFF
+MEAS zImage SAME
+MEAS uImage SAME
+MEAS Image SAME
+MEAS text SAME
+MEAS helpers SAME
+MEAS config SAME
+EXEC arch/arm/kernel/entry-armv.o 8 8 SAME
+SECTIONS_DIFF arch/arm/kernel/entry-armv.o 1 .debug_info:1410>1410-
+EXEC arch/arm/kernel/traps.o 4 4 SAME
+SECTIONS_DIFF arch/arm/kernel/traps.o 0
+EXEC arch/arm/lib/backtrace-clang.o 1 1 SAME
+SECTIONS_DIFF arch/arm/lib/backtrace-clang.o 0
+VMLINUX_ALLOC_SECTIONS 32 DIFF 3 .data .notes .rodata
+VMLINUX_NONALLOC_DIFF 1 .debug_info
+chengkai@risc-v-Alienware-Aurora-R16:~$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013am-get.XXXXXX")
+p=8837c21ea4d7433601ad0a95a38d9ae5f7be666f
+export PRODUCT_URL="${PRODUCT_URL:-http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/}"
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013a/run.sh.txt" -o "$d/run"
+printf '%s  %s\n' 92925ba5c8f6722eff6cd28b6526d30fa8b1a5709913f81730f1c971047ba524 "$d/run" | sha256sum -c -
+bash "$d/run" "$p" 69b0963070b2556ff78bc7315e6280cd3ecc60882b17c1cb5a48afe762a591ca pkg
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013am-get.wQNovA/run: OK
+NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.oZ4HNi
+PKG_STOP p4-ticket Your session has expired, please login again.
+chengkai@risc-v-Alienware-Aurora-R16:~$ p4 login
+Enter password:
+User hao.lin logged in.
+chengkai@risc-v-Alienware-Aurora-R16:~$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013am-get.XXXXXX")
+p=8837c21ea4d7433601ad0a95a38d9ae5f7be666f
+export PRODUCT_URL="${PRODUCT_URL:-http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/}"
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013a/run.sh.txt" -o "$d/run"
+printf '%s  %s\n' 92925ba5c8f6722eff6cd28b6526d30fa8b1a5709913f81730f1c971047ba524 "$d/run" | sha256sum -c -
+bash "$d/run" "$p" 69b0963070b2556ff78bc7315e6280cd3ecc60882b17c1cb5a48afe762a591ca pkg
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013am-get.TDE3ix/run: OK
+NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk
+P4_TICKET User hao.lin ticket expires in 11 hours 59 minutes.
+[sudo] password for chengkai:

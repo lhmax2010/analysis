@@ -39,11 +39,14 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
     with (W/"link-diagnostics.summary").open("w") as output:
         for row in rows:
             name=row["log"]
-            if not re.fullmatch(r"(?:llvm-plugin|gnu-native|lld-native|gcc-driver)-(?:default|strict)-(?:pie|shared)-(?:pic|abs|writable|rel|mov|tls)\.log",name):
+            if not re.fullmatch(r"(?:llvm-plugin-(?:lib|bfd-dir)|gnu-native|lld-native|gcc-driver)-(?:default|strict)-(?:pie|shared)-(?:pic|abs|writable|rel|mov|tls)\.log",name):
                 raise ValueError("unexpected log path")
-            for label,dirpath in ([("ICpjLa","/tmp/pm0013ac.713232")] if root==old else [])+[("rerun",dest)]:
+            for label,dirpath in ([("ICpjLa","/tmp/pm0013ac.713232")] if root==old and not name.startswith("llvm-plugin-") else [])+[("rerun",dest)]:
                 print(json.dumps(dict(run=label,cell=name,**diagnostics(dirpath,name))),file=output)
-        print(json.dumps(dict(run="rerun",cell="gold-probes",**diagnostics(dest,"gold-probes.log"))),file=output)
+        probe=diagnostics(dest,"plugin-probes.log")
+        print(json.dumps(dict(run="rerun",cell="plugin-probes",**probe)),file=output)
+        for line in probe.get("lines",[]):
+            if any(k in line for k in ("LLVMgold","NATIVE_LOADER"," llvm","clang","llvm-")): print("PLUGIN_PROBE",line[:1500])
     cells={}; controls={}; issues=[]; classifications=Counter()
     for r in rows:
         key=r["route"],r["output"],r["input"]
@@ -51,14 +54,14 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
         if ok:
             issues_found=inspect(read(r["log"][:-4]))["issues"]
             hit=any(t in issues_found for t in ("DYNAMIC_TARGET_READONLY","DYNAMIC_TARGET_EXECUTABLE","DT_TEXTREL","DF_TEXTREL"))
-            if r["selection"]!=("IR" if key[0]=="llvm-plugin" else "native"):issues.append([key,"route unproved",r["selection"]])
+            if r["selection"]!=("IR" if key[0].startswith("llvm-plugin-") else "native"):issues.append([key,"route unproved",r["selection"]])
             if r["textrel"]=="yes" and not hit:issues.append([key,"missed textrel"])
             if r["policy"]=="strict" and hit:issues.append([key,"strict output has textrel"])
         else:hit=False
         if r["input"]=="pic" and (not ok or r["control_rc"]!="0"):issues.append([key,"PIC control",r["policy"]])
         if r["input"]=="pic":
             controls[(key[0],key[1],r["policy"])]=(ok and r["control_rc"]=="0" and not hit and
-                r["selection"]==("IR" if key[0]=="llvm-plugin" else "native"))
+                r["selection"]==("IR" if key[0].startswith("llvm-plugin-") else "native"))
             if not controls[(key[0],key[1],r["policy"])]:
                 issues.append([key,"control unqualified",r["policy"]])
         cells[key,r["policy"]]=ok,hit
@@ -69,7 +72,7 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
             classifications["rejected both policies" if control else "route/control unavailable"]+=1
         if default and hit and strict:issues.append([key,"strict accepted permissive textrel case"])
         if default and hit and not strict:classifications["strict rejected default textrel"]+=1
-    if len(rows)!=96 or len(cells)!=96:issues.append("missing cells")
+    if len(rows)!=120 or len(cells)!=120:issues.append("missing cells")
     import json
     (W/"fixture.summary").write_text(json.dumps(dict(classifications=classifications,issues=issues)))
     print("PHASE2",len(rows),dict(classifications),"review",len(issues),"logs",str(root)+dest)
