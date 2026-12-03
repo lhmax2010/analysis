@@ -96,7 +96,9 @@ def stage(gbs, lib, pin, work, manifest):
     command(gbs, gbs.P4+["login", "-s"], work, "p4-login", 30)
     source = work/"source"
     source.mkdir()
-    command(gbs, gbs.P4+["print", "-q", "-o", str(source/"..."), depot+"/...@"+rev],
+    # Match fstat digests for utf8 files on both depot and shelved reads.
+    print_to = gbs.P4 + ["print", "-q", "-B", "0", "-o"]
+    command(gbs, print_to+[str(source/"..."), depot+"/...@"+rev],
             work, "p4-base", 7200)
     normalize_bulk(source)
     for cl in changes:
@@ -119,7 +121,7 @@ def stage(gbs, lib, pin, work, manifest):
                 raise ValueError(f"unsupported shelf action: {action}")
             dest.parent.mkdir(parents=True, exist_ok=True)
             tmp = work / f"p4-print-{cl}-{i}"
-            command(gbs, gbs.P4+["print", "-q", "-o", str(tmp), path+"@="+cl],
+            command(gbs, print_to+[str(tmp), path+"@="+cl],
                     work, f"shelf-{cl}-{i}", 240)
             tmp.rename(dest)
         print("SAMPLE_SHELF_APPLIED", cl, len(matches), flush=True)

@@ -40,3 +40,41 @@ with tempfile.TemporaryDirectory() as tmp:
         assert t.extractfile('pkg-1/po/ks_IN@devanagari.po').read()==b'hello'
         assert t.getmember('pkg-1/alias').linkname=='zzz'
 print('PASS escaped-name rejected; decoded tree accepted; executable bit, symlink, shelf deletion and flat package verified')
+
+# Model the client's default BOM insertion for utf8, including a shelved edit.
+from types import SimpleNamespace
+from unittest.mock import patch
+
+with tempfile.TemporaryDirectory() as tmp:
+    w=Path(tmp)
+    manifest=w/'shelves.txt';manifest.touch()
+    gbs=SimpleNamespace(P4=['p4'],sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest())
+    reads=[]
+    def guest(gbs,argv,work,stem,seconds):
+        log=work/(stem+'.log')
+        if 'describe' in argv:
+            log.write_text('Change 7 by test\n... '+depot+'/shelf.cpp#1 edit\n')
+        if 'print' in argv:
+            target=Path(argv[argv.index('-o')+1])
+            prefix=b'' if argv[argv.index('print')+1:-2]==['-q','-B','0','-o'] else b'\xef\xbb\xbf'
+            reads.append(argv[-1])
+            if target.name=='...':
+                src=target.parent
+                (src/'base.cpp').write_bytes(prefix+b'base')
+                (src/'packaging').mkdir();(src/'packaging/pkg.spec').write_text('Name: pkg\n')
+            else:target.write_bytes(prefix+b'shelved')
+        return log
+    st=stage['stage']
+    with patch.dict(st.__globals__,command=guest,shelf_changes=lambda *_:['7']):
+        tree,_=st(gbs,{},dict(source_vcs=depot+'#42',package='pkg',source_rpm='pkg.src.rpm',
+                              rpm_sha256='fixture',repository='llvm-product'),w,manifest)
+    assert reads==[depot+'/...@42',depot+'/shelf.cpp@=7']
+    inputs={'base.cpp':b'base','shelf.cpp':b'shelved','packaging/pkg.spec':b'Name: pkg\n'}
+    wanted={n:dict(size=len(b),md5=d(b).hexdigest(),headType='utf8') for n,b in inputs.items()}
+    api['check'](tree,wanted,w)
+    for changed in (b'\xef\xbb\xbfbase',b'Base'):
+        (tree/'base.cpp').write_bytes(changed)
+        try:api['check'](tree,wanted,w)
+        except ValueError:pass
+        else:raise AssertionError('accepted mismatched depot bytes')
+print('PASS both utf8 print routes and strict size/digest checks')
