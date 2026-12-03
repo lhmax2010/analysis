@@ -415,6 +415,13 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
             (lane/"applied-buildconf.diff").write_text("".join(__import__("difflib").unified_diff(
                 settings.buildconf.read_text().splitlines(True),text.splitlines(True),"published-build.conf","trial-build.conf")))
 
+    if recipe["id"] == "SSP" and label == "treatment":
+        # Test this source in isolation through the published optional clang macro.
+        # Packages ignoring optflags must remain in scope, with their actual result.
+        original = "%global ___optflags_toolchain_clang %{?___optflags_toolchain_clang} -fstack-protector-strong\n" + original
+    if recipe["id"] == "SSP":
+        # The shell records the last protector spelled by the expanded clang branch.
+        original = inject(original, 'echo PM_SSP_POLICY "%{__optflags_toolchain_clang}"')
     if recipe["id"] == "EXP-Z1":
         definition = "-Wl,-z,text" if label == "treatment" else "%{nil}"
         text = text.rstrip() + f"\n%pm12_native_link_flags {definition}\n"

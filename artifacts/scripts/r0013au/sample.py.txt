@@ -1,0 +1,71 @@
+"""Identify image-matched final ELF pairs from a private policy measurement."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import re
+from summary import T, census
+from impact import draw
+
+def gate(pkg):
+    selected={r['llvm_owner'] for _,rows in draw().values() for r in rows}
+    if pkg not in selected|{'org.tizen.webserver'} or pkg=='?':
+        raise ValueError('outside the image sample')
+
+def text(path):
+    # Strip/debug/build-ID differences qualify only if the linked executable .text matches.
+    import struct
+    data=path.read_bytes()
+    if data[:6]!=b'\x7fELF\x01\x01':raise ValueError('ARM ELF32 required')
+    offset=struct.unpack_from('<I',data,32)[0]
+    ents,n,idx=struct.unpack_from('<HHH',data,46)
+    if ents!=40 or not 0<idx<n:raise ValueError('section table')
+    sections=[struct.unpack_from('<10I',data,offset+ents*i) for i in range(n)]
+    def contents(h):
+        start,size=h[4:6]
+        if start+size>len(data):raise ValueError('truncated section')
+        return data[start:start+size]
+    strings=contents(sections[idx])
+    out,=[contents(h) for h in sections if strings[h[0]:].split(b'\0',1)[0]==b'.text']
+    return out
+
+def fail(path):
+    s=subprocess.check_output(['readelf','--dyn-syms','--wide',path],text=True)
+    return any(len(fields)>=8 and fields[6]=='UND' and fields[7].split('@')[0] in ('__stack_chk_fail','__stack_chk_fail_local')
+               for fields in map(str.split,s.splitlines()))
+
+def finish(work,lanes):
+    if any(lanes.get(k,{}).get('error','missing lane') for k in ('baseline','treatment')):
+        raise ValueError('paired measurement build or collection failed')
+    for label,expected in [('baseline','-fstack-protector'),('treatment','-fstack-protector-strong')]:
+        traces=[]
+        with (work/label/'gbs.log').open(errors='replace') as log:
+            for line in log:
+                if re.match(r'^(?:\[\s*[0-9.]+s\]\s*)?PM_SSP_POLICY\s',line):
+                    traces.append([w for w in line.split() if w.startswith(('-fstack-protector','-fno-stack-protector'))])
+        if not traces or any(not t or t[-1]!=expected for t in traces):
+            raise ValueError('private spec macro delivery unproved in '+label)
+    rows,_,_=census()
+    image={r['path']:r for r in rows if r['llvm_sha256']!='MISSING'}
+    parts=json.loads((T/'pm0013f-review.HgSjf0/partitions.json').read_bytes())
+    tables=[{r['path']:r for r in lanes[k]['metrics']['files']} for k in ('baseline','treatment')]
+    if not tables[0] or set(tables[0])!=set(tables[1]):raise ValueError('package ELF scope differs')
+    out=[]
+    for name,base in tables[0].items():
+        strong=tables[1][name]
+        row=dict(path=name,delta_text=strong['text']-base['text'],qualified=False)
+        out.append(row)
+        if name not in image or '!' in name:continue
+        ref=image[name]
+        prd=name.startswith('/prd/')
+        root=Path(parts['37777148/'+('prd' if prd else 'platform')]['root']).resolve()
+        shipped=(root/name.removeprefix('/prd/' if prd else '/')).resolve()
+        if not shipped.is_relative_to(root) or hashlib.sha256(shipped.read_bytes()).hexdigest()!=ref['llvm_sha256']:
+            raise ValueError('Official payload mismatch '+name)
+        files=[work/k/'elf-proof'/(t[name]['sha256']+'.elf') for k,t in zip(('baseline','treatment'),tables)]
+        b,c=map(fail,files)
+        row.update(qualified=text(files[0])==text(shipped) and b==fail(shipped),
+                   regained=not b and c,official_sha256=ref['llvm_sha256'])
+    (work/'package-impact.json').write_text(json.dumps(out,sort_keys=True))
+    print('SSP_LINKED_PACKAGE',len(out),'ELFs','text_delta',sum(r['delta_text'] for r in out),
+          'image_qualified',sum(r['qualified'] for r in out),'sample',[(r['path'],r['delta_text'],r.get('regained')) for r in out if r['qualified']][:20],flush=True)

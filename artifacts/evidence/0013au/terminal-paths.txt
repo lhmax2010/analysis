@@ -1,0 +1,75 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013au-elf.XXXXXX"); cd "$d"
+p=dc568a736858fa9caf6a2568260d267e902f60c7
+for f in r0013at/summary.py r0013au/path-evidence.py; do curl -fsSL --retry 4 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/$f" -o "${f##*/}"; done
+printf '%s\n' 'bf3816867284ec58af4741188308612d467d924706e12b5db4f07ebc825dad7c  summary.py' '1d405399746d66eb2db60c8c0fcbf6dff1ef7485ed9368be30a2645379997086  path-evidence.py' | sha256sum -c -
+LC_ALL=C TMPDIR="$d" nice -n 19 ionice -c3 python3 -Bu path-evidence.py
+)
+summary.py: OK
+path-evidence.py: OK
+PATH fortify vdlinux-usb-modules-perf /prd/bin/usb_gpio_toggle dynamic 1 1 lost_chk __printf_chk ordinary_import printf
+PATH fortify soc-ir-interface /prd/usr/lib/libir.so dynamic 1 1 lost_chk __memcpy_chk,__realpath_chk,__strncat_chk ordinary_import memcpy,realpath,strncat
+PATH fortify soc-ir-interface /prd/usr/lib/libir.so.1 dynamic 1 1 lost_chk __memcpy_chk,__realpath_chk,__strncat_chk ordinary_import memcpy,realpath,strncat
+PATH fortify com.samsung.tv.contents-ott-detector-service /usr/apps/com.samsung.tv.contents-ott-detector-service/bin/contents-ott-detector-service dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH fortify com.samsung.tv.tv-sound-supervisor /usr/apps/com.samsung.tv.tv-sound-supervisor/bin/tv-sound-supervisor dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH fortify org.tizen.AVControl /usr/apps/org.tizen.AVControl/bin/AVControl dynamic 1 1 lost_chk __snprintf_chk,__strncat_chk ordinary_import snprintf,strncat
+PATH fortify libslive-provider /usr/apps/org.tizen.slive-util/bin/slive-util dynamic 1 1 lost_chk __fprintf_chk,__snprintf_chk ordinary_import fprintf,snprintf
+PATH fortify settings-service /usr/apps/settings-service/lib/libsettings-plugin-actions.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH relro bzip2 /usr/bin/bzip2 dynamic 1 1 lost_chk __fprintf_chk ordinary_import -
+PATH relro bzip2 /usr/bin/bzip2recover dynamic 1 1 lost_chk __fprintf_chk,__memcpy_chk,__sprintf_chk,__stpcpy_chk ordinary_import -
+PATH fortify com.samsung.tv.contents-ott-detector-service /usr/bin/contents-ott-detector-service dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH fortify libCSI-debugmenu /usr/bin/csi-debug dynamic 1 1 lost_chk __printf_chk ordinary_import printf
+PATH fortify vddebugmenu /usr/bin/dlogd_sdb dynamic 1 1 lost_chk __fprintf_chk,__vsnprintf_chk ordinary_import fprintf,vsnprintf
+PATH relro keyutils /usr/bin/keyctl dynamic 1 1 lost_chk __fprintf_chk,__printf_chk,__sprintf_chk ordinary_import -
+PATH relro sed /usr/bin/sed dynamic 1 1 lost_chk __fprintf_chk,__sprintf_chk ordinary_import -
+PATH relro zip /usr/bin/zip dynamic 1 1 lost_chk __fprintf_chk,__fread_chk,__memcpy_chk,__printf_chk,__sprintf_chk,__stpcpy_chk ordinary_import fread,memcpy
+PATH relro zip /usr/bin/zipcloak dynamic 1 1 lost_chk __fprintf_chk,__fread_chk,__memcpy_chk,__printf_chk,__sprintf_chk ordinary_import fread,memcpy
+PATH relro zip /usr/bin/zipnote dynamic 1 1 lost_chk __fprintf_chk,__fread_chk,__memcpy_chk,__printf_chk,__sprintf_chk ordinary_import fread,memcpy
+PATH relro zip /usr/bin/zipsplit dynamic 1 1 lost_chk __fprintf_chk,__fread_chk,__memcpy_chk,__printf_chk,__sprintf_chk ordinary_import fread,memcpy
+PATH fortify BM_HWTest-release /usr/lib/BM/EW/lib/libew-cli.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import -
+PATH fortify bm_core /usr/lib/BM/JBM/lib/libadapter_core.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import -
+PATH fortify bm_core /usr/lib/BM/JBM/lib/libauto_control.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import -
+PATH fortify libCSI-debugmenu /usr/lib/libCSI-debugmenu.so.0.3 dynamic 1 1 lost_chk __printf_chk,__snprintf_chk,__vsnprintf_chk ordinary_import printf,snprintf,vsnprintf
+PATH fortify ug-ttml-subtitle /usr/lib/libTTMLCore.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH relro libatomic /usr/lib/libatomic.so.1.2.0 dynamic 1 1 lost_chk - ordinary_import -
+PATH relro,now ais-control-settings /usr/lib/libaudio_ctrl_setting.so.0.0.0 dynamic 1 1 lost_chk - ordinary_import -
+PATH relro libav-common /usr/lib/libavcodec_common.so.55.52.102 dynamic 1 1 lost_chk __snprintf_chk ordinary_import -
+PATH relro gst-plugins-dash /usr/lib/libavformat_mmdash.so.55 dynamic 1 1 lost_chk - ordinary_import -
+PATH relro gst-plugins-hls /usr/lib/libavformat_mmhls.so.55 dynamic 1 1 lost_chk __fprintf_chk,__snprintf_chk ordinary_import -
+PATH relro gst-plugins-httpdemux /usr/lib/libavformat_mmhttp.so.55 dynamic 1 1 lost_chk __fprintf_chk,__snprintf_chk ordinary_import -
+PATH relro libav-common /usr/lib/libavutil_common.so.52.66.100 dynamic 1 1 lost_chk __fprintf_chk,__snprintf_chk ordinary_import -
+PATH fortify capi-rdm-handler-manager /usr/lib/libcapi-rdm-handler-manager.so.1.0.24 dynamic 1 1 lost_chk __memmove_chk ordinary_import memmove
+PATH fortify com.samsung.tv.contents-ott-detector-service /usr/lib/libcontents-ott-detector-service-devel.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH fortify org.tizen.contents-recognition-api /usr/lib/libcontents-recognition-api.so.1.0.0 dynamic 1 1 lost_chk __fprintf_chk,__snprintf_chk,__strncat_chk ordinary_import fprintf,snprintf,strncat
+PATH fortify ep-common-ui-api /usr/lib/libep-common-ui-api.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import -
+PATH relro libgcc /usr/lib/libgcc_s.so.1 dynamic 1 1 lost_chk - ordinary_import -
+PATH relro libgomp /usr/lib/libgomp.so.1.0.0 dynamic 1 1 lost_chk - ordinary_import -
+PATH fortify gstreamer /usr/lib/libgstnet-1.0.so.0.2411.0 dynamic 1 1 lost_chk __realpath_chk ordinary_import -
+PATH relro libkeyutils /usr/lib/libkeyutils.so.1.10 dynamic 1 1 lost_chk __fprintf_chk ordinary_import -
+PATH relro libsndfile /usr/lib/libsndfile.so.1.0.37 dynamic 1 1 lost_chk __fprintf_chk,__printf_chk,__snprintf_chk ordinary_import -
+PATH fortify org.tizen.tv.swu /usr/lib/libswu-debugmenu.so dynamic 1 1 lost_chk __fprintf_chk,__snprintf_chk,__vsnprintf_chk ordinary_import -
+PATH fortify trustzone-nwd /usr/lib/libteec_trustware.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import -
+PATH fortify trustzone-nwd /usr/lib/libteec_trustware_1.0.so dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import -
+PATH fortify capi-network-vine /usr/lib/libvine-plugin-nan.so.1 dynamic 1 1 lost_chk __memcpy_chk ordinary_import memcpy
+PATH fortify wgt-manifest-handlers /usr/lib/libwgt-manifest-handlers.so.1.11.4 dynamic 1 1 lost_chk __vsnprintf_chk ordinary_import vsnprintf
+PATH relro,now libwidget_viewer_dali /usr/lib/libwidget_viewer_dali.so.1.4.12 dynamic 1 1 lost_chk - ordinary_import -
+PATH fortify webapi-allshare-pepper-plugin /usr/lib/tizen-extensions-crosswalk/libwebapis_allshare.so dynamic 1 1 lost_chk __snprintf_chk,__vsnprintf_chk ordinary_import snprintf,vsnprintf
+PATH fortify webapi-appcommon-pepper-plugin /usr/lib/tizen-extensions-crosswalk/libwebapis_appcommon.so dynamic 1 1 lost_chk __snprintf_chk ordinary_import snprintf
+PATH fortify webapi-aifw-plugin /usr/lib/tizen-extensions-crosswalk/libwebapis_objectdetection.so dynamic 1 1 lost_chk __longjmp_chk ordinary_import longjmp
+PATH fortify webapi-pms-plugin /usr/lib/tizen-extensions-crosswalk/libwebapis_pms.so dynamic 1 1 lost_chk __snprintf_chk ordinary_import snprintf
+PATH fortify webapi-aifw-plugin /usr/lib/tizen-extensions-crosswalk/libwebapis_poseestimation.so dynamic 1 1 lost_chk __longjmp_chk ordinary_import longjmp
+PATH fortify webapi-securityapp-pepper-plugin /usr/lib/tizen-extensions-crosswalk/libwebapis_securityapp.so dynamic 1 1 lost_chk __strncat_chk ordinary_import strncat
+PATH relro glibc /usr/sbin/glibc_post_upgrade dynamic 0 0 lost_chk - ordinary_import -
+PATH relro ? /usr/sbin/icu_bin/tz2icu dynamic 1 1 lost_chk - ordinary_import -
+PATH relro ? /usr/sbin/icu_bin/zic dynamic 1 1 lost_chk __fprintf_chk,__printf_chk,__sprintf_chk,__strncpy_chk ordinary_import strncpy
+PATH relro keyutils /usr/sbin/key.dns_resolver dynamic 1 1 lost_chk __asprintf_chk,__fprintf_chk,__printf_chk,__snprintf_chk,__sprintf_chk,__syslog_chk ordinary_import -
+PATH relro util-linux /usr/sbin/nologin dynamic 1 1 lost_chk - ordinary_import -
+PATH relro keyutils /usr/sbin/request-key dynamic 1 1 lost_chk __fprintf_chk,__printf_chk,__syslog_chk ordinary_import -
+PATH relro tzdata /usr/sbin/zdump dynamic 1 1 lost_chk __fprintf_chk,__printf_chk,__snprintf_chk,__sprintf_chk ordinary_import -
+PATH relro tzdata /usr/sbin/zic dynamic 1 1 lost_chk __fprintf_chk,__printf_chk,__sprintf_chk ordinary_import -
+PATH fortify com.samsung.tv.TVGuardAgent /usr/share/common-activator/plugins/multi-user.target/libTVGuardPlugin.so dynamic 1 1 lost_chk __snprintf_chk ordinary_import snprintf
+PATH fortify com.samsung.tv.TVGuardAgent /usr/share/common-activator/plugins/starter.target/libTVGuardPlugin.so dynamic 1 1 lost_chk __snprintf_chk ordinary_import snprintf
+PATHS 62 specs 8 sha256 dfec79f24a0b525f89b64a647e421e0119f3eef1da1f84eeac0b8d2ca9935764 pages 7 export: cat /home1/chengkai/vd-tree/workspace/temp/pm0013au-paths.v5ffps0u/paths.packet
+chengkai@risc-v-Alienware-Aurora-R16:src$

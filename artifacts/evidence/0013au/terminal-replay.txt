@@ -1,0 +1,31 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013au-get.XXXXXX"); cd "$d"
+p=aadec89a8378fdd8851f5880f09a414610861b75
+curl -fsSL --retry 4 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013au/replay.py" -o replay.py
+printf '%s  replay.py\n' 7345d20bc7f95a6e966a811700d1c3d97d16c6d183a98fc9b8a3b87ad4f501f9 | sha256sum -c -
+sudo -v
+cpu=$(python3 -Bc 'import os;print(min(os.sched_getaffinity(0)))')
+LC_ALL=C TMPDIR="$d" nice -n 19 ionice -c3 taskset -c "$cpu" python3 -Bu replay.py
+)
+replay.py: OK
+[sudo] password for chengkai:
+Sorry, try again.
+[sudo] password for chengkai:
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013au-replay.3wgww4db
+MECHANISM scalar.c [('weak', 40, []), ('strong', 96, ['address'])]
+MECHANISM buffer.c [('weak', 104, ['large']), ('strong', 160, ['small', 'large'])]
+MECHANISM array.c [('weak', 44, []), ('strong', 100, ['integers'])]
+WEBSERVER_CU baseline server.c [('weak', 23720, 2), ('strong', 23808, 3)]
+CU_HOLD baseline buffer.c matching commands 2
+CU_HOLD baseline Tizen/main.cpp matching commands 2
+WEBSERVER_CU treatment server.c [('weak', 16268, 2), ('strong', 16436, 5)]
+CU_HOLD treatment buffer.c matching commands 2
+CU_HOLD treatment Tizen/main.cpp matching commands 2
+MATCHED_OBJECT_TEXT baseline 1 [('weak', 23720), ('strong', 23808)]
+MATCHED_OBJECT_TEXT treatment 1 [('weak', 16268), ('strong', 16436)]
+RESULT_SHA256 2a92d86488ca06a9b0b964098912122e096192ce0db528b1cdbce62c6490a36f pages 1 export: cat /home1/chengkai/vd-tree/workspace/temp/pm0013au-replay.3wgww4db/results.packet
+chengkai@risc-v-Alienware-Aurora-R16:src$
+
+记得backup结果，不然PM又要跑一轮

@@ -301,6 +301,13 @@ def worker():
                 reason=next((r["status"] for r in rows if r["doc_source"]==name),"RANK_UNAVAILABLE")
                 print(json.dumps(dict(step=key,package=name,row_status=reason,runtime="pending board")),file=f)
     phase_target=os.environ.get("PM13_PHASE3_PACKAGE")
+    ssp_target=os.environ.get("PM13_SSP_PACKAGE")
+    if phase_target and ssp_target:
+        raise Stop("choose one attended experiment")
+    if ssp_target:
+        lib("sample")["gate"](ssp_target)
+        plan=[("SSP",ssp_target)]
+        (HERE/"pkg-plan.json").write_text(json.dumps(dict(plan=plan,cohort="0013au")))
     if phase_target:
         lib("phase3")["gate"](WS,phase_target,dev["PIC"])
         plan=[("EXP-Z1",phase_target)]
@@ -385,13 +392,13 @@ def worker():
             recipe["pkg_trial"]=True
             recipe["flat_srpm"]=True
             recipe["phase3"]=bool(phase_target)
-            recipe["canary_probe"]=(idx==0 and not phase_target)
+            recipe["canary_probe"]=(idx==0 and not (phase_target or ssp_target))
             dev["identities"](work,row["doc_source"],candidates)
             lanes={}
             for label in ("baseline","treatment"):
                 capacity()
                 lanes[label]=dev["lane_build"](settings,src,spec,original,work,names,recipe,label,HERE)
-                if idx==0 and not phase_target and label=="baseline":
+                if idx==0 and not (phase_target or ssp_target) and label=="baseline":
                     old=WS/"temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/gbs.log"
                     gate["canary_log"](repo,product,work,p4tree/"packaging"/spec.name,old)
                     with (work/label/"gbs.log").open(errors="replace") as buildlog:
@@ -401,6 +408,9 @@ def worker():
                 if lanes[label]["error"] and not phase_target:raise ValueError(str(lanes[label]["error"]))
                 if phase_target and label=="baseline" and lanes[label]["error"] and not (work/label/"link-argv.txt").stat().st_size:
                     break
+            if ssp_target:
+                lib("sample")["finish"](work,lanes)
+                return
             if phase_target:
                 lib("phase3")["finish"](work,lanes)
                 return
@@ -433,8 +443,8 @@ def worker():
         except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:result["error"]=str(exc)
         result.setdefault("runtime","pending board")
         result.setdefault("row_status","BUILD_OR_INPUT_REVIEW")
-        if phase_target:
-            raise Stop("phase3 "+str(result.get("error","unresolved")))
+        if phase_target or ssp_target:
+            raise Stop("experiment "+str(result.get("error","unresolved")))
         write_doc_row(result,work)
         with (HERE/"pkg-results.jsonl").open("a") as f:f.write(json.dumps(result)+"\n")
         print("PKG_RESULT",key,n,result.get("delivery","REVIEW"),str(result.get("error",""))[:180],flush=True)
