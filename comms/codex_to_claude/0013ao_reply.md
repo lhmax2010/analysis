@@ -101,3 +101,5 @@ A was left at Home with SDB root off. The morning operator queue is CIFS, safe m
 
 All four native transcripts matched their supplied SHA-256 values and were archived byte for byte. The latest transcript carries the rev4 parts. The separate fixture-page diagnosis was supplied by PM in chat. Command 2 also verifies and returns the native one-part results archive for independent inspection.
 
+
+**3 December readback.** The accelerator RPM scriptlets establish the creator and target of the BFD symlink. The lld PIE mechanism, package-source gate replacement and corrected kernel prototype are documented in the [0013ap review packet](0013ap_reply.md).

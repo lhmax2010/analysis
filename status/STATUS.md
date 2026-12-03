@@ -324,3 +324,7 @@ A completed 5 dedicated L1 boots (0 eligible). L2 first five median 1.412 s. DVD
 ### 0013ao · Native readback and board A
 
 PM confirmed both LLVMgold inspections stopped on the unowned BFD plugin. The new fixture and independent PIE readback await PM review. The source-RPM canary gate is ready. S13 is closed across A–D. A32 receipt passed. K4/K5 await native results. HQ 06/07 rev5 are ready for content review. The OBS copy/install step and the lld PIE mechanism await evidence from the retained root. [Review packet](../comms/codex_to_claude/0013ao_reply.md)
+
+### 0013ap · 3 December
+
+The 104-package plan stopped before GBS because the Official SRPM was unavailable. The new canary verifies pinned P4 and shelf metadata before GBS. K4 failed on the Thumb return prototype. K5 did not run. Both require the corrected six-object preflight and a fresh A32 receipt. The measured lld PIE outputs show writable copy relocations, and clang-accel owns the install step for the BFD plugin symlink. Phase 3 waits for PKG_CANARY PASS. A awaits the operator, and B remains unmeasured. [Consolidated packet](../comms/codex_to_claude/0013ap_reply.md)

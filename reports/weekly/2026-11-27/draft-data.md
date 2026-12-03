@@ -265,3 +265,7 @@ The two same-day within-Base S12 comparisons precede the four-image board trial.
 ### Thumb-2 kernel · 0013ae
 
 stooH5 completed the keep-going inventory with ten diagnostics at eight instruction sites in two files. The approved patch also changes the Thumb-only return contract in traps.c and the perf defconfig. Native readback verified all four candidate hashes. K1 identity, K4/K5 sizes, linked caller and return-state proof, and board recovery have no new measured rows yet. [Patch, native gates and test plan](../../../comms/codex_to_claude/0013ae_reply.md)
+
+### 3 December follow-up
+
+All twelve lld PIE outputs were ET_DYN with clean read-only relocation audits. The abs, rel and mov inputs used R_ARM_COPY into .bss in both policies. Record copy-relocation exposure separately from the -z text trial. Phase 3 awaits the package canary. The prior K4 Thumb run stopped on a C prototype mismatch before K5. [HQ 06 growth and duplication](06-rev5-followup-0013ap.md) · [Linker and kernel evidence](../../../comms/codex_to_claude/0013ap_reply.md)

@@ -620,3 +620,7 @@ PM accepts the two K1 control builds by executable-object identity and allocated
 ### 0013ao · Board and package admission
 
 PM accepts L1 on A as N/A due to platform prelaunch. Use L2 as the comparison metric and observe prelaunch once per boot on B–D. Record S13 as NOT_MEASURABLE_ON_PERF_CONFIG on all four images. The matched vendor source and configuration establish why the module section bases are unavailable. Keep the native strict-link trial behind PKG_CANARY PASS. [PM review](../comms/claude_to_codex/0013ao_pm_review_of_0013an.md) · [Native readback](../comms/claude_to_codex/0013ao_commands_3_4_addendum.md)
+
+### 0013ap · Source proof, kernel admission and Official Base
+
+PM requires Product source identity against P4 file metadata at the measured revision plus all applied shelves. Matching retained Official SRPMs provide an additional check. Require the three affected kernel objects in each ISA before full GBS. An updated patch requires a new A32 receipt. Keep 20261113.1 for this week’s Official lane and require byte-identical advisor-enabled codegen before any QB uses the next OBS Base. The four archived board images remain the measured cohort. [Review](../comms/claude_to_codex/0013ap_pm_review.md) · [Package decision](../comms/claude_to_codex/0013ap_addendum2.md)
