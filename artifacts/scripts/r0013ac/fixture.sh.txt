@@ -14,6 +14,11 @@ plugin_files() {
             typ=hardlink
         fi
         echo "PLUGIN_FILE $so $typ target=$target"
+        if test "$typ" = hardlink; then
+            dev_inode=$(stat -c '%d:%i' "$so")
+            # A hard link has peers on the same device and no directional target.
+            find /usr/lib /usr/lib64 /emul/usr/lib /emul/usr/lib64 -xdev -type f -inum "${dev_inode#*:}" -exec stat -c 'HARDLINK_CANDIDATE %d:%i %n' '{}' + 2>/dev/null | awk -v di="$dev_inode" '$2==di' || :
+        fi
         stat -c 'LSTAT device=%d inode=%i nlink=%h size=%s mtime=%y' "$so"
         stat -Lc 'REFERENT device=%d inode=%i nlink=%h size=%s mtime=%y' "$so" || :
         sha256sum "$so" || :

@@ -190,6 +190,6 @@ if __name__=='__main__':
     failed=[]
     for f in (lld,plugins,provenance):
         try:f()
-        except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:
+        except Exception as exc:
             failed.append(f.__name__);print('REVIEW',f.__name__,str(exc)[:500])
     if failed:raise SystemExit(2)

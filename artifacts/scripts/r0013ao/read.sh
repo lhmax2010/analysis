@@ -11,9 +11,9 @@ while read -r sum path name; do
     curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/$path" -o "$name"
     printf '%s  %s\n' "$sum" "$name" | sha256sum -c --status
 done <<'PINS'
-18fc2a22bffdfe2e6159fd76cc1102feae20ff38bf9bd3704a26c0ebaed07591 artifacts/scripts/r0013an/read.py read.py
+f1fa72b749d3557829a4df2b47ac94b325271bde83944911d0636744a92548bb artifacts/scripts/r0013an/read.py read.py
 f0a47df432fe59bfbab222b85dce428c5a1cfe31cb26842df2da973371c1ef06 artifacts/scripts/r0013ao/growth.py growth.py
-3f4b87631320cb92187271b5376f7ef4b7cf11ab76bfcc26c73f9ab7f694bc32 artifacts/scripts/r0013ac/fixture.sh.txt fixture.sh.txt
+06ec5317d85a46f55ae36c7b07ca2367640654972a1966a8421af9ceaccd43c5 artifacts/scripts/r0013ac/fixture.sh.txt fixture.sh.txt
 806360db82edcf2123e37a61f01ffe5f7ee5730735c0fb72e90991a9285c2393 artifacts/scripts/r0009/perf-relocations.py.txt perf-relocations.py.txt
 1f419accc77f0f5b6fdb7077030f8d2b51e4069ea995cc48fefd92c735043d75 artifacts/scripts/r0004/image_mode_scan.py.txt image_mode_scan.py.txt
 8ec5a561d6e01c7498211f56fb57ed9668f2bf3c6aa0b621811e86966a830e1f artifacts/scripts/r0005/image-repo-lib.py.txt image-repo-lib.py.txt
