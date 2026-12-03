@@ -41,46 +41,34 @@ def linked(lane,unit,out,read_units):
     build=root/'home/abuild/rpmbuild/BUILD'
     srcdir=(root/unit[1].lstrip('/')).resolve(strict=True)
     if not srcdir.is_relative_to(build):raise ValueError('unexpected SQLite DWARF compilation directory')
-    matches=[];reasons=set()
+    # RPM processing can change the build ID. Identify the link input by its
+    # exact output/input pair and independently match the CU in the packaged ELF.
+    if read_units(Path(row['debug_file'])).count(unit)!=1:raise ValueError('packaged CU not unique')
+    dest=srcdir.parent.parent/'lib/liblighttpd.so'
+    archive=srcdir/'libsqlite3.a'
+    loose=srcdir/'sqlite3.o'
+    if not all(p.resolve().is_relative_to(build) and p.is_file() for p in (dest,archive,loose)):
+        raise ValueError('missing intermediate or input in measured package build')
+    receipts=[]
     for l in (lane/'link-argv.txt').read_text().splitlines():
-        a=shlex.split(l)
-        if '-o' not in a or a.index('-o')+1>=len(a):continue
-        archives={v for v in a if Path(v).name in ('libsqlite3.a','sqlite3.o')}
-        if not archives:continue
-        dest=Path(a[a.index('-o')+1])
-        # Native libtool can print a relative -o .libs/lighttpd. Derive its
-        # CWD from an extant output whose build ID also matches the installed ELF.
-        paths=[root/str(dest).lstrip('/')] if dest.is_absolute() else build.rglob(dest.name)
-        for candidate in paths:
-            if not candidate.is_file():continue
-            candidate=candidate.resolve()
-            if not candidate.is_relative_to(build):continue
-            if dest.is_absolute():cwd=None
-            else:
-                if '..' in dest.parts or candidate.parts[-len(dest.parts):]!=dest.parts:continue
-                cwd=candidate.parents[len(dest.parts)-1]
-            if candidate.read_bytes()[:4]!=b'\x7fELF' or build_id(candidate)!=bid:continue
-            for v in archives:
-                p=Path(v)
-                if not p.is_absolute() and cwd is None:continue
-                src=((root/str(p).lstrip('/')) if p.is_absolute() else cwd/p).resolve()
-                if not src.is_relative_to(build) or not src.is_file():continue
-                if src.suffix=='.a':
-                    names=subprocess.check_output(['ar','t',src],text=True).splitlines()
-                    if names.count('sqlite3.o')!=1:continue
-                    data=subprocess.check_output(['ar','p',src,'sqlite3.o'])
-                else:data=src.read_bytes()
-                standalone=srcdir/'sqlite3.o'
-                if standalone.exists() and sha(standalone.read_bytes())!=sha(data):
-                    raise ValueError('loose sqlite3.o differs from member on final link')
-                obj,rec=object_info(data,out,lane.name,unit,read_units)
-                rec.update(input=str(src.relative_to(root)),output=str(candidate.relative_to(root)),build_id=bid,
-                           link_argv_sha256=sha(l.encode()),loose_check=standalone.exists())
-                matches.append((obj,rec))
-        reasons.add(str(dest))
-    if len({x[1]['sha256'] for x in matches})!=1:
-        raise ValueError('no unique SQLite object on link to installed build ID; link outputs '+repr(sorted(reasons)[:12]))
-    return matches[0]
+        args=shlex.split(l)
+        if '-o' not in args or args.index('-o')+1==len(args):continue
+        output=args[args.index('-o')+1]
+        if not output.startswith('/') or (root/output.lstrip('/')).resolve()!=dest:continue
+        inputs=[v for v in args if Path(v).name in ('libsqlite3.a','sqlite3.o') or v=='-lsqlite3']
+        if len(inputs)!=1 or not inputs[0].startswith('/') or (root/inputs[0].lstrip('/')).resolve()!=archive:
+            raise ValueError('ambiguous SQLite input for final DSO link')
+        receipts.append(sha(l.encode()))
+    if not receipts:raise ValueError('no link receipt for exact DSO and SQLite archive')
+    if subprocess.check_output(['ar','t',archive],text=True).splitlines()!=['sqlite3.o']:
+        raise ValueError('ambiguous SQLite archive members')
+    data=subprocess.check_output(['ar','p',archive,'sqlite3.o'])
+    if data!=loose.read_bytes():raise ValueError('loose input differs from linked member')
+    obj,rec=object_info(data,out,lane.name,unit,read_units)
+    rec.update(input=str(archive.relative_to(root)),archive_sha256=sha(archive.read_bytes()),
+               output=str(dest.relative_to(root)),packaged_build_id=bid,intermediate_build_id=build_id(dest),
+               link_argv_sha256=sorted(set(receipts)),loose_check=True)
+    return obj,rec
 
 
 def compare(folder, key, out, read_units):
