@@ -1,0 +1,180 @@
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ ( cd /home1/hefangyu/OBS_llvm/llvm || exit 1
+python3 -I - <<'PY'
+import ast, re, tarfile, hashlib, glob
+def expected(p):
+    s = open(p).read(); m = re.search(r'^EXPECTED = (\{.*\})$', s, re.M); return ast.literal_eval(m.group(1))
+o, n = expected('.osc/verify-mlgo-inputs.py'), expected('verify-mlgo-inputs.py')
+for a in sorted(set(o) | set(n)):
+    for k in sorted(set(o.get(a, {})) | set(n.get(a, {}))):
+        ov, nv = o.get(a, {}).get(k), n.get(a, {}).get(k)
+        if ov == nv: continue
+        if isinstance(ov, list) or isinstance(nv, list):
+            ov, nv = set(ov or []), set(nv or []); print('EXPECTED', a, k, 'removed', sorted(ov - nv)[:10], 'added', sorted(nv - ov)[:10])
+        else: print('EXPECTED', a, k, ov, '->', nv)
+def members(p):
+    r = {}
+    with tarfile.open(p) as t:
+        for m in t:
+            r[m.name] = (m.size, hashlib.sha256(t.extractfile(m).read()).hexdigest()[:16]) if m.isfile() else ('type', m.type)
+    return r
+for f in sorted(glob.glob('mlgo_*.tar.gz')):
+    try: a = members('.osc/' + f)
+    except FileNotFoundError: print('TAR', f, 'NO_PRISTINE'); continue
+    b = members(f)
+    ch = [k for k in a if k in b and a[k] != b[k]]; ad = [k for k in b if k not in a]; rm = [k for k in a if k not in b]
+    print('TAR', f, 'members', len(a), '->', len(b), 'changed', len(ch), 'added', len(ad), 'removed', len(rm))
+    for k in ch[:8] + ad[:5] + rm[:5]: print('   ', k, a.get(k), '->', b.get(k))
+PY
+echo "== spec references"; grep -n 'mlgo\|verify-mlgo' *.spec | head -20 | cut -c1-200 )
+echo; echo "######## K4 traps.c"
+( K=/home1/chengkai/vd-tree/workspace/temp/pm0013ae-thumb.Ac1V3d/K4; cd "$K" || exit 1
+f=GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/tztv-kernel-1-1/log.txt
+sed -n '29395,29412p' "$f" | cut -c1-260
+s=$(ls -d GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*/home/abuild/rpmbuild/BUILD/tztv-kernel-1/linux-6.12 | head -1)
+echo "== traps.c 1995-2035"; sed -n '1995,2035p' "$s/arch/arm/kernel/traps.c" | cut -c1-200
+echo "== asm/traps.h 50-65"; sed -n '50,65p' "$s/arch/arm/include/asm/traps.h" | cut -c1-200
+echo "== THUMB2 config"; grep -n 'CONFIG_THUMB2_KERNEL\|CONFIG_ARM_UNWIND\|CONFIG_UNWINDER' "$s/.config" | head )
+EXPECTED aarch64 runtime_tree_sha256 1a10045e6f5b7722f9e7f2456f583180907209b299105d4a7f3a1817d7b51f37 -> 3907034f02e289a47a58e7b4b069c20050ad76c2c924cea4160dde742f174b8d
+EXPECTED armv7l runtime_tree_sha256 d4224319dcd35b485f927cd19a0d8cbc5e8b76d9d3fafcd9715b8c28c06c74f3 -> 00c96576c06a889da6c7712a9d448a6366c2e9d962d0bb458c751477440fd348
+EXPECTED x86_64 runtime_tree_sha256 004695e28d8951f1fe30301560f74e312d04b6959e5143a65dd66cd3ee342ea5 -> 300078e4393d7e798d0af96aa9dc416ed26dad2c3a961da26bf883053c0b1bd3
+TAR mlgo_aarch_model.tar.gz members 12782 -> 12782 changed 0 added 0 removed 0
+TAR mlgo_arm_model.tar.gz members 12782 -> 12782 changed 0 added 0 removed 0
+TAR mlgo_inliner_aarch64.tar.gz members 3 -> 3 changed 1 added 0 removed 0
+    ./MANIFEST-inliner.json (556, '3e4cdbb7ab67c466') -> (543, '5b3b1b152ff7636a')
+TAR mlgo_inliner_armv7l.tar.gz members 3 -> 3 changed 1 added 0 removed 0
+    ./MANIFEST-inliner.json (557, 'def7296f117be1fd') -> (544, 'd7c3e6e06b8097c4')
+TAR mlgo_inliner_x86_64.tar.gz members 3 -> 3 changed 1 added 0 removed 0
+    ./MANIFEST-inliner.json (553, 'a9d5c63bd52d76a1') -> (540, '39add24696dca0a2')
+TAR mlgo_regalloc_aarch64.tar.gz members 3 -> 3 changed 1 added 0 removed 0
+    ./MANIFEST-regalloc.json (566, 'a1342219147caeb6') -> (553, '816d667cdb3e3f99')
+TAR mlgo_regalloc_armv7l.tar.gz members 3 -> 3 changed 1 added 0 removed 0
+    ./MANIFEST-regalloc.json (567, '5b128950fe7d2245') -> (554, '89bb633e9b8db74e')
+TAR mlgo_regalloc_x86_64.tar.gz members 3 -> 3 changed 1 added 0 removed 0
+    ./MANIFEST-regalloc.json (563, '3a53878d7a7f3e20') -> (550, '02e327fbff3307b0')
+TAR mlgo_runtime_aarch64.tar.gz members 9900 -> 9900 changed 7 added 0 removed 0
+    ./xla_runtime_objects/cpu_function_runtime.cc.o (2272, '15f044dfc4ac79a0') -> (2256, 'c232813e27c1b320')
+    ./xla_runtime_objects/custom_call_status.cc.o (3624, '2d07fbc4875ab1dd') -> (3272, '2195e7e616101e68')
+    ./xla_runtime_objects/executable_run_options.cc.o (8968, '8f532f515caba77b') -> (8944, '2c14676648c69b3e')
+    ./xla_runtime_objects/runtime_single_threaded_matmul_f32.cc.o (238704, '60b835c2e4bd7457') -> (232280, '5cc00f9e1de51162')
+    ./xla_runtime_objects/xla_compiled_cpu_function.cc.o (11168, '7bd378d89121d666') -> (11144, 'c9a245d75a3cd490')
+    ./mlgo_sysroot/xla_aot_runtime_src/libtf_xla_runtime_prebuilt.a (45602554, 'c419646b910352f0') -> (45495952, 'b0105a1122757f86')
+    ./MANIFEST-runtime.json (453, '55b2f2b6704d41b6') -> (440, 'bd34869e4bb9561c')
+TAR mlgo_runtime_armv7l.tar.gz members 9900 -> 9900 changed 7 added 0 removed 0
+    ./xla_runtime_objects/cpu_function_runtime.cc.o (1656, '64f8407c6ddf64b9') -> (1636, 'e10ec18cc0517b97')
+    ./xla_runtime_objects/custom_call_status.cc.o (2924, '5044d8dba5fbcdf3') -> (2680, '5cb734f53999bad8')
+    ./xla_runtime_objects/executable_run_options.cc.o (6504, '649f6fa5cd0e6cfe') -> (5812, '14a67d8f886da981')
+    ./xla_runtime_objects/runtime_single_threaded_matmul_f32.cc.o (258588, '87199e51eec998c4') -> (254352, 'ca65e721ab330d0a')
+    ./xla_runtime_objects/xla_compiled_cpu_function.cc.o (7384, '3f05c3e3911e738b') -> (7372, '20d7a0139a97a53c')
+    ./mlgo_sysroot/xla_aot_runtime_src/libtf_xla_runtime_prebuilt.a (48783618, 'eb093d8aa9b3ef32') -> (48721938, 'a56f4e418eeec186')
+    ./MANIFEST-runtime.json (454, 'd4bc53ef93d0b4ba') -> (441, '433b50d41261cf8d')
+TAR mlgo_runtime_x86_64.tar.gz members 9900 -> 9900 changed 7 added 0 removed 0
+    ./xla_runtime_objects/cpu_function_runtime.cc.o (2416, '426b74cf2ac4a9c1') -> (2416, 'd06e14f458f4f970')
+    ./xla_runtime_objects/custom_call_status.cc.o (3304, 'cb39678fc8b0fda2') -> (2992, 'a1ad1eeb4d01d5c4')
+    ./xla_runtime_objects/executable_run_options.cc.o (9032, '9f58f8e2421cb942') -> (8280, '4b6429fab92a1099')
+    ./xla_runtime_objects/runtime_single_threaded_matmul_f32.cc.o (278488, 'e5f6f0a9d9173bda') -> (271296, '93576acfd9952dfb')
+    ./xla_runtime_objects/xla_compiled_cpu_function.cc.o (10640, 'aa564aaedf03c847') -> (10528, '8b0fca00145d1fe6')
+    ./mlgo_sysroot/xla_aot_runtime_src/libtf_xla_runtime_prebuilt.a (50997828, '931062511ee81a38') -> (50932514, '18dbeececc644be6')
+    ./MANIFEST-runtime.json (450, '3b730b971b3c5db6') -> (437, 'e82d697028750698')
+TAR mlgo_x86_model.tar.gz members 12782 -> 12782 changed 0 added 0 removed 0
+== spec references
+6:# %%bcond_with mlgo
+8:%bcond_without mlgo
+12:%{!?mlgo_custom_inliner: %define mlgo_custom_inliner 1}
+13:%{!?mlgo_custom_regalloc: %define mlgo_custom_regalloc 1}
+16:%{!?mlgo_sr_runtime: %define mlgo_sr_runtime 1}
+18:%global mlgo_pkg_arch armv7l
+21:%global mlgo_pkg_arch aarch64
+24:%global mlgo_pkg_arch x86_64
+65:Source1002: mlgo_arm_model.tar.gz
+66:Source1003: mlgo_aarch_model.tar.gz
+67:Source1004: mlgo_x86_model.tar.gz
+73:Source1020: mlgo_inliner_armv7l.tar.gz
+74:Source1021: mlgo_inliner_aarch64.tar.gz
+75:Source1022: mlgo_inliner_x86_64.tar.gz
+76:Source1023: mlgo_regalloc_armv7l.tar.gz
+77:Source1024: mlgo_regalloc_aarch64.tar.gz
+78:Source1025: mlgo_regalloc_x86_64.tar.gz
+79:Source1026: mlgo_runtime_armv7l.tar.gz
+80:Source1027: mlgo_runtime_aarch64.tar.gz
+81:Source1028: mlgo_runtime_x86_64.tar.gz
+
+######## K4 traps.c
+[  473s]   clang -Wp,-MMD,drivers/gpio/.gpiolib-swnode.o.d -nostdinc -I./arch/arm/include -I./arch/arm/include/generated  -I./include -I./arch/arm/include/uapi -I./arch/arm/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/l
+[  473s] # CC      security/sfd/SfdTimer.o
+[  473s]   clang -Wp,-MMD,security/sfd/.SfdTimer.o.d -nostdinc -I./arch/arm/include -I./arch/arm/include/generated  -I./include -I./arch/arm/include/uapi -I./arch/arm/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/c
+[  473s] # CC      sound/core/pcm_lib.o
+[  473s]   clang -Wp,-MMD,sound/core/.pcm_lib.o.d -nostdinc -I./arch/arm/include -I./arch/arm/include/generated  -I./include -I./arch/arm/include/uapi -I./arch/arm/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux/comp
+[  473s] arch/arm/kernel/traps.c:2017:18: error: conflicting types for 'do_stackoverflow'
+[  473s]  2017 | asmlinkage void *do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
+[  473s]       |                  ^
+[  473s] ./arch/arm/include/asm/traps.h:59:17: note: previous declaration is here
+[  473s]    59 | asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);
+[  473s]       |                 ^
+[  473s] 1 error generated.
+[  474s] make[4]: *** [scripts/Makefile.build:229: arch/arm/kernel/traps.o] Error 1
+[  474s] make[3]: *** [scripts/Makefile.build:478: arch/arm/kernel] Error 2
+[  474s] make[3]: *** Waiting for unfinished jobs....
+[  474s] # CC      drivers/video/videomode.o
+[  474s]   clang -Wp,-MMD,drivers/video/.videomode.o.d -nostdinc -I./arch/arm/include -I./arch/arm/include/generated  -I./include -I./arch/arm/include/uapi -I./arch/arm/include/generated/uapi -I./include/uapi -I./include/generated/uapi -include ./include/linux
+[  474s] # CC      net/ipv6/ip6_output.o
+== traps.c 1995-2035
+        *(unsigned long *)addr = (unsigned long)page;
+        set_tsk_thread_flag(current, TIF_VM_STACK);
+        clear_tsk_thread_flag(current, TIF_VMAP_STACK_ALLOC);
+        return;
+
+error:
+        clear_tsk_thread_flag(current, TIF_VMAP_STACK_ALLOC);
+        printk_deferred(KERN_ALERT"step failed: %d, retries: %d, err: %d\n", step, try_count, err);
+
+        panic("Kernel stack extension failed");
+}
+
+/**
+ * do_stackoverflow - stack overflow handler
+ *
+ * Allocate new page and map it to satck guard page and return
+ * for normal execution.
+ *
+ * die on any issue while handling overflow.
+ */
+#ifdef CONFIG_THUMB2_KERNEL
+/* SVC return uses the mapped stack base; a returning failure supplies NULL. */
+asmlinkage void *do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
+#else
+#line 2015
+asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
+#endif
+#line 2016
+{
+        int err = 0, try_count = 1, step = 0;
+        struct page *page;
+        unsigned long addr = (unsigned long)current->stack;
+        gfp_t gfp_flags = GFP_ATOMIC | __GFP_HIGHMEM | __GFP_MEMALLOC | __GFP_NOWARN;
+
+        set_tsk_thread_flag(current, TIF_VMAP_STACK_ALLOC);
+        printk_deferred(KERN_ALERT"[STACK EXTENDED] kernel stack for Comm: %s PID: %d sp: %px FAR: %lx FSR: %x\n",
+                        current->comm, current->pid, (void *)regs->ARM_sp, far, fsr);
+        printk_deferred(KERN_ALERT"[STACK EXTENDED] pc:[<%08lx>] lr:[<%08lx>]\n", regs->ARM_pc, regs->ARM_lr);
+        page = get_stack_pool_page();
+        if (page) {
+                printk_deferred(KERN_ALERT"[STACK EXTENDED] got page from stack pool: %px stack mapped: %px, left: %lx\n",
+== asm/traps.h 50-65
+
+#ifdef CONFIG_DUMP_RANGE_BASED_ON_REGISTER
+int is_valid_kernel_addr(unsigned long register_value);
+void show_register_memory_kernel(struct pt_regs *regs);
+void dump_instr(const char *lvl, struct pt_regs *regs);
+#endif
+void dump_fetched_instr(const char *lvl, struct pt_regs *regs, unsigned int pc_instr);
+
+#ifdef CONFIG_KERNEL_STACK_SMALL
+asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);
+asmlinkage void do_stack_extension(void *sp);
+#endif
+
+#endif
+== THUMB2 config
+460:CONFIG_THUMB2_KERNEL=y
+5690:CONFIG_UNWINDER_ARM=y
+5691:CONFIG_ARM_UNWIND=y

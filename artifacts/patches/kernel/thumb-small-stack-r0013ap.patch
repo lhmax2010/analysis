@@ -1,0 +1,139 @@
+--- a/linux-6.12/arch/arm/include/asm/traps.h
++++ b/linux-6.12/arch/arm/include/asm/traps.h
+@@ -58 +58 @@
+-#ifdef CONFIG_KERNEL_STACK_SMALL
++#if defined(CONFIG_KERNEL_STACK_SMALL) && !defined(CONFIG_THUMB2_KERNEL)
+@@ -61,0 +62,14 @@
++#ifdef CONFIG_THUMB2_KERNEL
++#ifdef CONFIG_KERNEL_STACK_SMALL
++/* Success returns the mapped page base. A returning die() supplies NULL. */
++asmlinkage void *do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);
++asmlinkage void do_stack_extension(void *sp);
++#endif
++#define SMALL_STACK_RESULT void *
++#define SMALL_STACK_SUCCESS(base) return (void *)(base)
++#define SMALL_STACK_DIE_RETURN return NULL;
++#else
++#define SMALL_STACK_RESULT void
++#define SMALL_STACK_SUCCESS(base) return
++#define SMALL_STACK_DIE_RETURN
++#endif
+--- a/linux-6.12/arch/arm/kernel/traps.c
++++ b/linux-6.12/arch/arm/kernel/traps.c
+@@ -2015 +2015 @@
+-asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
++asmlinkage SMALL_STACK_RESULT do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)
+@@ -2066 +2066 @@
+-	return;
++	SMALL_STACK_SUCCESS(addr);
+@@ -2071 +2071 @@
+-	die("Kernel stack extension failed", regs, 0);
++	die("Kernel stack extension failed", regs, 0); SMALL_STACK_DIE_RETURN
+--- a/linux-6.12/arch/arm/kernel/entry-armv.S
++++ b/linux-6.12/arch/arm/kernel/entry-armv.S
+@@ -225 +225 @@
+-	mov	r8, sp, lsr #PAGE_SHIFT
++	ARM(mov	r8, sp, lsr #PAGE_SHIFT) THUMB(mov r8, sp; lsr.w r8, r8, #PAGE_SHIFT)
+@@ -249,6 +249,6 @@
+-	/*
+-	 * Check if it is already on IRQ Stack
+-	 * Nested IRQs are not supported.
+-	 * But softirq() is now served on IRQ stack with call_witch_stack()
+-	 * feature.( check do_softirq_own_stack())
+-	 * so IRQ can occur while serving do_sofitrq() on IRQ_Stack.
++#ifdef CONFIG_THUMB2_KERNEL
++#include "small-stack-thumb.h"
++#endif
++	/* Check whether SP is on the IRQ stack. Nested IRQs are unsupported.
++	 * An IRQ can still arrive while do_softirq_own_stack() is serving
++	 * a softirq on that stack via call_with_stack().
+@@ -258,2 +258,2 @@
+-	mov     r8, r7
+-	eor     r8, r8, sp
++	ARM(mov     r8, r7) THUMB(mov r8, sp)
++	ARM(eor     r8, r8, sp) THUMB(eor.w r8, r8, r7)
+@@ -270 +270 @@
+-	sub     sp, r7, #START_SP	@switch stack now
++	ARM(sub     sp, r7, #START_SP) THUMB(sub.w r7, r7, #START_SP; mov sp, r7; add.w r7, r7, #START_SP)	@switch stack now
+@@ -303 +303 @@
+-	mov	r8, sp, lsr #PAGE_SHIFT
++	ARM(mov	r8, sp, lsr #PAGE_SHIFT) THUMB(mov r8, sp; lsr.w r8, r8, #PAGE_SHIFT)
+@@ -335,2 +335,2 @@
+-	mov	r8, r7
+-	eor	r8, r8, sp
++	ARM(mov	r8, r7) THUMB(mov r8, sp)
++	ARM(eor	r8, r8, sp) THUMB(eor.w r8, r8, r7)
+@@ -346 +346 @@
+-	sub	sp, r7, #(SVC_REGS_SIZE + 8)	@switch stack now
++	ARM(sub	sp, r7, #(SVC_REGS_SIZE + 8)) THUMB(sub.w r7, r7, #(SVC_REGS_SIZE + 8); mov sp, r7)	@switch stack now
+@@ -363,3 +363,3 @@
+-	ldr	r0, [sp, #S_PSR]
+-	msr	spsr_cxsf, r0
+-	ldmia	sp, {r0 - pc}^
++	ARM(ldr	r0, [sp, #S_PSR]) THUMB(pm_small_stack_restore)
++	ARM(msr	spsr_cxsf, r0)
++	ARM(ldmia	sp, {r0 - pc}^)
+@@ -369 +369 @@
+-	.endm
++	.endm THUMB(; pm_small_stack_boundary)
+--- a/linux-6.12/arch/arm/lib/backtrace-clang.S
++++ b/linux-6.12/arch/arm/lib/backtrace-clang.S
+@@ -18 +18 @@
+-ENTRY(asm_store_regs_values)
++ARM(ENTRY(asm_store_regs_values)) THUMB(.arm; ENTRY(asm_store_regs_values))
+@@ -20,2 +20,2 @@
+-		ret	lr
+-ENDPROC(asm_store_regs_values)
++		ARM(ret	lr) THUMB(bx lr)
++ENDPROC(asm_store_regs_values) THUMB(; .thumb)
+--- /dev/null
++++ b/linux-6.12/arch/arm/kernel/small-stack-thumb.h
+@@ -0,0 +1,43 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* The normal return uses 12 bytes below the interrupted SP. The boundary
++ * return restores directly from pt_regs on the IRQ stack. */
++#define pm_small_stack_restore \
++    disable_irq_notrace ; \
++    ldr     r5, [sp, #S_PSR] ; \
++    cbz     r0, .Lpm_boundary\@ ; \
++    ldr     lr, [sp, #S_SP] ; \
++    tst.w   lr, #3 ; \
++    bne     .Lpm_boundary\@ ; \
++    subs.w  r2, lr, r0 ; \
++    blo     .Lpm_boundary\@ ; \
++    cmp     r2, #16 ; \
++    blo     .Lpm_boundary\@ ; \
++    cmp.w   r2, #PAGE_SIZE ; \
++    bhi     .Lpm_boundary\@ ; \
++    pm_stack_thumb_restore: ; \
++    ldr lr,[sp,#S_SP] ; \
++    ldrd r0,r1,[sp,#S_LR] ; \
++    strex r2,r1,[sp,#S_LR] ; \
++    stmdb lr!,{r0,r1,r5} ; \
++    ldmia sp,{r0-r12} ; \
++    mov sp,lr ; \
++    ldr lr,[sp],#4 ; \
++    rfeia sp! ; \
++    .Lpm_boundary\@: ; \
++    pm_stack_boundary_switch: ; \
++    adr.w   lr, pm_small_stack_arm_return ; \
++    bx      lr
++#define pm_small_stack_boundary \
++    b.w     .Lpm_after_boundary ; \
++    .p2align 2 ; \
++    .arm ; \
++    .type   pm_small_stack_arm_return, %function ; \
++    pm_small_stack_arm_return: ; \
++    UNWIND(.fnstart) ; \
++    UNWIND(.cantunwind) ; \
++    msr     spsr_cxsf, r5 ; \
++    ldmia   sp, {r0 - pc}^ ; \
++    UNWIND(.fnend) ; \
++    .size   pm_small_stack_arm_return, . - pm_small_stack_arm_return ; \
++    .thumb ; \
++    .Lpm_after_boundary:
+--- a/linux-6.12/arch/arm/configs/KANTSU2E_perf_defconfig
++++ b/linux-6.12/arch/arm/configs/KANTSU2E_perf_defconfig
+@@ -461 +461 @@
+-# CONFIG_THUMB2_KERNEL is not set
++CONFIG_THUMB2_KERNEL=y

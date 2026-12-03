@@ -1,0 +1,94 @@
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ ( cd /home1/hefangyu/OBS_llvm/llvm || exit 1
+echo "== store: $(cat .osc/_project 2>/dev/null)/$(cat .osc/_package 2>/dev/null) $(grep -o '<directory[^>]*' .osc/_files | grep -o 'rev="[^"]*"')"
+grep -o '<entry name="[^"]*" md5="[^"]*"' .osc/_files | sed 's/<entry name="//;s/" md5="/ /;s/"$//' > /tmp/pm-obs-files.$$
+while read -r n m; do
+  if [ ! -e "$n" ]; then echo "REMOVED $n"
+  elif [ "$(md5sum < "$n" | cut -c1-32)" != "$m" ]; then echo "MODIFIED $n ($(stat -c %s "$n") B, $(date -r "$n" +%F_%T))"; fi
+done < /tmp/pm-obs-files.$$
+for f in *; do grep -q "^$f " /tmp/pm-obs-files.$$ || echo "ADDED $f ($(stat -c %s "$f") B, $(date -r "$f" +%F_%T))"; done
+echo "== text diffs"
+while read -r n m; do
+  case "$n" in *.tar|*.tar.*|*.tgz|*.zip|*.xz|*.gz|*.bz2|*.zst|*.rpm) continue;; esac
+  [ -e "$n" ] && [ "$(md5sum < "$n" | cut -c1-32)" != "$m" ] || continue
+  if [ -e ".osc/$n" ]; then diff -u ".osc/$n" "$n"; else echo "NO_PRISTINE $n"; fi
+done < /tmp/pm-obs-files.$$ | head -400 | cut -c1-220
+for f in *; do grep -q "^$f " /tmp/pm-obs-files.$$ && continue
+  case "$f" in *.tar|*.tar.*|*.tgz|*.zip|*.xz|*.gz|*.bz2|*.zst|*.rpm) echo "== new archive $f: $(sha256sum "$f" | cut -c1-64)";;
+  *) echo "== new file $f"; head -200 "$f" | cut -c1-220;; esac; done
+rm -f /tmp/pm-obs-files.$$ )
+== store: Tizen:10.0:Base:Dev:LLVM/llvm rev="12"
+rev="11"
+MODIFIED mlgo_inliner_aarch64.tar.gz (40464 B, 2026-12-03_13:41:21)
+MODIFIED mlgo_inliner_armv7l.tar.gz (42190 B, 2026-12-03_13:41:20)
+MODIFIED mlgo_inliner_x86_64.tar.gz (40474 B, 2026-12-03_13:41:21)
+MODIFIED mlgo_regalloc_aarch64.tar.gz (57780 B, 2026-12-03_13:41:20)
+MODIFIED mlgo_regalloc_armv7l.tar.gz (58637 B, 2026-12-03_13:41:21)
+MODIFIED mlgo_regalloc_x86_64.tar.gz (58441 B, 2026-12-03_13:41:21)
+MODIFIED mlgo_runtime_aarch64.tar.gz (22645521 B, 2026-12-03_13:41:29)
+MODIFIED mlgo_runtime_armv7l.tar.gz (22616674 B, 2026-12-03_13:41:29)
+MODIFIED mlgo_runtime_x86_64.tar.gz (22827090 B, 2026-12-03_13:41:21)
+MODIFIED verify-mlgo-inputs.py (7143 B, 2026-12-03_13:41:21)
+== text diffs
+--- .osc/verify-mlgo-inputs.py  2026-12-03 13:41:22.349527181 +0800
++++ verify-mlgo-inputs.py       2026-12-03 13:41:21.592527144 +0800
+@@ -4,7 +4,7 @@
+ import hashlib
+ import json
+
+-EXPECTED = {'armv7l': {'runtime_tree_sha256': 'd4224319dcd35b485f927cd19a0d8cbc5e8b76d9d3fafcd9715b8c28c06c74f3', 'runtime_regular_file_count': 8388, 'runtime_objects': ['xla_compiled_cpu_function.cc.o', 'cpu_function_r
++EXPECTED = {'armv7l': {'runtime_tree_sha256': '00c96576c06a889da6c7712a9d448a6366c2e9d962d0bb458c751477440fd348', 'runtime_regular_file_count': 8388, 'runtime_objects': ['xla_compiled_cpu_function.cc.o', 'cpu_function_r
+
+
+ def sha(path):
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ ( W=/home1/chengkai/vd-tree/workspace/temp/pm0013ae-thumb.Ac1V3d/K4; cd "$W" || exit 1
+echo "== diagnostics: $(wc -l < link-diagnostics.txt) lines, $(grep -ac 'warning:' link-diagnostics.txt) warnings"
+grep -av 'warning:' link-diagnostics.txt | head -30 | cut -c1-250
+f=$(find GBS-ROOT/local/repos -path '*logs/fail*' -name log.txt 2>/dev/null | head -1); echo "LOG ${f:-none}"
+if [ -n "$f" ]; then grep -anE 'error:|Error [0-9]|undefined reference|No such file|fatal|Killed|out of memory|nothing provides|unresolvable' "$f" | head -30 | cut -c1-250; echo "== tail"; tail -20 "$f" | cut -c1-250
+else echo "== gbs.log tail"; grep -anE 'error|nothing provides|unresolvable|Failed|404' gbs.log | tail -15 | cut -c1-250; tail -15 gbs.log | cut -c1-250; fi )
+== diagnostics: 12 lines, 8 warnings
+[  473s] arch/arm/kernel/traps.c:2017:18: error: conflicting types for 'do_stackoverflow'
+[  628s] ERROR: Failed to make kernel. Stopped...
+[  628s] error: Bad exit status from /var/tmp/rpm-tmp.EzwsWD (%build)
+error: <gbs>some packages failed to be built
+LOG GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/tztv-kernel-1-1/log.txt
+222:[   80s] mv: cannot stat `/usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so': No such file or directory
+225:[   80s] chroot: failed to run command '/usr/bin/lua': No such file or directory
+237:[   80s] sed: can't read /etc/security/limits.conf: No such file or directory
+2932:[  104s] grep: version.txt: No such file or directory
+4644:[  109s]   if ! command -v sha1sum >/dev/null; then echo "warning: cannot check the header due to sha1sum missing"; exit 0; fi; if [ "$(sed -n '$s:// ::p' include/linux/atomic/atomic-arch-fallback.h)" != "$(sed '$d' include/linux/atomic/atomic-a
+4646:[  109s]   if ! command -v sha1sum >/dev/null; then echo "warning: cannot check the header due to sha1sum missing"; exit 0; fi; if [ "$(sed -n '$s:// ::p' include/linux/atomic/atomic-instrumented.h)" != "$(sed '$d' include/linux/atomic/atomic-in
+4648:[  109s]   if ! command -v sha1sum >/dev/null; then echo "warning: cannot check the header due to sha1sum missing"; exit 0; fi; if [ "$(sed -n '$s:// ::p' include/linux/atomic/atomic-long.h)" != "$(sed '$d' include/linux/atomic/atomic-long.h | s
+26381:[  437s] grep: version.txt: No such file or directory
+27905:[  443s]   if ! command -v sha1sum >/dev/null; then echo "warning: cannot check the header due to sha1sum missing"; exit 0; fi; if [ "$(sed -n '$s:// ::p' include/linux/atomic/atomic-arch-fallback.h)" != "$(sed '$d' include/linux/atomic/atomic-
+27907:[  443s]   if ! command -v sha1sum >/dev/null; then echo "warning: cannot check the header due to sha1sum missing"; exit 0; fi; if [ "$(sed -n '$s:// ::p' include/linux/atomic/atomic-instrumented.h)" != "$(sed '$d' include/linux/atomic/atomic-i
+27909:[  443s]   if ! command -v sha1sum >/dev/null; then echo "warning: cannot check the header due to sha1sum missing"; exit 0; fi; if [ "$(sed -n '$s:// ::p' include/linux/atomic/atomic-long.h)" != "$(sed '$d' include/linux/atomic/atomic-long.h |
+29400:[  473s] arch/arm/kernel/traps.c:2017:18: error: conflicting types for 'do_stackoverflow'
+29407:[  474s] make[4]: *** [scripts/Makefile.build:229: arch/arm/kernel/traps.o] Error 1
+29408:[  474s] make[3]: *** [scripts/Makefile.build:478: arch/arm/kernel] Error 2
+29532:[  476s] make[2]: *** [scripts/Makefile.build:478: arch/arm] Error 2
+35481:[  628s] make[1]: *** [/home/abuild/rpmbuild/BUILD/tztv-kernel-1/linux-6.12/Makefile:2005: .] Error 2
+35482:[  628s] make: *** [Makefile:224: __sub-make] Error 2
+35485:[  628s] error: Bad exit status from /var/tmp/rpm-tmp.EzwsWD (%build)
+== tail
+[  626s] # AR      kernel/events/built-in.a
+[  626s]   rm -f kernel/events/built-in.a;  printf "kernel/events/%s " core.o ring_buffer.o callchain.o hw_breakpoint.o | xargs llvm-ar cDPrST kernel/events/built-in.a
+[  626s] # AR      kernel/built-in.a
+[  626s]   rm -f kernel/built-in.a;  printf "kernel/%s " fork.o exec_domain.o panic.o cpu.o exit.o softirq.o resource.o sysctl.o capability.o ptrace.o user.o signal.o sys.o umh.o workqueue.o pid.o task_work.o extable.o params.o kthread.o sys_ni.o nsp
+[  628s] # AR      lib/zstd/built-in.a
+[  628s]   rm -f lib/zstd/built-in.a;  printf "lib/zstd/%s " zstd_compress_module.o compress/fse_compress.o compress/hist.o compress/huf_compress.o compress/zstd_compress.o compress/zstd_compress_literals.o compress/zstd_compress_sequences.o compress
+[  628s] # AR      lib/built-in.a
+[  628s]   rm -f lib/built-in.a;  printf "lib/%s " lockref.o bcd.o sort.o parser.o debug_locks.o random32.o bust_spinlocks.o kasprintf.o bitmap.o scatterlist.o list_sort.o uuid.o iov_iter.o clz_ctz.o bsearch.o find_bit.o llist.o lwq.o memweight.o kfi
+[  628s] make[1]: *** [/home/abuild/rpmbuild/BUILD/tztv-kernel-1/linux-6.12/Makefile:2005: .] Error 2
+[  628s] make: *** [Makefile:224: __sub-make] Error 2
+[  628s] build uImage failed. Stopped...
+[  628s] ERROR: Failed to make kernel. Stopped...
+[  628s] error: Bad exit status from /var/tmp/rpm-tmp.EzwsWD (%build)
+[  628s]
+[  628s]
+[  628s] RPM build errors:
+[  628s]     Bad exit status from /var/tmp/rpm-tmp.EzwsWD (%build)
+[  628s]
+[  628s] risc-v-Alienware-Aurora-R16 failed "build tztv-kernel.spec" at Thu Dec  3 07:28:34 UTC 2026.
+[  628s]
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$

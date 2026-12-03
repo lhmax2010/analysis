@@ -1,0 +1,147 @@
+"""Build the small-stack patch against the immutable vendor commit. Keep A32 logical lines."""
+import hashlib
+import re
+import runpy
+from pathlib import Path
+
+old=runpy.run_path(str(Path(__file__).with_name('old-port.py.txt')))
+ENTRY,DUMP,TRAPS,CONFIG=(old[k] for k in ('ENTRY','DUMP','TRAPS','CONFIG'))
+HEADER='arch/arm/include/asm/traps.h'
+ASM='arch/arm/kernel/entry-header.S'
+THUMB_HEADER='arch/arm/kernel/small-stack-thumb.h'
+PINS=old['PINS']
+PROTO='asmlinkage void do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr)'
+MACROS=r"""
+#if defined(CONFIG_THUMB2_KERNEL) && defined(CONFIG_KERNEL_STACK_SMALL)
+        .macro pm_small_stack_restore
+        disable_irq_notrace
+        ldr     r5, [sp, #S_PSR]
+        cbz     r0, .Lpm_boundary\@
+        ldr     lr, [sp, #S_SP]
+        tst.w   lr, #3
+        bne     .Lpm_boundary\@
+        subs.w  r2, lr, r0
+        blo     .Lpm_boundary\@
+        @ Offset >=16 preserves the page pointer and makes 12 return bytes writable.
+        cmp     r2, #16
+        blo     .Lpm_boundary\@
+        cmp.w   r2, #PAGE_SIZE
+        bhi     .Lpm_boundary\@
+pm_stack_thumb_restore:
+%TAIL%
+.Lpm_boundary\@:
+pm_stack_boundary_switch:
+        adr.w   lr, pm_small_stack_arm_return
+        bx      lr
+        .endm
+
+        .macro pm_small_stack_boundary
+        b.w     .Lpm_after_boundary\@
+        .p2align 2
+        .arm
+        .type   pm_small_stack_arm_return, %function
+pm_small_stack_arm_return:
+        UNWIND(.fnstart)
+        UNWIND(.cantunwind)
+        msr     spsr_cxsf, r5
+        ldmia   sp, {r0 - pc}^
+        UNWIND(.fnend)
+        .size   pm_small_stack_arm_return, . - pm_small_stack_arm_return
+        .thumb
+.Lpm_after_boundary\@:
+        .endm
+#endif
+"""
+
+
+def once(s, anchor, updated):
+    if s.count(anchor)!=1:raise ValueError('unexpected source anchor '+anchor[:100])
+    return s.replace(anchor,updated,1)
+
+
+def edit_header(s):
+    anchor='#ifdef CONFIG_KERNEL_STACK_SMALL\n'+PROTO+';\nasmlinkage void do_stack_extension(void *sp);\n#endif'
+    # Place the original declarations at exactly their original source lines.
+    block=anchor.replace('#ifdef CONFIG_KERNEL_STACK_SMALL','#if defined(CONFIG_KERNEL_STACK_SMALL) && !defined(CONFIG_THUMB2_KERNEL)')+'''
+#ifdef CONFIG_THUMB2_KERNEL
+#ifdef CONFIG_KERNEL_STACK_SMALL
+/* Success returns the mapped page base. A returning die() supplies NULL. */
+asmlinkage void *do_stackoverflow(struct pt_regs *regs, unsigned long far, unsigned int fsr);
+asmlinkage void do_stack_extension(void *sp);
+#endif
+#define SMALL_STACK_RESULT void *
+#define SMALL_STACK_SUCCESS(base) return (void *)(base)
+#define SMALL_STACK_DIE_RETURN return NULL;
+#else
+#define SMALL_STACK_RESULT void
+#define SMALL_STACK_SUCCESS(base) return
+#define SMALL_STACK_DIE_RETURN
+#endif'''
+    return once(s,anchor,block)
+
+
+def thumb_header(asm):
+    # Object-like CPP definitions keep the kernel register offsets and UNWIND
+    # definitions in the caller's context. GAS local labels use check_overflow's
+    # macro invocation number. The single boundary island is outside that macro.
+    body=MACROS.replace('%TAIL%',old['return_code'](asm).rstrip())
+    chunks=re.findall(r'\.macro (pm_small_stack_\w+)\n(.*?)\s*\.endm',body,re.S)
+    if len(chunks)!=2:raise ValueError('Thumb return fragments')
+    out=['/* SPDX-License-Identifier: GPL-2.0-only */',
+         '/* The normal return uses 12 bytes below the interrupted SP. The boundary',
+         ' * return restores directly from pt_regs on the IRQ stack. */']
+    for name,block in chunks:
+        lines=[l.strip() for l in block.splitlines() if l.strip() and not l.lstrip().startswith('@')]
+        if name.endswith('boundary'):
+            lines=[l.replace(r'.Lpm_after_boundary\@','.Lpm_after_boundary') for l in lines]
+        out.append('#define '+name+' '+chr(92))
+        out.extend('    '+l+(' ; '+chr(92) if i+1<len(lines) else '') for i,l in enumerate(lines))
+    return '\n'.join(out)+'\n'
+
+
+def files(source,thumb):
+    raw={n:(source/n).read_bytes() for n in (*PINS,HEADER,ASM)}
+    for n,h in PINS.items():
+        if hashlib.sha256(raw[n]).hexdigest()!=h:raise ValueError('source drift '+n)
+    s={n:b.decode() for n,b in raw.items()}
+    c=once(s[TRAPS],PROTO+'\n',PROTO.replace('void do_', 'SMALL_STACK_RESULT do_')+'\n')
+    pre,body=c.split('SMALL_STACK_RESULT do_stackoverflow',1)
+    body,after=body.split('\n}',1)
+    body=once(body,'\treturn;', '\tSMALL_STACK_SUCCESS(addr);')
+    failure='die("Kernel stack extension failed", regs, 0);'
+    if not body.rstrip().endswith(failure):raise ValueError('return contract changed')
+    body=once(body,failure,failure+' SMALL_STACK_DIE_RETURN')
+    c=pre+'SMALL_STACK_RESULT do_stackoverflow'+body+'\n}'+after
+    entry=s[ENTRY].splitlines(True)
+    prior=old['edit_entry'](s[ENTRY],s[ASM]).splitlines(True)
+    for i in (225,258,259,270,303,335,336,346):
+        new=prior[i-1].rstrip()
+        # The assembler @ comment survives preprocessing in the reference.
+        orig=entry[i-1].rstrip('\n')
+        comment=re.search(r'(\s+@.*)$',orig)
+        entry[i-1]=new+(comment[1] if comment else '')+'\n'
+    # A CPP-only include can sit inside this assembler macro. Use existing
+    # comment space so the A32 input retains its original physical lines.
+    if not entry[248].strip().startswith('/*') or not entry[254].strip().endswith('*/'):
+        raise ValueError('IRQ-stack comment anchor')
+    entry[248:255]=[line+'\n' for line in (
+        '#ifdef CONFIG_THUMB2_KERNEL','#include "small-stack-thumb.h"','#endif',
+        '\t/* Check whether SP is on the IRQ stack. Nested IRQs are unsupported.',
+        '\t * An IRQ can still arrive while do_softirq_own_stack() is serving',
+        '\t * a softirq on that stack via call_with_stack().',
+        '\t */')]
+    for i,thumbop in ((363,'pm_small_stack_restore'),(364,''),(365,'')):
+        line=entry[i-1].strip()
+        entry[i-1]='\tARM('+line+')'+(' THUMB('+thumbop+')' if thumbop else '')+'\n'
+    if entry[368].strip()!='.endm':raise ValueError('boundary placement')
+    entry[368]=entry[368].rstrip('\n')+' THUMB(; pm_small_stack_boundary)\n'
+    d=s[DUMP].splitlines(True)
+    d[17]=once(d[17],'ENTRY(asm_store_regs_values)','ARM(ENTRY(asm_store_regs_values)) THUMB(.arm; ENTRY(asm_store_regs_values))')
+    # Keep the original return spelling and indentation for A32.
+    d[19]=re.sub(r'^(\s*)(ret\s+lr)(\s*)$',r'\1ARM(\2) THUMB(bx lr)\3',d[19])
+    d[20]=d[20].rstrip('\n')+' THUMB(; .thumb)\n'
+    result={HEADER:edit_header(s[HEADER]),TRAPS:c,ENTRY:''.join(entry),DUMP:''.join(d),
+            THUMB_HEADER:thumb_header(s[ASM])}
+    if thumb:
+        result[CONFIG]=once(s[CONFIG],'# CONFIG_THUMB2_KERNEL is not set\n','CONFIG_THUMB2_KERNEL=y\n')
+    return {n:v.encode() for n,v in result.items()}

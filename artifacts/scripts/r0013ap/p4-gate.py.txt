@@ -1,0 +1,127 @@
+"""Compare a staged Linux tree to the pinned depot revision and shelved overrides."""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import stat
+import subprocess
+
+
+def records(p4, args):
+    q = subprocess.run([*p4, '-ztag', '-Mj', *args], capture_output=True)
+    if q.returncode:
+        raise ValueError('P4 '+args[0]+' '+args[-1]+': '+(q.stderr or q.stdout)[-500:].decode(errors='replace'))
+    rows = [json.loads(l) for l in q.stdout.splitlines() if l.strip()]
+    if any('severity' in r and int(r['severity']) >= 2 for r in rows):
+        raise ValueError('P4 metadata error '+repr(rows[-1])[:300])
+    return rows
+
+
+def expected(p4, depot, revision, shelves, decode):
+    manifest = {}
+    for shelf in [None, *shelves]:
+        expr = depot+'/...@'+('='+shelf if shelf else revision)
+        flags = ['-Rs','-e',shelf] if shelf else []
+        rows = records(p4,['fstat','-Ol',*flags,expr])
+        actions = {}
+        if shelf:
+            for r in records(p4,['files',expr]):
+                if 'depotFile' in r:
+                    actions[r['depotFile']] = (r['action'], r['type'])
+        seen = set()
+        for r in rows:
+            path = r.get('depotFile')
+            if not path: continue
+            if path in seen or not path.startswith(depot+'/'):raise ValueError('unexpected P4 path '+path)
+            seen.add(path)
+            name = decode(path[len(depot)+1:])
+            if PurePosixPath(name).as_posix()!=name or '..' in PurePosixPath(name).parts or name.startswith('/'):
+                raise ValueError('unsafe P4 path '+name)
+            action, typ = actions[path] if shelf else (r['headAction'], r['headType'])
+            if action in ('delete','move/delete','purge'):
+                manifest.pop(name,None)
+                continue
+            if not re.fullmatch(r'[0-9a-fA-F]{32}',r.get('digest','')):raise ValueError('P4 MD5 unavailable '+path)
+            if name in manifest and manifest[name]['depot']!=path:raise ValueError('P4 escape collision '+path)
+            manifest[name] = dict(depot=path, selector=expr, headType=typ, size=int(r['fileSize']), md5=r['digest'].lower())
+        if shelf:
+            for path,(action,_) in actions.items():
+                if action in ('delete','move/delete'):manifest.pop(decode(path[len(depot)+1:]),None)
+                elif path not in seen:raise ValueError('missing shelved digest '+path)
+        if not seen and not actions:raise ValueError('empty fstat '+expr)
+    return manifest
+
+
+def check(root, manifest, work):
+    actual = {}
+    def failed(error):
+        raise error
+    for parent,dirs,files in os.walk(root,followlinks=False,onerror=failed):
+        for n in list(dirs)+files:
+            p=Path(parent)/n; m=p.lstat().st_mode
+            if stat.S_ISDIR(m):continue
+            h=hashlib.md5()
+            if stat.S_ISLNK(m):
+                b=os.fsencode(os.readlink(p));h.update(b);size=len(b);kind='symlink'
+            elif stat.S_ISREG(m):
+                with p.open('rb') as f:
+                    for b in iter(lambda:f.read(1<<20),b''):h.update(b)
+                size=p.stat().st_size;kind='exec' if m&0o111 else 'file'
+            else:raise ValueError('unsupported file '+str(p))
+            actual[p.relative_to(root).as_posix()] = [size,h.hexdigest(),kind]
+    diff={}
+    for name in sorted(actual.keys()|manifest.keys()):
+        row=manifest.get(name);want=None
+        if row:
+            typ=row['headType']
+            kind='symlink' if typ.split('+')[0]=='symlink' else 'exec' if ('x' in typ.partition('+')[2] or typ in ('xtext','xbinary','xltext','kxtext','xtempobj','xunicode','xutf16')) else 'file'
+            want=[row['size'],row['md5'],kind]
+        if actual.get(name)!=want:diff[name]=dict(expected=want,staged=actual.get(name))
+    (work/'p4-source-proof.json').write_text(json.dumps(dict(manifest=manifest,differences=diff),sort_keys=True))
+    if diff or not manifest:raise ValueError('P4 source mismatch '+str(len(diff))+' '+repr(list(diff.items())[:5]))
+    print('PKG_SOURCE_EQUIV PASS P4',len(actual),flush=True)
+
+
+def flat_export(tree,spec,srpm,work):
+    # Materialise a traditional GBS Source0 from the verified tree when the QB
+    # publishes binaries only. Preserve standalone packaging inputs verbatim.
+    flat=work/'verified-obs-input';flat.mkdir()
+    for p in (tree/'packaging').iterdir():
+        if p.suffix=='.spec' and p!=spec:continue
+        if p.is_dir():continue
+        if p.is_symlink() and not p.resolve().is_relative_to(tree):raise ValueError('external packaging link')
+        shutil.copy2(p,flat/p.name)
+    n,v,_=srpm.removesuffix('.src.rpm').rsplit('-',2)
+    text=spec.read_text()
+    src=re.findall(r'(?im)^Source(?:0)?\s*:\s*(\S+)',text)
+    if len(set(src))!=1:raise ValueError('ambiguous Source0 '+repr(src))
+    name=src[0].rsplit('/',1)[-1].replace('%{name}',n).replace('%{version}',v)
+    if not name or name in ('.','..') or not re.fullmatch(r'[A-Za-z0-9_+.-]+',name):
+        raise ValueError('unsafe or unresolved Source0 '+name)
+    if not (flat/name).is_file():
+        stem=n+'-'+v
+        if name not in [stem+x for x in ('.tar','.tar.gz','.tar.bz2','.tar.xz','.tar.zst')]:
+            raise ValueError('unresolved Source0 '+name)
+        # GNU tar handles the native Python without _lzma. Inputs are never extracted here.
+        subprocess.run(['tar','--sort=name','--owner=0','--group=0','--mtime=@0','--hard-dereference',
+                        '--transform','flags=r;s,^\\.,'+stem.replace(',',r'\,')+',','-caf',flat/name,'-C',tree,'.'],check=True)
+    return flat,flat/spec.name
+
+
+def retained(workspace,srpm,expected):
+    # Only an independently pinned source RPM qualifies. A matching NEVRA alone is insufficient.
+    for root in (workspace/'qb-evidence',workspace/'cache',workspace/'temp'):
+        if not root.is_dir():continue
+        for d,dirs,files in os.walk(root):
+            dirs[:]=[n for n in dirs if n not in ('BUILD-ROOTS','.git','BUILD','vdlinux','linux-6.12','platform','prd')]
+            for n in files:
+                if n!=srpm and not n.endswith('-'+srpm):continue
+                f=Path(d)/n
+                if f.is_symlink():continue
+                h=hashlib.sha256()
+                with f.open('rb') as stream:
+                    for b in iter(lambda:stream.read(1<<20),b''):h.update(b)
+                if h.hexdigest() in expected:return f
+    return None

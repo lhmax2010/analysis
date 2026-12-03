@@ -241,7 +241,7 @@ DEFAULT_DEP_PRODUCT = ("http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/
 
 
 def dependency_product(template, old, base, repo):
-    url = os.environ.get("PRODUCT_URL") or DEFAULT_DEP_PRODUCT
+    url = (os.environ.get("PRODUCT_URL") or DEFAULT_DEP_PRODUCT).rstrip("/")+"/"
     policy = lib("product")
     policy["current_product"](url)
     try:
@@ -338,7 +338,7 @@ def worker():
             if row["repository"]!="Base":
                 check_credential(["p4", "login", "-s"], "p4-ticket")
                 try:
-                    p4tree,_=ole["source_for"](gbs,repo,settings.stager,row,candidates,shelves,{},work)
+                    p4tree,p4spec=ole["source_for"](gbs,repo,settings.stager,row,candidates,shelves,{},work)
                 except (OSError, ValueError, subprocess.SubprocessError):
                     check_credential(["p4", "login", "-s"], "p4-ticket")
                     raise
@@ -346,12 +346,31 @@ def worker():
             try:
                 reference=work/"official-srpm"
                 reference.mkdir()
-                archive=lib("matched-qb")["find_srpm"](repo,"official",reference,sr,
-                    product=product if p4tree is not None else None)
-                _,spec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),reference)
-                src=spec.parent
                 gate=lib("source-gate")
-                gate["verify"](p4tree,src,archive,sr,work)
+                if p4tree is not None:
+                    pg=lib("p4-gate")
+                    selector=json.loads((work/"source-selector.json").read_bytes())
+                    manifest=pg["expected"](gbs.P4,selector["depot"],selector["revision"],selector["shelves"],settings.stager["local_name"])
+                    pg["check"](p4tree,manifest,work)
+                    pins={selector["binary_sha256"]}
+                    pinfile=WS/"qb-evidence"/"source-rpm-sha256.tsv"
+                    if pinfile.is_file():
+                        for line in pinfile.read_text().splitlines():
+                            fields=line.split("\t")
+                            if len(fields)==2 and fields[0]==sr and re.fullmatch("[0-9a-f]{64}",fields[1]):pins.add(fields[1])
+                    archive=pg["retained"](WS,sr,pins)
+                    if archive:
+                        _,refspec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),reference)
+                        gate["verify"](p4tree,refspec.parent,archive,sr,work)
+                        spec=refspec;src=spec.parent
+                    else:
+                        print("SRPM_SECONDARY_UNAVAILABLE",sr,flush=True)
+                        src,spec=pg["flat_export"](p4tree,p4spec,sr,work)
+                else:
+                    archive=lib("matched-qb")["find_srpm"](repo,"official",reference,sr)
+                    _,spec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),reference)
+                    src=spec.parent
+                    gate["verify"](None,src,archive,sr,work)
             except (ValueError,KeyError,OSError,subprocess.SubprocessError) as exc:
                 raise Stop(f"SOURCE_EQUIV_REQUIRED {sr} {exc}") from exc
             # GBS obs input style consumes the verified flat spec + sources directly.

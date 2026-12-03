@@ -44,7 +44,7 @@ trap 'echo "FIXTURE_FAILED line=$LINENO rc=$? cmd=$BASH_COMMAND" >&2' ERR
 cd "$1"
 cc=armv7l-tizen-linux-gnueabi-clang
 gcc=armv7l-tizen-linux-gnueabi-gcc
-for t in "$cc" "$gcc" ld.bfd ld.lld objcopy readelf grep awk sha256sum rpm sed cat stat readlink; do
+for t in "$cc" "$gcc" ld.bfd ld.lld objcopy readelf grep awk sha256sum rpm sed cat stat readlink mkdir chmod; do
     command -v "$t" >/dev/null || { echo "MISSING $t"; exit 2; }
 done
 version=$(rpm -q --qf '%{VERSION}-%{RELEASE}' clang)
@@ -91,7 +91,32 @@ printf 'route\tpolicy\toutput\tinput\trc\tselection\ttextrel\tcontrol_rc\tlog\n'
 # Record the implicit path independently of both explicit BFD load operations.
 "$cc" -### -flto -fuse-ld=bfd -shared pic.o route.o >plugin-probes.log 2>&1
 plugin_files >>plugin-probes.log
-for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-driver; do
+# Record what the stock driver actually emits. The second route changes only
+# plugin injection at the linker boundary; both use the same driver startup files.
+mkdir -p bfd-autoload
+cat >bfd-autoload/ld.bfd <<'PM_BFD'
+#!/bin/bash
+set -e
+printf '%q ' "$@" > "$PM_BFD_LOG.before"
+printf '\n' >> "$PM_BFD_LOG.before"
+keep=()
+removed=0
+while test "$#" -gt 0; do
+    case "$1" in
+        -plugin|--plugin) test "$#" -ge 2 || exit 2; removed=$((removed+1)); shift 2 ;;
+        -plugin-opt|--plugin-opt) test "$#" -ge 2 || exit 2; shift 2 ;;
+        -plugin=*|--plugin=*) removed=$((removed+1)); shift ;;
+        -plugin-opt=*|--plugin-opt=*) shift ;;
+        *) keep+=("$1"); shift ;;
+    esac
+done
+echo "BFD_AUTOLOAD removed=$removed" >&2
+printf '%q ' "${keep[@]}" > "$PM_BFD_LOG.after"
+printf '\n' >> "$PM_BFD_LOG.after"
+exec /usr/bin/ld.bfd "${keep[@]}"
+PM_BFD
+chmod 0755 bfd-autoload/ld.bfd
+for route in llvm-stock-bfd llvm-autoload-bfd llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-driver; do
  for policy in default strict; do
   for kind in shared pie; do
    control_ok=no
@@ -105,6 +130,8 @@ for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-drive
     objs=("$input.o" route.o)
     if test "$kind" = pie; then objs+=(main.o); fi
     case "$route" in
+    llvm-stock-bfd) argv=("$cc" -v -flto -fuse-ld=bfd "-$kind");;
+    llvm-autoload-bfd) export PM_BFD_LOG="$PWD/$out"; argv=("$cc" -v -flto -fuse-ld=bfd "--ld-path=$PWD/bfd-autoload/ld.bfd" "-$kind");;
     llvm-plugin-*)
       so=/usr/lib/LLVMgold.so
       if test "$route" = llvm-plugin-bfd-dir; then so=/usr/lib/bfd-plugins/LLVMgold.so; fi
@@ -128,7 +155,8 @@ for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-drive
     argv+=(-o "$out" "${objs[@]}" ./libprovider.so)
     printf '%q ' "${argv[@]}" > "$out.argv"
     rc=0; selected=unproved; textrel=NA; runrc=NA
-    if test "$out" = gnu-native-default-shared-pic; then
+    if test "$out" = gnu-native-default-shared-pic || test "$out" = llvm-autoload-bfd-default-shared-pic; then
+      echo "LOADER_TRACE $out" >>plugin-probes.log
       LD_DEBUG=files "${argv[@]}" > "$out.log" 2>&1 || rc=$?
       if grep -F 'LLVMgold.so' "$out.log" >>plugin-probes.log; then
         echo NATIVE_LOADER_MENTIONS_LLVMGOLD >>plugin-probes.log
@@ -139,6 +167,14 @@ for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-drive
       fi
     else
       "${argv[@]}" > "$out.log" 2>&1 || rc=$?
+    fi
+    if test "$route" = llvm-autoload-bfd; then
+      if test -s "$out.after"; then
+        cat "$out.before" "$out.after" >> "$out.log"
+      else
+        echo "BFD_AUTOLOAD_WRAPPER_MISSING $out" >> "$out.log"
+        rc=2
+      fi
     fi
     if test "$rc" = 0; then
       readelf -sW "$out" > "$out.symbols"
@@ -157,11 +193,11 @@ for route in llvm-plugin-lib llvm-plugin-bfd-dir gnu-native lld-native gcc-drive
         fi
       fi
     fi
-    expected=native; case "$route" in llvm-plugin-*) expected=IR;; esac
+    expected=native; case "$route" in llvm-*) expected=IR;; esac
     if test "$input" = pic && test "$runrc" = 0 && test "$selected" = "$expected" && test "$textrel" = no; then
         control_ok=yes
     fi
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$route" "$policy" "$kind" "$input" "$rc" "$selected" "$textrel" "$runrc" "$out.log" >> phase2.tsv
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$route" "$policy" "$kind" "$input" "$rc" "$selected" "$textrel" "$runrc" "$out.log" >> phase2.tsv
    done
   done
  done

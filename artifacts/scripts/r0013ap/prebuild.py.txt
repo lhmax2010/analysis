@@ -1,0 +1,126 @@
+"""Compile the three affected objects in a private copy of Ac1V3d's GBS build tree."""
+import base64
+import zlib
+import shutil
+import difflib
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+sha=lambda b:hashlib.sha256(b).hexdigest()
+SRCS=('arch/arm/kernel/traps.c','arch/arm/kernel/entry-armv.S','arch/arm/lib/backtrace-clang.S')
+CFG={'K1':'2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3',
+     'K4':'9a07c28a94fc2e7bef4a5341d45c3e1e95ec7ffd899313cd9593403b97a0e7e4'}
+
+
+def argv_from(log, lane, src):
+    obj=src[:-1]+'o'
+    choices=set()
+    with log.open(errors='replace') as f:
+        for line in f:
+            if src not in line or obj not in line or ' -c ' not in line:continue
+            # V=1 Kbuild appends bookkeeping shell commands after the compile.
+            command=re.sub(r'^\s*\[\s*\d+(?:\.\d+)?s\]\s*','',line.strip())
+            lex=shlex.shlex(command,posix=True,punctuation_chars=';&|')
+            lex.whitespace_split=True;lex.commenters=''
+            try:
+                v=[]
+                for token in lex:
+                    if token in (';','&&','||','|'):break
+                    v.append(token)
+            except ValueError:continue
+            if not v or Path(v[0]).name not in ('clang','clang-22') or src not in v or '-o' not in v or v[v.index('-o')+1]!=obj:continue
+            if bool('-moutline' in v)!=(lane=='K1') and src.endswith('.c'):continue
+            choices.add(tuple(v))
+    if len(choices)!=1:raise ValueError(f'{lane} {src} needs one retained perf argv, found {len(choices)}')
+    return list(choices.pop())
+
+
+def gate(W,T,J,rev,port,secs):
+    old=T/'pm0013ae-control.jIM2Eg/K1-patched'
+    failed=T/'pm0013ae-thumb.Ac1V3d/K4'
+    root,=(failed/'GBS-ROOT/local/BUILD-ROOTS').glob('scratch.armv7l.*')
+    rel='/home/abuild/rpmbuild/BUILD/tztv-kernel-1/linux-6.12'
+    if shutil.disk_usage(W).free<105*1024**3:raise ValueError('kernel admission requires 105 GiB free')
+    passwd=(root/'etc/passwd').read_text()
+    uid,gid=next(l.split(':')[2:4] for l in passwd.splitlines() if l.startswith('abuild:'))
+    if min(int(uid),int(gid))<=0:raise ValueError('abuild identity')
+    guest=['sudo','-n','chroot','--userspec='+uid+':'+gid,'--groups='+gid,str(root)]
+    def run(*v, data=None):
+        return subprocess.check_output(guest+list(v),input=data)
+    if run('rpm','-q','--qf','%{VERSION}-%{RELEASE}','clang')!=b'22.1.8-9.1':raise ValueError('wrong clang RPM')
+    scratch=run('mktemp','-d','/tmp/pm0013ap.XXXXXX').decode().strip()
+    if not re.fullmatch(r'/tmp/pm0013ap\.[a-zA-Z0-9]+',scratch):raise ValueError('unexpected scratch')
+    def inside(*v,data=None):
+        return run('/bin/sh','-c','cd "$1" && shift && exec "$@"','gate',scratch,*v,data=data)
+    def put(path,data):
+        inside('/bin/sh','-ec','test ! -L "$1"; if test -e "$1"; then chmod u+w "$1"; fi; cat > "$1"','gate',path,data=data)
+    # Take a fresh private copy, preserving generated vendor files, paths and modes.
+    # Old objects and source archive payloads are unnecessary for the six direct compiles.
+    inside('/bin/bash','-o','pipefail','-c',
+           'tar -C "$1" --exclude="*.o" --exclude="*.a" --exclude="./.git" --exclude="./vmlinux*" -cf - . | tar --no-same-owner -xf -','gate',rel)
+    original=W/'original';original.mkdir()
+    paths=(*port['PINS'],port['HEADER'],port['ASM'])
+    for n in paths:
+        p=original/n;p.parent.mkdir(parents=True,exist_ok=True)
+        p.write_bytes(subprocess.check_output(['git','-C',J/'vdlinux','show',rev+':linux-6.12/'+n]))
+    if subprocess.check_output(['git','-C',J/'vdlinux','ls-tree','--name-only',rev,'--','linux-6.12/'+port['THUMB_HEADER']]).strip():
+        raise ValueError('proposed Thumb include already exists in pinned source')
+    patched=port['files'](original,True)
+    patch=b''.join(line for n,b in patched.items() for line in difflib.diff_bytes(difflib.unified_diff,
+        ((original/n).read_bytes() if (original/n).exists() else b'').splitlines(True),b.splitlines(True),
+        (('a/linux-6.12/'+n).encode() if (original/n).exists() else b'/dev/null'),('b/linux-6.12/'+n).encode()))
+    (W/'thumb-small-stack.patch').write_bytes(patch)
+    print('PATCH_SHA256',sha(patch),flush=True)
+    print('PATCH_PACKET',base64.b64encode(zlib.compress(patch,9)).decode(),flush=True)
+    ref=json.loads((old/'measurement.json').read_bytes())
+    receipts={}
+    for lane in ('K1','K4'):
+        log=(old if lane=='K1' else failed)/'gbs.log'
+        cfg=Path(ref['tree'])/'.config' if lane=='K1' else root/rel[1:]/'.config'
+        config=cfg.read_bytes()
+        if sha(config)!=CFG[lane]:raise ValueError('retained config '+lane)
+        for n in paths:put(n,(original/n).read_bytes())
+        put('.config',config)
+        # Generate this lane's autoconf, asm-offsets and bounds inside the same root.
+        for target in ('olddefconfig','prepare'):
+            with (W/(lane+'-'+target+'.log')).open('wb') as stream:
+                subprocess.run(guest+['/bin/sh','-c','cd "$1" && exec make -j2 ARCH=arm LLVM=1 LLVM_IAS=1 "$2"','gate',scratch,target],stdout=stream,stderr=subprocess.STDOUT,check=True)
+        if sha(inside('cat','.config'))!=CFG[lane]:raise ValueError('prepared config drift '+lane)
+        cmds={s:argv_from(log,lane,s) for s in SRCS}
+        (W/(lane+'-argv.json')).write_text(json.dumps(cmds,indent=1))
+        def cpp(s,v):
+            # Remove dependency and output controls only. Compare unfiltered stdout,
+            # including the compiler's file-transition and logical-line markers.
+            args=[x for x in v if not x.startswith('-Wp,-MMD,') and x!='-c']
+            i=args.index('-o');del args[i:i+2]
+            return inside(*args,'-E')
+        prev={s:cpp(s,v) for s,v in cmds.items()} if lane=='K1' else {}
+        for n,data in patched.items():
+            if lane=='K1' and n==port['CONFIG']:continue
+            put(n,data)
+        for s,v in cmds.items():
+            if lane=='K1':
+                after=cpp(s,v)
+                if after!=prev[s]:
+                    delta=difflib.diff_bytes(difflib.unified_diff,prev[s].splitlines(True),after.splitlines(True))
+                    (W/(Path(s).name+'.pp.diff')).write_bytes(b''.join(delta))
+                    raise ValueError('raw A32 preprocessor bytes differ '+s)
+            logfile=W/(lane+'-'+Path(s).name+'.log')
+            with logfile.open('wb') as stream:
+                proc=subprocess.run(guest+['/bin/sh','-c','cd "$1" && shift && exec "$@"','gate',scratch,*v],stdout=stream,stderr=subprocess.STDOUT)
+            if proc.returncode:raise ValueError(lane+' '+s+' '+logfile.read_text(errors='replace')[-1400:])
+            obj=s[:-1]+'o'
+            data=inside('cat',obj)
+            code={n:[h[5],sha(data[h[4]:h[4]+h[5]])] for n,h in secs(data) if h[2]&4 and h[1]==1}
+            if not code or (lane=='K1' and code!=ref['objects'][obj]['code']):raise ValueError('object section mismatch '+obj)
+            (W/(lane+'-'+Path(obj).name)).write_bytes(data)
+            receipts[lane+'/'+obj]=dict(code=code,pp=sha(prev[s]) if s in prev else None,argv=sha(json.dumps(v).encode()))
+            print('PREBUILD_OBJECT PASS',lane,obj,'executable_sections',len(code),flush=True)
+    (W/'prebuild.json').write_text(json.dumps(receipts,sort_keys=True))
+    print('PREBUILD_GATE PASS',sha((W/'prebuild.json').read_bytes()),flush=True)
+    return {n:sha(b) for n,b in patched.items()}

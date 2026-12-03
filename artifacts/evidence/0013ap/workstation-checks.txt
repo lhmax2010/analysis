@@ -1,0 +1,10 @@
+PKG_SOURCE_EQUIV PASS P4 3
+PASS escaped-name rejected; decoded tree accepted; executable bit, symlink, shelf deletion and flat package verified
+A32_RAW_CPP_FIXTURE PASS arch/arm/kernel/entry-armv.S
+A32_RAW_CPP_FIXTURE PASS arch/arm/lib/backtrace-clang.S
+A32_RAW_CPP_FIXTURE PASS arch/arm/kernel/traps.c
+A32_RAW_CPP_FIXTURE PASS arch/arm/include/asm/traps.h
+A32_RAW_CPP_FIXTURE PASS arch/arm/kernel/entry-header.S
+T32_MIXED_RETURN_FIXTURE PASS
+PASS generated baseline RPM spec, wrapper ordering, macro expansion, Bash 3.2 syntax, Python source compilation
+PASS Python 3.10.12 Bash 3.2.57 BFD argv filter, all nested pins, launcher syntax

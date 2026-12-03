@@ -1,0 +1,104 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -euo pipefail
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013ao-get.XXXXXX")
+p=1b5dd4c4b9c58848cf87fc411312ef2bcee4917b
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013ao/read.sh" -o "$d/run"
+printf '%s  %s\n' e06e73dd1b0e6c40f318d3695da98708df91c1aa8dde14ab4150843d804b5278 "$d/run" | sha256sum -c -
+bash "$d/run" "$p"
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ao-get.Vp9ba5/run: OK
+NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013ao-inspect.KsTmvk
+[sudo] password for chengkai:
+LLD_PIE default pic ET_DYN a2d952a737009b4dea05eb72fc6c538605023ebcbd0635fe602b3cf97464b0e2 issues {} provider_relocations [] symbols []
+LLD_PIE default abs ET_DYN 5ab1eb84b999ea13c339cf4b14247c36b01ec63253f6ecb4258dc48d010ba216 issues {} provider_relocations ['0003082c  00000714 R_ARM_COPY             0003082c   pm_data'] symbols ['78: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data', '7: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data']
+LLD_PIE default writable ET_DYN 49f551f07447bc6e1e7abf9c32f697af05bf82a46d15ece70787bb832a6d926e issues {} provider_relocations ['0003080c  00000702 R_ARM_ABS32            00000000   pm_data'] symbols ['77: 00000000     0 OBJECT  GLOBAL DEFAULT  UND pm_data', '7: 00000000     0 OBJECT  GLOBAL DEFAULT  UND pm_data']
+LLD_PIE default rel ET_DYN ba525d25d81c0dc182696b7c168f89e5c28917c40a49c988fe9752c747b225c6 issues {} provider_relocations ['0003082c  00000714 R_ARM_COPY             0003082c   pm_data'] symbols ['78: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data', '7: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data']
+LLD_PIE default mov ET_DYN 12eaadc65921de396f441e5201d5c83e5c4b2b7121f6ec89aba0ed5aeb98cee7 issues {} provider_relocations ['0003082c  00000714 R_ARM_COPY             0003082c   pm_data'] symbols ['77: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data', '7: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data']
+LLD_PIE default tls ET_DYN ceee888a366630a7c540b01dee43670602136012545840b398cec34a6272a1eb issues {} provider_relocations [] symbols ['78: 00000000     0 TLS     GLOBAL DEFAULT   20 pm_tls']
+LLD_PIE strict pic ET_DYN a2d952a737009b4dea05eb72fc6c538605023ebcbd0635fe602b3cf97464b0e2 issues {} provider_relocations [] symbols []
+LLD_PIE strict abs ET_DYN 5ab1eb84b999ea13c339cf4b14247c36b01ec63253f6ecb4258dc48d010ba216 issues {} provider_relocations ['0003082c  00000714 R_ARM_COPY             0003082c   pm_data'] symbols ['78: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data', '7: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data']
+LLD_PIE strict writable ET_DYN 49f551f07447bc6e1e7abf9c32f697af05bf82a46d15ece70787bb832a6d926e issues {} provider_relocations ['0003080c  00000702 R_ARM_ABS32            00000000   pm_data'] symbols ['77: 00000000     0 OBJECT  GLOBAL DEFAULT  UND pm_data', '7: 00000000     0 OBJECT  GLOBAL DEFAULT  UND pm_data']
+LLD_PIE strict rel ET_DYN ba525d25d81c0dc182696b7c168f89e5c28917c40a49c988fe9752c747b225c6 issues {} provider_relocations ['0003082c  00000714 R_ARM_COPY             0003082c   pm_data'] symbols ['78: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data', '7: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data']
+LLD_PIE strict mov ET_DYN 12eaadc65921de396f441e5201d5c83e5c4b2b7121f6ec89aba0ed5aeb98cee7 issues {} provider_relocations ['0003082c  00000714 R_ARM_COPY             0003082c   pm_data'] symbols ['77: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data', '7: 0003082c     4 OBJECT  GLOBAL DEFAULT   28 pm_data']
+LLD_PIE strict tls ET_DYN ceee888a366630a7c540b01dee43670602136012545840b398cec34a6272a1eb issues {} provider_relocations [] symbols ['78: 00000000     0 TLS     GLOBAL DEFAULT   20 pm_tls']
+IMPLICIT_ARGV  "/usr/bin/ld.bfd" "-EL" "-X" "--hash-style=gnu" "--build-id" "--eh-frame-hdr" "-m" "armelf_linux_eabi" "-shared" "-o" "a.out" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib/../lib" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib" "-L/lib/../lib" "-L/usr/lib" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib" "-L/lib" "-L/usr/lib" "-plugin" "/usr/bin/../lib64/LLVMgold.so" "-plugin-opt=mcpu=generic" "/tmp/pm0013ac.693708/pic.o" "-lgcc" "--as-needed" "-lgcc_s" "--no-as-needed" "-lc" "-lgcc" "--as-needed" "-lgcc_s" "--no-as-needed" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtendS.o" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crtn.o"
+PLUGIN_FILE /usr/lib/LLVMgold.so regular target=-
+LSTAT device=66309 inode=113818267 nlink=1 size=79220 mtime=2026-11-12 13:00:03.000000000 +0000
+REFERENT device=66309 inode=113818267 nlink=1 size=79220 mtime=2026-11-12 13:00:03.000000000 +0000
+0bc66d4dbd8e05cb2f745b097d00549cb58e99a1d40250d188548d2ba5083c3f  /usr/lib/LLVMgold.so
+  Class:                             ELF32
+  Machine:                           ARM
+PLUGIN_OWNER /usr/lib/LLVMgold.so OWNED llvm-devel-22.1.8-9.1.armv7l
+PLUGIN_FILE /usr/lib/bfd-plugins/LLVMgold.so symlink target=/emul/usr/lib64/LLVMgold.so
+LSTAT device=66309 inode=12894887 nlink=1 size=27 mtime=2026-11-27 09:32:57.862893174 +0000
+REFERENT device=66309 inode=9749094 nlink=1 size=103416 mtime=2026-11-12 14:51:43.000000000 +0000
+da0361e4e3c1efd070d4705b3d7f0296606daf9ed3274ed0eb7678a84a4f93d0  /usr/lib/bfd-plugins/LLVMgold.so
+  Class:                             ELF64
+  Machine:                           Advanced Micro Devices X86-64
+PLUGIN_OWNER /usr/lib/bfd-plugins/LLVMgold.so UNOWNED
+PLUGIN_SAME_REFERENT no
+BFD_NATIVE_PIC_ARGV ld.bfd -shared -o gnu-native-default-shared-pic pic.o route.o ./libprovider.so
+FAILED_FIXTURE_PACKET 126e9f5783f685c0b06ed72b4d2d6703442986214ecd60a21ddff811d75cb58a H4sICP8WEWsC/3Jlc3VsdHMudGFyAO1W244UNxDd5/2K+QFmXK6yy36IFKGQgJSIiECU17JdhoEZZjU7C+Tvc4YN5CIhniAi9Hnplrt96nbK5fVmvfn2Z3tz32348eKTINziQ88QmP96P69TiEQXqzcXnwE31yc7wvzF14moq/1pu/dvSGuOBXmnNSuVEC8vFvz/cbx5ub6+2e/t+Psns3Fu6pzl/CRN/3i+RQz5ghIHicSsiv5nyfFiFT5n//dn/vLpC9t+6L+Pff9C8f2D3x4/eXRvtXl22Dtt3kW5eTXunI7um9eH44vrK+u+Ofn+anO1R+34+Ys77Wa7G+vn93769b5ufrj7y51HDx8+3uwO3Xabu08e/Pjd24VfNtf9aKf+bG3H/SvdrcNqc3pPY32tSavqctT8Z1gv83+Z//+a/0nyMv+/EuztdNy+We8OTz+djY/M/ygpvp//8rb/OXJe5v/nQGEes/EYrpOYempcZhXy6USBmrYWNXCqPKWXNlgsjZjm6LkMm7ZaWbte98vCzSYVTWQ5WWTuLozh3nObM5pGT0OymlXnTJZar55LnYk90KS0Wu1t+xJEziqz5+EwwCENXAknFlzxc6SzkJr2ZpnnzMTa1EgtzpiKZzOuIDq8Ak+Prc+qFIu1WRGkpUDFm7gSIZYeY1cSLyO5ppiS8UwlIWwrLRQ4dLXt4GGKIiSja+jBYLFk60XDtFwTlZ4ZFxiPwTqV6bWZRw9BRDKO0jYJPMfDqy2GK8jIE1MyDLhaaugNaZlGpVUrSSaFNrzFUEoe2qZkHqoIuSMMm5FHXK2OvgNPhL+ZvDMHq6O20pqyBkQnDvtwVUt0SYi9IFmSVPqkWnvp02MS8BxuTn5moha7VWFpOSKtpcK9Plm59S7YwQiKoBCZUaCTMpwiWY+DXTwjTafduf5TjFqqqRqhEkm9W3Lsa/BPRkSCes1ZvUQLNddWnXTG7BMODzZerV4ftydru7NTqGmFBTIaTNhh5JAkBlRCjI5DAuvJiyXI1DrK4FZqbrUwmGPKt6I8XIYA+XRDJXKPVaPEAKHEc9ESJMzEqUOsKFbJnFueGIAK5XudOZVW/hTl4TLVMUeBMnIX0WyaW2rhLOzgHS89qQ3jLCithtxHa42kR+TAmmS/FeXhUpogJ6Y9SSh2/rEOiLJWBqV0hjDlnDvXTOVssnGe0oZQDvhYb0UJniIq3sok5IhD51IQXkQ03rpqTYyE1IFQWsoQD3MbrfZ0zjbo+VZHZ56iPKOmYaWgfqNC0VXR4Io4HDqAm5wHF/SI8XnN8DZDrAYNxHc6OlwaDGoVRbVjnVwSCcQJEU2cGA09WkbIEkthxO01RjSRdBroWpFeochr33k/HY4gm1LQ4FQxDSDligaG3INpKT401ZiaYf9EahwVCOR5tDCQxRzHyLneivJwSdVGyigkgpLYGjpVSh0pjZ4q5OcoZqtJ4FuPqCwjAzxoZO2oTf67KA/LdWjBggULFixYsGDBggULFixYsGDBggVfGP4A9WseCwAoAAA=
+FAILED_PROBE_TAIL Target: armv7l-tizen-linux-gnueabi
+Thread model: posix
+InstalledDir: /usr/bin
+Configuration file: /usr/bin/clang.cfg
+ "/usr/bin/ld.bfd" "-EL" "-X" "--hash-style=gnu" "--build-id" "--eh-frame-hdr" "-m" "armelf_linux_eabi" "-shared" "-o" "a.out" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib/../lib" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib" "-L/lib/../lib" "-L/usr/lib" "-L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib" "-L/lib" "-L/usr/lib" "-plugin" "/usr/bin/../lib64/LLVMgold.so" "-plugin-opt=mcpu=generic" "pic.o" "route.o" "-lgcc" "--as-needed" "-lgcc_s" "--no-as-needed" "-lc" "-lgcc" "--as-needed" "-lgcc_s" "--no-as-needed" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtendS.o" "/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crtn.o"
+llvm-devel 22.1.8-9.1 armv7l
+0bc66d4dbd8e05cb2f745b097d00549cb58e99a1d40250d188548d2ba5083c3f  /usr/lib/LLVMgold.so
+file /usr/lib/bfd-plugins/LLVMgold.so is not owned by any package
+INSTALL_EVIDENCE 6 source and nearby commands
+INSTALL_LINE clang-accel-x86_64-armv7l-0.4-2.4.armv7l POSTIN 6 (none) | POSTIN | /sbin/ldconfig | mkdir -p /usr/lib/bfd-plugins && ln -sf /emul/usr/lib64/LLVMgold.so /usr/lib/bfd-plugins/LLVMgold.so | POSTTRANS | (none) | TRIGGERS
+INSTALL_LINE qemu-accel-x86_64-armv7l-0.4-2.4.armv7l POSTIN 8 /sbin/ldconfig | echo export\ CLANG_NO_LIBDIR_SUFFIX=1 >> /etc/profile | if [ -d /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0 ]; then |  mv /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so_backup && ln -sf /emul/usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so | fi | POSTTRANS | (none)
+INSTALL_LINE gcc-warning-build-env-14.2.0-4.1.armv7l POSTIN 8 # Change mode to allow all users to run gcc-force/unforce-options | chmod a+w /usr/bin | chmod a+w /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0 | [ -d /emul/ ] && chmod a+w /emul/usr/bin/ && chmod a+w /emul/home/abuild/rpmbuild/BUILD/gcc-*/obj/gcc/ \ |               && find -L /emul/usr/*/gcc -name 'collect2' | xargs dirname | xargs chmod a+w  | [ -d /emul/opt/cross ] && find -L /emul/opt/cross/ -name 'collect2' | xargs dirname | xargs chmod a+w \ |                        && chmod a+w /emul/opt/cross/bin
+INSTALL_LINE gcc-warning-build-env-14.2.0-4.1.armv7l POSTIN 9 chmod a+w /usr/bin | chmod a+w /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0 | [ -d /emul/ ] && chmod a+w /emul/usr/bin/ && chmod a+w /emul/home/abuild/rpmbuild/BUILD/gcc-*/obj/gcc/ \ |               && find -L /emul/usr/*/gcc -name 'collect2' | xargs dirname | xargs chmod a+w  | [ -d /emul/opt/cross ] && find -L /emul/opt/cross/ -name 'collect2' | xargs dirname | xargs chmod a+w \ |                        && chmod a+w /emul/opt/cross/bin | /usr/bin/gcc-force-options-only -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,relro,--as-
+INSTALL_LINE gcc-warning-build-env-14.2.0-4.1.armv7l POSTIN 10 chmod a+w /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0 | [ -d /emul/ ] && chmod a+w /emul/usr/bin/ && chmod a+w /emul/home/abuild/rpmbuild/BUILD/gcc-*/obj/gcc/ \ |               && find -L /emul/usr/*/gcc -name 'collect2' | xargs dirname | xargs chmod a+w  | [ -d /emul/opt/cross ] && find -L /emul/opt/cross/ -name 'collect2' | xargs dirname | xargs chmod a+w \ |                        && chmod a+w /emul/opt/cross/bin | /usr/bin/gcc-force-options-only -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,relro,--as-needed --param=ssp-bu
+INSTALL_LINE gcc-warning-build-env-14.2.0-4.1.armv7l POSTIN 11 [ -d /emul/ ] && chmod a+w /emul/usr/bin/ && chmod a+w /emul/home/abuild/rpmbuild/BUILD/gcc-*/obj/gcc/ \ |               && find -L /emul/usr/*/gcc -name 'collect2' | xargs dirname | xargs chmod a+w  | [ -d /emul/opt/cross ] && find -L /emul/opt/cross/ -name 'collect2' | xargs dirname | xargs chmod a+w \ |                        && chmod a+w /emul/opt/cross/bin | /usr/bin/gcc-force-options-only -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mcpu=cortex-a53 -mtune=cortex-a53 -march=armv8
+RPM_PAYLOAD_CANDIDATE clang-accel-x86_64-armv7l-0.4-2.4.armv7l /emul/usr/lib64/LLVMgold.so da0361e4e3c1efd070d4705b3d7f0296606daf9ed3274ed0eb7678a84a4f93d0
+RPM_PAYLOAD_CANDIDATE llvm-devel-22.1.8-9.1.armv7l /usr/lib/LLVMgold.so 0bc66d4dbd8e05cb2f745b097d00549cb58e99a1d40250d188548d2ba5083c3f
+CACHE_RPM_PAYLOAD /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/cache/d31db5627fd0f78ad0ed77501b0091b5/clang-accel-x86_64-armv7l-0.4-2.4.armv7l.rpm clang-accel-x86_64-armv7l-0.4-2.4.armv7l /emul/usr/lib64/LLVMgold.so da0361e4e3c1efd070d4705b3d7f0296606daf9ed3274ed0eb7678a84a4f93d0
+CACHE_RPM_SCRIPT /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/cache/d31db5627fd0f78ad0ed77501b0091b5/clang-accel-x86_64-armv7l-0.4-2.4.armv7l.rpm postinstall scriptlet (using /bin/sh): 3 mkdir -p /usr/lib/bfd-plugins && ln -sf /emul/usr/lib64/LLVMgold.so /usr/lib/bfd-plugins/LLVMgold.so
+CACHE_RPM_SCRIPT /home1/chengkai/vd-tree/workspace/temp/pm0013jk-build.jEMVH7/GBS-ROOT/local/cache/d31db5627fd0f78ad0ed77501b0091b5/clang-accel-x86_64-armv7l-0.4-2.4.armv7l.rpm preuninstall scriptlet (using /bin/sh): 5 rm -f /usr/lib/bfd-plugins/LLVMgold.so
+OTHER_PLUGIN_UNAVAILABLE /emul/usr/lib/LLVMgold.so sha256sum rc=1: sha256sum: /emul/usr/lib/LLVMgold.so: No such file or directory
+
+OTHER_PLUGIN da0361e4e3c1efd070d4705b3d7f0296606daf9ed3274ed0eb7678a84a4f93d0  /emul/usr/lib64/LLVMgold.so
+OTHER_PLUGIN_UNAVAILABLE /usr/lib64/LLVMgold.so sha256sum rc=1: sha256sum: /usr/lib64/LLVMgold.so: No such file or directory
+
+OTHER_PLUGIN_UNAVAILABLE /emul/usr/lib/bfd-plugins/LLVMgold.so sha256sum rc=1: sha256sum: /emul/usr/lib/bfd-plugins/LLVMgold.so: No such file or directory
+
+OTHER_PLUGIN_UNAVAILABLE /emul/usr/lib64/bfd-plugins/LLVMgold.so sha256sum rc=1: sha256sum: /emul/usr/lib64/bfd-plugins/LLVMgold.so: No such file or directory
+
+LIBIR_IDENTITY 37564293 same_inode False same_file_bytes False same_text True
+LIBIR_IDENTITY 37777148 same_inode False same_file_bytes False same_text True
+GROWTH /prd/bin/usb_gpio_toggle 392 596 THUMB ARM symbol-covered 180 328
+GROWTH /prd/usr/lib/libir.so 13208 32380 THUMB ARM symbol-covered 12948 32130
+LIBIR_FUNCTIONS /prd/usr/lib/libir.so [('t_ir_read_thread_soc', 1960, 1392, 3352), ('t_ir_read_thread_ext', 1456, 1176, 2632), ('t_irb_thread', 1028, 1728, 2756), ('_sdp_irbctrl_ir_sniff', 764, 368, 1132), ('_ZL22_oc_micom_upgrade_funcPv', 668, 356, 1024), ('_sdp_irbctrl_setup_ir_sniffer', 624, 240, 864), ('ir_interface_init', 536, 256, 792), ('lirc_read_fd_open', 484, 208, 692), ('set_ws_regs', 448, 496, 944), ('send_sniffer', 444, 236, 680), ('_irbctrl_init_command', 432, 312, 744), ('IsRealPath', 412, 344, 756), ('GetBits', 404, 136, 540), ('_sdp_irbctrl_set_remote_type', 304, 168, 472), ('SkipBits', 248, 68, 316), ('create_ir_shm_file', 160, 88, 248), ('_sdp_irbctrl_set_modulation', 156, 104, 260), ('sdp_oc_micom_upgrade_binary', 156, 436, 592), ('ir_read_thread_start', 152, 112, 264), ('DecodeZCSData', -148, 860, 712)]
+GROWTH /prd/usr/lib/libir.so.1 13208 32380 THUMB ARM symbol-covered 12948 32130
+LIBIR_FUNCTIONS /prd/usr/lib/libir.so.1 [('t_ir_read_thread_soc', 1960, 1392, 3352), ('t_ir_read_thread_ext', 1456, 1176, 2632), ('t_irb_thread', 1028, 1728, 2756), ('_sdp_irbctrl_ir_sniff', 764, 368, 1132), ('_ZL22_oc_micom_upgrade_funcPv', 668, 356, 1024), ('_sdp_irbctrl_setup_ir_sniffer', 624, 240, 864), ('ir_interface_init', 536, 256, 792), ('lirc_read_fd_open', 484, 208, 692), ('set_ws_regs', 448, 496, 944), ('send_sniffer', 444, 236, 680), ('_irbctrl_init_command', 432, 312, 744), ('IsRealPath', 412, 344, 756), ('GetBits', 404, 136, 540), ('_sdp_irbctrl_set_remote_type', 304, 168, 472), ('SkipBits', 248, 68, 316), ('create_ir_shm_file', 160, 88, 248), ('_sdp_irbctrl_set_modulation', 156, 104, 260), ('sdp_oc_micom_upgrade_binary', 156, 436, 592), ('ir_read_thread_start', 152, 112, 264), ('DecodeZCSData', -148, 860, 712)]
+GROWTH /usr/apps/org.tizen.webserver/bin/liblighttpd.so 1504860 1511244 ARM ARM symbol-covered 231596 236700
+GROWTH /usr/apps/org.tizen.webserver/bin/webserver 42400 42072 ARM ARM symbol-covered 400 380
+GROWTH /usr/bin/dns-sd 28352 29208 ARM ARM symbol-covered 0 0
+GROWTH /usr/bin/fconfigd 61272 63260 THUMB THUMB symbol-covered 46668 47648
+GROWTH /usr/lib/libcapi-stt-wrapper-tv.so.0.3 6672 7400 THUMB THUMB symbol-covered 6472 7196
+GROWTH /usr/lib/libcapi-voice-source-manager-tv.so.0.1 15284 17156 THUMB THUMB symbol-covered 9196 9714
+GROWTH /usr/lib/libdns_sd.so.1556.80.2 13936 12204 THUMB THUMB symbol-covered 8724 7516
+GROWTH /usr/lib/libfconfigd_grpc_wrapper.so 47352 78204 THUMB ARM symbol-covered 44460 74220
+GROWTH /usr/lib/libwebconv.so 77156 73824 ARM ARM symbol-covered 68716 65040
+GROWTH /usr/sbin/mdnsd 160412 218570 THUMB THUMB symbol-covered 0 0
+BUILD_FLAGS_UNAVAILABLE 37564293 capi-stt-wrapper-tv-0.3-1
+BUILD_FLAGS_UNAVAILABLE 37564293 capi-voice-source-manager-tv-0.1-1
+BUILD_FLAGS_UNAVAILABLE 37564293 feature-config-daemon-1.0.0-0
+BUILD_FLAGS_UNAVAILABLE 37564293 mdnsresponder-1556.80.2-0
+BUILD_FLAGS_UNAVAILABLE 37564293 org.tizen.webserver-0.4-1
+BUILD_FLAGS_UNAVAILABLE 37564293 soc-ir-interface-0.0.01-0
+BUILD_FLAGS_UNAVAILABLE 37564293 vdlinux-usb-modules-2.0-1
+BUILD_FLAGS_UNAVAILABLE 37777148 capi-stt-wrapper-tv-0.3-1
+BUILD_FLAGS_UNAVAILABLE 37777148 capi-voice-source-manager-tv-0.1-1
+BUILD_FLAGS_UNAVAILABLE 37777148 feature-config-daemon-1.0.0-0
+BUILD_FLAGS_UNAVAILABLE 37777148 mdnsresponder-1556.80.2-0
+BUILD_FLAGS_UNAVAILABLE 37777148 org.tizen.webserver-0.4-1
+BUILD_FLAGS_UNAVAILABLE 37777148 soc-ir-interface-0.0.01-0
+BUILD_FLAGS_UNAVAILABLE 37777148 vdlinux-usb-modules-2.0-1
+DETAILS d159edf449e91ea82f732ce3ca07a332f8eca8d01b938803fc0c27e573af1c5b 51147 parts 5
+PAGE_COMMAND python3 -B /home1/chengkai/vd-tree/workspace/temp/pm0013ao-inspect.KsTmvk/page.py 1

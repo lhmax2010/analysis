@@ -4,6 +4,7 @@
 import argparse
 import csv
 import fcntl
+import json
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -122,6 +123,7 @@ def stage(gbs, lib, pin, work, manifest):
                     work, f"shelf-{cl}-{i}", 240)
             tmp.rename(dest)
         print("SAMPLE_SHELF_APPLIED", cl, len(matches), flush=True)
+    (work/"source-selector.json").write_text(json.dumps(dict(depot=depot, revision=rev, shelves=changes, binary_sha256=pin["rpm_sha256"])))
     name = pin["package"]
     specs = sorted(path for path in (source/"packaging").glob("*.spec") if path.is_file() and not path.is_symlink())
     exact = [path for path in specs if path.stem == name]

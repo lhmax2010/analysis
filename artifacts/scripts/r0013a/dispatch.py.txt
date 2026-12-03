@@ -45,7 +45,7 @@ def installed_edges(previous):
 def pack():
     outputs=list(HERE.glob("*.jsonl"))+list(HERE.glob("image-*.tsv"))+list(HERE.glob("a32-*.json"))+list(HERE.glob("unresolved-*.json"))+list(HERE.glob("*.status"))
     outputs += [p for p in (HERE/"pilot.json",HERE/"images.json",HERE/"pkg-plan.json",HERE/"pkg-table-rows.tsv",HERE/"sizes.json",HERE/"linkers.json") if p.exists()]
-    outputs += list(HERE.glob("*/source-proof.json")) + list(HERE.glob("*/webserver-log-comparison.json"))
+    outputs += list(HERE.glob("*/p4-source-proof.json")) + list(HERE.glob("*/source-proof.json")) + list(HERE.glob("*/webserver-log-comparison.json"))
     with tarfile.open(HERE/"tables.tar","w") as tar:
         for p in sorted(outputs):tar.add(p,arcname=str(p.relative_to(HERE)),recursive=False)
     encoded=HERE/"tables.zlib"
