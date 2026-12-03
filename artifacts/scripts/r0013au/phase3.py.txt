@@ -1,0 +1,70 @@
+"""One TEST-ONLY source rebuild pair, gated by the accepted package receipt."""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import re
+import shlex
+import subprocess
+import zlib
+
+PIN='d2496a54bdbdc6ed297607dd037ed1227a08fc1563b2379d9299397a30d7e474'
+
+
+def gate(workspace,target,inventory):
+    if target not in (*inventory,'bluetooth-frwk-service'):
+        raise ValueError('outside phase 3 inventory')
+    prior=workspace/'temp/pm0013-pkg.PGkEE0/tables.tar'
+    if hashlib.sha256(prior.read_bytes()).hexdigest()!=PIN:
+        raise ValueError('canary archive identity')
+    import tarfile
+    with tarfile.open(prior) as tar:
+        row,=[json.loads(l) for l in tar.extractfile('pkg-results.jsonl') if json.loads(l)['package']=='org.tizen.webserver']
+    if not row['delivery'] or (row['text_delta'],row['file_delta'])!=(-263168,-432084):
+        raise ValueError('canary receipt')
+
+
+def finish(work,lanes):
+    report={}
+    for label,lane in lanes.items():
+        folder=work/label
+        rows=[]
+        for line in (folder/'link-argv.txt').read_text().splitlines():
+            a=shlex.split(line)[1:]
+            if not a or '-r' in a or '--relocatable' in a or '-o' not in a:
+                continue
+            out=a[a.index('-o')+1]
+            if re.search(r'cmTC_|conftest|CompilerId',out):continue
+            modes=[v for i,v in enumerate(a) if i and a[i-1]=='-z' and v in ('text','notext','textoff')]
+            rows.append(dict(output=out,policy=modes[-1] if modes else None,
+                             response=any(s.startswith('@') for s in a),argv=a))
+        outputs=[]
+        for f in lane.get('metrics',{}).get('files',[]):
+            elf=folder/'elf-proof'/(f['sha256']+'.elf')
+            data=subprocess.check_output(['readelf','-dWr',elf],text=True)
+            outputs.append(dict(path=f['path'],rpm=f['rpm'],sha256=f['sha256'],
+                                textrel=bool(re.search(r'\(TEXTREL\)|\(FLAGS\).*\bTEXTREL\b',data)),
+                                copy=len(re.findall(r'\bR_ARM_COPY\b',data))))
+        diags=(folder/'relocations.txt').read_text().splitlines()
+        report[label]=dict(build_error=lane['error'],observed_links=rows,outputs=outputs,diagnostics=diags)
+        print('PHASE3_LANE',label,'build',lane['error'] or 'OK','final_links_observed',len(rows),
+              'strict',sum(r['policy']=='text' and not r['response'] for r in rows),'elfs',len(outputs),
+              'textrel',sum(o['textrel'] for o in outputs),'copy_relocs',sum(o['copy'] for o in outputs),flush=True)
+    # Preserve producer options and diagnostic context even when collect_rpms failed on a static-only package.
+    for label,result in report.items():
+        log=work/label/'gbs.log'
+        driver=work/label/'driver-argv.txt'
+        result['driver_records']=driver.read_text(errors='replace').splitlines()
+        result['error_context']=[]
+        if log.is_file():
+            with log.open(errors='replace') as f:
+                for i,s in enumerate(f,1):
+                    if re.search(r'relocation|recompile with -fPIC|read.only segment|\berror:',s,re.I):
+                        result['error_context'].append([i,s.rstrip()[:4000]])
+        result['scope']='link-to-installed-ELF and static member selection require review'
+    raw=json.dumps(report,sort_keys=True).encode()
+    packet=work/'phase3.packet'
+    data=base64.b64encode(zlib.compress(raw,9)).decode()
+    packet.write_text('\n'.join(data[i:i+12000] for i in range(0,len(data),12000))+'\n')
+    print('PHASE3_REVIEW',hashlib.sha256(raw).hexdigest(),'pages',(len(data)+11999)//12000,
+          'export page: sed -n 1p',packet,flush=True)

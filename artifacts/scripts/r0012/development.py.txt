@@ -430,7 +430,13 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
     meta = hook_source(driver, edits if recipe["id"] != "EXP-Z1" else {**edits, "link": ["-PM12_POLICY"]})
     if recipe.get("pkg_trial"):
         # All substitutions precede RPM parsing. Use literal, validated argv arrays.
-        meta = rpm_stage_tools(original, "%{_builddir}/.pm12-driver", thumb_stage_setup(meta))
+        setup = thumb_stage_setup(meta)
+        if recipe.get("phase3"):
+            # Expand the build.conf macro in each stage before rpm_stage_tools embeds it.
+            setup = setup.replace("-PM12_POLICY", "%{pm12_native_link_flags}")
+            direct = (directory/"ld-stage.sh").read_text().replace("%","%%")
+            setup += direct.replace("@STRICT@", "yes" if label=="treatment" else "no")
+        meta = rpm_stage_tools(original, "%{_builddir}/.pm12-driver", setup)
         # Keep environment-selected Clang spellings, including absolute CC/CXX, on the traced route.
         stage_path = 'export PATH="$pm_dir:$PATH"'
         choose = ('for name in "${CC##*/}" "${CXX##*/}"; do '

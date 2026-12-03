@@ -300,12 +300,17 @@ def worker():
             for name in sorted(set(roster)-set(ranked)):
                 reason=next((r["status"] for r in rows if r["doc_source"]==name),"RANK_UNAVAILABLE")
                 print(json.dumps(dict(step=key,package=name,row_status=reason,runtime="pending board")),file=f)
+    phase_target=os.environ.get("PM13_PHASE3_PACKAGE")
+    if phase_target:
+        lib("phase3")["gate"](WS,phase_target,dev["PIC"])
+        plan=[("EXP-Z1",phase_target)]
+        (HERE/"pkg-plan.json").write_text(json.dumps(dict(plan=plan,canary="PGkEE0",receipt_accepted=True)))
     manifest = WS.parent/"manifest/tizen10.0_shelves_1116_ffmpeg_seek_ltoexp2.txt"
     shelves = lib("manifest")["stage"](manifest, ole["SHELVES"], HERE,
         set(n4+n5) | {name for _,name in plan}, inv, gbs.P4)
     previous=None
     reviews=0
-    print("PKG_PLAN",len(plan),"canary",canary,"unranked",unranked,flush=True)
+    print("PKG_PLAN",len(plan),"canary",("PGkEE0" if phase_target else canary),"unranked",unranked,flush=True)
     for idx,(key,n) in enumerate(plan):
         capacity()
         check_credential(["sudo", "-n", "true"], "sudo")
@@ -379,20 +384,26 @@ def worker():
                 recipe["dwarf_options"]={"baseline":[],"treatment":[]}
             recipe["pkg_trial"]=True
             recipe["flat_srpm"]=True
-            recipe["canary_probe"]=(idx==0)
+            recipe["phase3"]=bool(phase_target)
+            recipe["canary_probe"]=(idx==0 and not phase_target)
             dev["identities"](work,row["doc_source"],candidates)
             lanes={}
             for label in ("baseline","treatment"):
                 capacity()
                 lanes[label]=dev["lane_build"](settings,src,spec,original,work,names,recipe,label,HERE)
-                if idx==0 and label=="baseline":
+                if idx==0 and not phase_target and label=="baseline":
                     old=WS/"temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/gbs.log"
                     gate["canary_log"](repo,product,work,p4tree/"packaging"/spec.name,old)
                     with (work/label/"gbs.log").open(errors="replace") as buildlog:
                         probe=any(re.search(r"(?:^|\]\s+)PM_WRAPPER_TRANSPARENCY_PASS\s*$",line) for line in buildlog)
                     if not lanes[label]["error"] and not probe:
                         raise Stop("no successful wrapper/direct compile, link and execution receipt")
-                if lanes[label]["error"]:raise ValueError(str(lanes[label]["error"]))
+                if lanes[label]["error"] and not phase_target:raise ValueError(str(lanes[label]["error"]))
+                if phase_target and label=="baseline" and lanes[label]["error"] and not (work/label/"link-argv.txt").stat().st_size:
+                    break
+            if phase_target:
+                lib("phase3")["finish"](work,lanes)
+                return
             result["lanes"]={k:{"bytes":i["metrics"]["total"],"proof":i["delivery"],"link":i["link_argv_path"]} for k,i in lanes.items()}
             scope=dev["matching_binary_scopes"](*(lanes[k]["metrics"] for k in ("baseline","treatment")))
             result["delivery"]=all(i["delivery"]["observed"] for i in lanes.values()) and scope!="ELF_SCOPE_CHANGED"
@@ -422,6 +433,8 @@ def worker():
         except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:result["error"]=str(exc)
         result.setdefault("runtime","pending board")
         result.setdefault("row_status","BUILD_OR_INPUT_REVIEW")
+        if phase_target:
+            raise Stop("phase3 "+str(result.get("error","unresolved")))
         write_doc_row(result,work)
         with (HERE/"pkg-results.jsonl").open("a") as f:f.write(json.dumps(result)+"\n")
         print("PKG_RESULT",key,n,result.get("delivery","REVIEW"),str(result.get("error",""))[:180],flush=True)
