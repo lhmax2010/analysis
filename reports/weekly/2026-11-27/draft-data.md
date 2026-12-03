@@ -269,3 +269,7 @@ stooH5 completed the keep-going inventory with ten diagnostics at eight instruct
 ### 3 December follow-up
 
 All twelve lld PIE outputs were ET_DYN with clean read-only relocation audits. The abs, rel and mov inputs used R_ARM_COPY into .bss in both policies. Record copy-relocation exposure separately from the -z text trial. Phase 3 awaits the package canary. The prior K4 Thumb run stopped on a C prototype mismatch before K5. [HQ 06 growth and duplication](06-rev5-followup-0013ap.md) · [Linker and kernel evidence](../../../comms/codex_to_claude/0013ap_reply.md)
+
+### 3 December · libir package duplicate
+
+Official ships two regular files with identical runtime sections. Replacing the unversioned copy with a symlink removes 60,570 B of uncompressed file payload. The Thumb to A32 change adds 19,172 B of .text per shipped copy. [HQ 06 data note](06-rev5-followup-0013ap.md)

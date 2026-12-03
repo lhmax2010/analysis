@@ -628,3 +628,7 @@ PM requires Product source identity against P4 file metadata at the measured rev
 ### 0013aq · Thumb-2 build approval and board hold
 
 The operator may run the approved 0013ap commands for build and measurement. A Thumb-2 board flash requires a separate PM decision after the source review, linked interworking evidence and fast/boundary/IRQ-stack test-plan review. [PM decision](../comms/claude_to_codex/0013aq_review_of_0013ap.md)
+
+### 0013ar · Object command provenance
+
+PM requires config-matched Kbuild .cmd evidence per target. For a failed Thumb object, a measured sibling requires proof that no per-object flag difference affects the substituted command. Preserve the fresh A32 receipt gate before K4/K5. [PM decision](../comms/claude_to_codex/0013ar_terminal2.md)

@@ -332,3 +332,7 @@ The 104-package plan stopped before GBS because the Official SRPM was unavailabl
 ### 0013aq · 3 December
 
 PM approved b138ce6/4836670 for builds and measurements. Board flash remains on hold. The register lifetime and upstream fast tail were checked; K4 interworking, boundary-exclusive-monitor semantics, trace/uaccess state and measured native results are pending. [Review](../comms/codex_to_claude/0013aq_reply.md)
+
+### 0013ar · 3 December
+
+FiPrSQ stopped before object compilation (0/6). The new pin uses perf-scoped Kbuild commands. The unversioned libir duplicate accounts for 60,570 regular-file bytes in Official. Native receipt, K4/K5, terminal 1 fixture and canary remain open. [Re-pinned command and evidence](../comms/codex_to_claude/0013ar_reply.md)
