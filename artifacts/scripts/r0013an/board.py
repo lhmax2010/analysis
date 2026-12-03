@@ -61,7 +61,7 @@ def playback():
     if '51622e2a8c8189aae93f995d8baf5e061cad1b86b9252e68b51f21c71237fcf3' not in raw:raise ValueError('clip')
     capture(folder,'an-play-launch.txt','cat /proc/uptime; aul_test launch org.tizen.video-player-tv __APP_SVC_OPERATION__ http://tizen.org/appcontrol/operation/view __APP_SVC_URI__ file:///root/pm0013aj-4k.mp4 __APP_SVC_MIME__ video/mp4')
     def media(name,seconds):
-        capture(folder,name,'n=$(cut -d. -f1 /proc/uptime); vlogutil -s -v hwclock --start-from=$((n-'+str(seconds)+')) --end-to=$((n+2)) | grep -Ei "DvdeCodecStart|GST_MESSAGE_EOS received|intercepted EOS event on the sinkpad of video sink|pm0013aj-4k.mp4" | head -150',60)
+        capture(folder,name,'n=$(cut -d. -f1 /proc/uptime); vlogutil -s -v hwclock --start-from=$((n-'+str(seconds)+')) --end-to=$((n+2)) | grep -Ei "DvdeCodecStart|GST_MESSAGE_EOS received|intercepted EOS event on the sinkpad of video sink" | tail -80',60)
     start=time.monotonic()
     with (folder/'an-play-cpu.txt').open('x') as log:
         for i in range(65):
@@ -71,6 +71,7 @@ def playback():
             print(result,file=log,flush=True)
             if i==2:media('an-play-decoder.txt',35)
     media('an-play-eos.txt',35)
+    capture(folder,'an-play-focus-at-eos.txt','p=$(aul_window get_focused_pid | tail -1); p=${p##* }; echo "$p"; cat /proc/$p/comm')
     capture(folder,'an-play-home.txt','app_launcher -t org.tizen.video-player-tv; sleep 2; p=$(aul_window get_focused_pid | tail -1); p=${p##* }; echo "$p"; cat /proc/$p/comm')
 try:
     if sys.argv[1]=='l1':

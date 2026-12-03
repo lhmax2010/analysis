@@ -158,7 +158,7 @@ def run():
             line(f"| {p} | {a} | {b} | {b-a if p in common else 'unpaired'} | {o[p][2][2] if p in o else 'absent'} |")
             print('SOC_PATH',p,a,b)
         sums=tuple(sum(sizes[q][n][p] for p in common) for q in (G,O))
-        line();line(f'Rev3 paired two paths, 26,416 → 64,760 B (+38,344 B, +145.16%). Rev4 pairs {len(common)} paths, {sums[0]:,} → {sums[1]:,} B. A source or flag attribution requires the corresponding compile and link records.')
+        line();line(f'Rev3 paired two paths, 26,416 → 64,760 B (+38,344 B, +{100*(64760-26416)/26416:.2f}%). Rev4 pairs {len(common)} paths, {sums[0]:,} → {sums[1]:,} B. A source or flag attribution requires the corresponding compile and link records.')
     print('REV4',len(counts),'rows; Doc07 unknown',before,after,'GCC_OWNER_SOURCE',how)
     with tarfile.open(W/'rev4.tar.gz','w:gz') as t:
         for p in sorted([*W.glob('*_rev4.md'), W/'rev3-to-rev4.md',W/'owner-evidence.tsv']):

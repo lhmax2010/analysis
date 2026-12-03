@@ -12,7 +12,7 @@ while read -r sum src dest; do
     printf '%s  %s\n' "$sum" "$dest" | sha256sum -c --status
 done <<'PINS'
 17c8386d0be659678d8cc3a4a5c3e123caae8ed6d4dacf8e7bd08959ba26469c artifacts/scripts/r0013an/read.py read.py
-652d0f773020e99e272c2ba1d5d3f49a400c6a97f64d1f818bfe7e3ea88db2c8 artifacts/scripts/r0013an/rev4.py rev4.py
+0cbef21090d50711a4624d2ab9d55d8f6cff631ce7dc0dfd1f5aed5c1a04ddc3 artifacts/scripts/r0013an/rev4.py rev4.py
 f31cb1762b08d8dd875b3efc59316f51cb1f88d69215dfde4291002c4a2bbe4f artifacts/scripts/r0013ak/owners.py.txt owners.py.txt
 1f419accc77f0f5b6fdb7077030f8d2b51e4069ea995cc48fefd92c735043d75 artifacts/scripts/r0004/image_mode_scan.py.txt image_mode_scan.py.txt
 806360db82edcf2123e37a61f01ffe5f7ee5730735c0fb72e90991a9285c2393 artifacts/scripts/r0009/perf-relocations.py.txt perf-relocations.py.txt
