@@ -1,0 +1,67 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -euo pipefail
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013ap-get.XXXXXX")
+p=b138ce6a630c711c445a4d9b7fc5def227d5c7a4
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013ap/libir.py" -o "$d/run"
+printf '%s  %s\n' 0554dd2d06aeec550043a7fc7c9c44856b27501dce8070186d6ff65c2a5fd1ed "$d/run" | sha256sum -c -
+python3 -B "$d/run"
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ap-get.vCpkGN/run: OK
+LIBIR 37564293 libir.so bytes 39250 text 13208 6681d02de9f141e6ac6d8fa4b0327e5914943b72fa2c5142db47efbe89716d45
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [libmicom.so.0]
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [ld-linux.so.3]
+DYNAMIC libir.so 0x0000000e (SONAME)                     Library soname: [libir.so.1]
+LIBIR 37564293 libir.so.1 bytes 39254 text 13208 41270b5d03d70a5eeacc220724100b5642586bced263b78625b1118763cb5bde
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [libmicom.so.0]
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [ld-linux.so.3]
+DYNAMIC libir.so.1 0x0000000e (SONAME)                     Library soname: [libir.so.1]
+FILE_DIFF 37564293 different_byte_positions 1562
+SECTION_DIFF 37564293 .gnu_debuglink type_flags_va_offset_size_sha (1, 0, 0, 36756, 20, 'b8df50349714f5cb4c28c145bdbddd1cf766babc84c9fce73ac583a591b6592f') (1, 0, 0, 36756, 24, '5ddb220aa7fb6084c249e823df2466c87ed625964aadd5e295cc17026dd3dcfb')
+SECTION_DIFF 37564293 .shstrtab type_flags_va_offset_size_sha (3, 0, 0, 36776, 265, 'a5d640025d5f8ac1d2e1c0c171b07d3f1e05aefeb0b81199c5d0019657a29157') (3, 0, 0, 36780, 265, 'a5d640025d5f8ac1d2e1c0c171b07d3f1e05aefeb0b81199c5d0019657a29157')
+LIBIR 37777148 libir.so bytes 60570 text 32380 5a372a66901548daaa9ffb8464823224c2e485a97cf497a9a127d2abbb801c96
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [libmicom.so.0]
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+DYNAMIC libir.so 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+DYNAMIC libir.so 0x0000000e (SONAME)                     Library soname: [libir.so.1]
+LIBIR 37777148 libir.so.1 bytes 60574 text 32380 fbcffd027c80dc8fe54fd4e5c78c6953a27c342bbbf02fa2991aea8be96b2bb1
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [libmicom.so.0]
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+DYNAMIC libir.so.1 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+DYNAMIC libir.so.1 0x0000000e (SONAME)                     Library soname: [libir.so.1]
+FILE_DIFF 37777148 different_byte_positions 1563
+SECTION_DIFF 37777148 .gnu_debuglink type_flags_va_offset_size_sha (1, 0, 0, 58076, 20, '5591d97d660c9a3061edc3aacd4fe6a1812252363d5652ce41e40dd957e68b59') (1, 0, 0, 58076, 24, 'c9caa6deadaebcdc74151019207d4a842831b59d2abdbede540599c7d9d5f46e')
+SECTION_DIFF 37777148 .shstrtab type_flags_va_offset_size_sha (3, 0, 0, 58096, 265, 'a5d640025d5f8ac1d2e1c0c171b07d3f1e05aefeb0b81199c5d0019657a29157') (3, 0, 0, 58100, 265, 'a5d640025d5f8ac1d2e1c0c171b07d3f1e05aefeb0b81199c5d0019657a29157')
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -euo pipefail
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013ap-get.XXXXXX")
+export PRODUCT_URL="${PRODUCT_URL:-http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/}"
+p=b138ce6a630c711c445a4d9b7fc5def227d5c7a4
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013ap/kernel.sh" -o "$d/run"
+printf '%s  %s\n' b88c7aad45c470b55381ee0c020e08f1edd5ab989b59b3714c89e6587d58de3a "$d/run" | sha256sum -c -
+bash "$d/run" "$p"
+)
+/home1/chengkai/vd-tree/workspace/temp/pm0013ap-get.QbuU2S/run: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013ap-kernel.FiPrSQ
+ENUM_PROVIDER secureboot-signer secureboot-signer http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+ENUM_PROVIDER vd-kernel-dtb-devel vd-kernel-dtb-devel http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/
+[sudo] password for chengkai:
+PATCH_SHA256 74ef521390a52df714fc58e49c14441d22e195b38d39e8c41584fc0af72954cf
+PATCH_PACKET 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
+Traceback (most recent call last):
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ap-kernel.FiPrSQ/build.py.txt", line 228, in <module>
+    main()
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ap-kernel.FiPrSQ/build.py.txt", line 199, in main
+    hashes=load("prebuild")["gate"](W,T,J,REV,port,SECTIONS)
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ap-kernel.FiPrSQ/prebuild.py.txt", line 94, in gate
+    cmds={s:argv_from(log,lane,s) for s in SRCS}
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ap-kernel.FiPrSQ/prebuild.py.txt", line 94, in <dictcomp>
+    cmds={s:argv_from(log,lane,s) for s in SRCS}
+  File "/home1/chengkai/vd-tree/workspace/temp/pm0013ap-kernel.FiPrSQ/prebuild.py.txt", line 39, in argv_from
+    if len(choices)!=1:raise ValueError(f'{lane} {src} needs one retained perf argv, found {len(choices)}')
+ValueError: K1 arch/arm/kernel/traps.c needs one retained perf argv, found 3

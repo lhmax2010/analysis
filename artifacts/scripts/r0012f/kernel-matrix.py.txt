@@ -117,36 +117,20 @@ def flags(args,lane):
 def argv_proof(tree,lane,log):
     samples,details,problems={},{},[]
     core=tree/"kernel/sched/.core.o.cmd"
-    logged={}
-    printed={n:set() for n in ADVISORS}
-    def log_lines(stream):
-        for line in stream:
-            m=re.match(r"^(?:\s*\[\s*\d+s\])?\s*--?(enable-ml-inliner|regalloc-enable-advisor)\s*=\s*(\S+)",line)
-            if m:printed[m[1]].add(m[2])
-            yield line
-    with log.open(errors="replace") as stream:
-        for cmd in commands(log_lines(stream)):
-            item=compile_unit(cmd)
-            if item:
-                group,args=item
-                # Keep the first example for each distinct relevant policy on a TU.
-                obj=args[args.index("-o")+1]
-                f=flags(args,lane)
-                logged.setdefault(group,{}).setdefault(obj,{}).setdefault(json.dumps(f),cmd)
+    # The GBS log spans several flavours. Only the measured snapshot supplies proof.
     for group in GROUPS:
         candidates=[]
         for p in sorted((tree/group).rglob(".*.o.cmd")):
             if group==GROUPS[0] and p!=core:continue
             with p.open(errors="replace") as stream:
-                first=stream.readline().partition(":=")[2].strip()
+                key,_,first=stream.readline().partition(":=")
+                obj=str(p.relative_to(tree).with_name(p.name[1:-4]))
+                if key.strip() not in ("savedcmd_"+obj,"cmd_"+obj):continue
+                first=first.strip()
                 if first.endswith("\\"):
                     first=next(commands([first,*stream]),first)
             item=compile_unit(first)
-            if item and item[0]==group:candidates.append((str(p),first))
-        if not candidates:
-            for obj,variants in logged.get(group,{}).items():
-                if len(variants)==1:candidates.append(("gbs.log "+obj,next(iter(variants.values()))))
-                elif group==GROUPS[0]:problems.append("ambiguous scheduler policies in gbs.log")
+            if item and item[0]==group and item[1][item[1].index("-o")+1]==obj:candidates.append((str(p),first))
         for source,cmd in candidates:
             args=compile_unit(cmd)[1]
             f=flags(args,lane)
@@ -163,10 +147,6 @@ def argv_proof(tree,lane,log):
             m=re.search(r"^\s*--?"+name+r"\s*=\s*([^\n]+)",dump.read_text(errors="replace"),re.M)
             if m:opts[name]=m[1].strip()
     option_source=str(dump) if dump.is_file() else None
-    if not dump.is_file() and GROUPS[0] in samples and all(len(v)==1 for v in printed.values()):
-        # The measured wrapper prints these two option diagnostics only for core.c.
-        opts={n:next(iter(values)) for n,values in printed.items()}
-        option_source="gbs.log scheduler wrapper (consistent values across occurrences)"
     wanted="default" if lane in ("K2","K3") else "release"
     if not all(re.match(wanted+r"\b",opts.get(n,""),re.I) for n in ADVISORS):
         problems.append("scheduler effective-option dump incomplete or mismatched")

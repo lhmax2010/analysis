@@ -12,7 +12,8 @@ while read -r sum path outname; do
     curl -fsSL --retry 4 --retry-all-errors --max-time 180 --connect-timeout 15 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/$path" -o "$file"
     printf '%s  %s\n' "$sum" "$file" | sha256sum -c --status
 done <<'PINS'
-193083f3743bdb70555b00c01c0eba4941109114b1991d22a2a883247ebc5d8d artifacts/scripts/r0013ap/prebuild.py.txt
+58906ba3736529569f1b2929e94c2b4c8f0ddb9bda05425ffa6cf122848147e4 artifacts/scripts/r0013ar/kbuild_argv.py
+a8aa4a39850ca7f3d49b1f3656999f1f383acf54683642ab07229934417bf754 artifacts/scripts/r0013ap/prebuild.py.txt
 743b43e1dc5c4d7da20989c669e2d31581e050557813902b68b221960078b3ef artifacts/scripts/r0013ap/port.py.txt
 200c0fd62cd213565c9fde8f26a1049a1cf4152d08746080151cb3a750cb2096 artifacts/scripts/r0013an/identity.py.txt
 ec451591b50479e6092f244dfa337e8153dc2a09ad781935e6da93f6516933ad artifacts/scripts/r0013ak/callers.py.txt
@@ -27,7 +28,7 @@ e3c1fe91704e218a05a76990f37d100cf29ed4c5747164730bff59485479e550 artifacts/scrip
 8ec5a561d6e01c7498211f56fb57ed9668f2bf3c6aa0b621811e86966a830e1f artifacts/scripts/r0005/image-repo-lib.py.txt
 71aa9ec6ea9388e1ff0bafdaed617ba8fde9cbd5d84e1b50412d9544c95d87e6 artifacts/scripts/r0011e/matched-qb.py.txt
 1f419accc77f0f5b6fdb7077030f8d2b51e4069ea995cc48fefd92c735043d75 artifacts/scripts/r0004/image_mode_scan.py.txt
-eb9a2857d93c8555fc22108718413c32fa68b8329d4b9bd812ac7a33fa5d289f artifacts/scripts/r0012f/kernel-matrix.py.txt
+a95854047e23eb4910306bb5ec2a7987714306c7c912f392b1a362d2ba83a086 artifacts/scripts/r0012f/kernel-matrix.py.txt
 d945885592c82702703a70136807894e69a1380d452c5de706d588631db4b544 artifacts/scripts/r0012e/thumb-map.py.txt
 966ba4f5da0880c51e7231b8ee1fffa106d40c7ab9dacf0de977ff7f8f290644 artifacts/scripts/r0013q/effects.py.txt
 PINS

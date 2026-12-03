@@ -8,7 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
+import runpy
 import subprocess
 
 sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -17,27 +17,21 @@ CFG={'K1':'2a31652557d89d100d3c1bc6b0116556e32a56f03b0145eba12af425c75379f3',
      'K4':'9a07c28a94fc2e7bef4a5341d45c3e1e95ec7ffd899313cd9593403b97a0e7e4'}
 
 
-def argv_from(log, lane, src):
-    obj=src[:-1]+'o'
-    choices=set()
-    with log.open(errors='replace') as f:
-        for line in f:
-            if src not in line or obj not in line or ' -c ' not in line:continue
-            # V=1 Kbuild appends bookkeeping shell commands after the compile.
-            command=re.sub(r'^\s*\[\s*\d+(?:\.\d+)?s\]\s*','',line.strip())
-            lex=shlex.shlex(command,posix=True,punctuation_chars=';&|')
-            lex.whitespace_split=True;lex.commenters=''
-            try:
-                v=[]
-                for token in lex:
-                    if token in (';','&&','||','|'):break
-                    v.append(token)
-            except ValueError:continue
-            if not v or Path(v[0]).name not in ('clang','clang-22') or src not in v or '-o' not in v or v[v.index('-o')+1]!=obj:continue
-            if bool('-moutline' in v)!=(lane=='K1') and src.endswith('.c'):continue
-            choices.add(tuple(v))
-    if len(choices)!=1:raise ValueError(f'{lane} {src} needs one retained perf argv, found {len(choices)}')
-    return list(choices.pop())
+def k1_source(ref, old, rel):
+    measured = Path(ref['tree']).resolve(strict=True)
+    if not measured.is_relative_to(old.resolve()) or sha((measured/'.config').read_bytes()) != ref['config'] or ref['config'] != CFG['K1']:
+        raise ValueError('jIM2Eg perf snapshot identity')
+    for tree in (measured, *(old/'GBS-ROOT/local/BUILD-ROOTS').glob('scratch.armv7l.*/'+rel.lstrip('/'))):
+        if not (tree/'.config').is_file() or sha((tree/'.config').read_bytes()) != CFG['K1']:
+            continue
+        for src in SRCS:
+            obj = Path(src).with_suffix('.o')
+            if (not (tree/obj).is_file() or not (tree/obj.with_name('.'+obj.name+'.cmd')).is_file()
+                    or sha((tree/obj).read_bytes()) != ref['objects'][str(obj)]['whole']):
+                break
+        else:
+            return tree
+    raise ValueError('no retained K1 tree with the perf config, the three measured object hashes and their Kbuild commands')
 
 
 def gate(W,T,J,rev,port,secs):
@@ -78,11 +72,11 @@ def gate(W,T,J,rev,port,secs):
     print('PATCH_SHA256',sha(patch),flush=True)
     print('PATCH_PACKET',base64.b64encode(zlib.compress(patch,9)).decode(),flush=True)
     ref=json.loads((old/'measurement.json').read_bytes())
+    kb=runpy.run_path(str(W/'kbuild_argv.py'))
     receipts={}
     for lane in ('K1','K4'):
-        log=(old if lane=='K1' else failed)/'gbs.log'
-        cfg=Path(ref['tree'])/'.config' if lane=='K1' else root/rel[1:]/'.config'
-        config=cfg.read_bytes()
+        tree=k1_source(ref,old,rel) if lane=='K1' else root/rel[1:]
+        config=(tree/'.config').read_bytes()
         if sha(config)!=CFG[lane]:raise ValueError('retained config '+lane)
         for n in paths:put(n,(original/n).read_bytes())
         put('.config',config)
@@ -91,7 +85,20 @@ def gate(W,T,J,rev,port,secs):
             with (W/(lane+'-'+target+'.log')).open('wb') as stream:
                 subprocess.run(guest+['/bin/sh','-c','cd "$1" && exec make -j2 ARCH=arm LLVM=1 LLVM_IAS=1 "$2"','gate',scratch,target],stdout=stream,stderr=subprocess.STDOUT,check=True)
         if sha(inside('cat','.config'))!=CFG[lane]:raise ValueError('prepared config drift '+lane)
-        cmds={s:argv_from(log,lane,s) for s in SRCS}
+        def dry(src):
+            obj=str(Path(src).with_suffix('.o'))
+            # The preceding A32 pass compiled these same output paths in private scratch.
+            inside('/bin/sh','-ec','rm -f -- "$1"','gate',obj)
+            output=inside('make','-n','-j1','V=1','ARCH=arm','LLVM=1','LLVM_IAS=1',obj)
+            (W/(lane+'-'+Path(src).name+'.make-n.log')).write_bytes(output)
+            return output.decode()
+        cmds={}
+        sources={}
+        for src in SRCS:
+            cmds[src],sources[src]=kb['select'](tree,src,lane,dry,root/rel[1:])
+            print('PREBUILD_ARGV',lane,'KANTSU2E_perf_defconfig',sha(config),src,
+                  sources[src]['kind'],sources[src]['cmdfile'],flush=True)
+        (W/(lane+'-argv-sources.json')).write_text(json.dumps(sources,indent=1))
         (W/(lane+'-argv.json')).write_text(json.dumps(cmds,indent=1))
         def cpp(s,v):
             # Remove dependency and output controls only. Compare unfiltered stdout,
@@ -119,7 +126,7 @@ def gate(W,T,J,rev,port,secs):
             code={n:[h[5],sha(data[h[4]:h[4]+h[5]])] for n,h in secs(data) if h[2]&4 and h[1]==1}
             if not code or (lane=='K1' and code!=ref['objects'][obj]['code']):raise ValueError('object section mismatch '+obj)
             (W/(lane+'-'+Path(obj).name)).write_bytes(data)
-            receipts[lane+'/'+obj]=dict(code=code,pp=sha(prev[s]) if s in prev else None,argv=sha(json.dumps(v).encode()))
+            receipts[lane+'/'+obj]=dict(code=code,selector_sha256=sha((W/'kbuild_argv.py').read_bytes()),provenance=sources[s],config=sha(config),pp=sha(prev[s]) if s in prev else None,argv=sha(json.dumps(v).encode()))
             print('PREBUILD_OBJECT PASS',lane,obj,'executable_sections',len(code),flush=True)
     (W/'prebuild.json').write_text(json.dumps(receipts,sort_keys=True))
     print('PREBUILD_GATE PASS',sha((W/'prebuild.json').read_bytes()),flush=True)
