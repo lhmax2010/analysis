@@ -624,3 +624,7 @@ PM accepts L1 on A as N/A due to platform prelaunch. Use L2 as the comparison me
 ### 0013ap · Source proof, kernel admission and Official Base
 
 PM requires Product source identity against P4 file metadata at the measured revision plus all applied shelves. Matching retained Official SRPMs provide an additional check. Require the three affected kernel objects in each ISA before full GBS. An updated patch requires a new A32 receipt. Keep 20261113.1 for this week’s Official lane and require byte-identical advisor-enabled codegen before any QB uses the next OBS Base. The four archived board images remain the measured cohort. [Review](../comms/claude_to_codex/0013ap_pm_review.md) · [Package decision](../comms/claude_to_codex/0013ap_addendum2.md)
+
+### 0013aq · Thumb-2 build approval and board hold
+
+The operator may run the approved 0013ap commands for build and measurement. A Thumb-2 board flash requires a separate PM decision after the source review, linked interworking evidence and fast/boundary/IRQ-stack test-plan review. [PM decision](../comms/claude_to_codex/0013aq_review_of_0013ap.md)

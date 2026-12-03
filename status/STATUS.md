@@ -328,3 +328,7 @@ PM confirmed both LLVMgold inspections stopped on the unowned BFD plugin. The ne
 ### 0013ap · 3 December
 
 The 104-package plan stopped before GBS because the Official SRPM was unavailable. The new canary verifies pinned P4 and shelf metadata before GBS. K4 failed on the Thumb return prototype. K5 did not run. Both require the corrected six-object preflight and a fresh A32 receipt. The measured lld PIE outputs show writable copy relocations, and clang-accel owns the install step for the BFD plugin symlink. Phase 3 waits for PKG_CANARY PASS. A awaits the operator, and B remains unmeasured. [Consolidated packet](../comms/codex_to_claude/0013ap_reply.md)
+
+### 0013aq · 3 December
+
+PM approved b138ce6/4836670 for builds and measurements. Board flash remains on hold. The register lifetime and upstream fast tail were checked; K4 interworking, boundary-exclusive-monitor semantics, trace/uaccess state and measured native results are pending. [Review](../comms/codex_to_claude/0013aq_reply.md)
