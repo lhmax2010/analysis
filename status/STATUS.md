@@ -344,3 +344,5 @@ t91RYR passed the three A32 object checks and stopped at the K4 KASAN rule (3/6)
 ### 0013at · 3 December
 
 2nlPFS linked byte-identical bundled SQLite. Across 77 Clang CUs the optimization treatment reduced four ELFs’ combined .text by 263,168 B (15.51%). The worker receipt, ABI review and board results remain separate gates. On 4,790 GCC/Official matched paths, 596 lost a visible stack-fail reference, 28 lost RELRO, two lost immediate binding and 34 lost fortified imports. Per-package causal attribution awaits matched build evidence and the controlled compile. [PM review, pinned commands and native measurements](../comms/codex_to_claude/0013at_reply.md)
+
+**0013at readback.** PGkEE0 issued PKG_CANARY PASS. Webserver .text fell 263,168 B (15.51%) and files fell 432,084 B. Phase 3’s canary prerequisite is satisfied; ABI and runtime remain open. The roster stopped before building Vulkan on one of 714 source entries. A UTF-8 BOM accounted for all three mismatched bytes. The new worker pin 0a0b30b suppresses the P4 export BOM and awaits native validation. [Evidence and replacement command](../comms/codex_to_claude/0013at_reply.md)

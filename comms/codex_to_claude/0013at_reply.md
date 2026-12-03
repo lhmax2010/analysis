@@ -1,23 +1,31 @@
 # 0013at · 3 December · PM review
 
-**The SQLite object used in the final link is byte-identical in the two 2nlPFS builds.** The mixed-toolchain N5 measurement is **−263,168 B of .text (−15.51%)** across four matched RPM paths. The former gate required intermediate and installed build IDs to match. Both lanes violate that assumption. The worker can now verify the final link, archive member and installed CU separately. The last worker receipt still says PKG_STOP. Phase 3 requires an actual PKG_CANARY PASS. [Operator link and member evidence](../../artifacts/evidence/0013at/sqlite-members.txt)
+**The SQLite object used in the final link is byte-identical in the two 2nlPFS builds.** The mixed-toolchain N5 measurement is **−263,168 B of .text (−15.51%)** across four matched RPM paths. The former gate required intermediate and installed build IDs to match. Both lanes violate that assumption. The worker can now verify the final link, archive member and installed CU separately. PGkEE0 has now issued PKG_CANARY PASS. The Phase 3 prerequisite is satisfied. The trial itself has no result yet. [Operator link and member evidence](../../artifacts/evidence/0013at/sqlite-members.txt)
+
+## PGkEE0 · verified worker result
+
+The canary reproduced the same .text and file deltas after all 416 webserver source entries passed. The returned CU proof has five invariant foreign records and zero unproved. SQLite accounts for 1,101,644 executable-section bytes in the invariant input object. The canary row is `MEASURED_ABI_REVIEW`; all four ELF paths still require ABI review and board runtime is pending.
+
+The 104-entry worker exited with code 2 at the source check for the second package, vulkan-validation-layers. Of its 714 source entries, only tests/unit/shader_object.cpp differed. Its P4 type is utf8. The staged file begins with EF BB BF, has zero CRLFs and measures 310,932 B. Dropping that prefix gives 310,929 B and MD5 `308218275e6a0634d2261b2bfb8f46d1`, exactly the revision-12913071 depot values. Vulkan never entered GBS. All three transport-page digests and the complete 788,480-byte tables tar verified against SHA-256 `d2496a54bdbdc6ed297607dd037ed1227a08fc1563b2379d9299397a30d7e474`. [Original terminal output](../../artifacts/evidence/0013at/PGkEE0-terminal.txt) · [BOM probe and pages 2–3](../../artifacts/evidence/0013at/PGkEE0-pages-2-3.txt)
+
+The replacement worker requests `p4 print -B 0` for the pinned base revision and each shelf. The source gate still compares every staged name, size, type and digest. The Python 3.10 fixture covered both print paths, rejected a prefixed file and rejected an equal-size content change. Native validation on the installed P4 client awaits PM review and a fresh worker run. [Perforce print options](https://help.perforce.com/helix-core/server-apps/cmdref/current/content/CmdRef/p4_print.html)
 
 ## Native commands for PM review
 
-**Package worker.** One attended terminal. The validated Official Product may be supplied in PRODUCT_URL. The worker retains the pinned shelves receipt and P4 file proof, P4 ticket, sudo keepalive, package lock, single-worker admission and wrapper-transparency checks. It runs the canary first and continues the roster on its receipt. Allow hours, at least 60 GiB initially and the existing per-lane RAM admission.
+**Replacement package worker.** One attended terminal. The validated Official Product may be supplied in PRODUCT_URL. The worker retains the pinned shelves receipt and P4 file proof, P4 ticket, sudo keepalive, package lock, single-worker admission and wrapper-transparency checks. It starts a fresh run, repeats the webserver canary, then verifies Vulkan before compiling it. Allow hours, at least 60 GiB initially and the existing per-lane RAM admission.
 
 ~~~bash
 (
 set -eu
 cd /home1/chengkai/vd-tree/workspace/temp
 d=$(mktemp -d "$PWD/pm0013at-get.XXXXXX"); cd "$d"
-p=0fa938abc1677b42885c22079c2f86c01548fecc
+p=0a0b30b0b67b5c7d5f583c6d7828e8cf8f0a2c70
 get() {
     curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/$1" -o "$2"
     printf '%s  %s\n' "$3" "$2" | sha256sum -c -
 }
 get r0013a/run.sh.txt run 5cd21856ecc762ca3837043e448dc10922480e64a09f30a7c85f5716ab3ff17f
-bash run "$p" f5b7cf545fd86d9e9c14e2edbd2e08dcb56e305e6dcd907c6a63e803f3f90df9 pkg
+bash run "$p" d0a2787b8aa78748e1cbca31446db2726bd3a5e59bf5223e8e6ee6f98d8cdac8 pkg
 )
 ~~~
 
