@@ -340,3 +340,7 @@ FiPrSQ stopped before object compilation (0/6). The new pin uses perf-scoped Kbu
 ### 0013as · 3 December
 
 t91RYR passed the three A32 object checks and stopped at the K4 KASAN rule (3/6). ZynOHK delivered -Os on 134/134 package driver calls and 77/77 Clang CU records. Five GCC C records triggered the old gate. L9iaOT returned 168 cells and six default-TEXTREL/strict-reject pairs. GCC libir imports the loader guard; the full-image hardening comparison awaits native evidence. The new kernel and package pins await PM review. [Commands and matrix](../comms/codex_to_claude/0013as_reply.md)
+
+### 0013at · 3 December
+
+2nlPFS linked byte-identical bundled SQLite. Across 77 Clang CUs the optimization treatment reduced four ELFs’ combined .text by 263,168 B (15.51%). The worker receipt, ABI review and board results remain separate gates. On 4,790 GCC/Official matched paths, 596 lost a visible stack-fail reference, 28 lost RELRO, two lost immediate binding and 34 lost fortified imports. Per-package causal attribution awaits matched build evidence and the controlled compile. [PM review, pinned commands and native measurements](../comms/codex_to_claude/0013at_reply.md)
