@@ -1,0 +1,80 @@
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ ( R=/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk; cd "$R" || exit
+B=$(ls -d 000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4 2>/dev/null | head -1); echo "SRC $B"
+echo "== staging"; grep -a 'webserver' pkg.log | grep -avE 'PM12_FAILURE_CONTEXT|PM12_LINK_FAILURE' | cut -c1-250 | head -8
+echo "== po names"; ls "$B/po" 2>&1 | grep -aE '@|%|ks_IN' | head; echo "po files: $(ls "$B/po" 2>/dev/null | wc -l)"
+echo "== headers"; find "$B" \( -name Log.h -o -name Thread.h \) 2>/dev/null | head -6; echo "files with % in name: $(find "$B" -name '*%*' 2>/dev/null | wc -l)"
+echo "== lighttpd config.log"; c=$(find "$B" -path '*lighttpd*' -name config.log 2>/dev/null | head -1); echo "$c"
+[ -n "$c" ] && grep -anE 'error|not found|No such|cannot|exit' "$c" | grep -av 'conftest.c:[0-9]*:[0-9]*: error: .*undeclared' | cut -c1-240 | head -25
+echo "== driver"; d=$(dirname "$B")/.pm12-driver; ls -la "$d" 2>&1 | head -6; head -30 "$d/armv7l-tizen-linux-gnueabi-clang" 2>&1 | cut -c1-200 )
+SRC 000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4
+== staging
+PRIOR_MACRO 004-N5-org.tizen.webserver CONFIRMED
+PKG_PLAN 104 canary org.tizen.webserver unranked ['machine-learning-api', 'mmi-plugins-default', 'tvs-list-app', 'ug_rct', 'vulkan-utility-libraries']
+SAMPLE_SOURCE_PIN org.tizen.webserver org.tizen.webserver-0.4-1.src.rpm //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/CONNECTIVITY/Web-server/webserver#14131900 21e93b9f678473e08cd03536defafae7a84b003d3f01643b7a4ee47d2a2800ae SHELVES 14452802
+SAMPLE_SPEC /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/source/packaging/org.tizen.webserver.spec ea9fc0638246e009a036c073be66ef0b806ab1c86b4c1d60e8c94da7c272d0af
+PM12_SOURCE ["org.tizen.webserver", [["org.tizen.webserver-0.4-1.src.rpm", "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/CONNECTIVITY/Web-server/webserver#14131900"]]]
+PM12_REPORT "/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/failure-context.json"
+PM12_REPORT "/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/lane.json"
+PKG_RESULT N5 org.tizen.webserver REVIEW GBS_FAILURE_LOG log.txt [  259s] risc-v-Alienware-Aurora-R16 failed "build org.tizen.webserver.spec" at Thu Dec  3 05:40:06 UTC 2026.
+== po names
+ks_IN%40devanagari.po
+po files: 123
+== headers
+000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/common/include/Thread.h
+000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/common/include/Log.h
+000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/src/common/inc/Thread.h
+000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/src/common/inc/Log.h
+files with % in name: 1
+== lighttpd config.log
+000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/lighttpd/config.log
+7:  $ ./configure CC=/home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang CXX=/home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang++ LD=ld CFLAGS=-Os -fstack-protector -Wno-unknown-warning-option -W
+102:armv7l-tizen-linux-gnueabi-clang: error: argument to '-V' is missing (expected 1 value)
+113:armv7l-tizen-linux-gnueabi-clang: error: unknown argument '-qversion'; did you mean '--version'?
+124:configure:3691: /home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang -Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -
+134:armv7l-tizen-linux-gnueabi-clang: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/sqlite/libsqlite3.a'
+135:armv7l-tizen-linux-gnueabi-clang: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/fcgi/libfcgi/.libs/libfcgi.a'
+136:armv7l-tizen-linux-gnueabi-clang: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/common/lib/libcommon.a'
+137:armv7l-tizen-linux-gnueabi-clang: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/sqlite/libsqlite3.a'
+138:armv7l-tizen-linux-gnueabi-clang: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/common/lib/libcommon.a'
+160:configure:3738: error: in `/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/lighttpd':
+161:configure:3740: error: C compiler cannot create executables
+172:ac_cv_env_CFLAGS_value='-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-
+279:CFLAGS='-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessa
+447:configure: exit 77
+== driver
+total 40
+drwxr-xr-x 3 chengkai chengkai 4096 Dec  3 13:39 .
+drwxr-xr-x 4 chengkai chengkai 4096 Dec  3 13:39 ..
+-rwxr--r-- 1 chengkai chengkai 1599 Dec  3 13:39 armv7l-tizen-linux-gnueabi-clang
+-rwxr--r-- 1 chengkai chengkai 1601 Dec  3 13:39 armv7l-tizen-linux-gnueabi-clang++
+-rwxr--r-- 1 chengkai chengkai 1572 Dec  3 13:39 clang
+#!/usr/bin/env bash
+real=/bin/armv7l-tizen-linux-gnueabi-clang
+compile_edits=(-grecord-command-line)
+link_edits=()
+plugin_edits=()
+set -euo pipefail
+phase=link
+has_source=0
+lto=0
+for arg; do
+    case "$arg" in
+        -c|-S|-E|-M|-MM|-fsyntax-only|-emit-llvm|--analyze) phase=compile ;;
+        -r|-Wl,-r) phase=relocatable ;;
+        -###|--version|-dump*|-print*|--help*) phase=query ;;
+        @*) phase=response ;;
+        *.c|*.cc|*.cpp|*.cxx|*.C) has_source=1 ;;
+        -flto|-flto=*) lto=1 ;;
+        -fno-lto) lto=0 ;;
+    esac
+done
+# A response file can hide the phase or override, retain and gate it.
+for arg; do [[ "$arg" != @* ]] || phase=response; done
+if [[ "$phase" == link && $has_source == 1 ]]; then
+    phase=compile-link
+fi
+edits=()
+if [[ "$phase" == compile || "$phase" == compile-link ]]; then
+    edits+=(${compile_edits[@]+"${compile_edits[@]}"})
+fi
+if [[ "$phase" == link || "$phase" == compile-link ]]; then

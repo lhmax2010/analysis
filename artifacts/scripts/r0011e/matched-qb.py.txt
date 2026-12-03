@@ -268,15 +268,15 @@ def platforms(repo, work):
         emit("CHANGED_RPM_DSO_OWNERS", sorted({k[0] for k in old.keys() & new.keys() if old[k]!=new[k] and k[0] in owners}))
 
 
-def find_srpm(repo, lane, work, filename=None):
+def find_srpm(repo, lane, work, filename=None, product=None):
     stamp, release = BASES[lane]
-    base = repo["PREFIX"] + stamp + "/"
+    base = product or repo["PREFIX"] + stamp + "/"
     filename = filename or f"llvm-22.1.8-{release}.src.rpm"
     name, version_pin, release = filename.removesuffix(".src.rpm").rsplit("-", 2)
     for relative in ("repos/base/source/", "repos/base/source/packages/", "repos/base/src/packages/", "repos/base/src/",
                      "repos/base/SRPMS/", "src/", "source/", "SRPMS/",
-                     "repos/base/armv7l/packages/"):
-        candidate = base + relative
+                     "repos/base/armv7l/packages/", "repos/base/x86_64/packages/"):
+        candidate = base + (relative.replace("repos/base/", "repos/product/") if product else relative)
         try:
             raw = repo["fetch"](candidate + "repodata/repomd.xml", 2 * 1024**2)
             root = ET.fromstring(raw)

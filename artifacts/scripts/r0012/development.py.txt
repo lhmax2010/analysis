@@ -439,6 +439,13 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
                   'if test "${CXX##*/}" = "$name"; then export CXX="$pm_dir/$name"; fi; done')
         original = meta.replace(stage_path, stage_path+"\n"+choose)
         meta = "export V=1 VERBOSE=1\n"
+        if recipe.get("canary_probe") and label == "baseline":
+            probe = (directory / "transparency.sh").read_text()
+            # Run after the stage-specific wrapper exists and PATH/CC are exported.
+            marker = stage_path + "\n" + choose
+            pos = re.search(r"(?m)^%build[ \t]*$", original).end()
+            index = original.index(marker, pos) + len(marker)
+            original = original[:index] + "\n" + probe + original[index:]
     if recipe["id"] == "EXP-Z1":
         meta = meta.replace("-PM12_POLICY", "%{pm12_native_link_flags}" if label == "treatment" else "")
     if recipe["id"] in ("T1","THUMB"):
@@ -464,7 +471,10 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
     build_error = None
     try:
         with (lane/"launcher.log").open("w") as log, redirect_stdout(log):
-            settings.thumb["run_gbs"](settings.gbs, lane, source, spec.name, config, conf, root, True, False)
+            if recipe.get("flat_srpm"):
+                settings.thumb["run_gbs"](settings.gbs, lane, source, spec.name, config, conf, root, False, False, flat_srpm=True)
+            else:
+                settings.thumb["run_gbs"](settings.gbs, lane, source, spec.name, config, conf, root, True, False)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         build_error = settings.ole["error_line"](exc, lane)
     rows, links, errors = link_trace(lane)

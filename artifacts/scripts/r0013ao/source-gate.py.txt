@@ -1,0 +1,182 @@
+"""Compare all staged files against a published SRPM before spec instrumentation."""
+from contextlib import contextmanager
+from pathlib import Path, PurePosixPath
+import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import tarfile
+
+
+def digest(stream):
+    h = hashlib.sha256()
+    for block in iter(lambda: stream.read(1 << 20), b""):
+        h.update(block)
+    return h.hexdigest()
+
+
+def record(path):
+    if path.is_symlink():
+        return ("symlink", hashlib.sha256(os.fsencode(os.readlink(path))).hexdigest())
+    if not stat.S_ISREG(path.stat().st_mode):
+        raise ValueError(f"unsupported staged source type: {path}")
+    with path.open("rb") as f:
+        return ("file", digest(f))
+
+
+def tree(root):
+    files = {}
+    for parent, dirs, names in os.walk(root):
+        for name in dirs + names:
+            p = Path(parent) / name
+            if p.is_symlink() or not p.is_dir():
+                files[p.relative_to(root).as_posix()] = record(p)
+    return files
+
+
+@contextmanager
+def members(path):
+    command = next((cmd for ext, cmd in ((".xz", "xz"), (".zst", "zstd"), (".lzma", "lzma"))
+                    if path.name.endswith(ext)), None)
+    if command:
+        with subprocess.Popen([command, "-dc", "--", path], stdout=subprocess.PIPE) as p:
+            try:
+                with tarfile.open(fileobj=p.stdout, mode="r|") as archive:
+                    yield archive
+                while p.stdout.read(1 << 20):
+                    pass
+            finally:
+                p.stdout.close()
+            if p.wait():
+                raise ValueError(f"cannot decompress {path.name}")
+    else:
+        with tarfile.open(path, "r|*") as archive:
+            yield archive
+
+
+def tar_index(path, prefix):
+    found, links = {}, {}
+    with members(path) as archive:
+        for m in archive:
+            name = PurePosixPath(m.name)
+            if name.is_absolute() or ".." in name.parts or name.parts[:1] != (prefix,):
+                raise ValueError(f"unexpected source archive path: {m.name}")
+            if m.isdir():
+                continue
+            key = name.relative_to(prefix).as_posix()
+            if key in found or key in links:
+                raise ValueError(f"duplicate archive path: {key}")
+            if m.isfile():
+                with archive.extractfile(m) as stream:
+                    found[key] = ("file", digest(stream))
+            elif m.issym():
+                found[key] = ("symlink", hashlib.sha256(os.fsencode(m.linkname)).hexdigest())
+            elif m.islnk():
+                links[key] = PurePosixPath(m.linkname).relative_to(prefix).as_posix()
+            else:
+                raise ValueError(f"unsupported source archive entry: {key}")
+    for key, target in links.items():
+        if target not in found or found[target][0] != "file":
+            raise ValueError(f"unresolved hardlink: {key}")
+        found[key] = found[target]
+    return found
+
+
+def compare(staged, official, work, kind, srpm_sha):
+    diffs = {p: [staged.get(p), official.get(p)] for p in sorted(staged.keys() | official.keys())
+             if staged.get(p) != official.get(p)}
+    receipt = dict(kind=kind, srpm_sha256=srpm_sha, differences=diffs,
+                   staged=staged, official=official)
+    (work / "source-proof.json").write_text(json.dumps(receipt, sort_keys=True))
+    if diffs or not official:
+        raise ValueError(f"source file/hash mismatch ({len(diffs)}): {list(diffs)[:8]}")
+    print("PKG_SOURCE_EQUIV PASS", kind, len(official), srpm_sha, flush=True)
+
+
+def verify(p4, flat, archive, nvr, work):
+    # Check the complete SRPM extraction independently using the RPM header's file digests.
+    output = subprocess.check_output(["rpm", "-qp", "--qf",
+        r"%{FILEDIGESTALGO}\n[%{FILENAMES}\t%{FILEDIGESTS}\n]", archive], text=True)
+    algo, *lines = output.splitlines()
+    alg = {"(none)": "md5", "0":"md5", "1":"md5", "2":"sha1", "8":"sha256", "10":"sha512"}[algo]
+    header = {}
+    for line in lines:
+        name, checksum = line.split("\t")
+        name = name.removeprefix("./")
+        if "/" in name or name in header or not checksum:
+            raise ValueError("ambiguous SRPM payload " + name)
+        header[name] = checksum
+    if not header or set(header) != {p.name for p in flat.iterdir()}:
+        raise ValueError("SRPM payload file list mismatch")
+    for name, checksum in header.items():
+        h = hashlib.new(alg)
+        with (flat/name).open("rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        if h.hexdigest() != checksum:
+            raise ValueError("SRPM header digest mismatch: " + name)
+    with archive.open("rb") as f:
+        sha = digest(f)
+    if p4 is None:
+        # Base sources were staged from this very package; header provides independent manifest.
+        payload = tree(flat)
+        compare(payload, payload, work, "SRPM_HEADER_AND_PAYLOAD", sha)
+        return
+    staged = tree(p4)
+    reference = {}
+    prefix = nvr.removesuffix(".src.rpm").rsplit("-", 1)[0]
+    for p in flat.iterdir():
+        if re.fullmatch(re.escape(prefix) + r"\.tar(?:\.(?:gz|bz2|xz|zst|lzma))?", p.name) and "packaging/"+p.name not in staged:
+            for key, value in tar_index(p, prefix).items():
+                if key in reference and reference[key] != value:
+                    raise ValueError(f"tar and standalone SRPM entry disagree: {key}")
+                reference[key] = value
+        else:
+            key = "packaging/" + p.name
+            value = record(p)
+            if key in reference and reference[key] != value:
+                raise ValueError(f"SRPM packaging entry differs from archive: {key}")
+            reference[key] = value
+    compare(staged, reference, work, "P4_PLUS_SHELVES_VS_OFFICIAL", sha)
+
+
+def canary_log(repo, product, work, spec, local):
+    """Keep time order and command lines. Only the exact Official snapshot is comparable."""
+    from urllib.error import URLError
+    lane = "org.tizen.webserver-0.4-1"
+    official = "TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/"
+    reports = {}
+    urls = []
+    if product.endswith(official):
+        urls = [product + prefix + lane + "/log.txt" for prefix in
+                ("repos/product/armv7l/logs/success/", "repos/product/armv7l/packages/logs/success/",
+                 "logs/armv7l/success/", "logs/success/")]
+        supplied = os.environ.get("OFFICIAL_WEBSERVER_LOG_URL")
+        if supplied:
+            if not supplied.startswith(product) or ".." in PurePosixPath(supplied).parts:
+                raise ValueError("build log URL outside Official 20261130.2")
+            urls.insert(0, supplied)
+    for url in urls:
+        try:
+            raw = repo["fetch"](url, 64 << 20)
+        except (URLError, OSError, ValueError) as exc:
+            reports[url] = str(exc)
+            continue
+        if b"org.tizen.webserver" in raw and b"%build" in raw and b"rpmbuild" in raw:
+            (work/"official-build.log").write_bytes(raw)
+            reports["official_url"] = url
+            break
+        reports[url] = "unqualified content"
+    pattern = re.compile(r"\b(?:g?make|ninja)\b.*(?:-j\s*\d*|--jobs)|PREFIX|Entering directory.*(?:common|lighttpd|sqlite|fcgi)|(?:cp|install) .*?(?:Log|Thread)\.h|(?:main|WebServer)\.cpp|No rule to make target|cannot create executables", re.I)
+    def events(lines):
+        return [(i, line.rstrip()[:1200]) for i,line in enumerate(lines,1) if pattern.search(line)]
+    for label, path in (("spec",spec),("puqOnk",local),("official",work/"official-build.log"),
+                        ("rerun",work/"baseline/gbs.log")):
+        if path.is_file():
+            with path.open(errors="replace") as src:
+                reports[label] = events(src)
+    (work/"webserver-log-comparison.json").write_text(json.dumps(reports))
+    print("PKG_BUILD_LOG", "OFFICIAL_AND_LOCAL" if "official" in reports else "OFFICIAL_UNAVAILABLE",
+          "PREFIX_MODULE_ORDER_JOBS", work/"webserver-log-comparison.json", flush=True)

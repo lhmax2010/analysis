@@ -1,0 +1,106 @@
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ ( cd /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline || exit
+f=$(find GBS-ROOT/local/repos -path '*logs/fail*' -name log.txt | head -1); echo "LOG $f"
+grep -anE '(error|Error|undefined reference|No such file|not found|cannot find|fatal)' "$f" | grep -avE 'CMakeCCompilerId|CMakeCXXCompilerId|-Werror|error-limit|errors\.c' | cut -c1-260 | head -40
+echo "== before make failure"; grep -an 'Error 2' "$f" | head -3
+n=$(grep -an 'Error [0-9]' "$f" | head -1 | cut -d: -f1); [ -n "$n" ] && sed -n "$((n>60?n-60:1)),$((n))p" "$f" | cut -c1-260 | grep -av '^\[ *[0-9]*s\] *$' | tail -45
+echo "== build start"; grep -anE 'Using toolchain|CC=|CXX=|-fuse-ld|Building for|Executing\(%build\)' "$f" | cut -c1-200 | head -8 )
+LOG GBS-ROOT/local/repos/qb1111/armv7l/logs/fail/org.tizen.webserver-0.4-1/log.txt
+452:[  171s] mv: cannot stat `/usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/liblto_plugin.so': No such file or directory
+455:[  171s] chroot: failed to run command '/usr/bin/lua': No such file or directory
+457:[  171s] .init_b_cache/scripts/gcc-warning-build-env.post: line 5: xargs: command not found
+458:[  171s] .init_b_cache/scripts/gcc-warning-build-env.post: line 5: find: command not found
+459:[  171s] .init_b_cache/scripts/gcc-warning-build-env.post: line 5: xargs: command not found
+460:[  171s] /usr/bin/gcc-force-options-only: line 17: find: command not found
+461:[  171s] /usr/bin/gcc-force-options-only: line 141: find: command not found
+462:[  171s] /usr/bin/gcc-force-options-only: line 172: find: command not found
+463:[  171s] /usr/bin/gcc-force-options-only: line 197: find: command not found
+464:[  171s] /usr/bin/gcc-force-options-only: line 203: find: command not found
+467:[  171s] sed: can't read /etc/security/limits.conf: No such file or directory
+855:[  188s] /var/tmp/rpm-tmp.eNurKv: line 2: /usr/bin/hal-compatibility-checker: No such file or directory
+858:[  188s] /var/tmp/rpm-tmp.Pij8dO: line 2: /usr/bin/hal-compatibility-checker: No such file or directory
+903:[  191s] /usr/bin/kernel-install: No such file or directory
+945:[  197s] rm: cannot remove `/opt/share/security-config/test': No such file or directory
+946:[  197s] cat: /etc/tizen-build.conf: No such file or directory
+957:[  200s] chmod: cannot access `/var/lib/buxton2/*': No such file or directory
+958:[  200s] /var/lib/buxton2/*: No such file or directory
+959:[  200s] chmod: cannot access `/etc/buxton2/*': No such file or directory
+960:[  200s] /etc/buxton2/*: No such file or directory
+986:[  202s] /var/tmp/rpm-tmp.Zawiaw: line 11: pkg_initdb: command not found
+987:[  202s] /var/tmp/rpm-tmp.Zawiaw: line 12: install_preload_pkg: command not found
+988:[  202s] /var/tmp/rpm-tmp.Zawiaw: line 19: pkgcmd: command not found
+989:[  202s] /var/tmp/rpm-tmp.Zawiaw: line 21: /etc/package-manager/pkgmgr-label-initial-image.sh: No such file or directory
+1294:[  205s] /var/tmp/rpm-tmp.JDa0DO: line 140: PREFIX: command not found
+1553:[  207s] make[1]: *** [CMakeFiles/Makefile2:192: po/CMakeFiles/po.dir/all] Error 2
+1609:[  207s] Tizen/main.cpp:26:10: fatal error: 'Log.h' file not found
+1613:[  207s] WebServer.cpp:31:10: fatal error: 'Thread.h' file not found
+1621:[  207s] 2 errors generated.
+1622:[  207s] make[4]: *** [/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/build/make/rules/c.mk:6: /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/app/WebServer.o] Error 1
+1624:[  207s] 2 errors generated.
+1625:[  207s] make[4]: *** [/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/build/make/rules/c.mk:6: /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/app/main.o] Error 1
+1681:[  208s] configure: error: in `/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/intermidiates/lighttpd':
+1682:[  208s] configure: error: C compiler cannot create executables
+1684:[  208s] make[5]: *** [Makefile:245: /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/lib/liblighttpd.so] Error 77
+1709:[  241s] cc -fPIC -DLINUX -Wall -g3 -DDEBUG -O0 -Wno-error=unused-function -Wno-error=missing-field-initializers -fmessage-length=0 -fPIC -D__linux__ -DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutd
+1710:[  241s] cc -fPIC -DLINUX -Wall -g3 -DDEBUG -O0 -Wno-error=unused-function -Wno-error=missing-field-initializers -fmessage-length=0 -fPIC -D__linux__ -DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutd
+1715:[  254s] cc -fPIC -DLINUX -Wall -g3 -DDEBUG -O0 -Wno-error=unused-function -Wno-error=missing-field-initializers -fmessage-length=0 -fPIC -D__linux__ -DSQLITE_HAS_CODEC -DSQLITE_EXTRA_INIT=sqlcipher_extra_init -DSQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutd
+1735:[  259s] armv7l-tizen-linux-gnueabi-clang++: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/fcgi/libfcgi/.libs/libfcgi.a'
+1736:[  259s] armv7l-tizen-linux-gnueabi-clang++: error: no such file or directory: '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/common/lib/libcommon.a'
+== before make failure
+1553:[  207s] make[1]: *** [CMakeFiles/Makefile2:192: po/CMakeFiles/po.dir/all] Error 2
+1756:[  259s] make[5]: *** [/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/build/make/rules/modules.mk:12: _build-modules] Error 2
+1757:[  259s] make[4]: *** [/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/build/make/rules/modules.mk:12: _build-modules] Error 2
+[  207s] [ 32%] Generating bo_BO.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/bg_BG.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/bg_BG.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/bo_BO.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/bo_BO.po
+[  207s] [ 33%] Generating cs_CZ.mo
+[  207s] [ 35%] Generating da_DK.mo
+[  207s] [ 36%] Generating en_US.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/cs_CZ.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/cs_CZ.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/da_DK.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/da_DK.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/en_US.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/en_US.po
+[  207s] [ 38%] Generating es.mo
+[  207s] [ 39%] Generating et_EE.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/es.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/es.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/et_EE.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/et_EE.po
+[  207s] [ 40%] Generating fa_IR.mo
+[  207s] [ 42%] Generating fi_FI.mo
+[  207s] [ 43%] Generating fr.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/fa_IR.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/fa_IR.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/fi_FI.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/fi_FI.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/fr.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/fr.po
+[  207s] [ 45%] Generating gu_GU.mo
+[  207s] [ 46%] Generating ha_NG.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/gu_GU.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/gu_GU.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ha_NG.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ha_NG.po
+[  207s] [ 47%] Generating he_IL.mo
+[  207s] [ 49%] Generating hr_HR.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/he_IL.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/he_IL.po
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/hr_HR.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/hr_HR.po
+[  207s] [ 50%] Generating hu_HU.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/hu_HU.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/hu_HU.po
+[  207s] [ 52%] Generating id_ID.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/id_ID.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/id_ID.po
+[  207s] [ 53%] Generating ig_NG.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ig_NG.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ig_NG.po
+[  207s] [ 54%] Generating it_LT.mo
+[  207s] make[2]: *** No rule to make target 'po/ks_IN@devanagari.po', needed by 'po/ks_IN@devanagari.mo'.  Stop.
+[  207s] make[2]: *** Waiting for unfinished jobs....
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/it_LT.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/it_LT.po
+[  207s] [ 56%] Generating ka_KA.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ka_KA.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ka_KA.po
+[  207s] [ 57%] Generating kk_KZ.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/kk_KZ.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/kk_KZ.po
+[  207s] [ 59%] Generating ko_KO.mo
+[  207s] cd /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po && /usr/bin/msgfmt -o /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ko_KO.mo /home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/po/ko_KO.po
+[  207s] make[2]: Leaving directory '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4'
+[  207s] make[1]: *** [CMakeFiles/Makefile2:192: po/CMakeFiles/po.dir/all] Error 2
+== build start
+1117:[  205s] Building for target armv7l-tizen-linux
+1124:[  205s] + export CC=armv7l-tizen-linux-gnueabi-clang CXX=armv7l-tizen-linux-gnueabi-clang++
+1125:[  205s] + CC=armv7l-tizen-linux-gnueabi-clang
+1126:[  205s] + CXX=armv7l-tizen-linux-gnueabi-clang++
+1198:[  205s] + export CC=/home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang
+1199:[  205s] + CC=/home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang
+1206:[  205s] + export CXX=/home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang++
+1207:[  205s] + CXX=/home/abuild/rpmbuild/BUILD/.pm12-driver/armv7l-tizen-linux-gnueabi-clang++
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$

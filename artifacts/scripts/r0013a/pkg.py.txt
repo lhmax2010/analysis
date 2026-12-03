@@ -326,25 +326,37 @@ def worker():
             if n=="libgcrypt":raise ValueError("intentional low-level CU exceptions require a reviewed per-file allowlist; no blanket -Os")
             row,candidates,names=dev["resolve"](settings,"libtvs-core" if n=="tvs-core" else n)
             names={v for v in names if not v.endswith(("-debugsource","-debuginfo"))}
-            if row["repository"]=="Base":
-                if n=="rpm":
-                    pin=next(r["source_rpms"] for r in rows if r["doc_source"]=="rpm")
-                    candidates=[r for r in candidates if r["srpm"]==pin]
-                    names &= {r["name"] for r in candidates}
-                sources={r["srpm"] for r in candidates}
-                if len(sources)!=1:raise ValueError("unresolved published SRPM "+repr(sorted(sources)))
-                sr=sources.pop()
-                archive=lib("matched-qb")["find_srpm"](repo,"official",work,sr)
-                src,spec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),work)
-            else:
+            if row["repository"]=="Base" and n=="rpm":
+                pin=next(r["source_rpms"] for r in rows if r["doc_source"]=="rpm")
+                candidates=[r for r in candidates if r["srpm"]==pin]
+                names &= {r["name"] for r in candidates}
+            sources={r["srpm"] for r in candidates}
+            if len(sources)!=1:
+                raise Stop("ambiguous published SRPM "+repr(sorted(sources)))
+            sr=sources.pop()
+            p4tree=None
+            if row["repository"]!="Base":
                 check_credential(["p4", "login", "-s"], "p4-ticket")
                 try:
-                    src,spec=ole["source_for"](gbs,repo,settings.stager,row,candidates,shelves,{},work)
+                    p4tree,_=ole["source_for"](gbs,repo,settings.stager,row,candidates,shelves,{},work)
                 except (OSError, ValueError, subprocess.SubprocessError):
                     check_credential(["p4", "login", "-s"], "p4-ticket")
                     raise
+            # Freeze the uninstrumented reference first. Even a non-canary mismatch stops the batch.
+            try:
+                reference=work/"official-srpm"
+                reference.mkdir()
+                archive=lib("matched-qb")["find_srpm"](repo,"official",reference,sr,
+                    product=product if p4tree is not None else None)
+                _,spec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),reference)
+                src=spec.parent
+                gate=lib("source-gate")
+                gate["verify"](p4tree,src,archive,sr,work)
+            except (ValueError,KeyError,OSError,subprocess.SubprocessError) as exc:
+                raise Stop(f"SOURCE_EQUIV_REQUIRED {sr} {exc}") from exc
+            # GBS obs input style consumes the verified flat spec + sources directly.
+            # Each lane instruments the same saved original; the source archive stays intact.
             original=spec.read_text();spec.chmod(spec.stat().st_mode|0o200)
-            gbs.local_git(src,work)
             recipe=dev["base_recipe"](key)
             if key=="N5":recipe["treatment"]["compile"]=["-Os"]
             if key=="N4":
@@ -356,11 +368,20 @@ def worker():
             if key=="N4":
                 recipe["dwarf_options"]={"baseline":[],"treatment":[]}
             recipe["pkg_trial"]=True
+            recipe["flat_srpm"]=True
+            recipe["canary_probe"]=(idx==0)
             dev["identities"](work,row["doc_source"],candidates)
             lanes={}
             for label in ("baseline","treatment"):
                 capacity()
                 lanes[label]=dev["lane_build"](settings,src,spec,original,work,names,recipe,label,HERE)
+                if idx==0 and label=="baseline":
+                    old=WS/"temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/gbs.log"
+                    gate["canary_log"](repo,product,work,p4tree/"packaging"/spec.name,old)
+                    with (work/label/"gbs.log").open(errors="replace") as buildlog:
+                        probe=any(re.search(r"(?:^|\]\s+)PM_WRAPPER_TRANSPARENCY_PASS\s*$",line) for line in buildlog)
+                    if not lanes[label]["error"] and not probe:
+                        raise Stop("no successful wrapper/direct compile, link and execution receipt")
                 if lanes[label]["error"]:raise ValueError(str(lanes[label]["error"]))
             result["lanes"]={k:{"bytes":i["metrics"]["total"],"proof":i["delivery"],"link":i["link_argv_path"]} for k,i in lanes.items()}
             scope=dev["matching_binary_scopes"](*(lanes[k]["metrics"] for k in ("baseline","treatment")))

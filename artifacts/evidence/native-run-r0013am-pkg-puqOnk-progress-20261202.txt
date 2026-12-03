@@ -1,0 +1,19 @@
+== running: 0 process(es); status: pkg 2
+== milestones
+PRODUCT_SUBSTITUTED http://repos.vd.sec.samsung.net/priv/168.219.236.43:81/PRV/builds/b567/19437567/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261125.1/ -> http://repos.vd.sec.samsung.net/priv/168.219.246.227:81/PRV/builds/b357/19486357/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261130.2/ BA
+SHELVES_VERIFIED c89e2317911e12a9725e81e63c9cc9b9aa8ec8d04f1dfb85a4609f083deb6736 EXCLUDED_CL 14337558 OWNER libdeflate FILES 1
+PKG_PLAN 104 canary org.tizen.webserver unranked ['machine-learning-api', 'mmi-plugins-default', 'tvs-list-app', 'ug_rct', 'vulkan-utility-libraries']
+PKG_RESULT N5 org.tizen.webserver REVIEW GBS_FAILURE_LOG log.txt [  259s] risc-v-Alienware-Aurora-R16 failed "build org.tizen.webserver.spec" at Thu Dec  3 05:40:06 UTC 2026.
+PKG_STOP canary failed; no remaining package queued
+== last log lines
+PM12_FAILURE_CONTEXT {"abort": ["[  259s] make[1]: Leaving directory '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4'", "[  259s] make: *** [Makefile:136: all] Error 2", "[  259s] error: Bad exit status from /var/tmp/rpm-tmp.JDa0DO (%build)", "[  259s] ", "[  259s] ", "[  259s] RPM build errors
+PM12_REPORT "/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/lane.json"
+PM12_LINK_FAILURE {"diagnostics": ["\"/emul/usr/bin/clang-22\" -cc1 -triple thumbv8a-tizen-linux-gnueabi -O2 -emit-obj -mllvm -arm-implicit-it=thumb -dumpdir a- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCCompilerId.c -mrelocation-model p
+PKG_RESULT N5 org.tizen.webserver REVIEW GBS_FAILURE_LOG log.txt [  259s] risc-v-Alienware-Aurora-R16 failed "build org.tizen.webserver.spec" at Thu Dec  3 05:40:06 UTC 2026.
+PKG_STOP canary failed; no remaining package queued
+== current package dir: 000-N5-org.tizen.webserver/
+-- 000-N5-org.tizen.webserver/baseline/gbs.log (13:40:06)
+     /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.puqOnk/000-N5-org.tizen.webserver/baseline/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*
+error: <gbs>some packages failed to be built
+== disk
+/dev/nvme0n1p1  1.8T  1.4T  309G  83% /home1
