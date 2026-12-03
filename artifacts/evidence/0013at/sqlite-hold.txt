@@ -1,0 +1,16 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013at-cu.XXXXXX"); cd "$d"
+p=ad675eba63c926c43ce4a8f565775599721a8b16
+for f in r0013as/n5.py r0013at/sqlite.py; do curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/$f" -o "${f##*/}"; done
+printf '%s\n' '41eb97d97a5be0130323e66797f37cbb8cf2ffb8f0324815fb7f23faa2b083e9  n5.py' '1cc1be4b860633e7bfc55cb701cdeeee779a1946d888448986a0ee72cb1c6495  sqlite.py' | sha256sum -c -
+LC_ALL=C nice -n 19 ionice -c3 python3 -B n5.py /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.2nlPFS/000-N5-org.tizen.webserver
+)
+n5.py: OK
+sqlite.py: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013as-cu.mvfdye8m
+N5_RETAINED False paired_inputs 4 unproved 1
+SQLITE {"hold": "no unique SQLite object on link to installed build ID; link outputs ['/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/bin/libsqlite3.a', '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/bin/webserver', '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/lib/liblighttpd.so', '/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/lib/libwebconv.so', 'a.out', 'conftest', 'lighttpd', 'lighttpd-angel', 't/test_array', 't/test_base64', 't/test_buffer', 't/test_burl']"}
+N5_PACKET cf19e7779bff9853fd7dc8d2021c6f08f08035fe8bc3da78c576f1404db1f207 parts 1 read: sed -n '1p' /home1/chengkai/vd-tree/workspace/temp/pm0013as-cu.mvfdye8m/n5.packet
+chengkai@risc-v-Alienware-Aurora-R16:src$

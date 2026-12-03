@@ -1,0 +1,52 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ python3 -B - <<'PY'
+from pathlib import Path
+import subprocess,hashlib,json,shlex,re
+w=Path('/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.2nlPFS/000-N5-org.tizen.webserver')
+for label in ('baseline','treatment'):
+ d=w/label;r,=(d/'GBS-ROOT/local/BUILD-ROOTS').glob('scratch.armv7l.*');b=r/'home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4';print(label, [(x['path'],x['build_id']) for x in json.loads((d/'lane.json').read_bytes())['metrics']['files'] if x['path'].endswith('/liblighttpd.so')]); rows=set()
+ for s in (d/'link-argv.txt').read_text().splitlines():
+  a=shlex.split(s)
+  if '-o' in a and Path(a[a.index('-o')+1]).name in ('lighttpd','liblighttpd.so'):
+   rows.add((a[a.index('-o')+1],tuple(t for t in a if 'sqlite' in t.lower())))
+ for row in sorted(rows): print('LINK',row)
+ for n in ('sqlite3.o','libsqlite3.a','liblighttpd.so','lighttpd'):
+  for p in sorted(b.rglob(n)):
+   if not p.is_file():continue
+   blob=p.read_bytes();x=re.findall(r'Build ID: (\w+)',subprocess.run(['readelf','-nW',p],capture_output=True,text=True).stdout) if blob.startswith(b'\x7fELF') else []
+   print('FILE',p.relative_to(b),len(blob),hashlib.sha256(blob).hexdigest(),x)
+   if n=='libsqlite3.a':
+    t=subprocess.run(['ar','t',p],capture_output=True,text=True);print('MEMBERS',t.stdout.splitlines()[:8]);
+    for m in [v for v in t.stdout.splitlines() if 'sqlite3' in v][:2]:
+     z=subprocess.check_output(['ar','p',p,m]);print('MEMBER',m,len(z),hashlib.sha256(z).hexdigest())
+PY
+baseline [('/usr/apps/org.tizen.webserver/bin/liblighttpd.so', '78754adc1c4dfd89738834777e773fce9cdaf75d')]
+LINK ('/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/lib/liblighttpd.so', ('/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/sqlite/libsqlite3.a',))
+LINK ('lighttpd', ('/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/sqlite/libsqlite3.a',))
+FILE output/Tizen/intermidiates/sqlite/sqlite3.o 3278724 7c06710ef6db03431c1b63a51837d687882d39861914285ef4dca4ec286985ae []
+FILE webserver/thirdparty/sqlite/arm/libs/sqlite3.o 1930876 c62daa50ba5b3c19cdceb219a3f2183574385c2256ba6f5515a2f8b82c866c66 []
+FILE output/Tizen/bin/libsqlite3.a 5416 5d6f2b05d8897c8126c925ee80344db205b2ec99377252911490f788802f1b5e ['771fc28d7776e8afb5c0be04eaf74acdeddd0dbe']
+MEMBERS []
+FILE output/Tizen/intermidiates/sqlite/libsqlite3.a 3286320 c9a7d469319ca5d3bec7fde7d2ca6155c31e61a83f2bff97414029072dfda906 []
+MEMBERS ['sqlite3.o']
+MEMBER sqlite3.o 3278724 7c06710ef6db03431c1b63a51837d687882d39861914285ef4dca4ec286985ae
+FILE webserver/thirdparty/sqlite/arm/libs/libsqlite3.a 1936686 09cc1c26b392ab889aa3345df580b792afe6f25068d3c9690244cf2231c74413 []
+MEMBERS ['sqlite3.o']
+MEMBER sqlite3.o 1930856 c94e70a3a866a344a51a7018c27cd4b3d56affd8dfc8d6a69bf2ffccb250f82a
+FILE output/Tizen/lib/liblighttpd.so 4265800 b14c1a8d2250cf63de8bf4653a5096fba2b9af350a617588b5afb334b60b9769 ['e4a4258723156df3f52514c389b7afd36d47e451']
+FILE output/Tizen/intermidiates/lighttpd/src/lighttpd 4273316 fb568bc8defd25262b94668b14c1e9bb1b63ee54ee5ad52b2a5226d525111767 ['fb85b66f105f5186a358dbe7e881aafe3fc09105']
+treatment [('/usr/apps/org.tizen.webserver/bin/liblighttpd.so', 'b228279f541060b8594406165e8de18778a87c35')]
+LINK ('/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/output/Tizen/lib/liblighttpd.so', ('/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/sqlite/libsqlite3.a',))
+LINK ('lighttpd', ('/home/abuild/rpmbuild/BUILD/org.tizen.webserver-0.4/webserver/../output/Tizen/intermidiates/sqlite/libsqlite3.a',))
+FILE output/Tizen/intermidiates/sqlite/sqlite3.o 3278724 7c06710ef6db03431c1b63a51837d687882d39861914285ef4dca4ec286985ae []
+FILE webserver/thirdparty/sqlite/arm/libs/sqlite3.o 1930876 c62daa50ba5b3c19cdceb219a3f2183574385c2256ba6f5515a2f8b82c866c66 []
+FILE output/Tizen/bin/libsqlite3.a 5416 5d6f2b05d8897c8126c925ee80344db205b2ec99377252911490f788802f1b5e ['771fc28d7776e8afb5c0be04eaf74acdeddd0dbe']
+MEMBERS []
+FILE output/Tizen/intermidiates/sqlite/libsqlite3.a 3286320 113447307e81d09a39a59ffbb238e5c660aa19ac4677fac12b4cf4e39b4c3149 []
+MEMBERS ['sqlite3.o']
+MEMBER sqlite3.o 3278724 7c06710ef6db03431c1b63a51837d687882d39861914285ef4dca4ec286985ae
+FILE webserver/thirdparty/sqlite/arm/libs/libsqlite3.a 1936686 09cc1c26b392ab889aa3345df580b792afe6f25068d3c9690244cf2231c74413 []
+MEMBERS ['sqlite3.o']
+MEMBER sqlite3.o 1930856 c94e70a3a866a344a51a7018c27cd4b3d56affd8dfc8d6a69bf2ffccb250f82a
+FILE output/Tizen/lib/liblighttpd.so 4294428 e003172695aa2c758dffcb5fcec7154658108ffb6b75a0695b494eaa6d0bad11 ['3743470442cf29e209bcbe5487fd80147d045faa']
+FILE output/Tizen/intermidiates/lighttpd/src/lighttpd 4297864 f7c8e20ddeec6065871a8c816e7321147cbbc9c8f0a94fbe1f3e5e6f62fe62b2 ['077c870513035cf7369ffd80a689ddf2aa3c6a3f']
+chengkai@risc-v-Alienware-Aurora-R16:src$
