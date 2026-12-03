@@ -1,0 +1,18 @@
+n5.py: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013as-cu.lp39yrwb
+N5_RETAINED False paired_inputs 4 unproved 1
+N5_PACKET 43a54c11388c2612a0fb1c2059e73c0188c433c0bc9eb415f1d3e8e9bb5be02d parts 1 read: sed -n '1p' /home1/chengkai/vd-tree/workspace/temp/pm0013as-cu.lp39yrwb/n5.packet
+hardening.py: OK
+owners.py.txt: OK
+libir_guard.py: OK
+WORKDIR /home1/chengkai/vd-tree/workspace/temp/pm0013as-hardening.e89rpfsm
+CUSTOM_RETAINED_EXTRACTS none found
+IMAGE 37564293 all_elfs 6842 arm_loadable 4796 markers {'FAIL_REFERENCE': 3854, 'NO_VISIBLE_REFERENCE': 927, 'GUARD_REFERENCE_ONLY': 10, 'PROVIDER_OR_LOCAL_DEFINITION': 1, 'NO_SYMBOL_TABLE': 4}
+IMAGE 37777148 all_elfs 6839 arm_loadable 4793 markers {'FAIL_REFERENCE': 3319, 'NO_VISIBLE_REFERENCE': 1452, 'GUARD_REFERENCE_ONLY': 17, 'PROVIDER_OR_LOCAL_DEFINITION': 1, 'NO_SYMBOL_TABLE': 4}
+FAIL_REFERENCE_LOSS 37777148 612
+ERRORS 2
+TABLES 676a6e7eed84454d5a69700dd78edcee0974b91baecdbe829b720bafed9cf21e parts 103 page: sed -n '1p' /home1/chengkai/vd-tree/workspace/temp/pm0013as-hardening.e89rpfsm/packet.txt
+LIBIR 37564293 references 6 named_fail_callers 0
+LIBIR 37777148 references 0 named_fail_callers 0
+PARITY 37777148-parity {'matched_paths': 4790, 'relro False -> True': 23, 'ssp FAIL_REFERENCE -> NO_VISIBLE_REFERENCE': 596, 'fortify False -> True': 179, 'fortify True -> False': 34, 'ssp NO_VISIBLE_REFERENCE -> FAIL_REFERENCE': 77, 'ssp FAIL_REFERENCE -> GUARD_REFERENCE_ONLY': 16, 'ssp GUARD_REFERENCE_ONLY -> NO_VISIBLE_REFERENCE': 9, 'relro True -> False': 28, 'now True -> False': 2}
+LIBIR_PACKET b0b5ffb73ca2d6cb5130b30bcca257c93605016064f8c3d97b2214363e77dbe6 parts 15 read: sed -n '1p' /home1/chengkai/vd-tree/workspace/temp/pm0013as-guard.9ngbu3vv/libir.packet
