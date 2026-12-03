@@ -316,3 +316,7 @@ Official A 37864535, HDMI disconnected. Cold 5/5, median 113.372 s. Warm 5/5. Id
 ### 0013al / 0013am · Overnight A handoff
 
 A at Home, root off (UID 5001). Six cold-process launch attempts excluded due to earlier AMD prelaunch. Hardware 4K decode to EOS confirmed; video drop measurement open. S13 lacks module section bases. No physical work overnight. Both native transcripts verified. HQ06/07 rev3 and Phase 2 matrix decoded. GNU native and GCC-driver ABS32-in-text accepted by default for both output types and rejected by strict policy. Pkg and fixture pin 8837c21 awaiting PM review. No A32_RECEIPT received. [Evidence, tables and morning queue](../comms/codex_to_claude/0013am_reply.md)
+
+### 0013an · Board A and native linker readback
+
+A completed 5 dedicated L1 boots (0 eligible). L2 first five median 1.412 s. DVDE to video EOS 630.361 s; playback CPU 18.36%. Drops unavailable. A at Home; SDB UID 5001. No B–D board trials. PM accepted jIM2Eg A32. Retained receipt and K4/K5 plus both LLVMgold/BFD routes pinned at 25b2648. Package canary receipt, vendor S13 source guard, lld PIE relocation mechanism and corrected HQ owner joins requested from native. Readback pin 9aa13a4. [Evidence and commands](../comms/codex_to_claude/0013an_reply.md)

@@ -1,0 +1,142 @@
+{
+  "L1": [
+    {
+      "boot": "37141c6e-65ad-4364-9836-9e55c5b3f79f",
+      "evidence": "l1-launch.txt",
+      "prior": [
+        "438",
+        "result: running"
+      ],
+      "sha256": "158a0aad5469cae118492199dd3153c815da0139a634d5d0a095b1f2f23fee40",
+      "verdict": "EXCLUDED_EXISTING_PROCESS"
+    },
+    {
+      "boot": "64fa53e0-efca-4049-8fa9-9158270fe0d2",
+      "evidence": "l1-launch.txt",
+      "prior": [
+        "467",
+        "result: running"
+      ],
+      "sha256": "faead8f7a86d1d327e6ccb382f90772e40c54538ba673f3081b135839fd49bda",
+      "verdict": "EXCLUDED_EXISTING_PROCESS"
+    },
+    {
+      "boot": "8f4b4d75-4989-41aa-a095-f61805fb4327",
+      "evidence": "l1-launch.txt",
+      "prior": [
+        "332",
+        "result: running"
+      ],
+      "sha256": "b9a4062f5a3ca8c434ad58a22073961f7584f7f18b486a1acb7ace5564dbfa07",
+      "verdict": "EXCLUDED_EXISTING_PROCESS"
+    },
+    {
+      "boot": "69532a47-6503-41e4-bf66-3dfccf21c8e2",
+      "evidence": "l1-launch.txt",
+      "prior": [
+        "498",
+        "result: running"
+      ],
+      "sha256": "c88ab05820f499923fa5f2198b800e3c2d61dc3ef1d7e1b19d2917fb7e31d7d6",
+      "verdict": "EXCLUDED_EXISTING_PROCESS"
+    },
+    {
+      "boot": "7b740a62-1dc1-48a5-a6a9-2168cec43f07",
+      "evidence": "l1-launch.txt",
+      "prior": [
+        "395",
+        "result: running"
+      ],
+      "sha256": "c99b8d6bf9eb38e2a961856f955a932b3a97a37f4997c96a347ab72fa5952657",
+      "verdict": "EXCLUDED_EXISTING_PROCESS"
+    }
+  ],
+  "L2": {
+    "1": {
+      "new_pid": "2062",
+      "old_pid": "1554",
+      "resume": "3628.032966718",
+      "seconds": 1.3937585,
+      "sha256": "afa3cf48aaf7387ce73f0b4dbc40b3bfb410dc0c27736afc60225dc09bc40cf8",
+      "start": "3626.639208218"
+    },
+    "2": {
+      "new_pid": "3701",
+      "old_pid": "2062",
+      "resume": "3723.706260112",
+      "seconds": 1.399512,
+      "sha256": "65a12ab51280c5f8a8a04ed09f8e22eec80c082a828ee0a0c0989d714fa5d951",
+      "start": "3722.306748112"
+    },
+    "3": {
+      "new_pid": "3795",
+      "old_pid": "3701",
+      "resume": "3735.336280442",
+      "seconds": 1.536227333,
+      "sha256": "63cdf59f10a0187afad953755d370163afcef6c5afa60fa651e7745c4de1083c",
+      "start": "3733.800053109"
+    },
+    "4": {
+      "new_pid": "3884",
+      "old_pid": "3795",
+      "resume": "3747.508048356",
+      "seconds": 1.412123833,
+      "sha256": "01ff67a65a4bb164e3d513d7a98b457c83c1d25ace01e75bd8042ede095c5d14",
+      "start": "3746.095924523"
+    },
+    "5": {
+      "new_pid": "3985",
+      "old_pid": "3884",
+      "resume": "3759.903336520",
+      "seconds": 1.48973825,
+      "sha256": "49bfabd514540b0ad48f30766b7be66ee57840a9d94821197d2ccd00b22c0bd5",
+      "start": "3758.413598270"
+    },
+    "6": {
+      "new_pid": "4067",
+      "old_pid": "3985",
+      "resume": "3771.120260934",
+      "seconds": 1.395990583,
+      "sha256": "e9a2f30de66350588eac4d56d8255eb8b41c89c79879e2036fcc89b59327891f",
+      "start": "3769.724270351"
+    }
+  },
+  "L2_first_five": {
+    "IQR": 0.09022624999999995,
+    "median": 1.412123833,
+    "n": 5
+  },
+  "play": [
+    {
+      "boot": "7b740a62-1dc1-48a5-a6a9-2168cec43f07",
+      "cpu_busy_pct": 18.3604456116419,
+      "cpu_jiffy_deltas": [
+        17186,
+        0,
+        33254,
+        455819,
+        222,
+        0,
+        52122,
+        0
+      ],
+      "cpu_uptime": [
+        "577.10",
+        "1177.11"
+      ],
+      "drops": "unavailable",
+      "elapsed_s": 630.361032767,
+      "functional": "PASS",
+      "home": "TA_native-home",
+      "interval_range_s": [
+        9.95,
+        10.05
+      ],
+      "intervals": 60,
+      "media_pid": "3808",
+      "raw_samples": 65,
+      "streamon": "560.065694866",
+      "video_sink_eos": "1190.426727633"
+    }
+  ]
+}

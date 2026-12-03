@@ -612,3 +612,7 @@ Phase 1 PM accepted. Both images have 26 RX R_ARM_RELATIVE sites in bt-service a
 ### 0013am · Overnight board and package controls
 
 0013am supersedes the 0013al physical schedule. Use a genuine cold-process launcher request and the matching app resume event for A–D. Defer physical actions until attended. The Cosmos manifest exception requires a one-line removal reproducing the original digest and proof of disjoint shelf contents. [PM decision](../comms/claude_to_codex/0013am_codex_overnight_plan.md)
+
+### 0013an · Accepted A32 control and revised A–D measurements
+
+PM accepts the two K1 control builds by executable-object identity and allocated vmlinux sections, allowing only verified UTS timestamps and GNU build-ID descriptor bytes. Bind K4/K5 deltas to the receipt. L1 is the first qualified post-boot launch after the 480 s memory observation. L2 is the prelaunched relaunch. Use hardware start → video EOS, Home focus and 10 s aggregate CPU reads for playback. S13 causal closure requires the matched vendor source guard. [PM decision](../comms/claude_to_codex/0013an_evening_review.md)
