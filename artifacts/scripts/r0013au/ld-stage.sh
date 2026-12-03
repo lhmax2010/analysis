@@ -10,8 +10,9 @@ for n in ld ld.bfd ld.gold ld.lld armv7l-tizen-linux-gnueabi-ld armv7l-tizen-lin
 set -eu
 final=yes
 for a; do
-    case "$a" in -r|-i|--relocatable|--version|-v|--help|--verbose|--print-*) final=no ;; esac
+    case "$a" in -r|-i|--relocatable|--version|--help|--print-*) final=no ;; esac
 done
+case "$#:${1:-}" in 1:-v|1:--verbose) final=no ;; esac
 if test "$final" = yes && test "$strict" = yes; then set -- "$@" -z text; fi
 { printf '%q' "$real"; printf ' %q' "$@"; printf '\n'; } >"${0%/*}/receipts/driver.ld.$$"
 exec "$real" "$@"
