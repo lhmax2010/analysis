@@ -158,13 +158,18 @@ for route in llvm-stock-bfd llvm-autoload-bfd llvm-plugin-lib llvm-plugin-bfd-di
     if test "$out" = gnu-native-default-shared-pic || test "$out" = llvm-autoload-bfd-default-shared-pic; then
       echo "LOADER_TRACE $out" >>plugin-probes.log
       LD_DEBUG=files "${argv[@]}" > "$out.log" 2>&1 || rc=$?
-      if grep -F 'LLVMgold.so' "$out.log" >>plugin-probes.log; then
-        echo NATIVE_LOADER_MENTIONS_LLVMGOLD >>plugin-probes.log
-      elif grep -E 'calling init|generating link map' "$out.log" >/dev/null; then
-        echo NATIVE_LOADER_NO_LLVMGOLD >>plugin-probes.log
-      else
-        echo NATIVE_LOADER_TRACE_UNAVAILABLE >>plugin-probes.log
-      fi
+      awk -v route="$route" '
+        $2=="transferring" && $3=="control:" && $NF ~ /\/ld(\.bfd)?$/ {bfd[$1]=1}
+        /calling init:|generating link map/ {seen[$1]=1; if (/LLVMgold\.so/) gold[$1]=$0}
+        END {
+          found=0
+          for (pid in bfd) if (seen[pid]) {
+            found=1
+            if (pid in gold) print "BFD_LOADER",route,pid,"LLVMGOLD",gold[pid]
+            else print "BFD_LOADER",route,pid,"NO_LLVMGOLD"
+          }
+          if (!found) print "BFD_LOADER",route,"TRACE_UNAVAILABLE"
+        }' "$out.log" >>plugin-probes.log
     else
       "${argv[@]}" > "$out.log" 2>&1 || rc=$?
     fi

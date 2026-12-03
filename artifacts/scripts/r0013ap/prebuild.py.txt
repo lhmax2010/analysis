@@ -68,6 +68,8 @@ def gate(W,T,J,rev,port,secs):
     patch=b''.join(line for n,b in patched.items() for line in difflib.diff_bytes(difflib.unified_diff,
         ((original/n).read_bytes() if (original/n).exists() else b'').splitlines(True),b.splitlines(True),
         (('a/linux-6.12/'+n).encode() if (original/n).exists() else b'/dev/null'),('b/linux-6.12/'+n).encode()))
+    if sha(patch)!='f54cc3b2e5344efb21892b526bd33619d2b44de05b78b914492893df746563db':
+        raise ValueError('materialized patch differs from reviewed full native diff')
     (W/'thumb-small-stack.patch').write_bytes(patch)
     print('PATCH_SHA256',sha(patch),flush=True)
     print('PATCH_PACKET',base64.b64encode(zlib.compress(patch,9)).decode(),flush=True)
@@ -128,6 +130,7 @@ def gate(W,T,J,rev,port,secs):
             (W/(lane+'-'+Path(obj).name)).write_bytes(data)
             receipts[lane+'/'+obj]=dict(code=code,selector_sha256=sha((W/'kbuild_argv.py').read_bytes()),provenance=sources[s],config=sha(config),pp=sha(prev[s]) if s in prev else None,argv=sha(json.dumps(v).encode()))
             print('PREBUILD_OBJECT PASS',lane,obj,'executable_sections',len(code),flush=True)
+    runpy.run_path(str(W/'return_state.py'))['capture'](W,config)
     (W/'prebuild.json').write_text(json.dumps(receipts,sort_keys=True))
     print('PREBUILD_GATE PASS',sha((W/'prebuild.json').read_bytes()),flush=True)
     return {n:sha(b) for n,b in patched.items()}

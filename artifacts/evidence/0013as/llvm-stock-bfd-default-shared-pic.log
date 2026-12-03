@@ -1,0 +1,12 @@
+clang version 22.1.8
+Target: armv7l-tizen-linux-gnueabi
+Thread model: posix
+InstalledDir: /usr/bin
+Configuration file: /usr/bin/clang.cfg
+Found candidate GCC installation: /usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0
+Selected GCC installation: /usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0
+Candidate multilib: .;@m32
+Selected multilib: .;@m32
+ "/usr/bin/ld.bfd" -EL -X --hash-style=gnu --build-id --eh-frame-hdr -m armelf_linux_eabi -shared -o llvm-stock-bfd-default-shared-pic /usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crti.o /usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtbeginS.o -L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0 -L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib/../lib -L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib -L/lib/../lib -L/usr/lib -L/usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../armv7l-tizen-linux-gnueabi/lib -L/lib -L/usr/lib -plugin /usr/bin/../lib64/LLVMgold.so -plugin-opt=mcpu=generic pic.o route.o ./libprovider.so -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/crtendS.o /usr/bin/../lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0/../../../../lib/crtn.o
+/usr/bin/ld.bfd: /usr/bin/../lib64/LLVMgold.so: error loading plugin: /usr/bin/../lib64/LLVMgold.so: cannot open shared object file: No such file or directory
+armv7l-tizen-linux-gnueabi-clang: error: linker command failed with exit code 1 (use -v to see invocation)

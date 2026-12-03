@@ -27,6 +27,7 @@ class Selection(unittest.TestCase):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         self.tree = Path(d.name)
+        (self.tree/'.config').write_text('# CONFIG_KASAN is not set\n')
         self.folder = self.tree/'arch/arm/kernel'
         self.folder.mkdir(parents=True)
         self.makefile = self.folder/'Makefile'
@@ -57,6 +58,14 @@ class Selection(unittest.TestCase):
 
     def test_make_rule_rejected(self):
         self.makefile.write_text('CFLAGS_REMOVE_traps.o += -mthumb\n')
+        with self.assertRaisesRegex(ValueError,'per-object rule'):
+            select(self.tree,SRC,'K4',self.dry,self.tree)
+
+    def test_kasan_rule_tracks_config(self):
+        self.makefile.write_text('KASAN_SANITIZE_traps.o := n\n')
+        args, proof = select(self.tree,SRC,'K4',self.dry,self.tree)
+        self.assertEqual(proof['target_specific_rules'][0]['status'],'inert')
+        (self.tree/'.config').write_text('CONFIG_KASAN=y\n')
         with self.assertRaisesRegex(ValueError,'per-object rule'):
             select(self.tree,SRC,'K4',self.dry,self.tree)
 

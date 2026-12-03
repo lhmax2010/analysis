@@ -12,9 +12,10 @@ while read -r sum path outname; do
     curl -fsSL --retry 4 --retry-all-errors --max-time 180 --connect-timeout 15 "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/$path" -o "$file"
     printf '%s  %s\n' "$sum" "$file" | sha256sum -c --status
 done <<'PINS'
-58906ba3736529569f1b2929e94c2b4c8f0ddb9bda05425ffa6cf122848147e4 artifacts/scripts/r0013ar/kbuild_argv.py
-a8aa4a39850ca7f3d49b1f3656999f1f383acf54683642ab07229934417bf754 artifacts/scripts/r0013ap/prebuild.py.txt
-743b43e1dc5c4d7da20989c669e2d31581e050557813902b68b221960078b3ef artifacts/scripts/r0013ap/port.py.txt
+e0bda8cbf50dab9319a87d26b69bf73ff3d47d4b938821d461675a3ef6435bb2 artifacts/scripts/r0013as/return_state.py
+8d86bff204365e875364db4aed20ab8849383dbdd9a9811768e51bb32057a6ad artifacts/scripts/r0013ar/kbuild_argv.py
+3c8186cf71b1ff0e090638d29cc73be6e6851b68a8df5e4612a9576598990b20 artifacts/scripts/r0013ap/prebuild.py.txt
+aee5e9e509a9af54969fb70fa915fcc6ebf5136a597e05ebbdecbcefa20c7ea3 artifacts/scripts/r0013ap/port.py.txt
 200c0fd62cd213565c9fde8f26a1049a1cf4152d08746080151cb3a750cb2096 artifacts/scripts/r0013an/identity.py.txt
 ec451591b50479e6092f244dfa337e8153dc2a09ad781935e6da93f6516933ad artifacts/scripts/r0013ak/callers.py.txt
 8a459b568b22274da25e82417f0df203eeaf56fe34c6f9e95de7a413e4b71ed2 artifacts/scripts/r0013ae/context.py.txt

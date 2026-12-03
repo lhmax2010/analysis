@@ -1,0 +1,17 @@
+chengkai@risc-v-Alienware-Aurora-R16:src$ python3 -B - <<'PY'
+from pathlib import Path
+import json,collections,re,shlex
+w=Path('/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.ZynOHK/000-N5-org.tizen.webserver')
+for k in ('baseline','treatment'):
+ d=w/k;c=collections.Counter();opts=collections.Counter();example={}
+ for p in (d/'elf-proof').glob('*.producers.json'):
+  for v in json.loads(p.read_text()):
+   v=v or '';key=('clang' if 'clang' in v.lower() else 'GNU' if 'GNU' in v else 'other',tuple(re.findall(r'(?<!\S)-O(?:[0-3szg]|fast)?(?=\s|$)',v)));c[key]+=1;example.setdefault(key,v[:200])
+ for l in (d/'driver-argv.txt').read_text().splitlines():
+  a=shlex.split(l)
+  if a[1] in ('compile','compile-link') and any(t.endswith(('.c','.cc','.cpp','.cxx','.C')) for t in a) and not re.search('cmTC_|conftest|CompilerId',l):
+   o=[t for t in a if re.fullmatch(r'-O(?:[0-3szg]|fast)?',t)];opts[o[-1] if o else 'default']+=1
+ print(k,'producer_groups',c,'examples',example,'driver_last_O',opts)
+PY
+baseline producer_groups Counter({('clang', ('-O0',)): 77, ('GNU', ()): 10, ('GNU', ('-O2', '-O2')): 4, ('GNU', ('-O0',)): 1}) examples {('GNU', ()): '(indirect string, offset: 0x41): GNU AS 2.43', ('clang', ('-O0',)): '(indexed string: 0): clang version 22.1.8 /emul/usr/bin/clang-22 --target=armv7l-tizen-linux-gnueabi -resource-dir /usr/lib/clang/22 -D _FILE_OFFSET_BITS=64 --target=armv7l-tizen-linux-gnueabi --drive', ('GNU', ('-O2', '-O2')): '(indirect string, offset: 0x6a): GNU C11 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mtls-dialect=gnu -marm -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -g -g -O2 -O2 -st', ('GNU', ('-O0',)): '(indirect string, offset: 0xa14eb): GNU C17 14.2.0 -mtune=cortex-a8 -mtls-dialect=gnu -marm -march=armv7-a -g3 -O0 -fmessage-length=0 -fPIC'} driver_last_O Counter({'-O0': 129, 'default': 5})
+treatment producer_groups Counter({('clang', ('-O0', '-Os')): 77, ('GNU', ()): 10, ('GNU', ('-O2', '-O2')): 4, ('GNU', ('-O0',)): 1}) examples {('GNU', ()): '(indirect string, offset: 0x42): GNU AS 2.43', ('GNU', ('-O2', '-O2')): '(indirect string, offset: 0x6a): GNU C11 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mtls-dialect=gnu -marm -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -g -g -O2 -O2 -st', ('clang', ('-O0', '-Os')): '(indexed string: 0): clang version 22.1.8 /emul/usr/bin/clang-22 --target=armv7l-tizen-linux-gnueabi -resource-dir /usr/lib/clang/22 -D _FILE_OFFSET_BITS=64 --target=armv7l-tizen-linux-gnueabi --drive', ('GNU', ('-O0',)): '(indirect string, offset: 0xa2784): GNU C17 14.2.0 -mtune=cortex-a8 -mtls-dialect=gnu -marm -march=armv7-a -g3 -O0 -fmessage-length=0 -fPIC'} driver_last_O Counter({'-Os': 134})

@@ -160,18 +160,6 @@ def release_measured(work, label):
     if result.returncode:
         raise Stop("pkg reclaim needs review "+str(work/label))
 
-def has_optimization_argv(path,expected):
-    seen=False
-    for line in path.read_text().splitlines():
-        words=shlex.split(line)
-        if words[1] not in ("compile","compile-link"):continue
-        if any("cmTC_" in a or "CMakeCCompilerId" in a or "conftest" in a for a in words):continue
-        opts=[a for a in words if re.fullmatch(r"-O(?:[0-3zsg]|fast)?",a)]
-        if not opts or opts[-1]!=expected:return False
-        seen=True
-    return seen
-
-
 def paired_abi(lanes,work):
     by_lane=[]
     for label,lane in lanes.items():
@@ -415,7 +403,9 @@ def worker():
             result["text_delta"]=b["text"]-a["text"]
             result["file_delta"]=b["bytes"]-a["bytes"]
             if key=="N5":
-                result["delivery"] &= has_optimization_argv(work/"treatment"/"driver-argv.txt","-Os")
+                n5=runpy.run_path(str(HERE/"n5.py"))["check"](work,lanes)
+                result["n5_proof"]=n5
+                result["delivery"]=n5["pass"] and scope!="ELF_SCOPE_CHANGED"
             if key=="R7":
                 result["relr"]=relr_evidence(work,lanes,n)
                 result["delivery"] &= bool(result["relr"]["qualifying"])

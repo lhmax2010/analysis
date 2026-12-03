@@ -86,6 +86,31 @@ def flag_overrides(buildfile, src):
     return hits
 
 
+# Per-object opt-outs are inert when their instrumentation is absent from .config.
+RULE_CONFIG = {
+    'KASAN_SANITIZE_': ('KASAN',), 'KCSAN_SANITIZE_': ('KCSAN',),
+    'KCOV_INSTRUMENT_': ('KCOV',), 'UBSAN_SANITIZE_': ('UBSAN',),
+    'KMSAN_': ('KMSAN',), 'GCOV_PROFILE_': ('GCOV_KERNEL',),
+    'OBJECT_FILES_NON_STANDARD_': ('OBJTOOL', 'STACK_VALIDATION'),
+}
+
+
+def rule_status(buildfile, src, config):
+    findings = []
+    for number, line in flag_overrides(buildfile, src):
+        key = line.split('=')[0].rstrip(' :+?!')
+        symbols = next((v for k,v in RULE_CONFIG.items() if key.startswith(k)), ())
+        evidence = []
+        enabled = False
+        for symbol in symbols:
+            match = re.search(r'^(?:CONFIG_'+symbol+r'=(.*)|# CONFIG_'+symbol+r' is not set)$',config,re.M)
+            enabled |= bool(match and match[1] not in (None,'n'))
+            evidence.append(match[0] if match else 'CONFIG_'+symbol+' absent')
+        status = 'inert' if symbols and not enabled else 'active-or-unclassified'
+        findings.append(dict(line=number,rule=line,status=status,config=evidence))
+    return findings
+
+
 def select(tree, src, lane, dry, srctree):
     cmd = cmdfile(tree,src)
     # Ac1V3d failed while compiling traps.c; a residual command for that object may be stale.
@@ -103,8 +128,11 @@ def select(tree, src, lane, dry, srctree):
     makefile = directory / 'Kbuild'
     if not makefile.is_file():
         makefile = directory / 'Makefile'
-    overrides = flag_overrides(makefile,src)
-    if overrides:
+    config = (tree/'.config').read_text()
+    overrides = rule_status(makefile,src,config)
+    for row in overrides:
+        print('KBUILD_RULE',lane,src,row,flush=True)
+    if any(row['status'] != 'inert' for row in overrides):
         raise ValueError(f'per-object rule for {src} in {makefile}: {overrides}')
     # Compare generated target and sibling in the same prepared perf tree as a
     # second check for flags from includes, conditionals or computed variable names.
@@ -114,7 +142,8 @@ def select(tree, src, lane, dry, srctree):
         other = str(Path(src).with_name(base + Path(src).suffix))
         if other == src or not (srctree/other).is_file() or not (tree/Path(other).with_suffix('.o')).is_file():
             continue
-        if flag_overrides(makefile, other):
+        sibling_rules = rule_status(makefile, other, config)
+        if any(row["status"] != "inert" for row in sibling_rules):
             continue
         try:
             prior = saved(p,other)
@@ -129,7 +158,9 @@ def select(tree, src, lane, dry, srctree):
         if rename_args(planned(dry(other),other),other,src) != want:
             failures.append(str(p)+' has different effective per-object flags')
             continue
-        return translated, {'kind':'verified sibling', 'cmdfile':str(p),'source':other,
+        for row in sibling_rules:
+            print('KBUILD_RULE',lane,other,row,flush=True)
+        return translated, {'sibling_rules':sibling_rules, 'kind':'verified sibling', 'cmdfile':str(p),'source':other,
                             'cmd_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
                             'makefile':str(makefile),'makefile_sha256':hashlib.sha256(makefile.read_bytes()).hexdigest(),
                             'target_specific_rules':overrides, 'target_and_sibling_dry_expansions_match':True}

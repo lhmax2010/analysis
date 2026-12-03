@@ -53,7 +53,7 @@ with (temp/"pm0013-pkg.lock").open("a") as lock:
         probe=diagnostics(dest,"plugin-probes.log")
         print(json.dumps(dict(run="rerun",cell="plugin-probes",**probe)),file=output)
         for line in probe.get("lines",[]):
-            if line.startswith(("LSTAT ","REFERENT ","HARDLINK_","PLUGIN_")) or any(k in line for k in ("Class:", "Machine:", "LLVMgold","NATIVE_LOADER"," llvm","clang","llvm-")): print("PLUGIN_PROBE",line[:1500])
+            if line.startswith(("LSTAT ","REFERENT ","HARDLINK_","PLUGIN_","BFD_LOADER ")) or any(k in line for k in ("Class:", "Machine:", "LLVMgold","NATIVE_LOADER"," llvm","clang","llvm-")): print("PLUGIN_PROBE",line[:1500])
     cells={}; controls={}; issues=[]; classifications=Counter()
     for r in rows:
         key=r["route"],r["output"],r["input"]

@@ -44,6 +44,10 @@ pm_small_stack_arm_return:
         UNWIND(.fnstart)
         UNWIND(.cantunwind)
         msr     spsr_cxsf, r5
+        @ As in svc_exit, use the word below the live IRQ frame for the dummy store.
+        @ r0 is the address, r1 receives status, r2 supplies data. LDM restores all three.
+        sub     r0, sp, #4
+        strex   r1, r2, [r0]
         ldmia   sp, {r0 - pc}^
         UNWIND(.fnend)
         .size   pm_small_stack_arm_return, . - pm_small_stack_arm_return

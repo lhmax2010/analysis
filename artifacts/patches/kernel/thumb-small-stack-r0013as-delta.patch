@@ -1,0 +1,11 @@
+--- a/linux-6.12/arch/arm/kernel/small-stack-thumb.h
++++ b/linux-6.12/arch/arm/kernel/small-stack-thumb.h
+@@ -36,6 +36,8 @@
+     UNWIND(.fnstart) ; \
+     UNWIND(.cantunwind) ; \
+     msr     spsr_cxsf, r5 ; \
++    sub     r0, sp, #4 ; \
++    strex   r1, r2, [r0] ; \
+     ldmia   sp, {r0 - pc}^ ; \
+     UNWIND(.fnend) ; \
+     .size   pm_small_stack_arm_return, . - pm_small_stack_arm_return ; \
