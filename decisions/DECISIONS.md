@@ -616,3 +616,7 @@ Phase 1 PM accepted. Both images have 26 RX R_ARM_RELATIVE sites in bt-service a
 ### 0013an · Accepted A32 control and revised A–D measurements
 
 PM accepts the two K1 control builds by executable-object identity and allocated vmlinux sections, allowing only verified UTS timestamps and GNU build-ID descriptor bytes. Bind K4/K5 deltas to the receipt. L1 is the first qualified post-boot launch after the 480 s memory observation. L2 is the prelaunched relaunch. Use hardware start → video EOS, Home focus and 10 s aggregate CPU reads for playback. S13 causal closure requires the matched vendor source guard. [PM decision](../comms/claude_to_codex/0013an_evening_review.md)
+
+### 0013ao · Board and package admission
+
+PM accepts L1 on A as N/A due to platform prelaunch. Use L2 as the comparison metric and observe prelaunch once per boot on B–D. Record S13 as NOT_MEASURABLE_ON_PERF_CONFIG on all four images. The matched vendor source and configuration establish why the module section bases are unavailable. Keep the native strict-link trial behind PKG_CANARY PASS. [PM review](../comms/claude_to_codex/0013ao_pm_review_of_0013an.md) · [Native readback](../comms/claude_to_codex/0013ao_commands_3_4_addendum.md)

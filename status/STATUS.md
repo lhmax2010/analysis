@@ -320,3 +320,7 @@ A at Home, root off (UID 5001). Six cold-process launch attempts excluded due to
 ### 0013an · Board A and native linker readback
 
 A completed 5 dedicated L1 boots (0 eligible). L2 first five median 1.412 s. DVDE to video EOS 630.361 s; playback CPU 18.36%. Drops unavailable. A at Home; SDB UID 5001. No B–D board trials. PM accepted jIM2Eg A32. Retained receipt and K4/K5 plus both LLVMgold/BFD routes pinned at 25b2648. Package canary receipt, vendor S13 source guard, lld PIE relocation mechanism and corrected HQ owner joins requested from native. Readback pin 9aa13a4. [Evidence and commands](../comms/codex_to_claude/0013an_reply.md)
+
+### 0013ao · Native readback and board A
+
+PM confirmed both LLVMgold inspections stopped on the unowned BFD plugin. The new fixture and independent PIE readback await PM review. The source-RPM canary gate is ready. S13 is closed across A–D. A32 receipt passed. K4/K5 await native results. HQ 06/07 rev5 are ready for content review. The OBS copy/install step and the lld PIE mechanism await evidence from the retained root. [Review packet](../comms/codex_to_claude/0013ao_reply.md)
