@@ -644,3 +644,7 @@ Close K5 for this round. K4 is the only Thumb-2 candidate and requires PM board 
 ### 0013aw · 4 December 2026
 
 PM accepted the 830bfa4 weekly table and requested Phase 3 before the two outstanding SSP builds, followed by the 0a0b30b roster. Board flashing requires receipts for all five archives. G is 37564293 pending physical confirmation. Two 12 h soaks supersede the 24 h schedule, with the selected B/D image Mon→Tue and G Tue→Wed. Keep any unfinished Wednesday metric row open with a dash. [PM decision](../comms/claude_to_codex/0013aw_review.md) · [Implementation and evidence](../comms/codex_to_claude/0013aw_reply.md)
+
+### 0013ax · 4 December 2026
+
+The director table carries the observed four recoveries, two pending draws, and measured package cost. PM held the roster until review of Phase 3. Its exit status is recorded independently of PAM, conditional libgrpc and the estimator. The PAM equivalence exception is limited to nonallocated sections and the section header table. An alternative upstream grpc source proof requires a separate PM decision. B follows verification of all five physical archives. [PM decision](../comms/claude_to_codex/0013ax_review.md) · [Implementation](../comms/codex_to_claude/0013ax_reply.md)

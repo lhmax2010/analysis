@@ -358,3 +358,7 @@ PM accepted six prebuild objects, fresh A32 receipt and the size matrix. K5 clos
 ### 4 December · 0013aw
 
 PM accepted the 830bfa4 table. Three SSP builds cost +30,440 B across 97 package ELFs. All four of six qualified loss draws regained the stack-fail reference. PAM and libgrpc are pending. Phase 3 stopped before build on a utf8 staging difference. The Phase 3-first retry, followed by the two missing pairs and original roster, is pinned for PM review. Board B awaits SDB and five full archive receipts. The Wednesday comparison keeps outstanding board and partition values open. [Review packet](../comms/codex_to_claude/0013aw_reply.md) · [Director table](../reports/director/2026-12-09/verified-results.md)
+
+### 4 December · 0013ax
+
+PM accepted four recovered SSP loss draws and the three measured package deltas. Phase 3 reached source equivalence and stopped at spec instrumentation. PAM stopped at binary qualification. libgrpc passed P4 and stopped at Source0 qualification. Revised attended queue and proofs await PM review. SDB listed zero devices. [Review and command](../comms/codex_to_claude/0013ax_reply.md) · [Wednesday table](../reports/director/2026-12-09/verified-results.md)

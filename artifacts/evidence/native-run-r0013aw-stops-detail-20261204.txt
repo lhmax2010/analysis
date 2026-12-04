@@ -1,0 +1,137 @@
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ (
+set -u
+t=/home1/chengkai/vd-tree/workspace/temp
+p3=$t/pm0013-pkg.LUGuLH; pam=$t/pm0013-pkg.iGFYRw; grpc=$t/pm0013-pkg.RHlM23
+out=$t/native-run-r0013aw-stops-detail-20261204.txt
+{
+echo "== Phase 3 spec section layout"
+s=$p3/000-EXP-Z1-bluetooth-frwk-service/source/packaging/bluetooth-frwk.spec
+grep -naE '^%(prep|build|install|check|clean|files|package|setup|autosetup|cmake|make|__make|if|else|endif)' "$s" | cut -c1-160 | head -60
+echo "-- lines 95-122"; sed -n '95,122p' "$s" | cut -c1-200
+echo "== PAM receipt and candidate list"
+find "$pam" -maxdepth 3 -name pam-source-receipt.json | while read -r f; do echo "FILE $f $(sha256sum < "$f" | cut -c1-64)"; cat "$f"; done
+grep -ahE 'pam-1\.1\.6|SRPM|PAM_' "$pam/pkg.log" | cut -c1-400 | head -20
+echo "== libgrpc Source0 context"
+grep -ahE -B3 -A3 'SOURCE_EQUIV_REQUIRED|Source0|v1\.68\.2' "$grpc/pkg.log" | cut -c1-400 | head -40
+find "$grpc" -maxdepth 6 -name '*.spec' -not -path '*/GBS-ROOT/*' | head -3 | while read -r s; do echo "SPEC $s"; grep -naE '^(Name|Version|Release|Source[0-9]*|%setup|%autosetup)' "$s" | head -15; done
+find "$grpc" -maxdepth 6 \( -name '*.tar*' -o -name '_service' \) -not -path '*/GBS-ROOT/*' -printf '%s %p\n' 2>/dev/null | head -20
+} 2>&1 | tee "$out"
+sha256sum "$out"
+)
+== Phase 3 spec section layout
+57:%package devel
+65:%package service
+73:%package test
+81:%package ets-ut-tomato
+87:%prep
+88:%setup -q
+91:%if %{auto_test} == on
+93:%endif
+94:%if %{mock_test} == on
+96:%endif
+117:%cmake \
+119:%install
+121:%make_install
+133:%if ("%{_vd_cfg_product_type}" == "AUDIO")
+135:%else
+137:%endif
+183:%files
+189:%files devel
+214:%files service
+219:%if ("%{_vd_cfg_product_type}" == "TV")
+223:%endif
+224:%if %{auto_test} == on
+226:%endif
+227:%if ("%{_vd_cfg_product_type}" == "AUDIO")
+229:%else
+231:%endif
+242:%files test
+247:%files ets-ut-tomato
+-- lines 95-122
+export MOCK_TEST=ON
+%endif
+export CFLAGS="$CFLAGS -DTIZEN_DEBUG_ENABLE"
+export CXXFLAGS="$CXXFLAGS -DTIZEN_DEBUG_ENABLE"
+export FFLAGS="$FFLAGS -DTIZEN_DEBUG_ENABLE"
+
+%define _servicedir multi-user.target.wants
+
+export CFLAGS="$CFLAGS -DTIZEN_BLUEDROID_PORTING"
+
+#export LDFLAGS+=" -Wl,--rpath=/usr/lib -Wl,--as-needed -Wl,--unresolved-symbols=ignore-in-shared-libs -pie"
+#export CFLAGS+=" -fpie -DRFCOMM_DIRECT "
+export CFLAGS="$CFLAGS -fPIE"
+export LDFLAGS+=" -Wl,--rpath=%{_libdir} -Wl,--unresolved-symbols=ignore-in-shared-libs"
+# -Wmaybe-uninitialized removed from CFLAGS / CXXFLAGS (2 places): -Wall (kept) already enables it in gcc, and clang has no
+# such option - with -Werror the unknown option is an error (-Wunknown-warning-option). Diagnostics are unchanged with gcc: PLEASE CHECK
+export CFLAGS="$CFLAGS -Wall -Wcast-align -Wextra -Wno-array-bounds -Wno-empty-body -Wno-ignored-qualifiers -Wno-unused-parameter -Wshadow -Wwrite-strings -Wswitch-default -fno-common -fno-omit-frame-
+export CXXFLAGS="$CXXFLAGS -Wall -Wcast-align -Wextra -Wnon-virtual-dtor -Wno-array-bounds -Wno-c++0x-compat -Wno-empty-body -Wno-ignored-qualifiers -Wno-unused-parameter -Wshadow -Wwrite-strings -Wsw
+cmake . -DCMAKE_INSTALL_PREFIX=/usr -DTZ_SYS_VAR=%{TZ_SYS_VAR} -DTZ_SYS_BIN=%{TZ_SYS_BIN} -DTZ_SYS_RO_APP=%{TZ_SYS_RO_APP} -DTZ_SYS_RW_APP=%{TZ_SYS_RW_APP} -DLIBDIR=%{_libdir} -DVD_PRODUCT=YES -DVD_PR
+
+make
+
+%cmake \
+
+%install
+rm -rf %{buildroot}
+%make_install
+
+== PAM receipt and candidate list
+FILE /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.iGFYRw/000-SSP-pam-modules-extra/pam-source-receipt.json afaf95ca8957cb8542ad4f52df54b04c1e92aeafa611526820969f61d8477818
+{
+  "qb": "37777148",
+  "path": "/usr/lib/security/pam_warn.so",
+  "sha256": "434bf31e9cf608663a7add363387811055ed93a43b8160cff0921b1d550e4867",
+  "build_id": "03724ea2f9068bb627d19a7a69ab6509e89d8898",
+  "owner_records": [],
+  "candidates": [
+    {
+      "nevra": [
+        "pam-modules-extra",
+        "0",
+        "1.1.6",
+        "1.18",
+        "armv7l"
+      ],
+      "srpm": "pam-1.1.6-1.18.src.rpm",
+      "rpm_sha256": "b470f09f27270bb80819f2c7f268b5a7145a81b31bc22bc334e90bd19f2d4d7f",
+      "file_sha256": "ecaae33aa4d96cb370e0fcaad3aa2eadd87ec9eb91e0686ce47ed7e691a47fd0",
+      "build_id": "03724ea2f9068bb627d19a7a69ab6509e89d8898",
+      "owner_table_match": false,
+      "match": false
+    }
+  ]
+}
+PAM_CANDIDATE {"build_id": "03724ea2f9068bb627d19a7a69ab6509e89d8898", "file_sha256": "ecaae33aa4d96cb370e0fcaad3aa2eadd87ec9eb91e0686ce47ed7e691a47fd0", "match": false, "nevra": ["pam-modules-extra", "0", "1.1.6", "1.18", "armv7l"], "owner_table_match": false, "rpm_sha256": "b470f09f27270bb80819f2c7f268b5a7145a81b31bc22bc334e90bd19f2d4d7f", "srpm": "pam-1.1.6-1.18.src.rpm"}
+PKG_STOP experiment Official pam_warn.so requires exactly one matching published NEVRA and SRPM
+== libgrpc Source0 context
+P4_UTF8_RESTORED 0
+PKG_SOURCE_EQUIV PASS P4 12215
+SRPM_SECONDARY_UNAVAILABLE grpc-1.68.2-0.src.rpm
+PKG_STOP SOURCE_EQUIV_REQUIRED grpc-1.68.2-0.src.rpm unresolved Source0 v1.68.2.tar.gz
+SPEC /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/source/packaging/grpc.spec
+22:Name:           grpc
+23:Version:        1.68.2
+24:Release:        0
+29:Source:         https://github.com/grpc/grpc/archive/v%{version}.tar.gz
+30:Source1001:     grpc.manifest
+31:Source10:       support_lib64_directory.patch
+32:Source20:       disable_download_archive_sse2_option.patch
+80:%setup -q
+SPEC /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/verified-obs-input/grpc.spec
+22:Name:           grpc
+23:Version:        1.68.2
+24:Release:        0
+29:Source:         https://github.com/grpc/grpc/archive/v%{version}.tar.gz
+30:Source1001:     grpc.manifest
+31:Source10:       support_lib64_directory.patch
+32:Source20:       disable_download_archive_sse2_option.patch
+80:%setup -q
+5068800 /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/tables.tar
+392 /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/source/src/csharp/Directory.Build.targets
+163404 /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/source/third_party/opencensus-proto/v0.3.0.tar.gz
+9166557 /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/source/third_party/googleapis/fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.tar.gz
+104469 /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/source/third_party/xds/3a472e524827f72d1ad621c4983dd5af54c46776.tar.gz
+678348 /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.RHlM23/000-SSP-libgrpc/source/third_party/envoy-api/f8b75d1efa92bbf534596a013d9ca5873f79dd30.tar.gz
+3dbedb1affefe057c9469ab0a649ac36e3d3ec41b924ada39582b5929ad1d1c2  /home1/chengkai/vd-tree/workspace/temp/native-run-r0013aw-stops-detail-20261204.txt
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$

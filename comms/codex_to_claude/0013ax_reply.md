@@ -1,0 +1,40 @@
+# 0013ax · PM review packet · 4 December 2026
+
+The Wednesday table now reads **4/4 measured recovered; 2 pending**. The measured cost is **+30,440 B of linked .text across 97 package ELFs**, of which 95 qualified against the Official image. The other stratum has 0/6 measured. Full-image recovery and cost remain open. The four individual deltas are pathchk +200 B, tac +272 B, libroot-app-parser +72 B and libgstjoin +108 B. The earlier reply retains the assumptions and sampling interval. [Wednesday table](../../reports/director/2026-12-09/verified-results.md) · [Estimator and intervals](0013aw_reply.md)
+
+| Native run | What the completed run established | What the next receipt must establish |
+| --- | --- | --- |
+| LUGuLH · Phase 3 | P4 passed 476 files after BOM handling. The spec has a single `%setup -q` at line 88. CMake and make execute in `%prep`. The old injector stopped before either lane compiled. | Baseline and strict outputs, actual driver argv in the selected stage, link policy, final ELF and diagnostics. |
+| iGFYRw · PAM | The sole selectable binary was 1.18. Its `pam_warn.so` has the Official build ID `03724ea2f9068bb627d19a7a69ab6509e89d8898`. The two complete-file SHA-256 values differ. | The exact sections that changed, byte scope of those changes, and whether 1.18 qualifies. |
+| RHlM23 · libgrpc | P4 passed 12,215 entries. The second gate stopped on the missing SRPM and unresolved `v1.68.2.tar.gz`. | Verify the published SRPM and compare Source0 with the P4 tree before starting GBS. The native manifest audit also prints the verified symlink count. |
+
+The stops-detail transcript matches `cf3b836ef541d16b3b3ee4d0c626e810cac4edf1072ee2252069e5007911dcea`. Its native output between the command echo and shell footer matches `3dbedb1affefe057c9469ab0a649ac36e3d3ec41b924ada39582b5929ad1d1c2`. The decoded PAM JSON matches the emitted SHA-256 `afaf95ca8957cb8542ad4f52df54b04c1e92aeafa611526820969f61d8477818`. The separate queue transcript with expected SHA-256 `ad14d808830c00dd870b17004ccdb2d05135ae925b629b678b042eed12591b1e` is outstanding. PM supplied the Phase 3 P4 count and estimator disposition in the review. [Transcript](../../artifacts/evidence/native-run-r0013aw-stops-detail-20261204.txt) · [Native output](../../artifacts/evidence/0013ax/stops-detail-native.txt) · [PAM receipt](../../artifacts/evidence/0013ax/iGFYRw-pam-source-receipt.json) · [PM review](../claude_to_codex/0013ax_review.md)
+
+**Phase 3.** The pinned injector adds one block immediately after the literal `%setup -q` in this spec. It also supports a single unconditional `%build`. Each lane records the original, injected block, instrumented and restored SHA-256 values, byte offset, stage, line and anchor. The driver emits the stage, cwd, driver and compile argv into the build log. The report groups the last explicit optimization, SSP and PIC/PIE switches, identifies bt-service object compilations where the target is visible, and retains raw argv. The retained spec appends `-fPIE` to CFLAGS. Its exports do not establish effective Clang optimization, SSP or the relocation-producing object. The 26 existing read-only relocations remain unattributed at object level. [Injector](../../artifacts/scripts/r0013ax/spec-stage.py.txt) · [Lane analysis](../../artifacts/scripts/r0013au/phase3.py.txt)
+
+**PAM.** The retained LLVM Base 20261113.1 metadata identifies the 1.46 row as `pam-locale.noarch`. The armv7l `pam-modules-extra` row is 1.18, binary RPM SHA-256 `b470f09f27270bb80819f2c7f268b5a7145a81b31bc22bc334e90bd19f2d4d7f`, exactly the candidate tested in iGFYRw. The worker enumerates the source groups before qualification and records each candidate. Its second match mode checks ARM ELF32 identity and build ID, compares program headers and allocated sections, and checks every differing file byte, including any unmatched tail. Differences must fall in nonallocated section content or the section header table. An ELF header, mapped byte, padding, changed allocated section or ambiguous candidate holds the draw. A debuglink or stripping explanation awaits the actual difference record. [Published binary list](../../artifacts/ledger/rpm-payload-plan-part-06.csv) · [Byte comparison](../../artifacts/scripts/r0013ax/elf-scope.py.txt)
+
+**libgrpc and P4.** The worker checks retained source-RPM digest pins, the remade Official Product, the original Product and the Official Base publication. A repository result must have matching source identity and SHA-256 in checksum-verified metadata. GBS is conditional on complete SRPM header/payload verification, matching Source0 members including symlink targets and executable bits, and matching packaging inputs. If these checks cannot qualify the source, the alternative **for a separate PM decision** is to authenticate the immutable upstream v1.68.2 revision and archive SHA-256, match every upstream member against the pinned depot plus shelves, account for vendor third-party files and every patch/packaging input, then independently qualify the weak ELF against the installed image. That route is outside this queue. [Source gate](../../artifacts/scripts/r0013ao/source-gate.py.txt)
+
+The three distinct earlier passing manifests available in the workstation audit had zero symlink rows in 416 webserver files, 20 app-context-mgr-parser files and 748 nnstreamer-misc files. Those passes are consistent with the old rule. A separate audit in the queue scans all retained native package manifests, groups passes by old versus LF rule and checks any old passing links against both byte representations when their original staged targets remain. Every new P4 PASS prints the verified count. [Workstation audit](../../artifacts/evidence/0013ax/workstation-p4-audit.json)
+
+**Board.** G is assigned to QB 37564293. On 4 December the workstation SDB device list was empty and no physical media was mounted under its operator mount point. B is first once all five physical archives have verified size and SHA-256 receipts and the board is connected. The selected B/D soak is 12 h on 7–8 December, followed by G for 12 h on 8–9 December. Board and partition comparisons without receipts retain their open cells.
+
+## Attended command for PM review
+
+Queue commit `3414366ef76058080032f9c49bcf726ee75c25b9`. Worker commit `c6e53f1fe1f82b4386045c89dfc272411413a2d4`. The complete worker hash manifest has SHA-256 `1132685861f66010a48165a3427ce03bd15f7c30f4c49cab1b521cf1b144f7fc`. The queue lists each additional download with its full SHA-256. Local Python 3.10.12 tests exercised both lane entry points, CRLF preservation, ambiguous anchor rejection, ELF/PH/allocated/padding mutations, symlink framing, and SRPM file equivalence. A simulated Phase 3 failure and grpc hold produced individual failure receipts and allowed PAM and the estimator to run. [All worker hashes](../../artifacts/scripts/r0013a/inputs.tsv) · [Queue and additional hashes](../../artifacts/scripts/r0013ax/queue.sh) · [Regression](../../artifacts/scripts/r0013ax/regression.py)
+
+~~~bash
+(
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013ax-launch.XXXXXX")
+cd "$d"
+p=3414366ef76058080032f9c49bcf726ee75c25b9
+curl -fsSL --retry 4 --retry-all-errors --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013ax/queue.sh" -o queue.sh
+printf '%s  queue.sh\n' a0dd4d05836a1bea56c588f7ae057bd753ac5c5766b5b748f3ba05e68ef30db1 | sha256sum -c -
+bash queue.sh
+)
+~~~
+
+The Native Server uses one attended low-priority package worker, P4 ticket, sudo keepalive and existing admission gates (60 GiB floor, 74 GiB and 28 GiB available RAM at lane admission). Allow hours per successful GBS pair. Downloads use pinned GitHub scripts and the existing intranet package and P4 endpoints. The roster is held for Phase 3 PM review. The queue records each exit status, runs the estimator, prints the compact review packet’s first page and the exact `READ_PAGE` command. Increment its final page number through the reported count. Native run and review of this pin are pending.
