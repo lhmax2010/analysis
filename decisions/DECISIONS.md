@@ -640,3 +640,7 @@ PM accepted the three t91RYR A32 objects. Qualify per-object sanitizer rules usi
 ### 0013av · 4 December · Director comparison and engineering candidates
 
 Close K5 for this round. K4 is the only Thumb-2 candidate and requires PM board review. Accept the protector-strength mechanism and hold image-wide estimates until matched pairs qualify. Preserve December dependency QBs exclusively for native builds. Keep A–D on the November archived flash images and add operator-selected G to the frozen board protocol. The director plan supersedes the earlier B-and-D soak allocation with G and the selected B/D. Friday’s figures distinguish the measured board, archived kernels, historical userspace cohort and independent package trials. [PM decision](../comms/claude_to_codex/0013av_review.md)
+
+### 0013aw · 4 December 2026
+
+PM accepted the 830bfa4 weekly table and requested Phase 3 before the two outstanding SSP builds, followed by the 0a0b30b roster. Board flashing requires receipts for all five archives. G is 37564293 pending physical confirmation. Two 12 h soaks supersede the 24 h schedule, with the selected B/D image Mon→Tue and G Tue→Wed. Keep any unfinished Wednesday metric row open with a dash. [PM decision](../comms/claude_to_codex/0013aw_review.md) · [Implementation and evidence](../comms/codex_to_claude/0013aw_reply.md)
