@@ -1,0 +1,67 @@
+[
+  {
+    "test": "bitcode",
+    "argv": [
+      "/usr/bin/clang",
+      "-Os",
+      "-flto",
+      "-fPIC",
+      "-c",
+      "ir.c",
+      "-o",
+      "pure.bc"
+    ],
+    "rc": 0,
+    "plugin_load": [],
+    "output": "",
+    "diagnostics": []
+  },
+  {
+    "test": "nm-autoload",
+    "argv": [
+      "/usr/bin/nm",
+      "pure.bc"
+    ],
+    "rc": 0,
+    "plugin_load": [
+      "9:\tcalling init: /usr/bin/../lib/bfd-plugins/LLVMgold.so"
+    ],
+    "output": "00000000 T ir_only\n",
+    "diagnostics": []
+  },
+  {
+    "test": "bfd-autoload",
+    "argv": [
+      "/usr/bin/ld.bfd",
+      "-shared",
+      "pure.bc",
+      "-o",
+      "bfd-autoload.so"
+    ],
+    "rc": 1,
+    "plugin_load": [],
+    "output": "",
+    "diagnostics": [
+      "pure.bc: file not recognized: file format not recognized"
+    ]
+  },
+  {
+    "test": "bfd-explicit",
+    "argv": [
+      "/usr/bin/ld.bfd",
+      "-plugin",
+      "/usr/lib/LLVMgold.so",
+      "-shared",
+      "pure.bc",
+      "-o",
+      "bfd-explicit.so"
+    ],
+    "rc": 0,
+    "plugin_load": [
+      "15:\tcalling init: /usr/lib/LLVMgold.so"
+    ],
+    "output": "",
+    "diagnostics": [],
+    "defined_ir_symbol": true
+  }
+]

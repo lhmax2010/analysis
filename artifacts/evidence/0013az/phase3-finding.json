@@ -1,0 +1,90 @@
+{
+  "inner_sha256": "60487eb3db649eaf5868a951d8e130f8b8640428831ceb769aa60626ffa834ba",
+  "strict_errors": [
+    [
+      1972,
+      "[   27s] /usr/bin/ld: read-only segment has dynamic relocations"
+    ],
+    [
+      1973,
+      "[   27s] armv7l-tizen-linux-gnueabi-clang: error: linker command failed with exit code 1 (use -v to see invocation)"
+    ],
+    [
+      1980,
+      "[   27s] error: Bad exit status from /var/tmp/rpm-tmp.8dktes (%prep)"
+    ],
+    [
+      2011,
+      "error: <gbs>some packages failed to be built"
+    ]
+  ],
+  "compile_groups": [
+    {
+      "calls": 59,
+      "opt": "-O2",
+      "pic": "-fPIC",
+      "ssp": "unspecified",
+      "target": "bt-service"
+    },
+    {
+      "calls": 18,
+      "opt": "-O3",
+      "pic": "-fPIC",
+      "ssp": "unspecified",
+      "target": "other or unassigned"
+    },
+    {
+      "calls": 48,
+      "opt": "unspecified",
+      "pic": "-fPIC",
+      "ssp": "unspecified",
+      "target": "other or unassigned"
+    },
+    {
+      "calls": 4,
+      "opt": "unspecified",
+      "pic": "-fPIE",
+      "ssp": "unspecified",
+      "target": "other or unassigned"
+    },
+    {
+      "calls": 4,
+      "opt": "unspecified",
+      "pic": "unspecified",
+      "ssp": "unspecified",
+      "target": "other or unassigned"
+    }
+  ],
+  "pic_unspecified": [
+    [
+      "/home/abuild/rpmbuild/BUILD/bluetooth-frwk-0.2.147_tv/tc/testcase/main.cpp"
+    ],
+    [
+      "/home/abuild/rpmbuild/BUILD/bluetooth-frwk-0.2.147_tv/tc/testcase/bt-service-adapter-product-tc.cpp"
+    ],
+    [
+      "/home/abuild/rpmbuild/BUILD/bluetooth-frwk-0.2.147_tv/tc/testcase/bt-service-core-adapter-le-tc.cpp"
+    ],
+    [
+      "/home/abuild/rpmbuild/BUILD/bluetooth-frwk-0.2.147_tv/tc/testcase/bt-service-core-device-tc.cpp"
+    ]
+  ],
+  "installed": [
+    {
+      "copy": 0,
+      "path": "/usr/bin/bt-service",
+      "rpm": "bluetooth-frwk-service",
+      "sha256": "7c84aaf8c2d8cf8d278baf6e00271148e19dd0024c4929ab33715fd42f13d37f",
+      "textrel": true
+    },
+    {
+      "copy": 0,
+      "path": "/usr/lib/libremoconpointing.so.1.0.0",
+      "rpm": "bluetooth-frwk-service",
+      "sha256": "4b3d36d8f9cd77706f782591cc9dd28f65a6fa7f1aa5a7731802c99314307b98",
+      "textrel": false
+    }
+  ],
+  "link_maps": [],
+  "link_capture": "Two baseline bt-service link commands; neither requests a map. No map or object payload in verified review tar."
+}
