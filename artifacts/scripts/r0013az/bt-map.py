@@ -58,13 +58,13 @@ def main():
         result=subprocess.run(guest+shell+args+['-Map='+output+'.map'],capture_output=True,text=True)
         if result.returncode:
             print('RELINK_HOLD',i,result.stderr[-1800:]);continue
-        path=root/output[1:]
-        candidate=path.read_bytes()
+        # abuild's private scratch may be mode 0700. Read with the same guest UID.
+        candidate=subprocess.check_output(guest+['cat',output])
         if load_identity(candidate)!=load_identity(original):
             # Unstripped linker output can retain debug sections outside the standard strip rule.
             print('UNQUALIFIED_RELINK',i);continue
-        mapping=path.with_suffix('.map')
-        table=spans(mapping.read_text(errors='replace'))
+        map_bytes=subprocess.check_output(guest+['cat',output+'.map'])
+        table=spans(map_bytes.decode(errors='replace'))
         rows=[]
         for address,reloc in sorted(addresses):
             owners=[(section,owner) for start,size,section,owner in table if start<=address and address+4<=start+size]
@@ -74,7 +74,9 @@ def main():
         strict=subprocess.run(guest+shell+args+['-z','text'],capture_output=True,text=True)
         for row in rows:print('INPUT',*row)
         print('STRICT_RC',strict.returncode,strict.stderr[:2300])
-        print('MAP_SHA256',hashlib.sha256(mapping.read_bytes()).hexdigest())
+        print('MAP_SHA256',hashlib.sha256(map_bytes).hexdigest())
+        if strict.returncode==0 or 'read-only segment has dynamic relocations' not in strict.stderr:
+            sys.exit('HOLD strict relink differs from recorded failure')
         return
     sys.exit('HOLD neither relink qualified; retain original inputs')
 if __name__=='__main__':main()
