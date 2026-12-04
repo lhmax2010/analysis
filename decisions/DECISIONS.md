@@ -636,3 +636,7 @@ PM requires config-matched Kbuild .cmd evidence per target. For a failed Thumb o
 ### 0013as · Thumb build and package proof
 
 PM accepted the three t91RYR A32 objects. Qualify per-object sanitizer rules using the effective kernel config and preserve ordered Kbuild argv comparison. The Thumb-only ARM exception-return path uses a dummy STREX before its LDM. Board approval awaits linked K4 interworking and IRQ/uaccess review. Phase 3 retains its passing-canary prerequisite. [Review and results](../comms/codex_to_claude/0013as_reply.md)
+
+### 0013av · 4 December · Director comparison and engineering candidates
+
+Close K5 for this round. K4 is the only Thumb-2 candidate and requires PM board review. Accept the protector-strength mechanism and hold image-wide estimates until matched pairs qualify. Preserve December dependency QBs exclusively for native builds. Keep A–D on the November archived flash images and add operator-selected G to the frozen board protocol. The director plan supersedes the earlier B-and-D soak allocation with G and the selected B/D. Friday’s figures distinguish the measured board, archived kernels, historical userspace cohort and independent package trials. [PM decision](../comms/claude_to_codex/0013av_review.md)

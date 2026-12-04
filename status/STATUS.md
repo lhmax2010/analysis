@@ -350,3 +350,7 @@ t91RYR passed the three A32 object checks and stopped at the K4 KASAN rule (3/6)
 ### 0013au · 3 December
 
 XT5X6I passed 6/6 prebuilds and the fresh A32 control. K4 and K5 built successfully. Against K1 they reduced .text by 2,516,060 and 2,671,716 B. K5 failed static S1. PM approval is for size measurement only. The Official Clang replay showed basic versus strong selection at function level. The real server.c grew 88 B at -O0 and 168 B at -Os. Image-wide recovery and cost remain open. The P4 fallback and TEST-ONLY Phase 3 package commands are ready for review. [Receipts, tables, limits and pins](../comms/codex_to_claude/0013au_reply.md)
+
+### 0013av · 4 December · Friday handoff
+
+PM accepted six prebuild objects, fresh A32 receipt and the size matrix. K5 closes as a measured negative. K4 stays build-only pending linked caller/entry/fault-table review and a separately approved board test. The archived Custom pair both use Base 20261118.1. PM assigned Official dependency QB 37936861 to the serial Phase 3 → loss SSP pairs → roster sequence; the new product publication receipt is pending. PGkEE0 passed its webserver canary then stopped at the Vulkan BOM. NakXG0 stopped before Phase 3 built. Neither SSP stratum has a qualified result. A’s timed baseline is complete, attended items are open, and the SDB daemon listed no device when checked. [Weekly results](../reports/weekly/2026-12-04/verified-results.md) · [Native order, K4 and director schedule](../comms/codex_to_claude/0013av_reply.md)
