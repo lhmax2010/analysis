@@ -1,0 +1,128 @@
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ ( R=$(ls -dt /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.*/ | head -1); cd "$R" || exit
+echo "== $R  running: $(pgrep -fc 'pkg.py.txt'); status: $(cat pkg.status 2>/dev/null || echo running)"
+grep -aE '^(SHELVES_VERIFIED|PKG_SOURCE_EQUIV|PKG_CANARY|PKG_RESULT|PKG_STOP|PKG_PLAN)' pkg.log 2>/dev/null | cut -c1-200 | tail -15
+grep -aiE 'p4.*(usage|unknown|invalid).*-B|print.*-B' pkg.log 2>/dev/null | head -3 )
+== /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.PGkEE0/  running: 0; status: pkg 2
+SHELVES_VERIFIED c89e2317911e12a9725e81e63c9cc9b9aa8ec8d04f1dfb85a4609f083deb6736 EXCLUDED_CL 14337558 OWNER libdeflate FILES 1
+PKG_PLAN 104 canary org.tizen.webserver unranked ['machine-learning-api', 'mmi-plugins-default', 'tvs-list-app', 'ug_rct', 'vulkan-utility-libraries']
+PKG_SOURCE_EQUIV PASS P4 416
+PKG_RESULT N5 org.tizen.webserver True
+PKG_CANARY PASS org.tizen.webserver -263168 -432084
+PKG_STOP SOURCE_EQUIV_REQUIRED vulkan-validation-layers-1.3.296-0.src.rpm P4 source mismatch 1 [('tests/unit/shader_object.cpp', {'expected': [310929, '308218275e6a0634d2261b2bfb8f46d1', 'file'], 'sta
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013au-impact.XXXXXX"); cd "$d"
+p=651b1a50d234dba46b1e96bc916bb80eddd6461a
+for f in r0013at/summary.py r0013au/impact.py; do curl -fsSL --retry 4 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/$f" -o "${f##*/}"; done
+printf '%s\n' 'bf3816867284ec58af4741188308612d467d924706e12b5db4f07ebc825dad7c  summary.py' '051a595bc23cba21d389c4a5e38fb4c2f5781fdbd39bcfa7de5fb1ad94c2f7cd  impact.py' | sha256sum -c -
+LC_ALL=C TMPDIR="$d" nice -n 19 ionice -c3 python3 -Bu impact.py
+)
+summary.py: OK
+impact.py: OK
+DRAW loss libgrpc /usr/lib/libupb_base_lib.so.44.1.1 pending
+DRAW loss coreutils /usr/bin/pathchk pending
+DRAW loss app-context-mgr-parser /etc/package-manager/parserlib/libroot-app-parser.so pending
+DRAW loss nnstreamer-misc /usr/lib/gstreamer-1.0/libgstjoin.so pending
+DRAW loss pam-modules-extra /usr/lib/security/pam_warn.so pending
+DRAW loss coreutils /usr/bin/tac pending
+ESTIMATE_PENDING loss 0 of 6 qualified; no substitutions
+DRAW other amd-mod-watchdog /usr/share/amd/mod/libamd-mod-watchdog.so pending
+DRAW other e-mod-tizen-wintok-tv /usr/lib/enlightenment/modules/e-mod-tizen-wintok-tv/linux-gnueabi-armv7l-0.20.0/module.so pending
+DRAW other libncurses6 /usr/lib/libmenuw.so.6.4 pending
+DRAW other ep-event-manager-interface /usr/lib/libep-event-manager-interface.so pending
+DRAW other dali2-adaptor /usr/lib/libdali2-file-download-plugin-download-api.so pending
+DRAW other glibc-locale /usr/lib/gconv/libISOIR165.so pending
+ESTIMATE_PENDING other 0 of 6 qualified; no substitutions
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ p4 login
+Enter password:
+User hao.lin logged in.
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$ (
+set -eu
+cd /home1/chengkai/vd-tree/workspace/temp
+d=$(mktemp -d "$PWD/pm0013au-trial.XXXXXX"); cd "$d"
+p=651b1a50d234dba46b1e96bc916bb80eddd6461a
+curl -fsSL --retry 4 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013a/run.sh.txt" -o run
+printf '%s  run\n' 5cd21856ecc762ca3837043e448dc10922480e64a09f30a7c85f5716ab3ff17f | sha256sum -c -
+PM13_PHASE3_PACKAGE=bluetooth-frwk-service bash run "$p" dee79eecfa5afc5a1ef271dfa799dc98a11282b229676bf4b72545e5aa5abf46 pkg
+)
+run: OK
+NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.NakXG0
+P4_TICKET User hao.lin ticket expires in 11 hours 59 minutes.
+[sudo] password for chengkai:
+pkg 2
+PRIOR_MACRO 000-N5-vulkan-validation-layers CONFIRMED
+PRIOR_MACRO 001-N5-nnstreamer CONFIRMED
+PRIOR_MACRO 002-N5-tvs-api-native CONFIRMED
+PRIOR_MACRO 004-N5-org.tizen.webserver CONFIRMED
+PRIOR_MACRO 005-N5-tvs-dvb-chms CONFIRMED
+PRIOR_MACRO 006-N5-tvs-api CONFIRMED
+PRIOR_MACRO 007-N5-tvs-iss CONFIRMED
+PRIOR_MACRO 008-N5-source-service CONFIRMED
+PRIOR_MACRO 010-N5-reminder-api CONFIRMED
+PRIOR_MACRO 011-N5-mmi CONFIRMED
+PRIOR_MACRO 012-N5-tvs-core CONFIRMED
+PRIOR_MACRO 013-N5-tvs-util CONFIRMED
+PRIOR_MACRO 014-N5-tvs-ht CONFIRMED
+PRIOR_MACRO 015-N5-tvs-chms CONFIRMED
+PRIOR_MACRO 016-N5-tvs-dbms CONFIRMED
+PRIOR_MACRO 017-N5-tvs-nrt CONFIRMED
+PRIOR_MACRO 018-N5-tvs-ewbs CONFIRMED
+PRIOR_MACRO 019-N5-reminder-service CONFIRMED
+PRIOR_MACRO 020-N5-org.tizen.rct-app CONFIRMED
+PRIOR_MACRO 021-N5-rct-service CONFIRMED
+PRIOR_MACRO 022-N5-tvs-dvbbase-chms CONFIRMED
+PRIOR_MACRO 023-N5-org.tizen.reminder CONFIRMED
+PRIOR_MACRO 026-N4-tee_test_suite CONFIRMED
+PRIOR_MACRO 028-N4-spirv-tools CONFIRMED
+PRIOR_DELIVERY 029-N4-org.tizen.easysetup-daemon {'baseline': (0, 0), 'treatment': (0, 0)}
+PRIOR_MACRO 030-N4-glslang CONFIRMED
+PRIOR_MACRO 031-N4-org.tizen.contents-recognition-service CONFIRMED
+PRIOR_MACRO 032-N4-libave CONFIRMED
+PRIOR_MACRO 033-N4-securestorage NO_MATCH_OR_LOG_MISSING
+PRIOR_DELIVERY 034-N4-iotivity {'baseline': (0, 0), 'treatment': (0, 0)}
+PRIOR_MACRO 035-R4-50-openusd CONFIRMED
+PRIOR_MACRO 036-R4-50-avoc-daemon CONFIRMED
+PRIOR_MACRO 037-R4-50-dali2-adaptor CONFIRMED
+PRIOR_MACRO 038-R4-50-app-installers CONFIRMED
+PRIOR_MACRO 039-R5-openusd CONFIRMED
+PRIOR_MACRO 040-R5-dali2-adaptor CONFIRMED
+PKG_STOP NEED new LLVM Official QB product URL
+PRIOR_MACRO 002-N5-tvs-api-native CONFIRMED
+PRIOR_MACRO 004-N5-org.tizen.webserver CONFIRMED
+PRIOR_MACRO 005-N5-tvs-dvb-chms CONFIRMED
+PRIOR_MACRO 006-N5-tvs-api CONFIRMED
+PRIOR_MACRO 007-N5-tvs-iss CONFIRMED
+PRIOR_MACRO 008-N5-source-service CONFIRMED
+PRIOR_MACRO 010-N5-reminder-api CONFIRMED
+PRIOR_MACRO 011-N5-mmi CONFIRMED
+PRIOR_MACRO 012-N5-tvs-core CONFIRMED
+PRIOR_MACRO 013-N5-tvs-util CONFIRMED
+PRIOR_MACRO 014-N5-tvs-ht CONFIRMED
+PRIOR_MACRO 015-N5-tvs-chms CONFIRMED
+PRIOR_MACRO 016-N5-tvs-dbms CONFIRMED
+PRIOR_MACRO 017-N5-tvs-nrt CONFIRMED
+PRIOR_MACRO 018-N5-tvs-ewbs CONFIRMED
+PRIOR_MACRO 019-N5-reminder-service CONFIRMED
+PRIOR_MACRO 020-N5-org.tizen.rct-app CONFIRMED
+PRIOR_MACRO 021-N5-rct-service CONFIRMED
+PRIOR_MACRO 022-N5-tvs-dvbbase-chms CONFIRMED
+PRIOR_MACRO 023-N5-org.tizen.reminder CONFIRMED
+PRIOR_MACRO 026-N4-tee_test_suite CONFIRMED
+PRIOR_MACRO 028-N4-spirv-tools CONFIRMED
+PRIOR_DELIVERY 029-N4-org.tizen.easysetup-daemon {'baseline': (0, 0), 'treatment': (0, 0)}
+PRIOR_MACRO 030-N4-glslang CONFIRMED
+PRIOR_MACRO 031-N4-org.tizen.contents-recognition-service CONFIRMED
+PRIOR_MACRO 032-N4-libave CONFIRMED
+PRIOR_MACRO 033-N4-securestorage NO_MATCH_OR_LOG_MISSING
+PRIOR_DELIVERY 034-N4-iotivity {'baseline': (0, 0), 'treatment': (0, 0)}
+PRIOR_MACRO 035-R4-50-openusd CONFIRMED
+PRIOR_MACRO 036-R4-50-avoc-daemon CONFIRMED
+PRIOR_MACRO 037-R4-50-dali2-adaptor CONFIRMED
+PRIOR_MACRO 038-R4-50-app-installers CONFIRMED
+PRIOR_MACRO 039-R5-openusd CONFIRMED
+PRIOR_MACRO 040-R5-dali2-adaptor CONFIRMED
+PKG_STOP NEED new LLVM Official QB product URL
+TABLES_TAR_SHA256 2aca52a89eb48b634c4918b93847c66ba8eb74f78fde9e7a6a1f4bc9104e4ada PACKET_PARTS 1 NATIVE_RUN /home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.NakXG0
+TABLES_ZLIB_PART 1 e2d0410585e53b312d005972c956f5380207e3d6d9f1fb24fa18f3db7e4239be eJztW31T2zYY5+9+Cl123K0DW36NQzluG4Fru7KjR7b9M3acUJREw7Y8yYZ0jO8+WQ5peQlpUjt2QL+7+EWW9LxIj/STECY04U8f0fgdQX3CNyqBVWDW3bJc7/Nznm5bju1sgHE16txFJlLEpfhVyGognA6IUhqRPTvYabt+2+94Zsf3fH/He1W3bhrVg7KUXtL0k8HCviESgs2/BYvDUmXkQd1uqxi3A//OPX/0bbu9Yfuu5XmuF/i2jH8/sOwNsJKYvI1/PCLx8ALRWfnmfV9T/Nk6R4KENCbw7X7PODk+/g2GDKMQ7v/+/uhAJfSgwByleGQiHl0GoWnBEYsIROcZDfuQJ1HxoErAaY+yTce0YYLwBRrSeDj9YObdrLUNbCvYBq39vOgJ+SejnIg3AAjMYtH661WdigUdqdiAcZBEtnMWo4gAGgMconhYXLe2irvhOLcJ+WOhhZHSf0lsSNWzsTGMM4LOqVEUnpdha2sX9FnN1u/kzfKDif+TP3VJkvw6Hstr9zUYIXEmWMaxnDPA7m69yjpu3lSqz4DN61+O92+AYSScDOh4b/P6rHi6Aaenq1BTdmDlF4hF/wJKnWKCiwywKKXa/QtrMItMRrGJ0a09nvcwJFYWESXo7/v3m6MO18shHcsripKQiInWPZq/dUNK4rRH+CXhjxjCqVmUmraH05j2KM8o331ejRTk9uAEGHwgDcrVPHh/cgOVhZBhrKqTX5RqnLH0BmaCQ5Qk4mGl8JzGcK294T3pDaEqejne8J/0BmdZKsuvoTuKwo97YDJ2PUKvGjR2zTfAD5ozt+dhQ6U5BIlPhiBplkzMkR0FkpizMCSksMwQ/XN4OEnqFf3moZlE3J9q3Bqbq3rz2g8mnefcmB3niWHnVsLZFR3QOUPPtObPQ88ksJZfWM2voAkLoPlaLrFQmVvpYguKSXWVE//y5Mwk6I+KWBWRrlj4TMJbsdyKiGnVWldDIKvWuiKi99VqfyshK1HQQsRpIq5ugrMyNRYiIivTqkrCkHKC0khGU+O2eGvUrAkUp0bzl+BO9Wm7GCmrWs/K2d4aGDCDRtb91yyNRWHq8x/6/Me98x+B7ViB09HR/ALA+NBUw72Zc1tFbY0+IhGLyzsR8vT5D6ttO8Hd8x8y+h1Pn/9YBcrfa32iRzm+aXmm43xBLWbnnpI/yTS+AyoPUHKMGEm2Qt6Ao6M/fgXfpyMCuop5swHIX5IQpZLYR9vyTS77hyOVqjInYSal5hkl8zEw4+Q1uJINW5RTSsllgFByUnBF01El29Flu8gtXDR1RMpYiEeIxtsqsXfwAbztdoEtKwZMpvArKggwwMejw597h6D77rD7YS0MzWnzJh2A09bm9Y9nUzNvTltgb0+mqgXWaWstbLH9nfpXoI13klqmf+Me/1qMMUtoXVrYLyF7kUhcovpGBMcyei/RX0tf7j/DGbjxPiotFhtv6SKR33hjGjHONN9LC49qdS9rNL4Sev9P7//d3f+TA0TgeW7H1UH8ApBcDE0ZAWkmqpMxZ/8v/3rv/79cp633/1YC2f7A0ZGuoaGhoaGhoaGhoaGhoaGhoaHxLPE/I/LzTA==
+chengkai@risc-v-Alienware-Aurora-R16:pm0013ac-read.a6InTO$
