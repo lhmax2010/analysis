@@ -91,6 +91,7 @@ def restore_utf8(root, manifest, work):
 
 def check(root, manifest, work):
     actual = {}
+    lf_framed = []
     def failed(error):
         raise error
     for parent,dirs,files in os.walk(root,followlinks=False,onerror=failed):
@@ -99,7 +100,14 @@ def check(root, manifest, work):
             if stat.S_ISDIR(m):continue
             h=hashlib.md5()
             if stat.S_ISLNK(m):
-                b=os.fsencode(os.readlink(p));h.update(b);size=len(b);kind='symlink'
+                b = os.fsencode(os.readlink(p))
+                name = p.relative_to(root).as_posix()
+                # P4 stores the target bytes followed by one record terminator.
+                # Never strip whitespace from a target or accept a literal LF as the terminator.
+                b += b'\n'
+                lf_framed.append(name)
+                h.update(b)
+                size, kind = len(b), 'symlink'
             elif stat.S_ISREG(m):
                 with p.open('rb') as f:
                     for b in iter(lambda:f.read(1<<20),b''):h.update(b)
@@ -114,7 +122,7 @@ def check(root, manifest, work):
             kind='symlink' if typ.split('+')[0]=='symlink' else 'exec' if ('x' in typ.partition('+')[2] or typ in ('xtext','xbinary','xltext','kxtext','xtempobj','xunicode','xutf16')) else 'file'
             want=[row['size'],row['md5'],kind]
         if actual.get(name)!=want:diff[name]=dict(expected=want,staged=actual.get(name))
-    (work/'p4-source-proof.json').write_text(json.dumps(dict(manifest=manifest,differences=diff),sort_keys=True))
+    (work/'p4-source-proof.json').write_text(json.dumps(dict(manifest=manifest,differences=diff,symlink_target_plus_lf=lf_framed),sort_keys=True))
     if diff or not manifest:raise ValueError('P4 source mismatch '+str(len(diff))+' '+repr(list(diff.items())[:5]))
     print('PKG_SOURCE_EQUIV PASS P4',len(actual),flush=True)
 

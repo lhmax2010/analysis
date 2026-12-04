@@ -332,6 +332,11 @@ def worker():
                 candidates=[r for r in candidates if r["srpm"]==pin]
                 names &= {r["name"] for r in candidates}
             sources={r["srpm"] for r in candidates}
+            if ssp_target == "pam-modules-extra" and len(sources)>1:
+                source = lib("pam")["choose"](settings,candidates,work)
+                candidates = [r for r in candidates if r["srpm"] == source]
+                names &= {r["name"] for r in candidates}
+                sources = {source}
             if len(sources)!=1:
                 raise Stop("ambiguous published SRPM "+repr(sorted(sources)))
             sr=sources.pop()
@@ -352,8 +357,7 @@ def worker():
                     pg=lib("p4-gate")
                     selector=json.loads((work/"source-selector.json").read_bytes())
                     manifest=pg["expected"](gbs.P4,selector["depot"],selector["revision"],selector["shelves"],settings.stager["local_name"])
-                    if gbs.plain_p4_print:
-                        pg["restore_utf8"](p4tree,manifest,work)
+                    pg["restore_utf8"](p4tree,manifest,work)
                     pg["check"](p4tree,manifest,work)
                     pins={selector["binary_sha256"]}
                     pinfile=WS/"qb-evidence"/"source-rpm-sha256.tsv"

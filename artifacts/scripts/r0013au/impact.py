@@ -42,7 +42,14 @@ def main():
         for r in rows:
             path=r['path']; m=measurements.get(path)
             if m and m[0]==r['llvm_sha256']:values.append(m)
-            print('DRAW',k,r['llvm_owner'],path,'measured' if m and m[0]==r['llvm_sha256'] else 'pending')
+            print('DRAW',k,r['llvm_owner'],path,'measured' if m and m[0]==r['llvm_sha256'] else 'pending',m[1:] if m and m[0]==r['llvm_sha256'] else '')
+        if k == 'loss' and 0 < len(values) < N:
+            regained = sum(v[2] for v in values)
+            print('LOSS_PARTIAL', 'measured', len(values), 'regained', regained,
+                  'respondent_only_projection', round(size*regained/len(values),1),
+                  'six_draw_projection_range', round(size*regained/N,1),
+                  round(size*(regained+N-len(values))/N,1),
+                  'range covers missing draw outcomes only; sampling and response uncertainty remain')
         if len(values)!=len(rows):
             print('ESTIMATE_PENDING',k,len(values),'of',len(rows),'qualified; no substitutions')
             continue

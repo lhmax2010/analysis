@@ -99,8 +99,19 @@ def stage(gbs, lib, pin, work, manifest):
     # Match fstat digests for utf8 files on both depot and shelved reads.
     bom_args = [] if getattr(gbs, "plain_p4_print", False) else ["-B", "0"]
     print_to = gbs.P4 + ["print", "-q", *bom_args, "-o"]
-    command(gbs, print_to+[str(source/"..."), depot+"/...@"+rev],
-            work, "p4-base", 7200)
+    base_args = [str(source/"..."), depot+"/...@"+rev]
+    try:
+        command(gbs, print_to+base_args, work, "p4-base", 7200)
+    except ValueError:
+        log = work/"p4-base.log"
+        if not bom_args or not log.exists() or any(source.iterdir()):
+            raise
+        error = log.read_text(errors="replace")
+        if not re.search(r"(?:invalid|unknown|unrecognized|unsupported) (?:option|flag)[^\n]{0,32}(?:-B\b|['\"]B['\"])",error,re.I):
+            raise
+        print('P4_PRINT_FALLBACK unsupported -B; validating utf8 bytes against fstat',flush=True)
+        print_to = gbs.P4 + ["print","-q","-o"]
+        command(gbs, print_to+base_args, work, "p4-base-legacy", 7200)
     normalize_bulk(source)
     for cl in changes:
         describe = command(gbs, gbs.P4+["describe", "-S", "-s", cl], work, f"shelf-{cl}", 60).read_text(errors="replace")

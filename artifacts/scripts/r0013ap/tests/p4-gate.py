@@ -20,7 +20,7 @@ def p4_stub(_,args):
         assert '-Rs' in args and args[args.index('-e')+1]=='7'
         return [row('exe',b'x','text+x','add')]
     assert args[-1].endswith('@42') and '-Ol' in args
-    return [row('a',b'a'),row('alias',b'exe','symlink'),row('po/ks_IN%40devanagari.po',b'hello')]
+    return [row('a',b'a'),row('alias',b'exe\n','symlink'),row('po/ks_IN%40devanagari.po',b'hello')]
 api['expected'].__globals__['records']=p4_stub
 m=api['expected']([],depot,'42',['7'],stage['local_name'])
 with tempfile.TemporaryDirectory() as tmp:
@@ -78,3 +78,30 @@ with tempfile.TemporaryDirectory() as tmp:
         except ValueError:pass
         else:raise AssertionError('accepted mismatched depot bytes')
 print('PASS both utf8 print routes and strict size/digest checks')
+
+# Native grpc shows target MD5 64982acb... with the depot LF-framed MD5 89ae30bb...
+with tempfile.TemporaryDirectory() as tmp:
+    w=Path(tmp); tree=w/'stage'; tree.mkdir()
+    link=tree/'hello'; target='../../protos/helloworld.proto'
+    link.symlink_to(target)
+    wanted={'hello':dict(headType='symlink',size=30,md5='89ae30bbabb7082342134f489fb7e249')}
+    api['check'](tree,wanted,w)
+    for incorrect in (target[:-1]+'x',target+'\n',target+' ',target+'\r'):
+        link.unlink(); link.symlink_to(incorrect)
+        try:api['check'](tree,wanted,w)
+        except ValueError:pass
+        else:raise AssertionError(incorrect)
+    link.unlink();link.write_bytes(target.encode()+b'\n')
+    try:api['check'](tree,wanted,w)
+    except ValueError:pass
+    else:raise AssertionError('regular file accepted in place of symlink')
+    data=b'package content\r\n'
+    wanted={'hello':dict(headType='utf8+x',size=len(data),md5=d(data).hexdigest())}
+    link.chmod(0o755);link.write_bytes(b'\xef\xbb\xbf'+data)
+    api['restore_utf8'](tree,wanted,w);api['check'](tree,wanted,w)
+    assert link.read_bytes()==data and link.stat().st_mode&0o111
+    for typ,content in [('text',b'\xef\xbb\xbf'+data),('utf8',b'\xef\xbb\xbf'+data.upper())]:
+        wanted['hello']['headType']=typ;link.write_bytes(content)
+        api['restore_utf8'](tree,wanted,w)
+        assert link.read_bytes()==content
+print('PASS native grpc symlink framing, wrong targets/types, digest-guarded BOM handling')

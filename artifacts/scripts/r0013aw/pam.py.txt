@@ -1,0 +1,85 @@
+"""Bind an ambiguous PAM source to the binary package containing Official pam_warn.so."""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+
+from summary import T, census
+
+MEMBER = '/usr/lib/security/pam_warn.so'
+PACKAGE = 'pam-modules-extra'
+
+
+def build_id(path):
+    text = subprocess.check_output(['readelf', '-nW', path], text=True)
+    value, = re.findall(r'Build ID: ([0-9a-f]+)\b', text)
+    return value
+
+
+def owner_records(elf):
+    archive = T/'pm0013l-static.PQnb3T/followup.tar.gz'
+    raw = archive.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '1906be8cb8647a3c18289ec2e2d46c976767ef8de7f858ad5ca9c6449f24102b':
+        raise ValueError('Official owner table digest')
+    data = elf.read_bytes()
+    hashes = {h(data).hexdigest() for h in (hashlib.md5,hashlib.sha1,hashlib.sha256)}
+    records = set()
+    with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as tar:
+        for table,keys in (
+                ('installed-file-owners',('file','rpm','version_release_arch','rpm_file_digest')),
+                ('fallback-owner-index',('path','name','vra','digest'))):
+            with tar.extractfile(table+'.tsv') as f:
+                for row in csv.DictReader(io.TextIOWrapper(f),delimiter='\t'):
+                    path,name,vra,digest = (row[k] for k in keys)
+                    if path == MEMBER and digest.lower() in hashes:
+                        records.add((name,vra,row['srpm']))
+    return records
+
+
+def choose(settings, candidates, work):
+    ref, = [r for r in census()[0] if r['path'] == MEMBER and r['llvm_owner'] == PACKAGE]
+    tree = json.loads((T/'pm0013f-review.HgSjf0/partitions.json').read_bytes())
+    root = Path(tree['37777148/platform']['root']).resolve(strict=True)
+    elf = (root/MEMBER[1:]).resolve(strict=True)
+    if not elf.is_relative_to(root) or hashlib.sha256(elf.read_bytes()).hexdigest() != ref['llvm_sha256']:
+        raise ValueError('Official pam_warn.so identity')
+    official_id = build_id(elf)
+    owners = owner_records(elf)
+    proof = []
+    rows = [r for r in candidates if (r['name'],r['arch']) == (PACKAGE,'armv7l')]
+    if not rows:
+        raise ValueError('no armv7l pam-modules-extra candidate')
+    for r in rows:
+        rpm = settings.lib['cached_rpm']((r['url'],r['sha256']), work)
+        fmt = '%{NAME}\t%{EPOCHNUM}\t%{VERSION}\t%{RELEASE}\t%{ARCH}\t%{SOURCERPM}'
+        header = subprocess.check_output(['rpm','-qp','--qf',fmt,rpm],text=True).split('\t')
+        if header != [str(r[k]) for k in ('name','epoch','version','release','arch','srpm')]:
+            raise ValueError('candidate RPM header differs from published NEVRA or SOURCERPM')
+        data = subprocess.check_output(['rpm2cpio',rpm])
+        payloads = [b for path,b in settings.scan['cpio_entries'](io.BytesIO(data)) if path == MEMBER]
+        if len(payloads)>1:
+            raise ValueError('duplicate pam_warn.so in '+rpm.name)
+        digest = bid = None
+        if payloads:
+            payload = work/(r['sha256']+'-pam_warn.so')
+            payload.write_bytes(payloads[0])
+            digest = hashlib.sha256(payloads[0]).hexdigest()
+            bid = build_id(payload)
+        owner_key = (header[0],header[2]+'-'+header[3]+'.'+header[4],header[5])
+        record = dict(nevra=header[:5],srpm=r['srpm'],rpm_sha256=r['sha256'],file_sha256=digest,
+                      build_id=bid,owner_table_match=owner_key in owners,
+                      match=owner_key in owners and digest==ref['llvm_sha256'] and bid==official_id)
+        print('PAM_CANDIDATE',json.dumps(record,sort_keys=True),flush=True)
+        proof.append(record)
+    (work/'pam-source-receipt.json').write_text(json.dumps(dict(qb='37777148',path=MEMBER,
+        sha256=ref['llvm_sha256'],build_id=official_id,owner_records=sorted(owners),candidates=proof),indent=2)+'\n')
+    winners = {tuple(p['nevra']+[p['srpm']]) for p in proof if p['match']}
+    if len(winners)!=1:
+        raise ValueError('Official pam_warn.so requires exactly one matching published NEVRA and SRPM')
+    selected, = winners
+    print('PAM_SOURCE_MATCH',*selected,'member_build_id',official_id,flush=True)
+    return selected[-1]
