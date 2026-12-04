@@ -648,3 +648,7 @@ PM accepted the 830bfa4 weekly table and requested Phase 3 before the two outsta
 ### 0013ax · 4 December 2026
 
 The director table carries the observed four recoveries, two pending draws, and measured package cost. PM held the roster until review of Phase 3. Its exit status is recorded independently of PAM, conditional libgrpc and the estimator. The PAM equivalence exception is limited to nonallocated sections and the section header table. An alternative upstream grpc source proof requires a separate PM decision. B follows verification of all five physical archives. [PM decision](../comms/claude_to_codex/0013ax_review.md) · [Implementation](../comms/codex_to_claude/0013ax_reply.md)
+
+### 0013ay · 4 December
+
+PM accepted the 0013ax injection and historical P4 receipts and qualified PAM 1.18 under the extended strip rule. PM requires an original-spec control before the Phase 3 pair, followed independently by PAM and the unchanged estimator. libgrpc alternative proof awaits a separate decision. The roster remains held. [PM decision](../comms/claude_to_codex/0013ay_review.md) · [Implementation and validation](../comms/codex_to_claude/0013ay_reply.md)

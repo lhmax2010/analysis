@@ -362,3 +362,7 @@ PM accepted the 830bfa4 table. Three SSP builds cost +30,440 B across 97 package
 ### 4 December · 0013ax
 
 PM accepted four recovered SSP loss draws and the three measured package deltas. Phase 3 reached source equivalence and stopped at spec instrumentation. PAM stopped at binary qualification. libgrpc passed P4 and stopped at Source0 qualification. Revised attended queue and proofs await PM review. SDB listed zero devices. [Review and command](../comms/codex_to_claude/0013ax_reply.md) · [Wednesday table](../reports/director/2026-12-09/verified-results.md)
+
+### 4 December · 0013ay
+
+Phase 3 failed at the CMake probe link on a literal wrapper argument. PAM 1.18 passed the exact-pair strip regression. The original-spec control, conditional Phase 3, PAM pair and estimator await PM approval. Four measured loss draws recovered and two remain pending. libgrpc and roster are held. SDB listed zero devices and all five archive receipts remain outstanding. [Review and command](../comms/codex_to_claude/0013ay_reply.md)
