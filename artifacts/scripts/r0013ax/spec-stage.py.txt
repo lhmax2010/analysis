@@ -1,0 +1,45 @@
+"""Insert one instrumentation block while preserving every original spec byte."""
+import hashlib
+import re
+
+
+def inject(text, body):
+    lines = text.splitlines(keepends=True)
+    headers = [(i, m[1]) for i, line in enumerate(lines)
+               if (m := re.match(r'^\s*%(prep|build|install|check|clean|files|package|description|generate_buildrequires)\b', line))]
+    builds = [i for i, name in headers if name == 'build']
+    if builds:
+        if len(builds) != 1 or lines[builds[0]].strip() != '%build':
+            raise ValueError('ambiguous build stage')
+        i, stage = builds[0], 'build'
+    else:
+        preps = [i for i, name in headers if name == 'prep']
+        setups = [i for i, line in enumerate(lines) if re.match(r'^\s*%(?:auto)?setup\b', line)]
+        if len(preps) != 1 or len(setups) != 1:
+            raise ValueError('expected one prep and one setup')
+        i, stage = setups[0], 'prep'
+        if (lines[i].strip() != '%setup -q' or lines[preps[0]].strip() != '%prep'
+                or [name for start, name in headers if start < i][-1:] != ['prep']):
+            raise ValueError('setup must be literal and inside prep')
+    depth = 0
+    for line in lines[:i+1]:
+        if re.match(r'^\s*%if(?:arch|narch|os|nos)?\b', line):
+            depth += 1
+        elif re.match(r'^\s*%endif\b', line):
+            depth -= 1
+        if depth < 0:
+            raise ValueError('unbalanced spec conditional')
+    if depth:
+        raise ValueError('conditional instrumentation point')
+    end = '\r\n' if lines[i].endswith('\r\n') else '\n'
+    if not lines[i].endswith(end):
+        raise ValueError('unterminated stage anchor')
+    pos = len(''.join(lines[:i+1]).encode())
+    original = text.encode()
+    block = body(stage).rstrip('\n').replace('\n', end).encode() + end.encode()
+    output = original[:pos] + block + original[pos:]
+    assert output[:pos] + output[pos+len(block):] == original
+    sha = lambda data: hashlib.sha256(data).hexdigest()
+    return output, dict(stage=stage, after_line=i+1, anchor=lines[i].strip(), offset=pos,
+        inserted_bytes=len(block), inserted_sha256=sha(block), original_sha256=sha(original),
+        instrumented_sha256=sha(output), removed_block_sha256=sha(output[:pos]+output[pos+len(block):]))

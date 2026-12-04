@@ -24,6 +24,49 @@ def gate(workspace,target,inventory):
         raise ValueError('canary receipt')
 
 
+
+def compile_flags(folder):
+    receipt = json.loads((folder/'spec-injection.json').read_bytes())
+    linked = set()
+    links = folder/'link-argv.txt'
+    for line in links.read_text().splitlines() if links.is_file() else ():
+        args = shlex.split(line)
+        if '-o' in args and Path(args[args.index('-o')+1]).name=='bt-service':
+            linked.update(v for v in args if v.endswith('.o') and '/' in v)
+    captures = {}
+    counts = {}
+    logs = [folder/'gbs.log',*sorted((folder/'GBS-ROOT/local/repos').glob('**/log.txt'))]
+    for log in logs:
+        if not log.is_file():
+            continue
+        with log.open(errors='replace') as stream:
+            for i,line in enumerate(stream,1):
+                row = re.sub(r'^\s*(?:\[\s*\d+(?:\.\d+)?s\]\s*)?', '', line).rstrip()
+                if not row.startswith('PM_PHASE3_COMPILE '):
+                    continue
+                words = shlex.split(row)
+                if len(words)<5 or words[1]!=receipt['stage'] or row in captures:
+                    continue
+                argv = words[4:]
+                src = [v for v in argv if re.search(r'\.(?:c|cc|cpp|cxx|C)$',v)]
+                if not src or '-c' not in argv or re.search(r'cmTC_|CMakeScratch|CompilerId|conftest',row):
+                    continue
+                def last(pattern):
+                    values = [v for v in argv if re.fullmatch(pattern,v)]
+                    return values[-1] if values else 'unspecified'
+                obj = argv[argv.index('-o')+1] if '-o' in argv else ''
+                named_target = 'CMakeFiles/bt-service.dir/' in obj
+                direct_input = obj.startswith('/') and obj in linked or str(Path(words[2])/obj) in linked
+                target = 'bt-service' if named_target or direct_input else 'other or unassigned'
+                flags = (target,last(r'-O(?:[0-3sgz]|fast)?'),last(r'-f(?:no-)?stack-protector(?:-strong|-all|-explicit)?'),
+                         last(r'-f(?:no-)?(?:pie|PIE|pic|PIC)'))
+                captures[row] = dict(stage=words[1],cwd=words[2],driver=words[3],argv=argv,sources=src,
+                                     target=target,log=str(log),line=i)
+                counts[flags] = counts.get(flags,0)+1
+    return dict(injection=receipt,records=list(captures.values()),groups=[dict(
+        target=k[0],opt=k[1],ssp=k[2],pic=k[3],calls=v) for k,v in sorted(counts.items())])
+
+
 def finish(work,lanes):
     report={}
     for label,lane in lanes.items():
@@ -38,6 +81,8 @@ def finish(work,lanes):
             modes=[v for i,v in enumerate(a) if i and a[i-1]=='-z' and v in ('text','notext','textoff')]
             rows.append(dict(output=out,policy=modes[-1] if modes else None,
                              response=any(s.startswith('@') for s in a),argv=a))
+        compiles=compile_flags(folder)
+        print('PHASE3_COMPILES',label,compiles['injection']['stage'],len(compiles['records']),json.dumps(compiles['groups']),flush=True)
         outputs=[]
         for f in lane.get('metrics',{}).get('files',[]):
             elf=folder/'elf-proof'/(f['sha256']+'.elf')
@@ -46,7 +91,7 @@ def finish(work,lanes):
                                 textrel=bool(re.search(r'\(TEXTREL\)|\(FLAGS\).*\bTEXTREL\b',data)),
                                 copy=len(re.findall(r'\bR_ARM_COPY\b',data))))
         diags=(folder/'relocations.txt').read_text().splitlines()
-        report[label]=dict(build_error=lane['error'],observed_links=rows,outputs=outputs,diagnostics=diags)
+        report[label]=dict(driver_compile=compiles,build_error=lane['error'],observed_links=rows,outputs=outputs,diagnostics=diags)
         print('PHASE3_LANE',label,'build',lane['error'] or 'OK','final_links_observed',len(rows),
               'strict',sum(r['policy']=='text' and not r['response'] for r in rows),'elfs',len(outputs),
               'textrel',sum(o['textrel'] for o in outputs),'copy_relocs',sum(o['copy'] for o in outputs),flush=True)
@@ -68,3 +113,5 @@ def finish(work,lanes):
     packet.write_text('\n'.join(data[i:i+12000] for i in range(0,len(data),12000))+'\n')
     print('PHASE3_REVIEW',hashlib.sha256(raw).hexdigest(),'pages',(len(data)+11999)//12000,
           'export page: sed -n 1p',packet,flush=True)
+    if not all(label in report and report[label]['driver_compile']['records'] for label in ('baseline','treatment')):
+        raise ValueError('PHASE3_HOLD missing actual package compile evidence in stage log')

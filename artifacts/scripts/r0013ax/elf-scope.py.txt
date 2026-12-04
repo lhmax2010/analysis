@@ -1,0 +1,75 @@
+"""Compare ARM ELF32 payload bytes under PM's non-allocated-section exception."""
+import hashlib
+import struct
+
+
+def span(data, offset, size):
+    if offset + size > len(data):
+        raise ValueError('ELF field extends past file')
+    return data[offset:offset+size]
+
+
+def layout(data):
+    hdr = struct.unpack('<16sHHIIIIIHHHHHH', span(data, 0, 52))
+    ident, et, machine, _, _, ph, sh, _, ehsize, pe, pn, se, sn, si = hdr
+    if (ident[:7],et,machine,ehsize,pe,se) != (b'\x7fELF\x01\x01\x01',3,40,52,32,40):
+        raise ValueError('expected ARM ELF32 LE DSO')
+    if not (pn and sn and 0 < si < sn):
+        raise ValueError('missing/extended ELF tables')
+    programs = span(data,ph,pe*pn)
+    table = span(data,sh,se*sn)
+    rows = list(struct.iter_unpack('<10I',table))
+    strings = span(data,rows[si][4],rows[si][5])
+    allowed = bytearray(len(data))
+    sections = {}
+    def mark(offset,size,value):
+        span(data,offset,size)
+        allowed[offset:offset+size] = bytes([value])*size
+    mark(sh,se*sn,1)
+    allocated = []
+    for index,(name,kind,flags,addr,off,size,link,info,align,entsize) in enumerate(rows):
+        if index == 0 and kind == 0:
+            continue
+        end = strings.find(b'\0',name)
+        if end < 0:
+            raise ValueError('unterminated section name')
+        key = strings[name:end].decode('ascii')
+        if key in sections:
+            raise ValueError('duplicate section '+key)
+        blob = b'' if kind==8 else span(data,off,size)
+        sections[key] = dict(type=kind,flags=flags,addr=addr,offset=off,size=size,
+            link=link,info=info,alignment=align,entsize=entsize,sha256=hashlib.sha256(blob).hexdigest())
+        if flags & 2:
+            allocated.append((off,len(blob)))
+        elif blob:
+            mark(off,size,1)
+    for off,size in allocated:
+        if size:
+            mark(off,size,0)
+    for kind,off,_,_,size,_,_,_ in struct.iter_unpack('<8I',programs):
+        if kind==1:
+            mark(off,size,0)
+    mark(0,ehsize,0)
+    mark(ph,len(programs),0)
+    return sections,programs,allowed
+
+
+def compare(candidate,image):
+    a,pa,ma = layout(candidate)
+    b,pb,mb = layout(image)
+    changed = {name:dict(rpm=a.get(name),image=b.get(name)) for name in sorted(a.keys()|b.keys())
+               if a.get(name) != b.get(name)}
+    alloc = [name for name,r in changed.items() if any(s and s['flags']&2 for s in r.values())]
+    outside = []
+    total = diff = 0
+    for i in range(max(len(ma),len(mb))):
+        if i < min(len(ma),len(mb)) and candidate[i]==image[i]:
+            continue
+        diff += 1
+        if (i<len(ma) and not ma[i]) or (i<len(mb) and not mb[i]):
+            total += 1
+            if len(outside)<16:
+                outside.append(i)
+    return dict(match=pa==pb and not alloc and total==0,program_headers_equal=pa==pb,
+                changed_sections=changed,allocated_differences=alloc,changed_bytes=diff,
+                outside_allowed_bytes=total,first_outside_offsets=outside)

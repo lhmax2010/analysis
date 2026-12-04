@@ -56,7 +56,7 @@ def members(path):
             yield archive
 
 
-def tar_index(path, prefix):
+def tar_index(path, prefix, exec_modes=None):
     found, links = {}, {}
     with members(path) as archive:
         for m in archive:
@@ -69,6 +69,8 @@ def tar_index(path, prefix):
             if key in found or key in links:
                 raise ValueError(f"duplicate archive path: {key}")
             if m.isfile():
+                if exec_modes is not None:
+                    exec_modes[key] = bool(m.mode & 0o111)
                 with archive.extractfile(m) as stream:
                     found[key] = ("file", digest(stream))
             elif m.issym():
@@ -81,6 +83,8 @@ def tar_index(path, prefix):
         if target not in found or found[target][0] != "file":
             raise ValueError(f"unresolved hardlink: {key}")
         found[key] = found[target]
+        if exec_modes is not None:
+            exec_modes[key] = exec_modes[target]
     return found
 
 
@@ -127,9 +131,17 @@ def verify(p4, flat, archive, nvr, work):
     staged = tree(p4)
     reference = {}
     prefix = nvr.removesuffix(".src.rpm").rsplit("-", 1)[0]
+    grpc_source = nvr == "grpc-1.68.2-0.src.rpm"
+    if grpc_source:
+        spec = (flat/"grpc.spec").read_text()
+        declared = re.findall(r"(?mi)^Source(?:0)?\s*:\s*(\S+)\s*$", spec)
+        if declared != ["https://github.com/grpc/grpc/archive/v%{version}.tar.gz"] or not (flat/"v1.68.2.tar.gz").is_file():
+            raise ValueError("unresolved grpc Source0 declaration")
+    modes = {} if grpc_source else None
     for p in flat.iterdir():
-        if re.fullmatch(re.escape(prefix) + r"\.tar(?:\.(?:gz|bz2|xz|zst|lzma))?", p.name) and "packaging/"+p.name not in staged:
-            for key, value in tar_index(p, prefix).items():
+        ordinary = re.fullmatch(re.escape(prefix) + r"\.tar(?:\.(?:gz|bz2|xz|zst|lzma))?", p.name)
+        if (grpc_source and p.name=="v1.68.2.tar.gz") or (ordinary and "packaging/"+p.name not in staged):
+            for key, value in tar_index(p, prefix, modes).items():
                 if key in reference and reference[key] != value:
                     raise ValueError(f"tar and standalone SRPM entry disagree: {key}")
                 reference[key] = value
@@ -139,6 +151,11 @@ def verify(p4, flat, archive, nvr, work):
             if key in reference and reference[key] != value:
                 raise ValueError(f"SRPM packaging entry differs from archive: {key}")
             reference[key] = value
+    if grpc_source:
+        wrong_mode = [k for k,exe in modes.items() if k in staged and staged[k][0]=="file"
+                      and bool((p4/k).lstat().st_mode & 0o111)!=exe]
+        if wrong_mode:
+            raise ValueError("Source0 executable bits differ: "+repr(sorted(wrong_mode)[:8]))
     compare(staged, reference, work, "P4_PLUS_SHELVES_VS_OFFICIAL", sha)
 
 

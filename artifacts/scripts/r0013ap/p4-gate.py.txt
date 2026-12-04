@@ -124,7 +124,7 @@ def check(root, manifest, work):
         if actual.get(name)!=want:diff[name]=dict(expected=want,staged=actual.get(name))
     (work/'p4-source-proof.json').write_text(json.dumps(dict(manifest=manifest,differences=diff,symlink_target_plus_lf=lf_framed),sort_keys=True))
     if diff or not manifest:raise ValueError('P4 source mismatch '+str(len(diff))+' '+repr(list(diff.items())[:5]))
-    print('PKG_SOURCE_EQUIV PASS P4',len(actual),flush=True)
+    print('PKG_SOURCE_EQUIV PASS P4',len(actual),'symlinks',len(lf_framed),flush=True)
 
 
 def flat_export(tree,spec,srpm,work):

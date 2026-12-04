@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import tarfile
 
@@ -51,34 +52,48 @@ def choose(settings, candidates, work):
     owners = owner_records(elf)
     proof = []
     rows = [r for r in candidates if (r['name'],r['arch']) == (PACKAGE,'armv7l')]
-    if not rows:
-        raise ValueError('no armv7l pam-modules-extra candidate')
+    groups = {sr:dict(binary_rows=sum(r["srpm"]==sr for r in candidates),
+                      armv7l_pam_modules_extra=sum(r["srpm"]==sr for r in rows))
+              for sr in sorted({r["srpm"] for r in candidates})}
+    print("PAM_PUBLISHED",json.dumps(groups,sort_keys=True),flush=True)
+    compare = runpy.run_path(str(Path(__file__).with_name("elf-scope.py.txt")))["compare"]
     for r in rows:
-        rpm = settings.lib['cached_rpm']((r['url'],r['sha256']), work)
-        fmt = '%{NAME}\t%{EPOCHNUM}\t%{VERSION}\t%{RELEASE}\t%{ARCH}\t%{SOURCERPM}'
-        header = subprocess.check_output(['rpm','-qp','--qf',fmt,rpm],text=True).split('\t')
-        if header != [str(r[k]) for k in ('name','epoch','version','release','arch','srpm')]:
-            raise ValueError('candidate RPM header differs from published NEVRA or SOURCERPM')
-        data = subprocess.check_output(['rpm2cpio',rpm])
-        payloads = [b for path,b in settings.scan['cpio_entries'](io.BytesIO(data)) if path == MEMBER]
-        if len(payloads)>1:
-            raise ValueError('duplicate pam_warn.so in '+rpm.name)
-        digest = bid = None
-        if payloads:
-            payload = work/(r['sha256']+'-pam_warn.so')
-            payload.write_bytes(payloads[0])
-            digest = hashlib.sha256(payloads[0]).hexdigest()
-            bid = build_id(payload)
-        owner_key = (header[0],header[2]+'-'+header[3]+'.'+header[4],header[5])
-        record = dict(nevra=header[:5],srpm=r['srpm'],rpm_sha256=r['sha256'],file_sha256=digest,
-                      build_id=bid,owner_table_match=owner_key in owners,
-                      match=owner_key in owners and digest==ref['llvm_sha256'] and bid==official_id)
+        record = dict(srpm=r['srpm'],rpm_sha256=r['sha256'],match=False)
+        try:
+            rpm = settings.lib['cached_rpm']((r['url'],r['sha256']), work)
+            fmt = '%{NAME}\t%{EPOCHNUM}\t%{VERSION}\t%{RELEASE}\t%{ARCH}\t%{SOURCERPM}'
+            header = subprocess.check_output(['rpm','-qp','--qf',fmt,rpm],text=True).split('\t')
+            if header != [str(r[k]) for k in ('name','epoch','version','release','arch','srpm')]:
+                raise ValueError('candidate RPM header differs from published NEVRA or SOURCERPM')
+            data = subprocess.check_output(['rpm2cpio',rpm])
+            payloads = [b for path,b in settings.scan['cpio_entries'](io.BytesIO(data)) if path == MEMBER]
+            if len(payloads)>1:
+                raise ValueError('duplicate pam_warn.so in '+rpm.name)
+            digest = bid = None
+            if payloads:
+                payload = work/(r['sha256']+'-pam_warn.so')
+                payload.write_bytes(payloads[0])
+                digest = hashlib.sha256(payloads[0]).hexdigest()
+                bid = build_id(payload)
+            owner_key = (header[0],header[2]+'-'+header[3]+'.'+header[4],header[5])
+            record.update(nevra=header[:5],file_sha256=digest,build_id=bid,owner_table_match=owner_key in owners)
+            if payloads:
+                scope = compare(payloads[0],elf.read_bytes())
+                record["section_comparison"] = scope
+                mode = None
+                if bid==official_id and owner_key in owners and digest==ref['llvm_sha256']:
+                    mode = "exact_digest_and_owner"
+                elif bid==official_id and digest!=ref['llvm_sha256'] and (not owners or owner_key in owners) and scope["match"]:
+                    mode = "identical_alloc_and_program_headers"
+                record.update(match=bool(mode),mode=mode)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            record["error"] = str(exc)
         print('PAM_CANDIDATE',json.dumps(record,sort_keys=True),flush=True)
         proof.append(record)
     (work/'pam-source-receipt.json').write_text(json.dumps(dict(qb='37777148',path=MEMBER,
-        sha256=ref['llvm_sha256'],build_id=official_id,owner_records=sorted(owners),candidates=proof),indent=2)+'\n')
-    winners = {tuple(p['nevra']+[p['srpm']]) for p in proof if p['match']}
-    if len(winners)!=1:
+        sha256=ref['llvm_sha256'],build_id=official_id,owner_records=sorted(owners),published=groups,candidates=proof),indent=2)+'\n')
+    winners = [tuple(p['nevra']+[p['srpm']]) for p in proof if p['match']]
+    if len(winners)!=1 or any('error' in p for p in proof):
         raise ValueError('Official pam_warn.so requires exactly one matching published NEVRA and SRPM')
     selected, = winners
     print('PAM_SOURCE_MATCH',*selected,'member_build_id',official_id,flush=True)

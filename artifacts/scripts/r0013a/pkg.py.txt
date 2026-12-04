@@ -332,7 +332,7 @@ def worker():
                 candidates=[r for r in candidates if r["srpm"]==pin]
                 names &= {r["name"] for r in candidates}
             sources={r["srpm"] for r in candidates}
-            if ssp_target == "pam-modules-extra" and len(sources)>1:
+            if ssp_target == "pam-modules-extra":
                 source = lib("pam")["choose"](settings,candidates,work)
                 candidates = [r for r in candidates if r["srpm"] == source]
                 names &= {r["name"] for r in candidates}
@@ -365,7 +365,27 @@ def worker():
                         for line in pinfile.read_text().splitlines():
                             fields=line.split("\t")
                             if len(fields)==2 and fields[0]==sr and re.fullmatch("[0-9a-f]{64}",fields[1]):pins.add(fields[1])
+                    if ssp_target == "libgrpc":
+                        pins.discard(selector["binary_sha256"])
                     archive=pg["retained"](WS,sr,pins)
+                    if ssp_target == "libgrpc" and archive is None:
+                        probes = []
+                        for snapshot in dict.fromkeys((product, source_product, None)):
+                            try:
+                                archive = lib("matched-qb")["find_srpm"](repo,"official",reference,sr,product=snapshot)
+                            except ValueError as exc:
+                                probes.append(dict(snapshot=snapshot or "Official Base",error=str(exc)))
+                                continue
+                            if pins and gbs.sha(archive) not in pins:
+                                raise ValueError("published grpc SRPM differs from retained digest pin")
+                            break
+                        (work/"grpc-publication.json").write_text(json.dumps(dict(
+                            probes=probes,srpm=sr,sha256=gbs.sha(archive) if archive else None)))
+                        if archive is None:
+                            raise ValueError("GRPC_HOLD published SRPM unavailable; alternative proof needs PM review")
+                    if ssp_target=="libgrpc" and archive and not (work/"grpc-publication.json").exists():
+                        (work/"grpc-publication.json").write_text(json.dumps(dict(
+                            srpm=sr,sha256=gbs.sha(archive),retained_path=str(archive))))
                     if archive:
                         _,refspec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),reference)
                         gate["verify"](p4tree,refspec.parent,archive,sr,work)
@@ -382,7 +402,7 @@ def worker():
                 raise Stop(f"SOURCE_EQUIV_REQUIRED {sr} {exc}") from exc
             # GBS obs input style consumes the verified flat spec + sources directly.
             # Each lane instruments the same saved original; the source archive stays intact.
-            original=spec.read_text();spec.chmod(spec.stat().st_mode|0o200)
+            original=spec.read_bytes().decode("utf-8") if phase_target else spec.read_text();spec.chmod(spec.stat().st_mode|0o200)
             recipe=dev["base_recipe"](key)
             if key=="N5":recipe["treatment"]["compile"]=["-Os"]
             if key=="N4":
