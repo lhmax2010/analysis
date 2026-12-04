@@ -1,0 +1,75 @@
+"""Build the five approved sources with four independent roots per package."""
+from contextlib import redirect_stdout
+from pathlib import Path
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import tarfile
+import csv
+import io
+
+PACKAGES=('org.tizen.AVControl','org.tizen.tv-viewer','gst-plugins-dash','deviced','inference-engine-tflite')
+CONF='98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03'
+MODULES='1906be8cb8647a3c18289ec2e2d46c976767ef8de7f858ad5ca9c6449f24102b'
+
+def module_scope(folder):
+    path=Path('/home1/chengkai/vd-tree/workspace/temp/pm0013l-static.PQnb3T/followup.tar.gz')
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=MODULES:
+        raise ValueError('Official module inventory')
+    with tarfile.open(path,'r:gz') as tar:
+        rows=list(csv.DictReader(io.StringIO(tar.extractfile('kernel-module-exclusions.tsv').read().decode()),delimiter='\t'))
+    mapping=json.loads((folder/'module-owner-map.json').read_bytes())
+    if len({r['path'] for r in rows})!=177:
+        raise ValueError('Official module path count')
+    for row in rows:
+        source=row['source']
+        if source.endswith('.src.rpm'):source=source[:-8].rsplit('-',2)[0]
+        if mapping.get(row['rpm'])!=source:
+            raise ValueError('Review module source exemption '+str(row))
+
+def run(settings,src,spec,work,names,name):
+    folder=Path(__file__).resolve().parent
+    module_scope(folder)
+    if hashlib.sha256(settings.buildconf.read_bytes()).hexdigest()!=CONF:
+        raise ValueError('A lineage build.conf mismatch')
+    output={}
+    scope=None
+    for tag in ('A','U1','U2','U3'):
+        lane=work/tag
+        lane.mkdir()
+        settings.gbs.available(lane,24,12)
+        root=lane/'GBS-ROOT'
+        config=lane/'gbs.conf'
+        config.write_bytes(settings.ole['configure_gbs'](settings.gbs,settings.config,root,settings.product))
+        conf=lane/'TIZEN_KantSU2E_Clang_build.conf'
+        shutil.copyfile(settings.buildconf,conf)
+        inputs=lane/'input'
+        shutil.copytree(src,inputs,symlinks=True)
+        if tag!='A':
+            subprocess.run(['patch','--batch','--fuzz=0',str(conf),'-i',folder/(tag+'.patch')],check=True)
+        if name=='org.tizen.tv-viewer' and tag in ('U1','U3'):
+            subprocess.run(['patch','--batch','--fuzz=0',inputs/spec.name,'-i',folder/'tv-viewer.patch'],check=True)
+        with (lane/'launcher.log').open('w') as log,redirect_stdout(log):
+            settings.thumb['run_gbs'](settings.gbs,lane,inputs,spec.name,config,conf,root,False,False,flat_srpm=True)
+        output[tag]=[]
+        for r in settings.ole['collect_rpms'](settings.scan,root,lane,names)['files']:
+            elf=lane/'elf-proof'/(r['sha256']+'.elf')
+            sections=dict(settings.scan['secs_of'](elf.read_bytes()))
+            mode=settings.scan['classify'](elf.read_bytes())
+            debug=Path(r['debug_file'])
+            symbols=subprocess.check_output(['readelf','-sW',debug],text=True)
+            helpers={l.split()[1] for l in symbols.splitlines() if re.search(r'\bFUNC\b.*\bOUTLINED_FUNCTION_\d+\b',l)}
+            syms=subprocess.check_output(['readelf','--dyn-syms','-W',elf],text=True)
+            imports=sorted({l.split()[7] for l in syms.splitlines() if len(l.split())>=8 and l.split()[6]=='UND'})
+            output[tag].append(dict(path=r['path'],rpm=r['rpm'],sha256=r['sha256'],text=r['text'],allocated=r['alloc'],
+                exidx=sections.get('.ARM.exidx',[0]*6)[5],extab=sections.get('.ARM.extab',[0]*6)[5],
+                helpers=len(helpers) if "Symbol table '.symtab'" in symbols else None,
+                arm_share=mode['arm_share'],thumb_share=round(1-mode['arm_share'],3) if mode['arm_share']!='' else None,
+                share_basis=mode['basis'],undefined=imports))
+        current={(r['rpm'],r['path']) for r in output[tag]}
+        if scope is not None and current!=scope:raise ValueError('ELF output scope differs')
+        scope=current
+        (work/'userspace-lanes.json').write_text(json.dumps(output,sort_keys=True))
+        print('USERSPACE_LANE',name,tag,len(current),sum(r['text'] for r in output[tag]),flush=True)

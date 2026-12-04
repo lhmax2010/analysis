@@ -34,7 +34,7 @@ def out(tag, value):
     print(tag, json.dumps(value, ensure_ascii=True, sort_keys=True), flush=True)
 
 
-def elf_review(data, detail=None):
+def elf_review(data, detail=None, *, include_exec=False):
     if data[:4] != b"\x7fELF":
         return None
     if len(data) < 20 or data[4] not in (1, 2) or data[5] not in (1, 2):
@@ -69,7 +69,7 @@ def elf_review(data, detail=None):
             pt_tls = True
         elif kind == 3:
             interpreter = True
-    if elf_type == 2:
+    if elf_type == 2 and not include_exec:
         return {"scope": "ARM_ET_EXEC", "issues": {}}
     if not loads or len(dynamic) > 1:
         raise ValueError("missing PT_LOAD or ambiguous PT_DYNAMIC")
@@ -88,6 +88,8 @@ def elf_review(data, detail=None):
         else:
             raise ValueError("unterminated dynamic segment")
     kind = "PIE" if interpreter or tags.get(0x6ffffffb, 0) & 0x08000000 else "DSO"
+    if elf_type == 2:
+        kind = "ARM_ET_EXEC"
     issues = {}
     if 22 in tags:
         issues["DT_TEXTREL"] = 1

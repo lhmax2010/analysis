@@ -1,0 +1,35 @@
+--- a/clang-contrib.spec
++++ b/clang-contrib.spec
+@@ -12,6 +12,7 @@
+ Source0:        clang-force-options
+ Source1:        clang-unforce-options
+ Source2:        macros.clang_force
++Source4:        strict-link.py
+ Source3:        %{name}.manifest
+ # pure shell scripts and an rpm macro file: no debuginfo
+ %global debug_package %{nil}
+@@ -47,6 +48,14 @@
+ # nothing to build
+ 
+ %install
++%ifarch armv7l
++mkdir -p %{buildroot}/usr/libexec/tizen-strict-link
++install -m 0755 %{SOURCE4} %{buildroot}/usr/libexec/tizen-strict-link/strict-link.py
++for ldname in ld ld.bfd ld.gold ld.lld; do
++    ln -s strict-link.py %{buildroot}/usr/libexec/tizen-strict-link/$ldname
++    ln -s strict-link.py %{buildroot}/usr/libexec/tizen-strict-link/armv7l-tizen-linux-gnueabi-$ldname
++done
++%endif
+ mkdir -p %{buildroot}%{_bindir} %{buildroot}%{_rpmconfigdir}
+ install -m 0755 %{SOURCE0} %{buildroot}%{_bindir}/clang-force-options
+ install -m 0755 %{SOURCE1} %{buildroot}%{_bindir}/clang-unforce-options
+@@ -62,6 +71,9 @@
+ sed -e '\|^# /usr/lib/rpm/macros.clang_force$|,\|^# /usr/lib/rpm/macros.clang_force ends here$|d' -i %{_rpmconfigdir}/tizen_macros
+ 
+ %files -n clang-force-options
++%ifarch armv7l
++/usr/libexec/tizen-strict-link
++%endif
+ %manifest %{name}.manifest
+ %defattr(-,root,root,-)
+ %{_bindir}/clang-force-options

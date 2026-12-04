@@ -66,6 +66,20 @@ def finish(work,lanes):
         b,c=map(fail,files)
         row.update(qualified=text(files[0])==text(shipped) and b==fail(shipped),
                    regained=not b and c,official_sha256=ref['llvm_sha256'])
+        if (work/'grpc-input-proof.json').exists():
+            target='/usr/lib/libupb_base_lib.so.44.1.1'
+            row['qualified']=False
+            if name==target:
+                import runpy
+                checker=runpy.run_path(str(Path(__file__).with_name('elf-scope.py.txt')))
+                proof=checker['compare'](files[0].read_bytes(),shipped.read_bytes())
+                row.update(qualified=proof['match'] and b==fail(shipped),proof=proof,
+                           weak_sha256=hashlib.sha256(files[0].read_bytes()).hexdigest(),
+                           qualification='reproduced-binary qualification',
+                           residual_risk='original SRPM bytes and other outputs unverified')
+    if (work/'grpc-input-proof.json').exists() and not any(r['qualified'] for r in out):
+        (work/'grpc-weak-hold.json').write_text(json.dumps(out,sort_keys=True))
+        raise ValueError('GRPC_HOLD sampled path absent or failed ELF scope/stack-fail parity')
     (work/'package-impact.json').write_text(json.dumps(out,sort_keys=True))
     print('SSP_LINKED_PACKAGE',len(out),'ELFs','text_delta',sum(r['delta_text'] for r in out),
           'image_qualified',sum(r['qualified'] for r in out),'sample',[(r['path'],r['delta_text'],r.get('regained')) for r in out if r['qualified']][:20],flush=True)

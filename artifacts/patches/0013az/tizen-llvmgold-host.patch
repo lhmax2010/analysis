@@ -1,0 +1,74 @@
+--- a/clang/lib/Driver/ToolChains/Gnu.cpp
++++ b/clang/lib/Driver/ToolChains/Gnu.cpp
+@@ -459,6 +459,10 @@
+     llvm::sys::path::native(Twine(D.Dir) + "/../" CLANG_INSTALL_LIBDIR_BASENAME
+                                 "/LLVMgold.so",
+                             GoldPlugin);
++    if (!LinkerIsLLD) {
++      if (std::string P = getTizenLLVMgold(ToolChain); !P.empty())
++        GoldPlugin = P;
++    }
+     if (!LinkerIsLLD && D.getVFS().exists(GoldPlugin))
+       addLTOOptions(ToolChain, Args, CmdArgs, Output, Inputs,
+                     /*IsThinLTO=*/false);
+--- a/clang/lib/Driver/ToolChains/CommonArgs.cpp
++++ b/clang/lib/Driver/ToolChains/CommonArgs.cpp
+@@ -985,6 +985,38 @@
+   }
+ }
+ 
++// A native ARM BFD and an accelerated x86-64 BFD load different DSOs.
++std::string tools::getTizenLLVMgold(const ToolChain &TC) {
++  const auto &T = TC.getTriple();
++  if ((!T.isARM() && !T.isThumb()) || T.getVendorName() != "tizen" ||
++      !T.isOSLinux())
++    return {};
++  auto &FS = TC.getDriver().getVFS();
++  auto machine = [&](StringRef Path) -> unsigned {
++    auto B = FS.getBufferForFile(Path);
++    if (!B)
++      return 0;
++    StringRef S = (*B)->getBuffer();
++    if (S.size() < 20 || !S.starts_with("\x7f" "ELF") || S[5] != 1)
++      return 0;
++    if (S[4] == 1 && S[18] == 40 && S[19] == 0)
++      return 40;
++    if (S[4] == 2 && S[18] == 62 && S[19] == 0)
++      return 62;
++    return 0;
++  };
++  const std::string Linker = TC.GetLinkerPath();
++  const unsigned Host = machine(Linker);
++  StringRef Plugin = Host == 40 ? "/usr/lib/LLVMgold.so" :
++                     Host == 62 ? "/emul/usr/lib64/LLVMgold.so" : "";
++  if (Plugin.empty() || (FS.exists(Plugin) && machine(Plugin) != Host)) {
++    TC.getDriver().Diag(diag::err_drv_invalid_value)
++        << "Tizen GNU linker/plugin host" << Linker;
++    return {};
++  }
++  return Plugin.str();
++}
++
+ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
+                           ArgStringList &CmdArgs, const InputInfo &Output,
+                           const InputInfoList &Inputs, bool IsThinLTO) {
+@@ -1033,6 +1065,8 @@
+                                 "/../" CLANG_INSTALL_LIBDIR_BASENAME +
+                                 PluginName + Suffix,
+                             Plugin);
++    if (std::string P = getTizenLLVMgold(ToolChain); !P.empty())
++      Plugin = P;
+     CmdArgs.push_back(Args.MakeArgString(Twine(PluginPrefix) + Plugin));
+   } else {
+     // Tell LLD to find and use .llvm.lto section in regular relocatable object
+--- a/clang/include/clang/Driver/CommonArgs.h
++++ b/clang/include/clang/Driver/CommonArgs.h
+@@ -79,6 +79,8 @@
+ void addDTLTOOptions(const ToolChain &ToolChain, const llvm::opt::ArgList &Args,
+                      llvm::opt::ArgStringList &CmdArgs);
+ 
++std::string getTizenLLVMgold(const ToolChain &TC);
++
+ void addLTOOptions(const ToolChain &ToolChain, const llvm::opt::ArgList &Args,
+                    llvm::opt::ArgStringList &CmdArgs, const InputInfo &Output,
+                    const InputInfoList &Inputs, bool IsThinLTO);

@@ -1,0 +1,111 @@
+"""Reconcile the pinned upstream release, Tizen packaging and P4 vendor inputs."""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import shutil
+import tarfile
+
+COMMIT = '859bc5216ba3955fb8925326bdec391fd93c8730'
+TAG_SHA = 'afbc5d78d6ba6d509cc6e264de0d49dcd7304db435cbf2d630385bacf49e066c'
+COMMIT_SHA = '0ce0ed960bdfce4c48d688f87253f1b8f5bb69e3d3781922fd36cc58b8316090'
+PROOF = '497a8022046d148fe01b6a6f7b35ed82a281337e9b5d17673b87d14c1fc198db'
+AUX = {'grpc.spec','grpc.manifest','support_lib64_directory.patch','disable_download_archive_sse2_option.patch'}
+VENDOR = {
+    'third_party/opencensus-proto/v0.3.0.tar.gz',
+    'third_party/googleapis/fe8ba054ad4f7eca946c2d14a63c3f07c0b586a0.tar.gz',
+    'third_party/xds/3a472e524827f72d1ad621c4983dd5af54c46776.tar.gz',
+    'third_party/envoy-api/f8b75d1efa92bbf534596a013d9ca5873f79dd30.tar.gz',
+}
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def members(path, prefix):
+    rows = {}
+    with tarfile.open(path,'r|gz') as tar:
+        for m in tar:
+            n = PurePosixPath(m.name)
+            if not n.parts or n.parts[0] != prefix or '..' in n.parts:
+                raise ValueError('unsafe archive path '+m.name)
+            key = '/'.join(n.parts[1:])
+            if key in rows:
+                raise ValueError('duplicate '+key)
+            if m.isdir():
+                rows[key] = ('dir',m.mode,None)
+            elif m.isfile():
+                rows[key] = ('file',m.mode,digest(tar.extractfile(m).read()))
+            elif m.issym():
+                target = os.path.normpath(os.path.join(os.path.dirname(key),m.linkname))
+                if target.startswith(('/', '../')) or target=='..':
+                    raise ValueError('symlink outside tree '+key)
+                rows[key] = ('link',m.mode,m.linkname)
+            else:
+                raise ValueError('unsupported archive type '+key)
+    return rows
+
+
+def stage(tree, spec, work):
+    proof = work/'p4-source-proof.json'
+    prior = work.parents[1]/'pm0013-pkg.A4tHgX/000-SSP-libgrpc/p4-source-proof.json'
+    if digest(prior.read_bytes()) != PROOF:
+        raise ValueError('P4 proof differs from A4tHgX')
+    receipt=json.loads(proof.read_bytes())
+    historical = json.loads(prior.read_bytes())
+    if (receipt['manifest'] != historical['manifest'] or sorted(receipt['symlink_target_plus_lf']) != sorted(historical['symlink_target_plus_lf']) or digest(spec.read_bytes()) != '3c3de42511abfc537b29d265fa537d4bc4af82501fb051c9b1ca88c7826d5b5b'):
+        raise ValueError('P4 manifest or packaging spec changed')
+    manifest = receipt['manifest']
+    if receipt['differences'] or len(manifest)!=12215 or len(receipt['symlink_target_plus_lf'])!=11:
+        raise ValueError('P4 file or link receipt')
+    source=Path(os.environ['GRPC_VERIFIED_TAG'])
+    if digest(source.read_bytes())!=TAG_SHA:
+        raise ValueError('upstream release digest')
+    immutable=Path(os.environ['GRPC_COMMIT_ARCHIVE'])
+    if digest(immutable.read_bytes())!=COMMIT_SHA:
+        raise ValueError('immutable commit archive digest')
+    upstream=members(source,'grpc-1.68.2')
+    if upstream!=members(immutable,'grpc-'+COMMIT):
+        raise ValueError('upstream tag and pinned commit archive differ')
+    tracked={k for k,v in upstream.items() if v[0]!='dir'}
+    extra=set(manifest)-tracked
+    allowed=VENDOR|{'packaging/'+v for v in AUX}
+    missing=sorted(tracked-set(manifest))
+    unexplained=sorted(extra-allowed)
+    changed=[]
+    for k in sorted(tracked & set(manifest)):
+        p=tree/k
+        kind,mode,ref=upstream[k]
+        same=(p.is_symlink() and os.readlink(p)==ref if kind=='link' else
+              p.is_file() and not p.is_symlink() and digest(p.read_bytes())==ref and bool(p.stat().st_mode&0o111)==bool(mode&0o111))
+        if not same: changed.append(k)
+    (work/'grpc-reconciliation.json').write_text(json.dumps(dict(upstream_only=missing,
+        unexplained_depot_only=unexplained,changed=changed,recognized_vendor=sorted(extra & VENDOR),
+        missing_aux=sorted(allowed-extra)),indent=2))
+    if extra!=allowed or missing or changed:
+        raise ValueError('unreconciled P4/upstream members '+repr(sorted(extra^allowed)[:16])+repr(sorted(tracked-set(manifest))[:16]))
+    flat=work/'verified-obs-input'
+    flat.mkdir()
+    for n in AUX:
+        p=tree/'packaging'/n
+        if p.is_symlink() or not p.is_file():
+            raise ValueError('packaging type '+n)
+        shutil.copyfile(p,flat/n)
+    # %setup extracts grpc-1.68.2; retain upstream member bytes and add exactly
+    # the four source-pinned vendor inputs at their package-relative paths.
+    out=flat/'v1.68.2.tar.gz'
+    with tarfile.open(source,'r|gz') as original, tarfile.open(out,'w:gz') as rebuilt:
+        for m in original:
+            rebuilt.addfile(m,original.extractfile(m) if m.isfile() else None)
+        for k in sorted(VENDOR):
+            rebuilt.add(tree/k,arcname='grpc-1.68.2/'+k,recursive=False)
+    rows=members(out,'grpc-1.68.2')
+    if set(rows)!=set(upstream)|VENDOR or any(rows[k]!=v for k,v in upstream.items()):
+        raise ValueError('staged effective Source0')
+    vendors={k:digest((tree/k).read_bytes()) for k in sorted(VENDOR)}
+    if any(rows[k][2]!=v for k,v in vendors.items()):
+        raise ValueError('vendor archive mismatch')
+    (work/'grpc-input-proof.json').write_text(json.dumps(dict(upstream_commit=COMMIT,tag_sha256=TAG_SHA,
+        effective_source0=digest(out.read_bytes()),vendor=vendors,p4_receipt=PROOF,packaging={k:digest((flat/k).read_bytes()) for k in sorted(AUX)}),indent=2))
+    return flat,flat/spec.name

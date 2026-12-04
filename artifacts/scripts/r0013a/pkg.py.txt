@@ -302,6 +302,14 @@ def worker():
                 print(json.dumps(dict(step=key,package=name,row_status=reason,runtime="pending board")),file=f)
     phase_target=os.environ.get("PM13_PHASE3_PACKAGE")
     ssp_target=os.environ.get("PM13_SSP_PACKAGE")
+    pilot=os.environ.get("PM13_USERSPACE_PILOT")
+    alt=os.environ.get("GRPC_VERIFIED_TAG")
+    if alt and ssp_target!="libgrpc":
+        raise Stop("grpc source qualification requires the libgrpc sample")
+    if pilot:
+        if pilot!="four" or phase_target or ssp_target: raise Stop("ambiguous pilot")
+        plan=[("USR4",name) for name in lib("userpilot")["PACKAGES"]]
+        (HERE/"pkg-plan.json").write_text(json.dumps(dict(plan=plan,cohort="0013az")))
     if phase_target and ssp_target:
         raise Stop("choose one attended experiment")
     if ssp_target:
@@ -368,7 +376,7 @@ def worker():
                     if ssp_target == "libgrpc":
                         pins.discard(selector["binary_sha256"])
                     archive=pg["retained"](WS,sr,pins)
-                    if ssp_target == "libgrpc" and archive is None:
+                    if ssp_target == "libgrpc" and archive is None and not alt:
                         probes = []
                         for snapshot in dict.fromkeys((product, source_product, None)):
                             try:
@@ -390,7 +398,9 @@ def worker():
                         _,refspec=ole["stage_srpm"](sr,dict(path=str(archive),sha256=gbs.sha(archive)),reference)
                         gate["verify"](p4tree,refspec.parent,archive,sr,work)
                         spec=refspec;src=spec.parent
-                    else:
+                    if alt:
+                        src,spec=lib("grpc")["stage"](p4tree,p4spec,work)
+                    elif archive is None:
                         print("SRPM_SECONDARY_UNAVAILABLE",sr,flush=True)
                         src,spec=pg["flat_export"](p4tree,p4spec,sr,work)
                 else:
@@ -403,6 +413,9 @@ def worker():
             # GBS obs input style consumes the verified flat spec + sources directly.
             # Each lane instruments the same saved original; the source archive stays intact.
             original=spec.read_bytes().decode("utf-8") if phase_target else spec.read_text();spec.chmod(spec.stat().st_mode|0o200)
+            if pilot:
+                lib("userpilot")["run"](settings,src,spec,work,names,n)
+                continue
             recipe=dev["base_recipe"](key)
             if key=="N5":recipe["treatment"]["compile"]=["-Os"]
             if key=="N4":
@@ -469,7 +482,7 @@ def worker():
         except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:result["error"]=str(exc)
         result.setdefault("runtime","pending board")
         result.setdefault("row_status","BUILD_OR_INPUT_REVIEW")
-        if phase_target or ssp_target:
+        if phase_target or ssp_target or pilot:
             raise Stop("experiment "+str(result.get("error","unresolved")))
         write_doc_row(result,work)
         with (HERE/"pkg-results.jsonl").open("a") as f:f.write(json.dumps(result)+"\n")
@@ -489,7 +502,7 @@ def worker():
             previous=None
             for label in ("baseline", "treatment"):
                 release_measured(work, label)
-    if reviews or unranked:raise Stop(f"batch contains {reviews} review rows and {len(unranked)} unranked")
+    if not pilot and (reviews or unranked):raise Stop(f"batch contains {reviews} review rows and {len(unranked)} unranked")
 if __name__=="__main__":
     with (WS/"temp/pm0013-pkg.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)

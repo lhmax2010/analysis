@@ -1,0 +1,23 @@
+--- a/packaging/llvm.spec
++++ b/packaging/llvm.spec
+@@ -344,6 +344,10 @@
+ ninja -j %{mlgo_build_jobs}
+ 
+ %install
++%ifarch armv7l
++mkdir -p %{buildroot}%{_libdir}/bfd-plugins
++ln -s ../LLVMgold.so %{buildroot}%{_libdir}/bfd-plugins/LLVMgold.so
++%endif
+ cd build
+ cmake -DCMAKE_INSTALL_PREFIX=%{buildroot}/usr -P cmake_install.cmake
+ ln -sf %{_prefix}/bin/clang++ %{buildroot}%{_prefix}/bin/clang++-%{llvm_version}
+@@ -498,6 +502,9 @@
+ %{_libdir}/cmake/llvm/*
+ %{_libdir}/libLTO*.so*
+ %{_libdir}/LLVMgold.so
++%ifarch armv7l
++%{_libdir}/bfd-plugins/LLVMgold.so
++%endif
+ %{_libdir}/libRemarks.so*
+ %{_prefix}/bin/amdgpu-arch
+ %{_prefix}/bin/nvptx-arch
