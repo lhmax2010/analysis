@@ -1,0 +1,144 @@
+{
+  "qb": "37777148",
+  "path": "/usr/lib/security/pam_warn.so",
+  "sha256": "434bf31e9cf608663a7add363387811055ed93a43b8160cff0921b1d550e4867",
+  "build_id": "03724ea2f9068bb627d19a7a69ab6509e89d8898",
+  "owner_records": [],
+  "published": {
+    "pam-1.1.6-1.18.src.rpm": {
+      "binary_rows": 6,
+      "armv7l_pam_modules_extra": 1
+    },
+    "pam-1.1.6-1.46.src.rpm": {
+      "binary_rows": 1,
+      "armv7l_pam_modules_extra": 0
+    }
+  },
+  "candidates": [
+    {
+      "srpm": "pam-1.1.6-1.18.src.rpm",
+      "rpm_sha256": "b470f09f27270bb80819f2c7f268b5a7145a81b31bc22bc334e90bd19f2d4d7f",
+      "match": false,
+      "nevra": [
+        "pam-modules-extra",
+        "0",
+        "1.1.6",
+        "1.18",
+        "armv7l"
+      ],
+      "file_sha256": "ecaae33aa4d96cb370e0fcaad3aa2eadd87ec9eb91e0686ce47ed7e691a47fd0",
+      "build_id": "03724ea2f9068bb627d19a7a69ab6509e89d8898",
+      "owner_table_match": false,
+      "section_comparison": {
+        "match": false,
+        "program_headers_equal": true,
+        "changed_sections": {
+          ".ARM.attributes": {
+            "rpm": {
+              "type": 1879048195,
+              "flags": 0,
+              "addr": 0,
+              "offset": 8306,
+              "size": 59,
+              "link": 0,
+              "info": 0,
+              "alignment": 1,
+              "entsize": 0,
+              "sha256": "b2391d5a0dbd3242b7adfb5e629807ca1466619d8b91c7243ce9e993976e3273"
+            },
+            "image": null
+          },
+          ".gnu_debuglink": {
+            "rpm": {
+              "type": 1,
+              "flags": 0,
+              "addr": 0,
+              "offset": 10568,
+              "size": 24,
+              "link": 0,
+              "info": 0,
+              "alignment": 4,
+              "entsize": 0,
+              "sha256": "dd82843947acb32be3bcf4527f52b42cb5ccfd8ad97bc014a04e70937c2256fe"
+            },
+            "image": null
+          },
+          ".shstrtab": {
+            "rpm": {
+              "type": 3,
+              "flags": 0,
+              "addr": 0,
+              "offset": 10592,
+              "size": 254,
+              "link": 0,
+              "info": 0,
+              "alignment": 1,
+              "entsize": 0,
+              "sha256": "fa8bd1c5d7f13bbf512fc6310d5737395daab5dc2d690757df3ebe90b9df73e8"
+            },
+            "image": {
+              "type": 3,
+              "flags": 0,
+              "addr": 0,
+              "offset": 8306,
+              "size": 207,
+              "link": 0,
+              "info": 0,
+              "alignment": 1,
+              "entsize": 0,
+              "sha256": "7ebef9a2bba421ff470526b9d8960946899d7744ef5ab3dff816443bc334260f"
+            }
+          },
+          ".strtab": {
+            "rpm": {
+              "type": 3,
+              "flags": 0,
+              "addr": 0,
+              "offset": 9968,
+              "size": 597,
+              "link": 0,
+              "info": 0,
+              "alignment": 1,
+              "entsize": 0,
+              "sha256": "1a01d7025f6d202775a3db17fc96d358c079a0a9fa0fe4e9b226268d25b7013e"
+            },
+            "image": null
+          },
+          ".symtab": {
+            "rpm": {
+              "type": 2,
+              "flags": 0,
+              "addr": 0,
+              "offset": 8368,
+              "size": 1600,
+              "link": 25,
+              "info": 87,
+              "alignment": 4,
+              "entsize": 16,
+              "sha256": "146210a4feb71d5b362ede21d25ac0b35e5296d4e7c8aab30180fd50c50eff85"
+            },
+            "image": null
+          }
+        },
+        "allocated_differences": [],
+        "changed_bytes": 3061,
+        "outside_allowed_bytes": 12,
+        "first_outside_offsets": [
+          32,
+          33,
+          48,
+          50,
+          8365,
+          8366,
+          8367,
+          10565,
+          10566,
+          10567,
+          10846,
+          10847
+        ]
+      },
+      "mode": null
+    }
+  ]
+}

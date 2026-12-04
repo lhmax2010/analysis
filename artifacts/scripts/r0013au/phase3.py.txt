@@ -35,7 +35,8 @@ def compile_flags(folder):
             linked.update(v for v in args if v.endswith('.o') and '/' in v)
     captures = {}
     counts = {}
-    logs = [folder/'gbs.log',*sorted((folder/'GBS-ROOT/local/repos').glob('**/log.txt'))]
+    logs = [folder/'gbs.log',*sorted((folder/'published-repos').glob('**/log.txt')),
+            *sorted((folder/'GBS-ROOT/local/repos').glob('**/log.txt'))]
     for log in logs:
         if not log.is_file():
             continue
@@ -115,3 +116,15 @@ def finish(work,lanes):
           'export page: sed -n 1p',packet,flush=True)
     if not all(label in report and report[label]['driver_compile']['records'] for label in ('baseline','treatment')):
         raise ValueError('PHASE3_HOLD missing actual package compile evidence in stage log')
+
+    for label in ('baseline','treatment'):
+        lane = report[label]
+        target = [r for r in lane['observed_links'] if Path(r['output']).name == 'bt-service']
+        if not target or any(r['response'] for r in target):
+            raise ValueError('PHASE3_HOLD missing resolved bt-service final linker argv in '+label)
+        if label == 'treatment' and any(r['policy'] != 'text' for r in target):
+            raise ValueError('PHASE3_HOLD strict policy unproved for bt-service')
+        if lane['build_error']:
+            raise ValueError('PHASE3_REVIEW '+label+' build failed; inspect target link and diagnostics')
+        if not any(r['path'] == '/usr/bin/bt-service' for r in lane['outputs']):
+            raise ValueError('PHASE3_HOLD missing installed bt-service in '+label)

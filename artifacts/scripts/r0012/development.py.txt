@@ -270,9 +270,10 @@ def failure_context(lane):
             for kind in patterns}
 
 
-def link_trace(lane_dir):
+def link_trace(lane_dir, root=None, driver=".pm12-driver"):
+    root = root or lane_dir/"GBS-ROOT"
     trace, links, errors = set(), set(), set()
-    for path in (lane_dir / "gbs.log", *sorted((lane_dir/"GBS-ROOT/local/BUILD-ROOTS").glob("*/home/abuild/rpmbuild/BUILD/.pm12-driver/receipts/driver.*")), *sorted((lane_dir / "GBS-ROOT/local/repos").glob("**/log.txt"))[:8]):
+    for path in (lane_dir / "gbs.log", *sorted((root/"local/BUILD-ROOTS").glob(f"*/home/abuild/rpmbuild/BUILD/{driver}/receipts/driver.*")), *sorted((root / "local/repos").glob("**/log.txt"))[:8]):
         if not path.is_file():
             continue
         with path.open(errors="replace") as stream:
@@ -381,7 +382,19 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
     lane = folder / label
     lane.mkdir()
     settings.gbs.available(lane, 24, 12)
-    if recipe["id"] == "THUMB":
+    shared = recipe.get("control")
+    driver_dir = ".pm12-driver"
+    if shared:
+        helper = libraries(directory,"control")[0]
+        config, root = folder/"control/gbs.conf", folder/"GBS-ROOT"
+        if (shared["status"] != "PASS" or shared["sources"] != helper["source_hashes"](source,spec)
+                or shared["buildconf_sha256"] != helper["sha"](settings.buildconf)
+                or shared["config_sha256"] != helper["sha"](config)
+                or shared["spec_sha256"] != hashlib.sha256(original.encode()).hexdigest()
+                or str(root) != shared["root"] or (root/"local/repos").exists()):
+            raise ValueError("Phase 3 control identity or publication isolation")
+        driver_dir += "-"+label
+    elif recipe["id"] == "THUMB":
         config, root = fresh_lane(settings, lane)
     else:
         root = lane / "GBS-ROOT"
@@ -422,7 +435,7 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
     if recipe["id"] == "SSP":
         # The shell records the last protector spelled by the expanded clang branch.
         original = inject(original, 'echo PM_SSP_POLICY "%{__optflags_toolchain_clang}"')
-    if recipe["id"] == "EXP-Z1":
+    if recipe["id"] == "EXP-Z1" and not recipe.get("phase3"):
         definition = "-Wl,-z,text" if label == "treatment" else "%{nil}"
         text = text.rstrip() + f"\n%pm12_native_link_flags {definition}\n"
         # RPM expands this once in the generated phase-specific wrapper.
@@ -444,13 +457,13 @@ def lane_build(settings, source, spec, original, folder, names, recipe, label, d
     printf 'PM_PHASE3_COMPILE %s %q %q%s\n' "$(<"${0%/*}/stage")" "$PWD" "$real" "$args" >&2
 fi
 ''' + marker)
-    meta = hook_source(driver, edits if recipe["id"] != "EXP-Z1" else {**edits, "link": ["-PM12_POLICY"]})
+    if recipe["id"] == "EXP-Z1" and not recipe.get("phase3"):
+        edits = {**edits, "link": ["-PM12_POLICY"]}
+    meta = hook_source(driver, edits)
     if recipe.get("pkg_trial"):
         # All substitutions precede RPM parsing. Use literal, validated argv arrays.
         setup = thumb_stage_setup(meta)
         if recipe.get("phase3"):
-            # Expand the build.conf macro in each stage before rpm_stage_tools embeds it.
-            setup = setup.replace("-PM12_POLICY", "%{pm12_native_link_flags}")
             direct = (directory/"ld-stage.sh").read_text().replace("%","%%")
             setup += direct.replace("@STRICT@", "yes" if label=="treatment" else "no")
         if not recipe.get("phase3"):
@@ -471,7 +484,7 @@ fi
             pos = re.search(r"(?m)^%build[ \t]*$", original).end()
             index = original.index(marker, pos) + len(marker)
             original = original[:index] + "\n" + probe + original[index:]
-    if recipe["id"] == "EXP-Z1":
+    if recipe["id"] == "EXP-Z1" and not recipe.get("phase3"):
         meta = meta.replace("-PM12_POLICY", "%{pm12_native_link_flags}" if label == "treatment" else "")
     if recipe["id"] in ("T1","THUMB"):
         meta = meta.replace('export PATH="$pm12_bin:$PATH"', GCC_TRACE + 'export PATH="$pm12_bin:$PATH"')
@@ -491,7 +504,7 @@ fi
         prefix += "export CCC_OVERRIDE_OPTIONS=" + shlex.quote(recipe["original_hook"]) + "\n"
     if recipe.get("phase3"):
         def stage_body(stage):
-            block = rpm_stage_tools("%"+stage, "%{_builddir}/.pm12-driver", setup).split("\n",1)[1]
+            block = rpm_stage_tools("%"+stage, "%{_builddir}/"+driver_dir, setup).split("\n",1)[1]
             return block + choose + "\n" + prefix + meta
         spec_bytes, receipt = libraries(directory,"spec-stage")[0]["inject"](original, stage_body)
         spec.write_bytes(spec_bytes)
@@ -500,7 +513,10 @@ fi
     else:
         spec.write_text(inject(original, prefix + meta))
     conf = lane / "build.conf"
-    conf.write_text(text)
+    if shared:
+        conf.write_bytes(settings.buildconf.read_bytes())
+    else:
+        conf.write_text(text)
     metrics = {}
     build_error = None
     try:
@@ -511,7 +527,7 @@ fi
                 settings.thumb["run_gbs"](settings.gbs, lane, source, spec.name, config, conf, root, True, False)
     except (ValueError, OSError, subprocess.SubprocessError) as exc:
         build_error = settings.ole["error_line"](exc, lane)
-    rows, links, errors = link_trace(lane)
+    rows, links, errors = link_trace(lane, root, driver_dir)
     if build_error:
         report("PM12_FAILURE_CONTEXT", failure_context(lane))
     if build_error is None:
@@ -535,6 +551,8 @@ fi
               "link_argv_path": str(lane/"link-argv.txt"), "relocations_path": str(lane/"relocations.txt"),
               "link_sample": [line[:1400] for line in links[:2]], "relocation_sample": errors[:8]}
     publish(lane / "lane.json", result)
+    if shared:
+        helper["save_repos"](root,lane)
     if errors and build_error:
         report("PM12_LINK_FAILURE", {"lane": label, "diagnostics": errors[:6], "log": str(lane/"gbs.log"),
                                      "producer_fix": "Propose producer -fPIC only after matching the named object/source; TLS-owned DSO cases also need a shared-library TLS model."})

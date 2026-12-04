@@ -1,0 +1,146 @@
+"""Uninstrumented bluetooth build and target-specific evidence from its private root."""
+from contextlib import redirect_stdout
+import hashlib
+import json
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+SPEC = '12100ad6fb41ff85ab74cd10e4fdfd0109afcab76962f7dcdb0ec809e5bafbb2'
+FLAGS = {'optimization': r'-O(?:[0-3sgz]|fast)?',
+         'ssp': r'-f(?:no-)?stack-protector(?:-strong|-all|-explicit)?',
+         'pic_pie': r'-f(?:no-)?(?:pie|PIE|pic|PIC)'}
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def source_hashes(src, spec):
+    return {p.name: sha(p) for p in sorted(src.iterdir()) if p.is_file() and p != spec}
+
+
+def compile_options(argv):
+    return {key: [a for a in argv if re.fullmatch(pattern, a)] for key, pattern in FLAGS.items()}
+
+
+def object_file(argv):
+    if '-c' in argv and '-o' in argv and argv.index('-o')+1 < len(argv):
+        return argv[argv.index('-o')+1]
+    return ''
+
+
+def evidence(root, lane):
+    rows, links, gaps = [], [], []
+    for target in sorted((root/'local/BUILD-ROOTS').glob('*/home/abuild/rpmbuild/BUILD/**/CMakeFiles/*.dir/link.txt')):
+        for line in target.read_text(errors='replace').splitlines():
+            a = shlex.split(line)
+            if '-o' not in a or Path(a[a.index('-o')+1]).name != 'bt-service':
+                continue
+            links.append(dict(path=str(target), argv=a))
+            # CMake's target build.make contains the actual per-object overrides.
+            # Require the object to exist before recording its generated compile recipe.
+            directory = target.parent
+            flags = directory/'flags.make'
+            rules = directory/'build.make'
+            if not flags.is_file() or not rules.is_file():
+                gaps.append(str(directory)+' missing generated compile rules')
+                continue
+            variables = dict(re.findall(r'^([A-Za-z_0-9]+)[ \t]*=[ \t]*(.*)$', flags.read_text(), re.M))
+            for rule in rules.read_text(errors='replace').splitlines():
+                if not rule.startswith('\t') or ' -c ' not in rule or ' -o ' not in rule:
+                    continue
+                expanded = re.sub(r'\$\((\w+)\)', lambda m: variables.get(m[1], m[0]), rule.strip())
+                args = shlex.split(expanded)
+                obj = object_file(args)
+                if not obj or not obj.endswith('.o') or directory.name+'/' not in obj:
+                    continue
+                # In a nested CMake project the object path can start at the top build directory.
+                objects = [p for p in directory.rglob(Path(obj).name) if str(p).endswith('/'+obj.lstrip('/'))]
+                if len(objects)!=1 or '$' in expanded or any(x.startswith('@') for x in args):
+                    gaps.append('unresolved recipe or object '+obj)
+                    continue
+                rows.append(dict(source='built object and generated recipe', path=str(rules), argv=args,
+                                 object_sha256=sha(objects[0]), flags=compile_options(args)))
+    log = lane/'gbs.log'
+    errors = []
+    if log.is_file():
+        for i,line in enumerate(log.open(errors='replace'),1):
+            if len(errors)<12 and re.search(r'\berror:|Bad exit status|CMake Error',line,re.I):
+                errors.append([i,line.strip()[:1200]])
+            if ' -c ' not in line or ' -o ' not in line or 'CMakeFiles/bt-service.dir/' not in line:
+                continue
+            try:
+                args = shlex.split(re.sub(r'^\[\s*[.\d]+s\]\s*','',line))
+            except ValueError:
+                continue
+            if (any(re.fullmatch(r'(?:.*-)?(?:clang(?:\+\+)?|gcc|g\+\+)(?:-[.\d]+)?',Path(x).name) for x in args)
+                    and 'CMakeFiles/bt-service.dir/' in object_file(args) and not any(x.startswith('@') for x in args)):
+                rows.append(dict(source='build log',line=i,argv=args,flags=compile_options(args)))
+    linked_objects = {v for link in links for v in link['argv'] if v.endswith('.o')}
+    observed_objects = {object_file(r['argv']) for r in rows}
+    missing_objects = sorted(x for x in linked_objects if not any(
+        x == o or x.endswith('/'+o) or o.endswith('/'+x) for o in observed_objects))
+    return dict(compiles=rows, target_links=links, gaps=gaps, errors=errors,
+                objects_without_compile_record=missing_objects)
+
+
+def save_repos(root, lane):
+    # Keep the installed build root. Isolate each publication so an old RPM or
+    # success log cannot pass collection for a later lane.
+    repos = root/'local/repos'
+    if repos.exists():
+        repos.rename(lane/'published-repos')
+
+
+def run(settings, src, spec, work, names):
+    lane = work/'control'
+    lane.mkdir()
+    settings.gbs.available(lane,24,12)
+    root = work/'GBS-ROOT'
+    config = lane/'gbs.conf'
+    config.write_bytes(settings.ole['configure_gbs'](settings.gbs,settings.config,root,settings.product))
+    record = dict(status='HOLD', root=str(root), spec_sha256=sha(spec), sources=source_hashes(src,spec),
+                  buildconf_sha256=sha(settings.buildconf), config_sha256=sha(config))
+    try:
+        if record['spec_sha256'] != SPEC or not record['sources']:
+            raise ValueError('control original spec or sources')
+        with (lane/'launcher.log').open('w') as stream, redirect_stdout(stream):
+            settings.thumb['run_gbs'](settings.gbs,lane,src,spec.name,config,settings.buildconf,root,
+                                      False,False,flat_srpm=True)
+        record['gbs_exit'] = 0
+        files = settings.ole['collect_rpms'](settings.scan,root,lane,names)['files']
+        target, = [f for f in files if f['path']=='/usr/bin/bt-service']
+        elf = lane/'elf-proof'/(target['sha256']+'.elf')
+        readelf = subprocess.check_output(['readelf','-dWr',elf],text=True)
+        record['bt_service'] = dict(path=target['path'], rpm=target['rpm'], build_id=target['build_id'],
+            sha256=sha(elf),textrel=bool(re.search(r'\(TEXTREL\)|\(FLAGS\).*\bTEXTREL\b',readelf)))
+        record['debug_status'] = target['debug_status']
+        try:
+            producers = settings.ole['dwarf'](Path(target['debug_file']))
+            record['bt_service_producers'] = sorted({p for p in producers if p})
+        except (OSError,ValueError,subprocess.SubprocessError) as exc:
+            record['debug_evidence_error'] = str(exc)
+        record['readelf_dynamic'] = [line for line in readelf.splitlines()
+                                     if '(TEXTREL)' in line or '(FLAGS' in line]
+        record['status'] = 'PASS'
+    except (OSError,ValueError,subprocess.SubprocessError) as exc:
+        record['error'] = str(exc)
+    finally:
+        try:
+            record.update(evidence(root,lane))
+        except (OSError,ValueError) as exc:
+            record['evidence_error'] = str(exc)
+        (lane/'control.json').write_text(json.dumps(record,indent=2)+'\n')
+        save_repos(root,lane)
+    print('PHASE3_CONTROL',record['status'],record.get('bt_service',record.get('error')),flush=True)
+    groups = {json.dumps(r['flags'],sort_keys=True) for r in record.get('compiles',[])}
+    print('PHASE3_CONTROL_FLAGS',sorted(groups) if groups else 'unproved',flush=True)
+    if record['status'] != 'PASS':
+        raise ValueError('PHASE3_HOLD original control failed or bt-service output unproved')
+    return record

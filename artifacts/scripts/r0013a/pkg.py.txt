@@ -418,6 +418,8 @@ def worker():
             recipe["phase3"]=bool(phase_target)
             recipe["canary_probe"]=(idx==0 and not (phase_target or ssp_target))
             dev["identities"](work,row["doc_source"],candidates)
+            if phase_target:
+                recipe["control"] = lib("control")["run"](settings,src,spec,work,names)
             lanes={}
             for label in ("baseline","treatment"):
                 capacity()
