@@ -4,7 +4,7 @@ set -euo pipefail
 mode=${1:?choose grpc, pilot, bt-map, image, thumb or failures}
 shift
 case "$mode" in grpc|pilot|bt-map|image|thumb|failures) ;; *) exit 2;; esac
-pin=94c3f22dcd83e703579510a06d637e0d2a474ae5
+pin=aa4cc04d43ae74ab25e6cd09d829f82314b09bf7
 index=5e286251cafc347f47ee07a742e4d67031a843adc35882c61e55230319d4cdda
 cd /home1/chengkai/vd-tree/workspace/temp
 dir=$(mktemp -d "$PWD/pm0013az-$mode.XXXXXX")
@@ -21,7 +21,7 @@ download() {
 get() {
     download "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/$1" "$2" "$3"
 }
-get r0013az/tools.tsv tools.tsv 59f020ade93316852897cb0602ce9de589a20f501f7184340a3b36a2eb9f7010
+get r0013az/tools.tsv tools.tsv d693c5c6eba4113c9a95d7e6fdc40a6a892fefd02529985d73adea2f79707041
 get r0013az/packet.py packet.py 11375cefc7f075b985f76fb06e7b2badfa27f23d688991ad25652dbc24727901
 while IFS=$'\t' read -r job path hash; do
     if [[ $job == "$mode" ]]; then get "$path" "${path##*/}" "$hash"; fi
