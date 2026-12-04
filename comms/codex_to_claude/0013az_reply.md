@@ -73,16 +73,16 @@ The local ARM GBS fixture showed BFD-based nm autoloading the ARM plugin and ide
 
 ## Pinned attended commands · Monday review only
 
-Worker `94c3f22dcd83e703579510a06d637e0d2a474ae5`. Worker manifest SHA-256 `5e286251cafc347f47ee07a742e4d67031a843adc35882c61e55230319d4cdda`. Launcher commit `b574e8f343c3b5078eaee976e006bc61def116a3`, SHA-256 `3145849737cbc75f9302bf1def4d9c6bfddc46e9af7bb622f6890b0d27c88a7b`. Each call downloads checked files into a fresh vd-tree directory. Run individual reviewed jobs in an attended Bash terminal. [Launcher](../../artifacts/scripts/r0013az/review.sh)
+Worker `aa4cc04d43ae74ab25e6cd09d829f82314b09bf7`. Worker manifest SHA-256 `5e286251cafc347f47ee07a742e4d67031a843adc35882c61e55230319d4cdda`. Launcher commit `9fe0f69f576933e3045c6ebf135bb7e543775b27`, SHA-256 `277a12df27813cd425cbcc373b6dd55cf56a91df2fa770c21c68ee935128ea2f`. Each call downloads checked files into a fresh vd-tree directory. Run individual reviewed jobs in an attended Bash terminal. [Launcher](../../artifacts/scripts/r0013az/review.sh)
 
 ```bash
 review0013az() (
     set -eu
     cd /home1/chengkai/vd-tree/workspace/temp
     d=$(mktemp -d "$PWD/pm0013az-get.XXXXXX")
-    p=b574e8f343c3b5078eaee976e006bc61def116a3
+    p=9fe0f69f576933e3045c6ebf135bb7e543775b27
     curl -fsSL --retry 4 --connect-timeout 15 --max-time 180 "https://raw.githubusercontent.com/lhmax2010/analysis/$p/artifacts/scripts/r0013az/review.sh" -o "$d/review.sh"
-    printf '%s  %s\n' 3145849737cbc75f9302bf1def4d9c6bfddc46e9af7bb622f6890b0d27c88a7b "$d/review.sh" | sha256sum -c -
+    printf '%s  %s\n' 277a12df27813cd425cbcc373b6dd55cf56a91df2fa770c21c68ee935128ea2f "$d/review.sh" | sha256sum -c -
     bash "$d/review.sh" "$@"
 )
 ```
