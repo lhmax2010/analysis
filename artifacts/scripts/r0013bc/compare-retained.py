@@ -73,7 +73,7 @@ def old_inventory(folder,api,rpm_sha):
     if not matched:raise ValueError('S12 kernel absent from old primary')
     return rows
 
-def run(qb,receipt,api):
+def run(qb,receipt,api,report=compare_flat):
     orig,mhash,expected=PAIRS[qb]
     manifests=list((WS/'qb-evidence').glob(orig+'-*/s12/inputs.json'))
     if len(manifests)!=1:raise ValueError(f'S12 inputs.json count for {orig} = {len(manifests)}')
@@ -93,7 +93,7 @@ def run(qb,receipt,api):
     old,oldid=extract(oldrpm);new,newid=extract(rpm)
     if oldid!=expected or newid!=receipt['build_id'] or digest(new)!=receipt['Image_sha256']:
         raise ValueError('old/new measured kernel identity')
-    print('KERNEL_PAIR',qb,orig,json.dumps(dict(old_sha256=digest(old),new_sha256=digest(new),**compare_flat(old,new))),flush=True)
+    print('KERNEL_PAIR',qb,orig,json.dumps(dict(old_sha256=digest(old),new_sha256=digest(new),**report(old,new))),flush=True)
     try:
         before=old_inventory(folder,api,sha)
         ledger=NEW/qb/'rpm-identities.tsv'
@@ -105,7 +105,7 @@ def run(qb,receipt,api):
     except (OSError,ValueError,ET.ParseError) as exc:print('PUBLISHED_NEVRA_HOLD',qb,str(exc))
     print('PLATFORM_NEVRA',qb,'open until installed-platform inventories are available')
 
-if __name__=='__main__':
+def main(report=compare_flat):
     raw=checked(NEW/'identity-return.txt','00d8ff9ad51cfd9eb65b379517829f0d795e00b2b6916d0d350d8402a45f78a7')
     for name,sha in {
         'publication-id.py':'2ed57197d6340f4badc74e6070c64cb86c3fd98a077e77da067656151f668c79',
@@ -117,5 +117,10 @@ if __name__=='__main__':
     api=runpy.run_path(str(NEW/'publication-id.py'))
     results={r['qb_operator']:r for r in (json.loads(line[len(b'PERF_IDENTITY '):]) for line in raw.splitlines() if line.startswith(b'PERF_IDENTITY '))}
     for qb in PAIRS:
-        try:run(qb,results[qb],api)
+        try:
+            print('KERNEL_QB',qb,flush=True)
+            run(qb,results[qb],api,report)
         except (OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:print('KERNEL_PAIR_HOLD',qb,str(exc))
+
+if __name__=='__main__':
+    main()
