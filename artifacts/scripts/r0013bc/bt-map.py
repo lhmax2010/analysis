@@ -48,7 +48,7 @@ def compare(reference, replay, original, candidate):
     fields = ('p_type', 'p_offset', 'p_vaddr', 'p_paddr', 'p_filesz', 'p_memsz', 'p_flags', 'p_align')
     ph_diff = []
     for i, (old, new) in enumerate(zip_longest(struct.iter_unpack('<8I',headers),
-                                                struct.iter_unpack('<8I',new_headers)))):
+                                                struct.iter_unpack('<8I',new_headers))):
         for n, field in enumerate(fields):
             a, b = old[n] if old else None, new[n] if new else None
             if a != b:
