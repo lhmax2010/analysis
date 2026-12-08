@@ -4,7 +4,7 @@ set -euo pipefail
 mode=${1:?choose grpc, pilot, bt-map, image, thumb or failures}
 shift
 case "$mode" in grpc|pilot|bt-map|image|thumb|failures) ;; *) exit 2;; esac
-pin=aa4cc04d43ae74ab25e6cd09d829f82314b09bf7
+pin=3c601343124fe8b940a94b6c5277151451dee4a9
 index=5e286251cafc347f47ee07a742e4d67031a843adc35882c61e55230319d4cdda
 cd /home1/chengkai/vd-tree/workspace/temp
 dir=$(mktemp -d "$PWD/pm0013az-$mode.XXXXXX")
@@ -21,7 +21,7 @@ download() {
 get() {
     download "https://raw.githubusercontent.com/lhmax2010/analysis/$pin/artifacts/scripts/$1" "$2" "$3"
 }
-get r0013az/tools.tsv tools.tsv d693c5c6eba4113c9a95d7e6fdc40a6a892fefd02529985d73adea2f79707041
+get r0013az/tools.tsv tools.tsv a58b51b53cb9ccd203078eb5a9d2174a03a687f4910902f1c27a94c3ec98983a
 get r0013az/packet.py packet.py 11375cefc7f075b985f76fb06e7b2badfa27f23d688991ad25652dbc24727901
 while IFS=$'\t' read -r job path hash; do
     if [[ $job == "$mode" ]]; then get "$path" "${path##*/}" "$hash"; fi
@@ -50,9 +50,11 @@ grpc|pilot)
 bt-map)
     [[ $# == 0 ]]
     sudo -v
-    "${low[@]}" python3 -B bt-map.py >map-result.txt 2>&1 || { tail -12 map-result.txt | cut -c1-320; exit 2; }
+    rc=0
+    "${low[@]}" python3 -B bt-map.py >map-result.txt 2>&1 || rc=$?
     head -60 map-result.txt | cut -c1-1200
-    python3 -B packet.py pack map-result.txt ;;
+    python3 -B packet.py pack map-result.txt
+    exit "$rc" ;;
 image|thumb|failures)
     # Read only operator-selected intranet inputs. Results go to this fresh stage.
     for arg in "$@"; do
