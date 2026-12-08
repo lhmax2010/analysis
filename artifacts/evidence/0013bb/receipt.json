@@ -1,0 +1,37 @@
+{
+  "round": "0013bb",
+  "previous": "0013ba",
+  "date": "2026-12-07",
+  "inputs": [
+    {
+      "path": "analysis/artifacts/evidence/native-run-r0013az-btmap-roots-20261207.txt",
+      "source": "/home/toolchain/Downloads/native-run-r0013az-btmap-roots-20261207.txt",
+      "bytes": 2332,
+      "sha256": "0af5206bfec855638c5a622a0a6f8bbe86be559ab6f9b72383dc2eade7cca8f3"
+    },
+    {
+      "path": "analysis/artifacts/evidence/native-run-r0013ba-btmap-hold-20261207.txt",
+      "source": "/home/toolchain/Downloads/native-run-r0013ba-btmap-hold-20261207.txt",
+      "bytes": 553,
+      "sha256": "cae8db6a644b9bb4d217b56920a8702e1c9d51cae2e4b25d1386203c53e28185"
+    },
+    {
+      "path": "analysis/artifacts/evidence/0013bb/map-result.txt",
+      "source": "zlib/base64 PART 1 of analysis/artifacts/evidence/native-run-r0013ba-btmap-hold-20261207.txt",
+      "bytes": 1015,
+      "sha256": "b71e3f01d45e0a5320f6ff4accad85dd21a7fcb6f7c0adac2e3797bd77d34994"
+    },
+    {
+      "path": "analysis/comms/claude_to_codex/0013bb_pm_review.md",
+      "source": "/home/toolchain/.codex/attachments/f4949361-efaa-4304-9ca2-c045610ba684/Pasted text.txt",
+      "bytes": 5633,
+      "sha256": "5fabb7d3edc1294bb6a6dc8182dee2335fc53c1431a38cc16be45008cf53728b"
+    }
+  ],
+  "page": 1,
+  "compressed_bytes": 359,
+  "compressed_sha256": "e6b334823db07bd3d00a83ee1a50b68e7988aba734d53e51cb0963ef34600b2c",
+  "review": "0013az/ba PM feedback received; shared-root fix accepted. Native replay held both links under prior gate. PM requested full differences and a build-ID exemption for the next worker.",
+  "board": "PM now accepts 20261203.3 and f675e88dca380568fafb497e900b4ed0e72f2410 as B, QB 37936959. Supersedes 0013ba old-B mismatch for upcoming tests.",
+  "pending": "Remaining PM actions in 0013bb_pm_review.md"
+}
