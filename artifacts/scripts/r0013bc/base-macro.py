@@ -41,7 +41,7 @@ def main():
     Path(NAME).write_bytes(rpm)
     cpio = subprocess.check_output(['rpm2cpio', NAME])
     paths = subprocess.run(['cpio', '-it'], input=cpio, stdout=subprocess.PIPE, check=True).stdout.splitlines()
-    path, = [p for p in paths if p.lstrip(b'./') == b'etc/rpm/macros.gcc_warning_force']
+    path, = [p for p in paths if p.rsplit(b'/', 1)[-1] == b'macros.gcc_warning_force']
     macro = subprocess.run(['cpio', '-i', '--to-stdout', path.decode()], input=cpio,
                            stdout=subprocess.PIPE, check=True).stdout
     if not macro or macro.count(b'%__spec_prep_pre ') != 1:
