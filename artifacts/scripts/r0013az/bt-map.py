@@ -1,4 +1,4 @@
-"""Attended diagnostic relink in the retained baseline. No compile or installation."""
+"""Attended diagnostic relink in the retained package-level build root. No compile or installation."""
 import json
 import hashlib
 from pathlib import Path
@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-ROOT = Path('/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.GMiRL6/000-EXP-Z1-bluetooth-frwk-service/baseline')
+PACKAGE = Path('/home1/chengkai/vd-tree/workspace/temp/pm0013-pkg.GMiRL6/000-EXP-Z1-bluetooth-frwk-service')
 HERE = Path(__file__).resolve().parent
 
 
@@ -21,22 +21,46 @@ def spans(text):
     return result
 
 
+def retained_inputs(package, digest):
+    build_roots = package / 'GBS-ROOT/local/BUILD-ROOTS'
+    roots = sorted(p for p in build_roots.glob('scratch.armv7l.*') if p.is_dir())
+    if len(roots) != 1:
+        raise ValueError(f'expected one shared scratch.armv7l.* under {build_roots}, found {len(roots)}')
+    return roots[0], package / 'baseline/elf-proof' / (digest + '.elf')
+
+
+def mismatch(reference, replay):
+    expected, headers, _ = reference
+    actual, new_headers, _ = replay
+    diagnostics = []
+    if headers != new_headers:
+        index = next((i for i, (a, b) in enumerate(zip(headers, new_headers)) if a != b),
+                     min(len(headers), len(new_headers)))
+        diagnostics.append(f'program_header[{index // 32}] byte {index % 32}')
+    # Report in baseline section order, followed by newly added sections.
+    names = dict.fromkeys([*expected, *actual])
+    for name in names:
+        old, new = expected.get(name), actual.get(name)
+        if not any(row and row['flags'] & 2 for row in (old, new)):
+            continue
+        if old != new:
+            diagnostics.append(f'first differing allocated section {name}: baseline={old} replay={new}')
+            break
+    return ' | '.join(diagnostics)
+
+
 def main():
     import runpy
     review = runpy.run_path(str(HERE/'perf-relocations.py.txt'))['elf_review']
     layout = runpy.run_path(str(HERE/'elf-scope.py.txt'))['layout']
-    def load_identity(blob):
-        sections, programs, _ = layout(blob)
-        # RPATH, build ID, relocation tables and every allocated byte are included.
-        alloc = {k: (v['addr'], v['type'], v['flags'], v['size'], v['sha256'])
-                 for k,v in sections.items() if v['flags'] & 2}
-        if '.note.gnu.build-id' not in alloc: raise ValueError('missing build ID')
-        return programs, alloc
     recipe = json.loads((HERE/'bt-links.json').read_bytes())
-    ref = ROOT/'elf-proof'/(recipe['sha256']+'.elf')
+    root, ref = retained_inputs(PACKAGE, recipe['sha256'])
     original = ref.read_bytes()
     if hashlib.sha256(original).hexdigest() != recipe['sha256']:
         raise ValueError('baseline installed ELF identity')
+    reference = layout(original)
+    if not reference[0].get('.note.gnu.build-id', {}).get('flags', 0) & 2:
+        raise ValueError('baseline missing allocated build ID')
     addresses = set()
     def collect(addr, reloc, origin, reasons, segs):
         if origin != 'section' and 'DYNAMIC_TARGET_EXECUTABLE' in reasons:
@@ -44,7 +68,6 @@ def main():
     review(original,collect)
     if len(addresses) != 26 or any(r!='R_ARM_RELATIVE' for _,r in addresses):
         raise ValueError('target relocation set differs from 26 shipped R_ARM_RELATIVE')
-    root, = (ROOT/'GBS-ROOT/local/BUILD-ROOTS').glob('scratch.armv7l.*')
     uid,gid = next(line.split(':')[2:4] for line in (root/'etc/passwd').read_text().splitlines() if line.startswith('abuild:'))
     if min(int(uid),int(gid))<=0:raise ValueError('abuild identity')
     guest=['sudo','-n','chroot','--userspec='+uid+':'+gid,'--groups='+gid,str(root)]
@@ -60,9 +83,14 @@ def main():
             print('RELINK_HOLD',i,result.stderr[-1800:]);continue
         # abuild's private scratch may be mode 0700. Read with the same guest UID.
         candidate=subprocess.check_output(guest+['cat',output])
-        if load_identity(candidate)!=load_identity(original):
-            # Unstripped linker output can retain debug sections outside the standard strip rule.
-            print('UNQUALIFIED_RELINK',i);continue
+        try:
+            reason = mismatch(reference, layout(candidate))
+        except (ValueError, UnicodeError) as exc:
+            reason = f'invalid replay ELF: {exc}'
+        if reason:
+            print('RELINK_HOLD', i, reason)
+            continue
+        print('RELINK_IDENTITY PASS', i, recipe['sha256'])
         map_bytes=subprocess.check_output(guest+['cat',output+'.map'])
         table=spans(map_bytes.decode(errors='replace'))
         rows=[]
@@ -78,5 +106,9 @@ def main():
         if strict.returncode==0 or 'read-only segment has dynamic relocations' not in strict.stderr:
             sys.exit('HOLD strict relink differs from recorded failure')
         return
-    sys.exit('HOLD neither relink qualified; retain original inputs')
-if __name__=='__main__':main()
+    sys.exit('RELINK_HOLD neither captured link qualified')
+if __name__ == '__main__':
+    try:
+        main()
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        sys.exit(f'RELINK_HOLD {exc}')
