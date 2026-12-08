@@ -18,7 +18,7 @@
 | 4K CPU busy · 60 intervals | — | 18.36% | — | — | — | — | [A trials](../../../comms/codex_to_claude/0013an_reply.md) | Verified A · closed |
 | Comparable completed-boot failed-unit set | — | kzram, security-emdaemon, ses-usb-installer@sda1, vdca-update (all .service); zram active | — | — | — | — | [evidence](../../../comms/codex_to_claude/0013aj_reply.md) | Verified A · closed; cross-image sets open |
 | Attended pass · CIFS, safe module lifecycle, suspend/resume | — | — | — | — | — | — | [evidence](../../../artifacts/evidence/board/0013ao-verdicts.tsv) | Open |
-| 12 h soak · selected B/D Mon 7 → Tue 8 Dec, G Tue 8 → Wed 9 Dec | — | — | — | — | — | — | [PM schedule](../../../comms/claude_to_codex/0013aw_review.md) | Open · both runs |
+| 12 h soak · D only, Mon 7 → Tue 8 Dec | — | — | — | — | — | — | [7 Dec PM schedule](../../../comms/claude_to_codex/0013ba_pm.md) | Open · D awaits verified flash |
 | Uncompressed kernel Image payload, B | 12,218,284 | 11,348,644 | 10,996,388 | 11,084,916 | 10,790,004 | -869,640 / -1,221,896 / -1,133,368 / -1,428,280 | [G](../../../artifacts/evidence/board/g1-37564293/legacy-header.json) · [A–D](../../../artifacts/evidence/native-run-r0013ag-s12-tLfDLX-20261201.txt) | Verified archive sizes · closed for listed QBs; physical G receipt open |
 | Kernel zImage file, B | 5,664,248 | 5,326,504 | 5,449,408 | 5,222,024 | 5,329,336 | -337,744 / -214,840 / -442,224 / -334,912 | [G](../../../artifacts/evidence/board/g1-37564293/legacy-header.json) · [A–D](../../../artifacts/evidence/native-run-r0013ag-s12-tLfDLX-20261201.txt) | Verified archive sizes · closed for listed QBs; physical G receipt open |
 | Linked kernel ELF .text, B | — | — | — | — | — | — | [A/B symbol-identity limits](../../../comms/codex_to_claude/0013au_reply.md) · [G boot code extent](../../../artifacts/evidence/board/g1-37564293/memory-print-bounds.tsv) | Open · matched ELF or independent section bounds required |
@@ -46,3 +46,5 @@
 ¹ G static values use the retained QB 37564293. G is assigned to QB 37564293. Physical archive verification is open for all five images. A dash means no qualified value for that image. The 37777148 census and the K0/K1/K4/K5 builds have their own identities.
 
 **4 December revision.** Added the accepted PAM pair and original bt-service control. B was unreachable by SDB. Physical archive checks and B/C/D/G measurements remain open.
+
+**7 December revision.** SDB is connected. The running PERF build is 20261203.3 and its kernel build ID differs from archived B. The first identity check yielded no B trials. All five physical archive receipts are pending. PM scheduled B then D, a single 12 h D soak, G on Wednesday and C if time permits. [Identity read](../../../artifacts/evidence/0013ba/board-id.log)
