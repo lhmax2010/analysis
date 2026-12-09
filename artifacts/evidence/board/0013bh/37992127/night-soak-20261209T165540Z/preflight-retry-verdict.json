@@ -1,0 +1,22 @@
+{
+  "status": "not_started",
+  "utc": "2026-12-09T16:58:22.491352+00:00",
+  "qb": "37992127",
+  "last_verified_boot": "f03d4f1c-df24-4baa-9c91-b0960e9d86e0",
+  "cause": "SDB handshake failure before any board mutation. Ping and the SDB TCP port answered but the device never attached.",
+  "recovery_attempts": [
+    "SDB targeted connect",
+    "guarded workstation SDB server restart",
+    "SDB targeted disconnect/connect and boot-ID check"
+  ],
+  "no_warm_reboot_issued": true,
+  "no_power_cycle_issued": true,
+  "memory_samples": 0,
+  "loops_launched": 0,
+  "loops_passed": 0,
+  "warning_status": "Not sampled",
+  "board_crash_or_hang_conclusion": "None; live identity not reverified after transport failure",
+  "operator_relative_window": "10 hours from reply for planning",
+  "cutoff_utc": "2026-12-10T02:25:35+00:00",
+  "final_sdb_output": "connecting to 192.168.108.25:26101 ...\nfailed to connect to 192.168.108.25:26101\nList of devices attached\nerror: target not found\nerror: serial number '192.168.108.25:26101' wrong"
+}

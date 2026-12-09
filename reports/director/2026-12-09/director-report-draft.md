@@ -6,7 +6,7 @@ The archived no-outline LLVM kernels are smaller than GCC reference G 37564293. 
 
 The Wednesday fixed-protocol series is separate from historical Official A 37864535, which had a 113.372 s cold-boot median, natural-Home memory readings and 4K EOS at 630.361 s. D′ boot, memory and benchmark measurements remain valid observations. [Verified results](verified-results.md)
 
-**Fixed-Home memory.** A′ had 11,724, 8,708 and 13,880 KiB more MemAvailable than G at 360, 420 and 480 s, respectively. Both images had qse-daemon and mbr-daemon failures on all five cold boots. The PM treats these failures as part of the shared 20261113.1 base, so the comparison uses raw values. G’s separate svc_db_backup failure occurred on the flash boot and did not repeat on the five cold trials. C′ had 17,628 (+1.7%), 12,436 (+1.2%) and 17,568 KiB (+1.7%) more than G at the same timepoints. Comparisons with B, C′ or D′ span different product bases and service sets. [Qualified memory comparison](../../../artifacts/evidence/board/0013bh/37564293/g-qualified-memory-comparison.json)
+**Fixed-Home memory.** A′ had 11,724, 8,708 and 13,880 KiB more MemAvailable than G at 360, 420 and 480 s, respectively. Both images had qse-daemon and mbr-daemon failures on all five cold boots. The PM groups these failures under the shared 20261113.1 product/service baseline (distinct from G’s GCC build Base 20260919.1), so the comparison uses raw values. G’s separate svc_db_backup failure occurred on the flash boot and did not repeat on the five cold trials. C′ had 17,628 (+1.7%), 12,436 (+1.2%) and 17,568 KiB (+1.7%) more than G at the same timepoints. Comparisons with B, C′ or D′ span different product bases and service sets. [Qualified memory comparison](../../../artifacts/evidence/board/0013bh/37564293/g-qualified-memory-comparison.json)
 
 **Boot.** A′ median 114.624 s (IQR 0.209 s) and G median 114.924 s (IQR 1.236 s), each over five qualified cold boots. No measurable difference in these five-boot cohorts. The observed 0.300 s difference is within G’s IQR. [Comparison review](../../../artifacts/evidence/board/0013bh/a-prime-g-pm-comparison-review.json)
 
@@ -28,9 +28,9 @@ C′ also reached functional hardware EOS and reported 19.17% CPU busy over the 
 
 ## Open items
 
-**xz regression.** A′ +9.6% and C′ +10.8% against G. Cause unknown. Compare xz/liblzma build flags and configure options, especially GCC-only or assembly fast paths and CRC implementation selection, then profile xz on the board.
+**xz regression.** A′ +9.6% and C′ +10.8% against G. Cause unknown. Compare xz/liblzma build flags and configure options, especially GCC-only or assembly fast paths and CRC implementation selection, then profile xz on the board. The exact LLVM xz package build receipts are still needed. [Investigation and profiling plan](pm-morning-handoff.md)
 
-**C′ overnight soak.** Result pending. Do not report stability before completion.
+**C′ overnight soak.** Not started. The board answered ping and its SDB port accepted TCP, but SDB did not attach after reconnect and workstation-server restart. No warm reboot was issued. There are no memory trend, loop or warning results, and no basis to make a stability claim. [Preflight verdict](../../../artifacts/evidence/board/0013bh/37992127/night-soak-20261209T165540Z/preflight-retry-verdict.json)
 
 ## Outline hold
 
