@@ -1,0 +1,29 @@
+{
+  "config_expected_sha256": "98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03",
+  "exact_buildconf_bytes_on_workstation": false,
+  "exact_config_gate": "Before shelving, check full preimage SHA and patch --dry-run --fuzz=0 on approved P4 checkout.",
+  "retained_config_hunk_context_test": "PASS, reconstructed from retained matching lines, not a full preimage",
+  "u1_patch_sha256": "6438b421b3db60672988c2dec0a533bb2271222441893e703856f4485595a95d",
+  "tv_viewer_patch_sha256": "a3fc755f82372ab178e6f0b539e55713799c4f001894fc97ca5ba570cf4d2a2c",
+  "base_macro_sha256": "be0ea0c35c820d0e06694e1ee3a0a6b11f14315c6febc10c661b231945dbab79",
+  "new_stage_fixture_pass": [
+    {
+      "lane": "U1",
+      "shape": "U1-normal",
+      "objects": {
+        "build.o": "c9e4cc265f77ffc971fb0b1940a872aa8a483e3333f911ecf650f61b0f1bbbef"
+      },
+      "log_sha256": "de5ee2625283aabe0091b2829ef4eccdf4ba7ada5eebc5ab04fc0219be42fb7c"
+    },
+    {
+      "lane": "U1",
+      "shape": "U1-prep",
+      "objects": {
+        "build.o": "c9e4cc265f77ffc971fb0b1940a872aa8a483e3333f911ecf650f61b0f1bbbef",
+        "prep.o": "c9e4cc265f77ffc971fb0b1940a872aa8a483e3333f911ecf650f61b0f1bbbef"
+      },
+      "log_sha256": "3cebe1612c6f68d12cc51e1f83e6ca3988fab76c65658c30e0ca782ba3007078"
+    }
+  ],
+  "new_stage_fixture_manifest_sha256": "30c93c9694f663ba1d958e0b9169e6c6b4aded8246294ae458ad34fc0640c784"
+}
