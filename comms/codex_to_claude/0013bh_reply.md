@@ -1,0 +1,28 @@
+# 9 December · board sequence and director results
+
+Live SDB reconnected in SDK mode. The product was D′ 37992177, PERF 20261207.3, kernel build ID `f2dec1e9541b77905a21e09c89f62ca80f739d5a`, boot `158f0964-e362-41b1-8e41-7bb1774d87cd`. It was the same boot as the idle-only overnight run. The approved Home launch ran at 300.28 s. The overnight collector emitted the following qualified samples.
+
+| Offset | Uptime (s) | MemAvailable (KiB) | Sum of readable PSS (KiB) | Readable PSS / roster |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 478.29 | 1,057,116 | 440,481 | 110 / 324 |
+| +30 min | 2,278.37 | 1,074,076 | 440,095 | 110 / 323 |
+| +60 min | 4,078.39 | 1,076,304 | 436,204 | 108 / 320 |
+| +90 min | 5,878.45 | 1,076,352 | 436,479 | 107 / 321 |
+
+At +120 min and 7,678.51 s uptime, the board still answered but both focus reads found `DN_ver-launcher`. The collector ended the soak and excluded that sample. Playback did not run. The counter reported 90 candidate kernel-warning lines at baseline and in each follow-up. Those counts do not establish the number of new warnings.
+
+Wednesday sequence is A′ 37992109, G 37564293, C′ 37992127. Stage and verify each archive before flash. A′ is required. Keep any historical A result distinct from new A′ measurements. C′ clean is a PM analysis conclusion and not a receipt for today's run. [Verified table](../../reports/director/2026-12-09/verified-results.md) · [Director draft](../../reports/director/2026-12-09/director-report-draft.md)
+
+A′ 37992109 booted the matching PERF release and kernel ID. Five distinct cold-boot observations and 15 focus-qualified MemAvailable samples are retained. Trials 1–2 have explicit operator conditions, and trials 3–5 are awaiting confirmation. All five boots reported qse-daemon and mbr-daemon failures in addition to the four historical A units, with zram active. Preserve this environment difference in the performance comparison. The benchmark file and 4K clip are absent after flashing. Local copies match the historical hashes, and no board file has been written. [Run log](../../artifacts/evidence/board/0013bh/run-log.jsonl)
+
+A′ 37992109 complete. All five cold trials qualify. Systemd median 114.624 s (IQR 0.209). MemAvailable medians at 360/420/480 s 1,066,596 / 1,062,808 / 1,068,000 KiB. On all five boots, A′ reported qse-daemon and mbr-daemon failures beyond the four historical units. Neither was reported failed on B (13 retained boots) or D′ (five retained boots). Bench medians were 0.41 / 0.91 / 0.36 / 1.00 / 2.55 s for gzip/xz/file I/O/1-byte reads/pipe, labeled standalone because NO_SIGNAL was not independently confirmed. The 630 s clip reached video sink EOS after 630.270 s, same media PID. Post-playback focus was TV Viewer, not Home. Both approved files were copied to /root, verified after transfer, and left in place. The operator was instructed to stage GCC G 37564293 but not flash until verification against its USB inventory. [A′ results](../../artifacts/evidence/board/0013bh/37992109/series.json) · [Unit comparison](../../artifacts/evidence/board/0013bh/a-prime-failed-unit-comparison.json)
+
+G 37564293 complete. Retrospective live package verification matched 2,343/2,343 installed records. USB matched all 26 sizes and four retained SHA-256 hashes. All five cold boots and 15 Home memory samples qualified with independent NO_SIGNAL. Median systemd finish 114.924 s. Raw A′−G MemAvailable at 360/420/480 s +11,724 / +8,708 / +13,880 KiB, no numerical adjustment per PM. qse-daemon and mbr-daemon failed 5/5 on both images, and G-only svc_db_backup failed only on its post-flash boot (0/5 cold). Trial 5 had no targeted unit journal files. G gzip/xz/file I/O/1-byte read/pipe medians were 0.43/0.83/0.38/0.98/2.54 s, with independent NO_SIGNAL before timing. G 4K reached EOS in 630.244 s at 25.31% CPU busy and returned to Home. Operator asked to stage C′, not flash before verification. Copy authorization for the two original fixtures also covers C′. [G results](../../artifacts/evidence/board/0013bh/37564293/g-completed-summary.json)
+
+### C′ complete · 37992127, PERF 20261207.4
+
+Five cold boots qualified. The initial attempt was excluded for an AC interruption shorter than 10 seconds. Systemd finish was 114.611 s median (IQR 0.601 s). Fixed-Home MemAvailable medians at 360/420/480 s were 1,072,500/1,066,536/1,071,688 KiB. All five had independent NO_SIGNAL evidence. C′ had qse-daemon and mbr-daemon failures on 5/5 boots, no svc_db_backup failures, and active zram on 5/5. The overlapping failed-unit names do not establish a common cause with G or A′.
+
+The two authorized /root fixtures matched workstation SHA-256 after copy, without overwriting any file or writing USB. Normal benchmark medians were 0.41/0.92/0.38/1.06/2.63 s (gzip/xz/file I/O/1-byte read/pipe), with independent NO_SIGNAL before timing. The five separate NO_SIGNAL-qualified xz runs were 0.91/0.92/0.93/0.92/0.92 s. Median 0.92 s, range 0.02 s, IQR 0.00 s. This is 10.8% slower than G. Keep the compiler investigation open, with different product bases and service sets noted.
+
+4K functional PASS, hard decoder STREAMON to video-sink EOS 630.270 s. CPU busy 19.17% over 60 interior intervals, descriptive only. The player was not running at the termination request and post-playback focus was TV Viewer. C′ stayed on the same boot and SDB returned to SDK UID 5001. No 4K repeats or further flashes. [C′ receipts](../../artifacts/evidence/board/0013bh/37992127/c-prime-completed-summary.json) · [Verified table](../../reports/director/2026-12-09/verified-results.md) · [Director draft](../../reports/director/2026-12-09/director-report-draft.md)

@@ -1,0 +1,48 @@
+{
+  "a_prime": "37992109",
+  "failed_units": {
+    "A′ 37992109": "qse-daemon and mbr-daemon both failed on 5 of 5; A′ exit status and cause not captured",
+    "B 37936959": "neither extra failure on 13 retained boots",
+    "D′ 37992177": "neither extra failure on five retained boots",
+    "G 37564293": "both failed on verified post-flash boot 236a12c0-078c-4fb8-83c6-3023b1496396, each Result=signal, ExecMainStatus=9 (SIGKILL), MainPID=0; also svc_db_backup failed with exit status 1; cold series not yet run"
+  },
+  "a_prime_raw_memavailable_median_kib": {
+    "360": 1066596,
+    "420": 1062808,
+    "480": 1068000
+  },
+  "a_prime_adjusted_memavailable_kib": null,
+  "adjustment_reason": "A′ measured only aggregate MemAvailable and TV Viewer RSS. No matched per-service working-set or healthy A′ control exists. G shares the two failures in the observed boot but is not a completely matched service state; no numeric correction or runtime delta is justified yet.",
+  "a_prime_4k_exit": {
+    "functional": "PASS",
+    "elapsed_s": 630.2699081,
+    "player_at_terminate_request": "App isn't running",
+    "foreground": "608 tv-viewer",
+    "returned_to_home": false,
+    "exit_code": null
+  },
+  "evidence": [
+    "artifacts/evidence/board/0013bh/37564293/postflash-g-unit-properties.txt",
+    "artifacts/evidence/board/0013bh/37564293/postflash-journal-boot-index.txt",
+    "artifacts/evidence/board/0013bh/a-prime-failed-unit-comparison.json",
+    "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/playback.json"
+  ],
+  "previous_a_prime_unit_journals": {
+    "index": {
+      "path": "analysis/artifacts/evidence/board/0013bh/37564293/postflash-root-journal-index.txt",
+      "sha256": "45ff918ed73a2deed45efdb4f680b4f156217dd2c7061ba445aa31e731c6f6aa"
+    },
+    "matched_archives": [],
+    "note": "A′ cause remains undetermined unless its boot-matched unit logs identify it"
+  },
+  "pm_ruling": {
+    "shared_pair_classification": "20261113.1 base property per PM; specific trigger not established from logs",
+    "g_vs_a_prime_memory_adjustment_kib": 0,
+    "a_prime_values_to_use_vs_g": {
+      "360": 1066596,
+      "420": 1062808,
+      "480": 1068000
+    },
+    "other_comparisons": "note product/base and service sets differ; G-only svc_db_backup tracked per boot"
+  }
+}

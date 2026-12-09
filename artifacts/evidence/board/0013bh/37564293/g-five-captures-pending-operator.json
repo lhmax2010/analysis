@@ -1,0 +1,275 @@
+{
+  "qb": "37564293",
+  "captured_trials": 5,
+  "operator_confirmed": 1,
+  "cold_median_s": 114.924217,
+  "memavailable_median_kib": {
+    "360": 1054872,
+    "420": 1054100,
+    "480": 1054120
+  },
+  "unit_failures": {
+    "com.samsung.tv.qse-daemon.service": 5,
+    "org.tizen.mbr-daemon.service": 5,
+    "svc_db_backup.service": 0
+  },
+  "trial5_journal_status": "No journal files found; no attribution of the SIGKILL sender",
+  "journal_sha256": "0fc4573eda7c339e6b322e180b45dbde6fc24442a7c025ce22097e88b52be4c9",
+  "trials": [
+    {
+      "attempt": 1,
+      "boot": "6bee304b-e44c-404b-9919-f3f5731bb053",
+      "cold_finish_s": 114.924217,
+      "mem": {
+        "360": [
+          360.11,
+          1053020
+        ],
+        "420": [
+          421.01,
+          1056436
+        ],
+        "480": [
+          480.7,
+          1056784
+        ]
+      },
+      "home": true,
+      "no_signal": true,
+      "unit_result": {
+        "com.samsung.tv.qse-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "com.samsung.tv.qse-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "org.tizen.mbr-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "org.tizen.mbr-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "svc_db_backup.service": {
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "Id": "svc_db_backup.service",
+          "LoadState": "loaded",
+          "ActiveState": "inactive"
+        }
+      },
+      "operator_confirmed": true
+    },
+    {
+      "attempt": 2,
+      "boot": "6ae51212-3bda-4c33-b351-75cb72d30a8b",
+      "cold_finish_s": 116.060133,
+      "mem": {
+        "360": [
+          360.07,
+          1055440
+        ],
+        "420": [
+          420.88,
+          1054100
+        ],
+        "480": [
+          480.47,
+          1054120
+        ]
+      },
+      "home": true,
+      "no_signal": true,
+      "unit_result": {
+        "com.samsung.tv.qse-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "com.samsung.tv.qse-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "org.tizen.mbr-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "org.tizen.mbr-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "svc_db_backup.service": {
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "Id": "svc_db_backup.service",
+          "LoadState": "loaded",
+          "ActiveState": "inactive"
+        }
+      },
+      "operator_confirmed": false
+    },
+    {
+      "attempt": 3,
+      "boot": "b55b8112-cfae-4e90-adf4-369e119f7413",
+      "cold_finish_s": 114.824261,
+      "mem": {
+        "360": [
+          360.88,
+          1056832
+        ],
+        "420": [
+          420.75,
+          1055384
+        ],
+        "480": [
+          480.35,
+          1056336
+        ]
+      },
+      "home": true,
+      "no_signal": true,
+      "unit_result": {
+        "com.samsung.tv.qse-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "com.samsung.tv.qse-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "org.tizen.mbr-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "org.tizen.mbr-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "svc_db_backup.service": {
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "Id": "svc_db_backup.service",
+          "LoadState": "loaded",
+          "ActiveState": "inactive"
+        }
+      },
+      "operator_confirmed": false
+    },
+    {
+      "attempt": 4,
+      "boot": "6b818233-c560-4010-9088-db297a3c2aa7",
+      "cold_finish_s": 113.748139,
+      "mem": {
+        "360": [
+          360.68,
+          1054872
+        ],
+        "420": [
+          420.41,
+          1053548
+        ],
+        "480": [
+          480.13,
+          1053368
+        ]
+      },
+      "home": true,
+      "no_signal": true,
+      "unit_result": {
+        "com.samsung.tv.qse-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "com.samsung.tv.qse-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "org.tizen.mbr-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "org.tizen.mbr-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "svc_db_backup.service": {
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "Id": "svc_db_backup.service",
+          "LoadState": "loaded",
+          "ActiveState": "inactive"
+        }
+      },
+      "operator_confirmed": false
+    },
+    {
+      "attempt": 5,
+      "boot": "101ac716-2e96-4b68-a499-cd0d2dab5d8b",
+      "cold_finish_s": 117.560436,
+      "mem": {
+        "360": [
+          360.1,
+          1053344
+        ],
+        "420": [
+          420.86,
+          1051148
+        ],
+        "480": [
+          480.53,
+          1050636
+        ]
+      },
+      "home": true,
+      "no_signal": true,
+      "unit_result": {
+        "com.samsung.tv.qse-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "com.samsung.tv.qse-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "org.tizen.mbr-daemon.service": {
+          "MainPID": "0",
+          "Result": "signal",
+          "ExecMainCode": "2",
+          "ExecMainStatus": "9",
+          "Id": "org.tizen.mbr-daemon.service",
+          "LoadState": "loaded",
+          "ActiveState": "failed"
+        },
+        "svc_db_backup.service": {
+          "MainPID": "0",
+          "Result": "success",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "Id": "svc_db_backup.service",
+          "LoadState": "loaded",
+          "ActiveState": "inactive"
+        }
+      },
+      "operator_confirmed": false
+    }
+  ]
+}

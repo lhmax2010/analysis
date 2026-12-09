@@ -1,0 +1,139 @@
+{
+  "qb": "37992109",
+  "captured_cold_boots": 5,
+  "eligible_cold_boots": 5,
+  "eligible_memory_boots": 5,
+  "source_sha256": {
+    "artifacts/evidence/board/0013bh/37992109/f7a9b48e-fc81-4ec0-aa59-588e1888641d/cold.json": "b2d3a01664e703a6c0a1552aa1402ab25b143c440f27a6ed28e3c7d4bf9df520",
+    "artifacts/evidence/board/0013bh/37992109/f7a9b48e-fc81-4ec0-aa59-588e1888641d/operator-cold.json": "d87a63426709e1131ba5fa98cafb4181d27b0d345c4b2c6b10d8a195c72ca226",
+    "artifacts/evidence/board/0013bh/37992109/405f287b-66bb-4e96-bb39-5264d4889ca5/cold.json": "364d26fde3c6ca6ab21455cc126edeae9934c5b11b2ef2ea58ad21ad2f3b1eb1",
+    "artifacts/evidence/board/0013bh/37992109/405f287b-66bb-4e96-bb39-5264d4889ca5/operator-cold.json": "fe613ff2b088b78c1d5cc40e3962c3922f3dcd8db13efa7631fe0bd0b71dbad0",
+    "artifacts/evidence/board/0013bh/37992109/aaf6190f-80d4-442b-a830-a968388257e4/cold.json": "dd195dc48fee71f96aff8a22bb6f2d79f3ebe3395eb0cf59a185a5f4a1cc3cd1",
+    "artifacts/evidence/board/0013bh/37992109/aaf6190f-80d4-442b-a830-a968388257e4/operator-cold.json": "2dfb51bf9acf4d0bf5735f1cf227827d185ef801ca7a9c7bc43015438af651c3",
+    "artifacts/evidence/board/0013bh/37992109/bc745594-54b9-49d7-8181-441869e8c4f1/cold.json": "e99e4994885db04c215e2480ef4bc372d7f2228e3c22e4f48dea2c0566ab65fd",
+    "artifacts/evidence/board/0013bh/37992109/bc745594-54b9-49d7-8181-441869e8c4f1/operator-cold.json": "537e92509a3191996da62fbd0dc7b86e9c29a8d9eeaa96ac017302b39cae4d7d",
+    "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/cold.json": "ec2e023d18bf7fd54758e09e36f822e15d282fac5d2ab846a4404caa2f5f79bc",
+    "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/operator-cold.json": "7449c37c6b7ce6edc90085a080c6a04b271f818bf8ae663b55c0bdbff1bdde00",
+    "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/bench.json": "980cb1d7357937891e35b400db2e6ddd080c1cc83be5ee01a4be4b82f4e52ba9",
+    "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/playback.json": "a68f5fd5e7311a405c56ef7c643abec7ddd8b4a89547a958986453745b4cf161"
+  },
+  "cold": {
+    "median": 114.623977,
+    "iqr": 0.20928999999999576,
+    "n": 5
+  },
+  "memory": {
+    "360": {
+      "median": 1066596,
+      "iqr": 1872,
+      "n": 5
+    },
+    "420": {
+      "median": 1062808,
+      "iqr": 2944,
+      "n": 5
+    },
+    "480": {
+      "median": 1068000,
+      "iqr": 2592,
+      "n": 5
+    }
+  },
+  "bench": {
+    "gzip": {
+      "values": [
+        0.41,
+        0.41,
+        0.4,
+        0.41,
+        0.41
+      ],
+      "median": 0.41,
+      "iqr": 0.0
+    },
+    "xz": {
+      "values": [
+        0.92,
+        0.91,
+        0.91,
+        0.92,
+        0.9
+      ],
+      "median": 0.91,
+      "iqr": 0.01
+    },
+    "file_io": {
+      "values": [
+        0.36,
+        0.35,
+        0.37,
+        0.36,
+        0.36
+      ],
+      "median": 0.36,
+      "iqr": 0.0
+    },
+    "syscall": {
+      "values": [
+        0.94,
+        0.93,
+        1.06,
+        1.05,
+        1.0
+      ],
+      "median": 1.0,
+      "iqr": 0.11
+    },
+    "pipe": {
+      "values": [
+        2.67,
+        2.55,
+        2.47,
+        2.56,
+        2.3
+      ],
+      "median": 2.55,
+      "iqr": 0.09
+    },
+    "home_no_signal_witness": false
+  },
+  "playback": {
+    "boot": "c777575c-ee67-4b0c-ab8c-068487fe1764",
+    "media_pid": "3443",
+    "streamon": "5305.110542734",
+    "video_sink_eos": "5935.380450834",
+    "elapsed_s": 630.2699081,
+    "functional": "PASS",
+    "drops": "unavailable",
+    "cpu_busy_pct": 15.943444613736819,
+    "cpu_jiffy_deltas": [
+      22007,
+      0,
+      45726,
+      445480,
+      282,
+      0,
+      16817,
+      0
+    ],
+    "cpu_uptime": [
+      "5321.89",
+      "5922.01"
+    ],
+    "intervals": 60,
+    "raw_samples": 65,
+    "interval_range_s": [
+      9.99,
+      10.1
+    ],
+    "post_playback_focus": "608 tv-viewer",
+    "post_playback_home_restored": false,
+    "disposition": "Functional EOS pass. Automatic Home-return check did not pass; TV Viewer held focus. No playback repeat.",
+    "evidence_sha256": {
+      "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-decoder.txt": "77556f372f511cc619b5675b2ff5fe2d05821bcc1723e2a52c96206a0247b052",
+      "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-eos.txt": "2f85cdd5b8530ddbf2962edbeca7b4dece675aed6f440e2e46147b36b8e81e5f",
+      "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-cpu.txt": "b965e62e99d56e6aff8edf801db55fc28bc25d57ee13ad04c357bff53ef10259",
+      "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-home.txt": "0bd1834824103699437320808c7ec5634422862e5c346af4b7d4665146e2083b"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "xz": {
+    "A′": {
+      "runs_s": [
+        0.92,
+        0.91,
+        0.91,
+        0.92,
+        0.9
+      ],
+      "range_s": 0.02,
+      "min_s": 0.9,
+      "max_s": 0.92,
+      "median_s": 0.91,
+      "iqr_s": 0.01,
+      "no_signal_witness": false,
+      "evidence": [
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/bench-1.txt",
+          "sha256": "598409bca84247bbe35aff2c544b3877eb8c5b9dba792673c496980e7c867d16"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/bench-2.txt",
+          "sha256": "617138454e7f843f1a92b33d9d6c37c6cc1124444704d9051628e0d66c506012"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/bench-3.txt",
+          "sha256": "e524c88b95b12d42482b48c1576070363600b40156e3c251e5ee0fb019c1ef38"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/bench-4.txt",
+          "sha256": "dab89232c69260ae34ec7e938620891847adf672db226c72266d9a63e95798dd"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/bench-5.txt",
+          "sha256": "8bdf80efdc02d389c9f21f5c7f3171c7e6109b46f262392f1dc945f02b96992e"
+        }
+      ]
+    },
+    "G": {
+      "runs_s": [
+        0.82,
+        0.81,
+        0.83,
+        0.83,
+        0.83
+      ],
+      "range_s": 0.02,
+      "min_s": 0.81,
+      "max_s": 0.83,
+      "median_s": 0.83,
+      "iqr_s": 0.01,
+      "no_signal_witness": true,
+      "evidence": [
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/bench-1.txt",
+          "sha256": "c00e9e08b65c062b848effca9b0d49820bbf2b530115f00416e147c72e04e438"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/bench-2.txt",
+          "sha256": "835be4d3b3501986ce725cb307e5afd746d9c46335ee9bd621b59b0b489de398"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/bench-3.txt",
+          "sha256": "b5da1c50fd602c11ee39273f102f47533d615844666b0b8092d342213448b4ae"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/bench-4.txt",
+          "sha256": "9ac004c9fb77ca25b4b6c492371bb79e7610a84f15185ebe3cc5771cc476d04a"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/bench-5.txt",
+          "sha256": "9d2d4f6edd01b472ca558095f6007d137124d37a7059ba9fc0526f3903251130"
+        }
+      ]
+    }
+  },
+  "xz_gap_s": 0.08,
+  "xz_A_prime_vs_G_pct": 9.63855421686747,
+  "xz_decision": "Add five xz-only blocks on C′, separate from its usual five benchmark blocks",
+  "xz_caveat": "A′ lacked an independent NO_SIGNAL receipt. Measured gap merits replication but does not isolate a compiler cause.",
+  "cpu_playback": {
+    "A′": {
+      "cpu_busy_pct": 15.943444613736819,
+      "intervals": 60,
+      "interior_window_s": 600.12,
+      "window_start_after_streamon_s": 16.779457266,
+      "window_end_before_EOS_s": 13.370450834,
+      "before_focus": "476 TA_native-home",
+      "player_foreground_pid": 794,
+      "player_foreground_samples": 61,
+      "earlier_tv_viewer_pid_at_360": 608,
+      "after_focus": "608 tv-viewer",
+      "background_roster_during_window": null,
+      "evidence": [
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-cpu.txt",
+          "sha256": "b965e62e99d56e6aff8edf801db55fc28bc25d57ee13ad04c357bff53ef10259"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-launch.txt",
+          "sha256": "6a8083d036ef938c699a3ab876e0dcb0f448ba4b0f8b079b37b7f4be70e553dc"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/an-play-home.txt",
+          "sha256": "0bd1834824103699437320808c7ec5634422862e5c346af4b7d4665146e2083b"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/home-before-4k.txt",
+          "sha256": "c71ef6a4d62a38327c052ab8fb74df364eecf3dad9e32401037f1f69d45564f1"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/fixed-home-memory.txt",
+          "sha256": "366add5d276d5028e07ad9703c53b97c7234b934a83634d5ea6c88d9ffde78d2"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/playback.json",
+          "sha256": "a68f5fd5e7311a405c56ef7c643abec7ddd8b4a89547a958986453745b4cf161"
+        }
+      ]
+    },
+    "G": {
+      "cpu_busy_pct": 25.307551071403996,
+      "intervals": 60,
+      "interior_window_s": 600.02,
+      "window_start_after_streamon_s": 16.980433851,
+      "window_end_before_EOS_s": 13.243794498,
+      "before_focus": "467 TA_native-home",
+      "player_foreground_pid": 958,
+      "player_foreground_samples": 61,
+      "earlier_tv_viewer_pid_at_360": 393,
+      "after_focus": "467 TA_native-home",
+      "background_roster_during_window": null,
+      "evidence": [
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/an-play-cpu.txt",
+          "sha256": "3755b7e060af9c08e9b148aafce98921efce24d853f8049ff0242ae26c296d2c"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/an-play-launch.txt",
+          "sha256": "0331c96a62b71228e7c67baaee591a4c7f7c945786fb01b1768b409b3bfcf6a6"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/an-play-home.txt",
+          "sha256": "3e4c57bce414497f276016a43c943ed7fe027fdafad6b71fd0de1a2e1042ce8a"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/home-before-4k.txt",
+          "sha256": "fe722ac536436f09dbacbdaa24bc2147a45ecbd06e361da0c96cd798932f43c6"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/fixed-home-memory.txt",
+          "sha256": "2a7b64b823a99605cfda84b55d10c5308fa86ea3b8b6e44210b2a316169ea2c3"
+        },
+        {
+          "path": "analysis/artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/playback.json",
+          "sha256": "9aa6e1325d190c3e3f35b905e8fe3f31461c2fec0096061ce1e735a8cde19d88"
+        }
+      ]
+    }
+  },
+  "cpu_method": "Whole-board /proc/stat jiffies, excluding idle and iowait from busy, 65 nominal 10 s polls, matched interior selection STREAMON+10 through video EOS−10, 60 complete intervals each.",
+  "cpu_comparison": "not comparable; foreground was matched, background residency and activity were not measured during playback, post-EOS focus differed and workload ordering differed",
+  "cold": {
+    "A′": {
+      "median": 114.623977,
+      "iqr": 0.20928999999999576,
+      "n": 5
+    },
+    "G": {
+      "median": 114.924217,
+      "iqr": 1.2358719999999863,
+      "n": 5
+    }
+  },
+  "cold_A_prime_minus_G_s": -0.3002400000000023,
+  "pm_accepted_dispositions": {
+    "cold_boot": "no measurable difference (0.300 s, within G IQR)",
+    "cpu": "not comparable",
+    "xz": "+9.6% remains flagged; add five C′ xz-only runs with independent NO_SIGNAL before timing",
+    "if_c_prime_slow": "retain as open compiler investigation item after the report, not a proved cause",
+    "approval_source": {
+      "source": "PM waiver and comparison decisions relayed in user chat",
+      "backup": "input-backups/20261209/0013bh/c-prime-archive-waiver-as-received.md",
+      "sha256": "d73aee35425cbabd5955a6b985ab4245ee104a6d9436c1ffde9c137459ef927d",
+      "bytes": 803
+    }
+  }
+}

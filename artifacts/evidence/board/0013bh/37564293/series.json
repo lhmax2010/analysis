@@ -1,0 +1,133 @@
+{
+  "qb": "37564293",
+  "captured_cold_boots": 5,
+  "eligible_cold_boots": 5,
+  "eligible_memory_boots": 5,
+  "source_sha256": {
+    "artifacts/evidence/board/0013bh/37564293/6bee304b-e44c-404b-9919-f3f5731bb053/cold.json": "e2e15edc7eb8a402fc0e5cae99f108f2c713d9c192873a839a3433b7bfa22669",
+    "artifacts/evidence/board/0013bh/37564293/6bee304b-e44c-404b-9919-f3f5731bb053/operator-cold.json": "0c4a17c5f5b29a660e8f2600deece9211f0b2d454ad5af383a03c66cc83d0276",
+    "artifacts/evidence/board/0013bh/37564293/6ae51212-3bda-4c33-b351-75cb72d30a8b/cold.json": "ef24204ef3acd0d87ab035d2d8d90fce9db41820aae087a5111810e824551d31",
+    "artifacts/evidence/board/0013bh/37564293/6ae51212-3bda-4c33-b351-75cb72d30a8b/operator-cold.json": "b466d0a2e82cc876b93f9b2ded07e1deb10fd48e571c0959f8842292e58ad317",
+    "artifacts/evidence/board/0013bh/37564293/b55b8112-cfae-4e90-adf4-369e119f7413/cold.json": "1a0978d9b293d1ef06c9f9d34c4c73ce1f3a8eb9433084b98baf257060fa7d15",
+    "artifacts/evidence/board/0013bh/37564293/b55b8112-cfae-4e90-adf4-369e119f7413/operator-cold.json": "c0d6423104609e90c1aad504f3b15887edc24668ed87e2f32a85a95bee3ad2ff",
+    "artifacts/evidence/board/0013bh/37564293/6b818233-c560-4010-9088-db297a3c2aa7/cold.json": "e618b08ef5fb673a9d6d4e90c9c25bbae2b1012b24132c345cb2564ef618fd78",
+    "artifacts/evidence/board/0013bh/37564293/6b818233-c560-4010-9088-db297a3c2aa7/operator-cold.json": "169d56659adae557a6e39ef17626440881bce8d2f761730afa0e5bfad0d74123",
+    "artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/cold.json": "7d6a52a5e9858476bae741d76508a68b646fdb715f355b9a062616667d72ec29",
+    "artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/operator-cold.json": "0c9fa1e2b49ecdaf6ca093f90638460e1a675898aeb86b4a654dbe611858dbdc",
+    "artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/bench.json": "3ea05e9dc063df530ca35d7c4ff19e7e868b08673a32bed3e49326b22c1b7273",
+    "artifacts/evidence/board/0013bh/37564293/101ac716-2e96-4b68-a499-cd0d2dab5d8b/playback.json": "9aa6e1325d190c3e3f35b905e8fe3f31461c2fec0096061ce1e735a8cde19d88",
+    "artifacts/evidence/board/0013bh/37564293/usb-1796819008702840063/verified.json": "f94b64880992d084b0ff17e28c889b02f385c9bd64739fe402dad9b41387ffb2"
+  },
+  "cold": {
+    "median": 114.924217,
+    "iqr": 1.2358719999999863,
+    "n": 5
+  },
+  "memory": {
+    "360": {
+      "median": 1054872,
+      "iqr": 2096,
+      "n": 5
+    },
+    "420": {
+      "median": 1054100,
+      "iqr": 1836,
+      "n": 5
+    },
+    "480": {
+      "median": 1054120,
+      "iqr": 2968,
+      "n": 5
+    }
+  },
+  "bench": {
+    "gzip": {
+      "values": [
+        0.42,
+        0.43,
+        0.43,
+        0.43,
+        0.43
+      ],
+      "median": 0.43,
+      "iqr": 0.0
+    },
+    "xz": {
+      "values": [
+        0.82,
+        0.81,
+        0.83,
+        0.83,
+        0.83
+      ],
+      "median": 0.83,
+      "iqr": 0.01
+    },
+    "file_io": {
+      "values": [
+        0.38,
+        0.4,
+        0.42,
+        0.37,
+        0.37
+      ],
+      "median": 0.38,
+      "iqr": 0.03
+    },
+    "syscall": {
+      "values": [
+        0.98,
+        0.98,
+        0.97,
+        1.08,
+        1.18
+      ],
+      "median": 0.98,
+      "iqr": 0.1
+    },
+    "pipe": {
+      "values": [
+        1.67,
+        2.65,
+        2.42,
+        2.54,
+        2.8
+      ],
+      "median": 2.54,
+      "iqr": 0.23
+    },
+    "home_no_signal_witness": true
+  },
+  "playback": {
+    "boot": "101ac716-2e96-4b68-a499-cd0d2dab5d8b",
+    "media_pid": "4055",
+    "streamon": "1120.289566149",
+    "video_sink_eos": "1750.533794498",
+    "elapsed_s": 630.244228349,
+    "functional": "PASS",
+    "drops": "unavailable",
+    "cpu_busy_pct": 25.307551071403996,
+    "cpu_jiffy_deltas": [
+      38807,
+      0,
+      49294,
+      412087,
+      414,
+      0,
+      51664,
+      0
+    ],
+    "cpu_uptime": [
+      "1137.27",
+      "1737.29"
+    ],
+    "intervals": 60,
+    "raw_samples": 65,
+    "interval_range_s": [
+      9.99,
+      10.03
+    ],
+    "home": "467 TA_native-home"
+  },
+  "usb": "artifacts/evidence/board/0013bh/37564293/usb-1796819008702840063/verified.json"
+}

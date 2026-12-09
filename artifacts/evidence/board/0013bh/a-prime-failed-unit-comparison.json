@@ -1,0 +1,347 @@
+{
+  "comparison": {
+    "A′ 37992109": {
+      "distinct_boots": 5,
+      "both_extra_failed": 5,
+      "sets": {
+        "com.samsung.tv.qse-daemon.service, kzram.service, org.tizen.mbr-daemon.service, security-emdaemon.service, ses-usb-installer@sda1.service, vdca-update.service": 5
+      }
+    },
+    "B 37936959": {
+      "distinct_boots": 13,
+      "both_extra_failed": 0,
+      "sets": {
+        "kzram.service, security-emdaemon.service, ses-usb-installer@sda1.service, vdca-update.service": 13
+      }
+    },
+    "D′ 37992177": {
+      "distinct_boots": 5,
+      "both_extra_failed": 0,
+      "sets": {
+        "kzram.service, security-emdaemon.service, ses-usb-installer@sda1.service, vdca-update.service": 5
+      }
+    }
+  },
+  "units": [
+    "com.samsung.tv.qse-daemon.service",
+    "org.tizen.mbr-daemon.service"
+  ],
+  "shared_7_dec_rebuild_property": "not supported by these receipts",
+  "observations": {
+    "A′ 37992109": [
+      {
+        "boot": "405f287b-66bb-4e96-bb39-5264d4889ca5",
+        "failed": [
+          "com.samsung.tv.qse-daemon.service",
+          "kzram.service",
+          "org.tizen.mbr-daemon.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bh/37992109/405f287b-66bb-4e96-bb39-5264d4889ca5/systemd.txt",
+          "sha256": "0dcdb7c7d9882e6d3b6fa13a5c5a79d81dc20356038f399160f508800cf6d5ff"
+        }
+      },
+      {
+        "boot": "aaf6190f-80d4-442b-a830-a968388257e4",
+        "failed": [
+          "com.samsung.tv.qse-daemon.service",
+          "kzram.service",
+          "org.tizen.mbr-daemon.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bh/37992109/aaf6190f-80d4-442b-a830-a968388257e4/systemd.txt",
+          "sha256": "85beda0e0b41612861f9a3c3d7dd615a03c12a08785f4b3e7a55c5e0e61f6213"
+        }
+      },
+      {
+        "boot": "bc745594-54b9-49d7-8181-441869e8c4f1",
+        "failed": [
+          "com.samsung.tv.qse-daemon.service",
+          "kzram.service",
+          "org.tizen.mbr-daemon.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bh/37992109/bc745594-54b9-49d7-8181-441869e8c4f1/systemd.txt",
+          "sha256": "7741bc29102a486f2c23d07c579ddaf8571a298817fd7f2793037e8bd924a513"
+        }
+      },
+      {
+        "boot": "c777575c-ee67-4b0c-ab8c-068487fe1764",
+        "failed": [
+          "com.samsung.tv.qse-daemon.service",
+          "kzram.service",
+          "org.tizen.mbr-daemon.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bh/37992109/c777575c-ee67-4b0c-ab8c-068487fe1764/systemd.txt",
+          "sha256": "98865ac3cc0992c4e0eecf031618d24ecd8adf399fadbe1666fbd63dfc3fe4b4"
+        }
+      },
+      {
+        "boot": "f7a9b48e-fc81-4ec0-aa59-588e1888641d",
+        "failed": [
+          "com.samsung.tv.qse-daemon.service",
+          "kzram.service",
+          "org.tizen.mbr-daemon.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bh/37992109/f7a9b48e-fc81-4ec0-aa59-588e1888641d/systemd.txt",
+          "sha256": "b0e614fd2b27aeaa1e99e52efbe504a15d5ad8b6bfec83fa74c241e9ef895d56"
+        }
+      }
+    ],
+    "B 37936959": [
+      {
+        "boot": "aa8582fb-316a-4a29-826d-77c4e17f8153",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "20ad72f5-50e9-48b4-81bf-e2ac577feea4",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "808e9b2d-1309-438d-8f7f-89552cae694d",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "fd27e134-2e89-46a9-8f1e-7ef22d492545",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "23fd541e-f4d7-4982-a50f-eaa96078efde",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "e9d59140-85c4-4793-8da8-dd241f96b232",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "d84647a3-ccf5-4ba9-9302-83e2361cc314",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "da769e8c-d5f4-4c0a-b9bd-f2a2d7714c61",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bc-b/results-summary.json",
+          "sha256": "8fa55bdda539dd8b735ea5e15bc8e48e2d84657c83cf731eb6493b2864929a21"
+        }
+      },
+      {
+        "boot": "0fbb5b37-d037-4920-9d81-97e7435b7246",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bd-b-cold/37936959/0fbb5b37-d037-4920-9d81-97e7435b7246/boot-cohort-1796734780654940405.json",
+          "sha256": "f0ca7c2f681f1cf80fd0e1837a0a5cdad7dc41f327621de0230c449f97629f84"
+        }
+      },
+      {
+        "boot": "17e6e882-b492-4ec9-986b-cc29237c3a33",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bd-b-cold/37936959/17e6e882-b492-4ec9-986b-cc29237c3a33/boot-cohort-1796739435734238416.json",
+          "sha256": "e629669fe72e176465204cb9a617145f0831bce7cfe8077cb1d2b7ab0f75996e"
+        }
+      },
+      {
+        "boot": "464c85d9-b8c7-4be6-b18e-8614d8cfb66b",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bd-b-cold/37936959/464c85d9-b8c7-4be6-b18e-8614d8cfb66b/boot-cohort-1796736977322060300.json",
+          "sha256": "3dd9382a4f025d89f32c54aef07aa67fd7c958e272b6f3f5adef4d8f32ca5750"
+        }
+      },
+      {
+        "boot": "58ea22df-19f1-4bed-b648-b828baf785b2",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bd-b-cold/37936959/58ea22df-19f1-4bed-b648-b828baf785b2/boot-cohort-1796738745106562878.json",
+          "sha256": "17028bf2de5131954c301b6a49385e9a27d43160b2204cbe0e02ce95766916f3"
+        }
+      },
+      {
+        "boot": "b3b54d92-b465-4adc-a596-36837b182e85",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013bd-b-cold/37936959/b3b54d92-b465-4adc-a596-36837b182e85/boot-cohort-1796736257834083915.json",
+          "sha256": "5c4695c037745827365974a136528e258c17ec836b82879bdd91fe6ade48a86a"
+        }
+      }
+    ],
+    "D′ 37992177": [
+      {
+        "boot": "13365b1c-9204-4fe8-a0aa-812e514595a0",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013be/d-prime-failed-units.json",
+          "sha256": "3fa594162cccc8018f3efd5d072dd218c833a607099f93449c84e51393c45ab8"
+        }
+      },
+      {
+        "boot": "c7e23a27-9255-47bb-811d-07d20d1b7b0d",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013be/d-prime-failed-units.json",
+          "sha256": "3fa594162cccc8018f3efd5d072dd218c833a607099f93449c84e51393c45ab8"
+        }
+      },
+      {
+        "boot": "438ad2ad-b2c4-48fb-a6b3-4d3895c8e408",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013be/d-prime-failed-units.json",
+          "sha256": "3fa594162cccc8018f3efd5d072dd218c833a607099f93449c84e51393c45ab8"
+        }
+      },
+      {
+        "boot": "046ff9a7-2bc0-44e1-88c1-3cb5693c8fca",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013be/d-prime-failed-units.json",
+          "sha256": "3fa594162cccc8018f3efd5d072dd218c833a607099f93449c84e51393c45ab8"
+        }
+      },
+      {
+        "boot": "0800f0bd-9656-46fc-8395-40d4f24c54ff",
+        "failed": [
+          "kzram.service",
+          "security-emdaemon.service",
+          "ses-usb-installer@sda1.service",
+          "vdca-update.service"
+        ],
+        "source": {
+          "path": "artifacts/evidence/board/0013be/d-prime-failed-units.json",
+          "sha256": "3fa594162cccc8018f3efd5d072dd218c833a607099f93449c84e51393c45ab8"
+        }
+      }
+    ]
+  }
+}

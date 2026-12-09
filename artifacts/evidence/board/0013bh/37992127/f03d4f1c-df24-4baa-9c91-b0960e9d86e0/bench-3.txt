@@ -1,0 +1,23 @@
+f03d4f1c-df24-4baa-9c91-b0960e9d86e0
+459 TA_native-home
+b57d1b5a438330f027c1d8c594eefb2d2e5093439f398509be86c516d87fd2fc  /usr/bin/dd
+ea023dca6830168aea519c7c06c897504ee5eab0917ae28c0cfbd3e874f1b6c5  /usr/bin/taskset
+87a47a5c843a2a496e0f84a318214ac74ed89329affae8df9145e729675ab0c9  /usr/bin/gzip
+a64612858da0c29897cfd4364e6ac108372b6cd51f2dd79cc4afd71584972cdd  /usr/bin/xz
+TIME gzip 1030.20 1030.62
+TIME xz 1030.62 1031.56
+TIME file_io 1031.56 1031.92
+1000000+0 records in
+1000000+0 records out
+1000000 bytes (1.0 MB) copied, 1.13371 s, 882 kB/s
+TIME syscall 1031.92 1033.06
+1000000+0 records in
+1000000+0 records out
+1000000+0 records in
+1000000+0 records out
+1000000 bytes (1.0 MB) copied1000000 bytes (1.0 MB) copied, 2.67038 s, 374 kB/s
+, 2.6702 s, 375 kB/s
+TIME pipe 1033.06 1035.73
+PM_BENCH_OK
+459 TA_native-home
+f03d4f1c-df24-4baa-9c91-b0960e9d86e0
