@@ -8,8 +8,8 @@ Benchmarks are medians in seconds, in this order: gzip / xz / file I/O / one mil
 | --- | ---: | ---: | --- | --- | --- |
 | G · 37564293 | 114.924 (1.236) | 1,054,120 · reference | 0.43 / 0.83 / 0.38 / 0.98 / 2.54 | PASS · 630.244 s | GCC reference. Base 20261113.1. qse/mbr failed 5/5; backup failed on flash boot only. Bench NO_SIGNAL confirmed. |
 | A′ · 37992109 | 114.624 (0.209) | 1,068,000 · +13,880 (+1.3%) | 0.41 / 0.91 / 0.36 / 1.00 / 2.55 | PASS · 630.270 s | Official LLVM, no outline. Same base and qse/mbr failures as G. Bench NO_SIGNAL unverified. |
-| C′ · 37992127 | 114.611 (0.601) | 1,071,688 · +17,568 (+1.7%) | 0.41 / 0.92 / 0.38 / 1.06 / 2.63 | PASS · 630.270 s | Custom LLVM, no outline. Base 20261207.4, different service set; qse/mbr failed 5/5. Bench NO_SIGNAL confirmed. |
-| B · 37936959 | 113.992 (0.746) | 1,036,344 · −17,776 (−1.7%) | — | Skipped | Base 20261203.3, different services. Fixed Home qualified by focus; no comparable benchmark NO_SIGNAL receipt. Outline: blocked pending compiler fix. |
+| C′ · 37992127 | 114.611 (0.601) | 1,071,688 · +17,568 (+1.7%) | 0.41 / 0.92 / 0.38 / 1.06 / 2.63 | PASS · 630.270 s | Custom LLVM, no outline. Base 20261118.1 (release 20261207.4), different service set; qse/mbr failed 5/5. Bench NO_SIGNAL confirmed. |
+| B · 37936959 | 113.992 (0.746) | 1,036,344 · −17,776 (−1.7%) | — | Skipped | Release 20261203.3, different base and services. Fixed Home qualified by focus; no comparable benchmark NO_SIGNAL receipt. Outline: blocked pending compiler fix. |
 | D′ · 37992177 | 113.352 (1.110) | 1,054,964 · +844 (+0.1%) | 0.41 / 0.93 / 0.32 / 1.17 / 1.83 | FAIL · PM-confirmed outline issue | Base 20261118.1, different services. Retained benchmark NO_SIGNAL not established for comparison. Outline: blocked pending compiler fix. |
 
 **Open xz regression.** A′ +9.6% and C′ +10.8% vs G. Cause unknown. Next, compare xz/liblzma build flags and configure options, especially GCC-only or assembly fast paths and CRC implementation selection, then profile xz on the board.
