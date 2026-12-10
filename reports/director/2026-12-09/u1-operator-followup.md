@@ -1,24 +1,18 @@
-# PM follow-up · U1 QuickBuild and C′ soak
+# U1 QuickBuild · current operator steps
 
-**Superseded. Do not queue U1 or send the legacy file to HQ.** The later prep-hook definition overrides the inserted one. [Pinned in-place verification for PM review](u1-native-audit-review.md).
+**Hold HQ and QuickBuild until the [A′-bound Native audit](u1-native-audit-a-prime-review.md) passes every required row and the PM reviews it.** The expired A 37864535 publication is no longer the U1 clone source. The legacy patch is audit input, not an operator patch to apply to the shared file.
 
-PM reviewed workstation commit `36d86db4a1178936be67f1d3d1c059b923d77a33`. These U1 instructions supersede the earlier morning handoff's tv-viewer edit. U1 is Thumb-2 only. U2 and all outline work remain on hold.
+## After PM review
 
-## Queue U1
+1. From the passing audit receipt, retain the final `TIZEN_KantSU2E_Clang_U1_build.conf`, its SHA-256, the patch diff and the completed gate report. Retain the generated `hq-request-draft.md`, which names **Official A′ QB 37992109** as the clone source.
+2. HQ submits **only the new test-only config file** under `//SHARED/[TizenBuild_Prj]/[INT]/buildconf/tizen/TEST/migration/10.0/TV/`. Record its submitted revision and verify its SHA-256 matches the passing audit. Do not edit the shared `TIZEN_KantSU2E_Clang_build.conf` or the tv-viewer spec. Do not submit from the Native Server.
+3. Clone **Official A′ QB 37992109**, Product b630/19558630, release 20261207.1, Base 20261113.1. In the clone, select the new submitted U1 config revision. Keep the compiler, ordered baseline sources and shelves, kernel configuration, Base and all other settings unchanged. Do not add a legacy-config shelf or a tv-viewer change.
+4. Queue the test-only clone and return its QB ID, Product URL, submitted U1 config revision and SHA-256, and the clone settings. U1 remains Thumb-2 only, with U2 and outlining on hold.
 
-1. Clone **Official A QB 37864535**. Use Base **20261113.1**. Leave the compiler, ordered baseline source and shelf inputs, kernel config, and all other parameters unchanged.
-2. Open only `TIZEN_KantSU2E_Clang_build.conf@14452507` in a fresh **TEST-ONLY** pending P4 CL. Verify the preimage SHA-256 is `98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03`. Stop before editing on any mismatch.
-3. Fetch the [PM-approved U1.patch](https://raw.githubusercontent.com/lhmax2010/analysis/2129156064fc80bfc4d2b4f28a2faf72f2edfb6b/artifacts/patches/0013bh-night/U1.patch). Verify SHA-256 `6438b421b3db60672988c2dec0a533bb2271222441893e703856f4485595a95d`. From the config file's parent run `patch --dry-run --batch --fuzz=0 -p1 < /absolute/path/U1.patch`. Apply with `patch --batch --fuzz=0 -p1 < /absolute/path/U1.patch` only after a clean dry run.
-4. Review `p4 diff -du`. The existing prep hook body remains, one Clang-force call is added, and the build hook is not redefined. **No tv-viewer patch or spec change.** The force-options hook already adds `-mthumb`. Report a tv-viewer build or runtime failure separately.
-5. Shelve only the build.conf change. Do not submit the CL. Add only this shelf to the cloned QB, and queue it.
-6. Return the preimage hash, dry-run result, shelf CL, queued QB ID and product URL. Do not stage or flash yet.
+## Later publication and board gates
 
-## Publication and flash gates
+Verify actual compiler and link invocations as well as clone settings. The existing criteria still apply: compatible user space is Thumb-2, no positive `-moutline`, and the kernel and exempt package policies and outputs are unaffected. Use the cloned A′ publication as the reference and report any difference. A′’s retained decompressed PERF Image SHA-256 is `5f717c89beb888ba6452998163a28d85581f132085fb63e27d6dfa7567f33f79`. The old A-only kernel hash is not a substitute.
 
-Report the exact publication and package/build receipts, not only the clone settings. Verify effective userspace compile invocations carry `-mthumb`, effective compile/link options have no positive `-moutline`, and the kernel and exempt package policy and outputs did not change. Match the decompressed PERF kernel **Image** against A's SHA-256 `11d745acfcfe8d925490018f3c1150393cf7d520b201ecfea9b1649d6a8561e1`. Escalate any mismatch. A sector-level or non-decompressed zImage digest is not a substitute.
+**No SDB, staging, flashing, or other board work until the operator releases the board.** Once released, keep the accepted archive/layout preflight, explicit flash clearance, and separate fixed-Home protocol. No board work is needed for this audit.
 
-After all publication gates, stop C′ soak and wait for its final status. Give the operator the exact verified U1 archive filename, then have them place the original `.tar.gz` at the USB root and prepare `updateSU2E/`. Verify the original archive and prepared directory read-only before clearing the flash. USB stays in the same port, HDMI stays disconnected. Five cold trials, fixed-Home memory, NO_SIGNAL-qualified standard benchmarks and five separate xz repeats, then 4K. Compare the identified U1 image with A′ and G. For user-space size, report exact image sizes and matched-path ARM user-space ELF `.text` totals alongside the match/exclusion coverage.
-
-## Approved Native desk work
-
-Run only the previously approved read-only [Native xz command](https://github.com/lhmax2010/analysis/blob/36d86db4a1178936be67f1d3d1c059b923d77a33/reports/director/2026-12-09/pm-morning-handoff.md#one-pinned-native-command-for-pm-review) while U1 builds. Return the complete zlib+base64 receipt. No GitHub submission from the Native Server.
+[Approved read-only Native xz launcher](xz-a-prime-publication-binding.md). Return the binding line and complete packet.

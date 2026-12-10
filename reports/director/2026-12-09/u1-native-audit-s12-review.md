@@ -1,5 +1,7 @@
 # U1 Native rerun · PM review
 
+**Superseded for U1.** The A publication is unavailable. Use the [effective-hook audit pinned to A′](u1-native-audit-a-prime-review.md).
+
 The first run returned packet SHA-256 `474f84ca24df1369c6c65c17d0490a99a3afb5edccef4e94d38b539baf8028af`. It reported a missing legacy copy and missing retired identity inputs. The Base wrapper availability check passed. The operator reports restoring the expected preimage and creating the exact legacy copy. The rerun must independently check both.
 
 - Restored preimage SHA-256 `98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03` and restored legacy SHA-256 `3a518bc75e55fcd7198711a63225c0d5295b4e89044796e40a7bb4a8d557e4f4`. The audit still reproduces the legacy patch in a private directory with zero fuzz and compares its exact 10-added/2-removed output byte for byte.

@@ -20,7 +20,7 @@ Benchmarks are medians in seconds, in this order: gzip / xz / file I/O / one mil
 
 **Open xz regression.** A′ +9.6% and C′ +10.8% vs G. GCC build.conf defaults include `-O2 -fno-inline-functions` and the Clang build.conf defaults include `-Os`. This is a lead only. The xz/liblzma spec, configure options, actual build-log argv and selected CRC path are not yet verified. The matched Clang `-Os` vs `-O2` build is conditional on the measured shipping flag difference. Board timing waits until the operator releases the board. [Approved A′ publication-binding launcher](xz-a-prime-publication-binding.md)
 
-**U1 pre-QB hold.** Verification is in progress. The first run passed Base wrapper availability but lacked the legacy file and A inputs. The restored copy and A’s retained S12 metadata are covered by the proposed rerun. A new, test-only `TIZEN_KantSU2E_Clang_U1_build.conf` requires an HQ submit after every required row passes and the PM reviews it. The shared build.conf and tv-viewer spec stay unchanged. [Re-pinned Native command](u1-native-audit-s12-review.md)
+**U1 pre-QB hold.** The rerun verified the local preimage, legacy output and Base wrapper. The PM replaced the Base-body equality gate with an exact in-place insertion in the effective build.conf prep hook. The expired A Product is replaced by **A′ 37992109** for the roster, GBS and U1 clone. A new test-only build.conf still needs an HQ submit after every required gate passes and the PM reviews the run. [Pinned A′ rerun](u1-native-audit-a-prime-review.md) · [Operator steps](u1-operator-followup.md)
 
 ## Detailed measurements
 

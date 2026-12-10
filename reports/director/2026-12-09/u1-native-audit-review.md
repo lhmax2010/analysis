@@ -1,6 +1,6 @@
 # PM review · U1 in-place hook correction and xz rerun
 
-**U1 command superseded.** Use the [S12-based Native rerun](u1-native-audit-s12-review.md). The old command below is retained for the first-run record.
+**U1 command superseded.** Use the [A′-bound Native rerun](u1-native-audit-a-prime-review.md). The old command below is retained for the first-run record.
 
 ## U1 verification · do not send to HQ or queue U1 yet
 
