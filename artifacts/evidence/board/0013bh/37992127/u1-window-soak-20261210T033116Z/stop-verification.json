@@ -1,0 +1,58 @@
+{
+  "qb": "37992127",
+  "event": "c_prime_u1_window_stopped",
+  "utc": "2026-12-10T05:40:58.872136+00:00",
+  "warm_boot": "44350a03-f490-45e4-a56a-efd54228ceef",
+  "last_sample_uptime_s": 5880.47,
+  "observed_stop_elapsed_s": 7013.522,
+  "reason": "Home lost focus during idle; stopped without relaunching",
+  "loops_launched": 0,
+  "post_stop": {
+    "sdk_uid": 5001,
+    "boot": "44350a03-f490-45e4-a56a-efd54228ceef",
+    "uptime_s": 7656.56,
+    "focus_pid": 2745,
+    "focus_comm": "not readable as SDK user"
+  },
+  "memory_trend": {
+    "n": 4,
+    "start_kib": 1073508,
+    "end_kib": 1087836,
+    "slope_kib_per_hour": 9267.470244238277
+  },
+  "pss_first_kib": 431306,
+  "pss_last_kib": 428438,
+  "retained_new_warning_counts": {
+    "tuner standby": 2632,
+    "thermal status": 264,
+    "other": 3498,
+    "audio status": 270,
+    "WLAN": 1848
+  },
+  "warning_window_uptime": [
+    {
+      "label": "000-time-zero",
+      "earliest_s": 35.829329,
+      "latest_s": 483.199279
+    },
+    {
+      "label": "030-minute",
+      "earliest_s": 1833.471328,
+      "latest_s": 2283.903366
+    },
+    {
+      "label": "060-minute",
+      "earliest_s": 3635.173873,
+      "latest_s": 4083.816591
+    },
+    {
+      "label": "090-minute",
+      "earliest_s": 5435.272961,
+      "latest_s": 5883.830698
+    }
+  ],
+  "ring_gap": true,
+  "warning_limit": "Retained log lines only, not unique faults. The ring rolled between 30-minute samples.",
+  "no_unexpected_reboot": true,
+  "stability_claim": false
+}

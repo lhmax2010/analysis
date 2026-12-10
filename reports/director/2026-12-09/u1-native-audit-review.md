@@ -8,7 +8,7 @@ The destination for an eventual HQ request is `//SHARED/[TizenBuild_Prj]/[INT]/b
 
 ### One pinned Native command for PM review
 
-Run only after review. It verifies both helper hashes, the legacy patch hash, and the real file bytes. It prints the original and Base hooks, wrapper expansion results for five contexts, and the gate table. It reads the pinned A/Bases and local source paths. Local GBS activity and all generated artifacts stay in isolated roots under the Native workspace. No direct sudo, SDB, GitHub submission, or HQ/P4 mutation. The GBS lane is serial on one CPU with one build thread, requires at least 50 GiB free before each isolated root, and has a three-hour build budget. Return the table and `U1_VERIFICATION_ZLIB_B64` line. If the complete corrected config does not fit the packet, keep it in the printed private directory and report that it was not returned.
+Run only after review. It verifies both helper hashes, the legacy patch hash, and the real file bytes. It prints the original and Base hooks, wrapper expansion results for five contexts, and the gate table. It reads the pinned A/Bases and local source paths. Local GBS activity and all generated artifacts stay in isolated roots under the Native workspace. [Tizen GBS build reference](https://github.com/Samsung/tizen-docs/blob/master/docs/platform/reference/gbs/gbs-build.md). No direct sudo, SDB, GitHub submission, or HQ/P4 mutation. The GBS lane is serial on one CPU with one build thread, requires at least 50 GiB free before each isolated root, and has a three-hour build budget. Return the table and `U1_VERIFICATION_ZLIB_B64` line. If the complete corrected config does not fit the packet, keep it in the printed private directory and report that it was not returned.
 
 ```bash
 (
