@@ -1,5 +1,7 @@
 # U1 Native rerun · effective prep hook and A′ control
 
+**Superseded.** Use the [rebuilt-Product command](u1-native-audit-rebuilt-product-review.md), which accepts the new URL and reads all Macros blocks in order.
+
 The previous rerun (receipt SHA-256 `2b2f9ac112b128ba98f55b8313de826f2103647cedcd41a26e56cb6695a96c98`) passed the exact preimage/legacy-file and Base wrapper checks. The prep check failed because the build.conf and Base macro had different bodies. A’s Product Primary returned HTTP 404, so the exempt scan and GBS matrix did not run.
 
 The PM confirmed that the build.conf definition at line 237 is effective. The revised audit preserves it byte for byte, inserts exactly one `%{?clang_force_incompatible}` line before `%{nil}`, and prints the result. No Base prep body or GCC warning call is copied in. The original build hook remains untouched.

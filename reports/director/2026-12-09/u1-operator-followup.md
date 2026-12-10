@@ -1,12 +1,12 @@
 # U1 QuickBuild · current operator steps
 
-**Hold HQ and QuickBuild until the [A′-bound Native audit](u1-native-audit-a-prime-review.md) passes every required row and the PM reviews it.** The expired A 37864535 publication is no longer the U1 clone source. The legacy patch is audit input, not an operator patch to apply to the shared file.
+**Hold HQ and QuickBuild until the [rebuilt-A′ Native audit](u1-native-audit-rebuilt-product-review.md) passes every required row and the PM reviews it.** The expired A 37864535 publication is no longer the U1 clone source. The legacy patch is audit input, not an operator patch to apply to the shared file.
 
 ## After PM review
 
 1. From the passing audit receipt, retain the final `TIZEN_KantSU2E_Clang_U1_build.conf`, its SHA-256, the patch diff and the completed gate report. Retain the generated `hq-request-draft.md`, which names **Official A′ QB 37992109** as the clone source.
 2. HQ submits **only the new test-only config file** under `//SHARED/[TizenBuild_Prj]/[INT]/buildconf/tizen/TEST/migration/10.0/TV/`. Record its submitted revision and verify its SHA-256 matches the passing audit. Do not edit the shared `TIZEN_KantSU2E_Clang_build.conf` or the tv-viewer spec. Do not submit from the Native Server.
-3. Clone **Official A′ QB 37992109**, Product b630/19558630, release 20261207.1, Base 20261113.1. In the clone, select the new submitted U1 config revision. Keep the compiler, ordered baseline sources and shelves, kernel configuration, Base and all other settings unchanged. Do not add a legacy-config shelf or a tv-viewer change.
+3. Clone **Official A′ QB 37992109**, using the unchanged rebuild Product recorded by the passing audit, Base 20261113.1. In the clone, select the new submitted U1 config revision. Keep the compiler, ordered baseline sources and shelves, kernel configuration, Base and all other settings unchanged. Do not add a legacy-config shelf or a tv-viewer change.
 4. Queue the test-only clone and return its QB ID, Product URL, submitted U1 config revision and SHA-256, and the clone settings. U1 remains Thumb-2 only, with U2 and outlining on hold.
 
 ## Later publication and board gates

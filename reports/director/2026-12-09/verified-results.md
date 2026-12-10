@@ -20,7 +20,7 @@ Benchmarks are medians in seconds, in this order: gzip / xz / file I/O / one mil
 
 **Open xz regression.** A′ +9.6% and C′ +10.8% vs G. GCC build.conf defaults include `-O2 -fno-inline-functions` and the Clang build.conf defaults include `-Os`. This is a lead only. The xz/liblzma spec, configure options, actual build-log argv and selected CRC path are not yet verified. The matched Clang `-Os` vs `-O2` build is conditional on the measured shipping flag difference. Board timing waits until the operator releases the board. [Approved A′ publication-binding launcher](xz-a-prime-publication-binding.md)
 
-**U1 pre-QB hold.** The rerun verified the local preimage, legacy output and Base wrapper. The PM replaced the Base-body equality gate with an exact in-place insertion in the effective build.conf prep hook. The expired A Product is replaced by **A′ 37992109** for the roster, GBS and U1 clone. A new test-only build.conf still needs an HQ submit after every required gate passes and the PM reviews the run. [Pinned A′ rerun](u1-native-audit-a-prime-review.md) · [Operator steps](u1-operator-followup.md)
+**U1 pre-QB hold.** The Native run passed the exact files, Base wrapper and effective prep-hook edit. The RPM stage rejected multiple Macros blocks and the old A′ Product expired. The proposed rerun reads all blocks in order and binds to the unchanged rebuild of **A′ 37992109** once its Product URL is available. A new test-only build.conf still needs an HQ submit after every required gate passes and the PM reviews the run. [Pinned rebuilt-Product command](u1-native-audit-rebuilt-product-review.md) · [Operator steps](u1-operator-followup.md)
 
 ## Detailed measurements
 
