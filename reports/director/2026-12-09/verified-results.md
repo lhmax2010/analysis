@@ -16,7 +16,9 @@ Benchmarks are medians in seconds, in this order: gzip / xz / file I/O / one mil
 
 **C′ overnight soak:** not started. SDB did not attach; no warm reboot, memory samples or playback loops. [Preflight verdict](../../../artifacts/evidence/board/0013bh/37992127/night-soak-20261209T165540Z/preflight-retry-verdict.json)
 
-**Open xz regression.** A′ +9.6% and C′ +10.8% vs G. Cause unknown. Next, compare xz/liblzma build flags and configure options, especially GCC-only or assembly fast paths and CRC implementation selection, then profile xz on the board.
+**Open xz regression.** A′ +9.6% and C′ +10.8% vs G. Cause unknown. Next, compare xz/liblzma build flags and configure options, especially GCC-only or assembly fast paths and CRC implementation selection, then profile xz on the board. The build.conf defaults differ (GCC -O2, Clang -Os), but the shipped package argv and selected CRC path are still unverified. [Read-only NEVRA-matched rerun](u1-native-audit-review.md#xz-read-only-correction)
+
+**U1 pre-QB hold.** The original build.conf already defines the prep hook downstream of the legacy patch. Verify the in-place correction before any HQ submission or QB queue. The shared build.conf and tv-viewer spec stay unchanged. [PM review command](u1-native-audit-review.md)
 
 ## Detailed measurements
 

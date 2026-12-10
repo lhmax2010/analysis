@@ -1,5 +1,7 @@
 # PM follow-up · U1 QuickBuild and C′ soak
 
+**Superseded. Do not queue U1 or send the legacy file to HQ.** The later prep-hook definition overrides the inserted one. [Pinned in-place verification for PM review](u1-native-audit-review.md).
+
 PM reviewed workstation commit `36d86db4a1178936be67f1d3d1c059b923d77a33`. These U1 instructions supersede the earlier morning handoff's tv-viewer edit. U1 is Thumb-2 only. U2 and all outline work remain on hold.
 
 ## Queue U1
