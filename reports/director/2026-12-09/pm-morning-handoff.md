@@ -1,5 +1,7 @@
 # PM morning handoff · C′, xz and U1
 
+**PM follow-up supersedes the U1 checklist below. Do not apply the tv-viewer patch.** [Current U1 operator steps](u1-operator-followup.md).
+
 - **Board campaign:** A′, G and C′ accepted. Review publication `5c53899f79e93a7a57d0bcadc328eafc27e1132a`; Base-label correction `42a7663dce4e3c4389153231a2aaca3567bcf616`. [Verified table](verified-results.md) · [Director draft](director-report-draft.md)
 - **C′ overnight:** Not started. Ping and TCP 26101 responded but SDB handshake failed after retries and a workstation-server restart. No warm reboot was issued. No memory series, 4K loops, or new-warning samples. This does not diagnose a crash. [Preflight verdict](../../../artifacts/evidence/board/0013bh/37992127/night-soak-20261209T165540Z/preflight-retry-verdict.json)
 - **xz:** Open regression. G median 0.83 s, A′ 0.91 s (+9.6%), C′ 0.92 s (+10.8%). The C′ extra series reproduced 0.92 s after independent NO_SIGNAL confirmation; A′ lacked that confirmation. No cause established.
