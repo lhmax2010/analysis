@@ -14,10 +14,10 @@ Run the one command below. Paste the `A_PRIME_XZ_BINDING` line and, if the bindi
   cd /home1/chengkai/vd-tree/workspace/temp
   get() {
     local url=$1 expected=$2 data digest
-    data=$(curl --proto '=https' -fsSL --connect-timeout 12 --max-time 45 "$url" && printf '.')
+    data=$(curl --proto '=https' -fsSL --connect-timeout 12 --max-time 45 "$url" && printf '.') || return 1
     data=${data%.}
-    digest=$(printf '%s' "$data" | sha256sum)
-    test "${digest%% *}" = "$expected"
+    digest=$(printf '%s' "$data" | sha256sum) || return 1
+    test "${digest%% *}" = "$expected" || { printf 'SHA-256 mismatch\n' >&2; return 1; }
     printf '%s.' "$data"
   }
   collect=$(get 'https://raw.githubusercontent.com/lhmax2010/analysis/79f77a578c5ac6945dce6bff254f676b1d34c4fe/artifacts/scripts/r0013bh/native-xz-nevra-receipt.py' 'ba16993d2953c52c9ff273c3a04edfa321521a1e4d00bc4cfacfe24d345b5712')
