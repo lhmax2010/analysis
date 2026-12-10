@@ -1,5 +1,7 @@
 # PM review · U1 in-place hook correction and xz rerun
 
+**U1 command superseded.** Use the [S12-based Native rerun](u1-native-audit-s12-review.md). The old command below is retained for the first-run record.
+
 ## U1 verification · do not send to HQ or queue U1 yet
 
 The earlier U1 patch is now a **legacy input only**. Its first prep-hook definition is overridden by the existing later definition in the original build.conf. The verifier checks the exact preimage and the operator's legacy output, then composes a separate **`TIZEN_KantSU2E_Clang_U1_build.conf`** in a new private directory. It removes the inserted prep block, edits the existing line-237 body in place, and preserves its content. A byte-for-byte hook comparison, the expected old **10 added / 2 removed** diff, and corrected **6 added / 2 removed** diff are separate checks. A mismatched original and Base body is a failure, not permission to replace it.
