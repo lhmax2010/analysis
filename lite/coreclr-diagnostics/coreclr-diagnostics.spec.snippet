@@ -1,0 +1,7 @@
+# Draft insertion in the preamble, after Source0. Confirm 1001 is unused.
+Patch1001: fix-clang22-disasm-nontrivial-memcall.patch
+
+# In the existing prep section, immediately after the existing setup.
+%prep
+%setup -q -n %{name}-%{version}
+%patch -P 1001 -p1

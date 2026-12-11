@@ -124,9 +124,18 @@ export CC=%{__cc} CXX=%{__cxx};
         self.assertNotIn("-mtest-x86", arm[1][-1])
         self.assertTrue(conf.protected("Optflags: aarch64 -Os"))
         self.assertTrue(conf.protected("%sec_buildconf_product_ultra_lite_memory y"))
+        self.assertTrue(conf.protected("# Build Config Item Version : 1.249.15"))
         self.assertFalse(conf.protected("Optflags: x86_64 -m64"))
         with self.assertRaisesRegex(ValueError, "unresolved build condition"):
             conf.split_config("%if %{special_build}\n" + self.BEFORE + "%endif\n", "armv7l")
+
+    def test_speedpython_uses_active_arch_definition(self):
+        section = ("%ifarch %arm armv7l aarch64\n%define speedpython 1\n%endif\n"
+                   "%if %speedpython\nMacros:\n%speedpython 1\n:Macros\n%endif\n")
+        arm, _ = conf.split_config(section + self.BEFORE, "armv7l")
+        x86, _ = conf.split_config(section + self.BEFORE, "x86_64")
+        self.assertIn("%speedpython 1", arm[0][-1])
+        self.assertNotIn("%speedpython 1", "".join(x[-1] for x in x86))
 
     @unittest.skipUnless(shutil.which("rpm"), "RPM not installed")
     def test_actual_rpm_verifies_both_arches_and_effective_hooks(self):

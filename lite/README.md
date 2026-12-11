@@ -1,10 +1,12 @@
 # Tizen Lite KantSU2E · 2026-12-11 PM 审核包
 
-状态：工作站已将 release 路径和命名模板绑定到 Native 命令，待 PM 审核。父目录可列性仍待操作员实测。未在 Native 执行，未提交或推送。常规线隔离。
+状态：PM 已批准每日命令，首次 Native 运行正确停在选版阶段，待确认每天首版的发布入口。Lite Clang 候选与源码补丁待 PM 审核。常规线隔离。
 
 来源为本会话 2026-12-11 用户交接和后续的 Native 入口回传，原文另存于工作站。工作站测试覆盖父目录 403/404 不读 release、按数字序号选版、保留双架构原 XML、跨日变化、x86_64 独有 shelf 包、输出目录边界、坏 SHA 拒绝执行、真实 RPM 多段宏和 SRPM 索引哈希。以上不是 PM 审核回执。见 `SHA256SUMS`。
 
 ## 每日基线命令
+
+12 月 11 日首次 Native 运行已验证 PRECEDENCE 父目录可列，但目录当时只发布了 `TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261117.2`。PM 已批准的 `7313349` 命令按预期在 `release-selection` 返回 HOLD（2）。操作员正在确认每天首版的实际发布入口。本轮未改动命令或其 payload。
 
 把 `native-daily-command.txt` 的整个文件视为**一条**粘贴命令，替代旧审核稿。命令以 Bash heredoc 携带可审阅的 Python 源码，执行前校验 payload SHA-256。给操作员前，由 PM 审核整个粘贴块 SHA-256、payload SHA-256 和内嵌的 `source.lite.json`。无 GitHub 网络、P4、OBS 或 SDB 操作。对 Native 的写入仅限 `/home1/chengkai/vd-tree/manifest/lite/`。索引、锁、快照和临时归档都在这个目录下，不写入或重命名 `manifest/` 内其他条目，不迁移旧 workspace 文件。若父目录不是预期的实际目录，或 Lite 输出目录被符号链接重定向，则停止。
 
@@ -20,9 +22,9 @@
 
 终端只回传精简摘要和有限长度的 zlib+base64 差异包。完整记录均留在 Lite 日归档。对于需要回传的大文件，可由 PM 确认 `source.json` 的 `return_snapshot` 和 `return_part`，然后用**同一**命令读回已归档的指定包。该模式默认打印不超过 180 个短分片，或指定单片。
 
-## Lite Clang build.conf（仅工作站草稿）
+## Lite Clang build.conf（PM 审核候选）
 
-`buildconf_candidate.py` 读取按 SHA-256 固定的 Lite GCC 文件和经 PM 审阅的精确编辑配方，保留 Lite 本身配置。三份完整 conf 及差异已定位在 Native 的 `lite-t0b-20261211T134805Z/`，未回传到工作站。配方需要 G GCC @14452502 和 Clang @14452507 的完整原文与 SHA，逐条选择工具链宏、clang-accel、依赖、Optflags 和 hook，不照搬整份旧 Clang conf。已知工作站的 `hq-1114/probe-result.txt` 中 GCC→Clang diff 在第一条 armv7l Optflags 截断，明示的 `Order: sdk-rootstraps:sdk-core` 删除也不属于 Lite 工具链迁移。当前未制作正式配方，未生成候选配置。
+工作站已验证三份 conf 的 PM 哈希，并从 G GCC @14452502 到 Clang @14452507 的完整差异起草精确编辑配方。已生成候选文件、与 Lite GCC 的 diff 和双架构 RPM 凭证。三份原始 conf 不入库。仅供 PM 审核，最终由 HQ 提交。[候选与验证记录](candidate/README.md)
 
 配方 JSON 包含 `donor_gcc_cl`、`donor_clang_cl`、两份 `donor_*_sha256` 和有序 `edits`。每个 edit 含 `group`（`toolchain_macros`、`clang_accel`、`dependencies`、`optflags` 或 `hooks`）、`before` 和 `after` 两段整行文本。上下文须唯一精确匹配。输入 GCC 更新时重新使用新凭证 SHA；若锚点变化则重审配方，不模糊套用。保留 `sec_buildconf`、`gcc_warning`、非目标架构的显式 Optflags 及无关的 Order。
 
@@ -38,4 +40,8 @@
 
 **待补**：已知 rust/cargo、openssl1.1/3、krb5、libcap、c-ares、libgcrypt、libgpg-error、libxcrypt、tzdata、xdgmime、hal-rootstrap-checker、qemu-linux-user-cross 是上游版本差异的线索，不是完整 SRPM 清单。两侧源索引和真实 SRPM 尚未收到，release-only 项不能从 851/852 或已知名单推断。
 
-**GCC Lite QB 19619485**：操作员首先报告的 armv7l 失败包是 `coreclr-diagnostics`（源 CL `12913071`，RPM `8.0.547301-37`）。`vdcoreclr-diagnostics` 和 `vdcoreclr-diagnostics-devel` 仅存在于现有 LLVM Base，GCC 10.1 Base `20261210.3` 不含这两个包。这是待与首条实际构建错误和依赖声明核对的差异，不是已确认的失败原因。
+**GCC Lite QB 19619485**：更正后的 armv7l Build_Report 只有一个失败包 `coreclr-diagnostics-8.0.547301-37`（源 CL `12913071`）。实际错误是 Clang 的 `-Werror,-Wnontrivial-memcall`。已在公开 8.0.547301 tag 定位并验证 SOS 补丁。公开 tag 的两个 DAC private 头文件都没有该调用，第二个补丁待比对实际 Lite Source0 和原 OBS 补丁。[补丁、spec 草案和验证](coreclr-diagnostics/README.md)
+
+## Regular → Lite shelf 只读对照
+
+`shelf_mapping.py` 接收常规线 shelf 文本与单个 Lite repo XML，输出 TSV，列出项目存在且 CL 相同、存在但 CL 不同、明确缺失，或 depot 身份未确定。匹配按区分大小写的完整 depot 路径和目录边界。不按 basename 猜测。若真实 XML 使用相对 repo 名，可在确定前缀后传 `--depot-prefix`。比较的是 shelf 条目 CL 与 Lite manifest CL 的字面值，不推断原适配所基于的提交，也不检查 P4 实际改动文件。该工具只经工作站合成数据验证，尚未读 Native 真数据，不修改空的 Lite shelf 清单。

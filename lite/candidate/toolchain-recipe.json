@@ -1,0 +1,58 @@
+{
+  "donor_gcc_cl": 14452502,
+  "donor_clang_cl": 14452507,
+  "donor_gcc_sha256": "5e78db500271042c3d3d58c5f6933e6ef8365aaf1a039af45b9259bdbba20ba0",
+  "donor_clang_sha256": "98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03",
+  "edits": [
+    {
+      "group": "toolchain_macros",
+      "before": "################################### targets ####################################\n",
+      "after": "\n########## compilers and utils ##########\n\n%ifarch armv7l x86_64\n%ifarch armv7l\nMacros:\n%___optflags_toolchain_gcc --param=ssp-buffer-size=4\n:Macros\n%endif\n%ifarch x86_64\nMacros:\n%___optflags_toolchain_gcc --param=ssp-buffer-size=4 -feliminate-unused-debug-types\n%___optflags_toolchain_clang -momit-leaf-frame-pointer\n:Macros\n%endif\n\nMacros:\n# clang utils\n%__ar_clang llvm-ar\n%__ranlib_clang llvm-ranlib\n%__cc_clang %{_host}-clang\n%__cxx_clang %{_host}-clang++\n%__optflags_toolchain_clang -Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict %{?___optflags_toolchain_clang:%{___optflags_toolchain_clang}}\n\n# gcc utils\n%__ar_gcc gcc-ar\n%__ranlib_gcc gcc-ranlib\n%__cc_gcc %{_host}-gcc\n%__cxx_gcc %{_host}-g++\n%__optflags_toolchain_gcc -O2 -fno-inline-functions -fstack-protector-strong %{?___optflags_toolchain_gcc:%{___optflags_toolchain_gcc}}\n\n%_toolchain %{?_toolchain_override}%{!?_toolchain_override:clang}\n%toolchain_is() %((echo \"%_toolchain\" | %{__grep} -qE \"%{1}\") && echo 1 || echo 0)\n\n%__ar %{expand:%%{__ar_%{_toolchain}}}\n%__ranlib %{expand:%%{__ranlib_%{_toolchain}}}\n%__cc %{expand:%%{__cc_%{_toolchain}}}\n%__cxx %{expand:%%{__cxx_%{_toolchain}}}\n%__optflags_toolchain %{expand:%%{__optflags_toolchain_%{_toolchain}}}\n\n# toolchain-specific tail of the VD flag macros: nothing for gcc (the macros are the GCC text), the Clang adaptations for clang\n%__vd_flags_toolchain_gcc %{nil}\n%__vd_flags_toolchain_clang -Os -Wno-unknown-warning-option -Wno-cast-function-type-strict\n%__vd_flags_toolchain %{expand:%%{__vd_flags_toolchain_%{_toolchain}}}\n\n:Macros\n%endif\n################################### targets ####################################\n"
+    },
+    {
+      "group": "hooks",
+      "before": "%__vd_flags_toolchain %{expand:%%{__vd_flags_toolchain_%{_toolchain}}}\n\n:Macros\n%endif\n################################### targets ####################################\n",
+      "after": "%__vd_flags_toolchain %{expand:%%{__vd_flags_toolchain_%{_toolchain}}}\n\n%prep %%prep\\\nexport AR=%{__ar} RANLIB=%{__ranlib};\\\n%{nil}\n\n%__spec_prep_pre %{___build_pre}\\\nexport AR=%{__ar} RANLIB=%{__ranlib};\\\nexport CC=%{__cc} CXX=%{__cxx};\\\n%{nil}\n\n%build %%build\\\nexport AR=%{__ar} RANLIB=%{__ranlib};\\\nexport CC=%{__cc} CXX=%{__cxx};\\\n%{nil}\n\n%install %{?_enable_debug_packages:%{?buildsubdir:%{debug_package}}}\\\n%%install\\\nexport AR=%{__ar} RANLIB=%{__ranlib};\\\nexport CC=%{__cc} CXX=%{__cxx};\\\n%{nil}\n:Macros\n%endif\n################################### targets ####################################\n"
+    },
+    {
+      "group": "clang_accel",
+      "before": "Runscripts: qemu-accel-%{build_hostarch}-armv7l\n",
+      "after": "Runscripts: qemu-accel-%{build_hostarch}-armv7l\nPreinstall: clang-accel-%{build_hostarch}-armv7l\nRunscripts: clang-accel-%{build_hostarch}-armv7l\n"
+    },
+    {
+      "group": "dependencies",
+      "before": "Required: binutils gcc glibc rpm-build libtool\nRequired: gcc-c++\n",
+      "after": "%ifarch armv7l x86_64\nRequired: binutils glibc rpm-build libtool\nSupport: gcc gcc-c++\nSupport: clang llvm-devel\n%else\nRequired: binutils gcc glibc rpm-build libtool\nRequired: gcc-c++\n%endif\n"
+    },
+    {
+      "group": "dependencies",
+      "before": "Keep: cpp\n",
+      "after": "Keep: cpp\n%ifarch armv7l x86_64\nKeep: clang llvm libllvm llvm-devel\n%endif\n"
+    },
+    {
+      "group": "optflags",
+      "before": "%define __global_cflags -O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed\n",
+      "after": "%define __global_cflags -O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed\n%define __optflags %{__optflags_toolchain} -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed\n"
+    },
+    {
+      "group": "optflags",
+      "before": "Optflags: armv7l %{__global_cflags} --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb\n",
+      "after": "Optflags: armv7l %{__optflags}  -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb\n"
+    },
+    {
+      "group": "optflags",
+      "before": "Optflags: x86_64 %{__global_cflags} -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer\n",
+      "after": "Optflags: x86_64 %{__optflags} -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer\n"
+    },
+    {
+      "group": "optflags",
+      "before": "%__vd_cflags -O2 -Wall -Wcast-align -Werror -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wmissing-field-initializers -Wmissing-parameter-type -Wold-style-declaration -Woverride-init -Wsign-compare -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -fno-strict-aliasing\n",
+      "after": "%__vd_cflags -O2 -Wall -Wcast-align -Werror -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wmissing-field-initializers -Wmissing-parameter-type -Wold-style-declaration -Woverride-init -Wsign-compare -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -fno-strict-aliasing %{?__vd_flags_toolchain}\n"
+    },
+    {
+      "group": "optflags",
+      "before": "%__vd_cxxflags -O2 -Wall -Wcast-align -Werror -Wnon-virtual-dtor -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wdeprecated-copy -Wmissing-field-initializers -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -Wno-narrowing -fno-strict-aliasing\n",
+      "after": "%__vd_cxxflags -O2 -Wall -Wcast-align -Werror -Wnon-virtual-dtor -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wdeprecated-copy -Wmissing-field-initializers -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -Wno-narrowing -fno-strict-aliasing %{?__vd_flags_toolchain}\n"
+    }
+  ]
+}

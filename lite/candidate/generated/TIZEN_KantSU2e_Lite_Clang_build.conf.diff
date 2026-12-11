@@ -1,0 +1,137 @@
+--- Lite_GCC_build.conf
++++ TIZEN_KantSU2e_Lite_Clang_build.conf
+@@ -181,6 +181,72 @@
+ %gcc_version 140
+ :Macros
+ 
++
++########## compilers and utils ##########
++
++%ifarch armv7l x86_64
++%ifarch armv7l
++Macros:
++%___optflags_toolchain_gcc --param=ssp-buffer-size=4
++:Macros
++%endif
++%ifarch x86_64
++Macros:
++%___optflags_toolchain_gcc --param=ssp-buffer-size=4 -feliminate-unused-debug-types
++%___optflags_toolchain_clang -momit-leaf-frame-pointer
++:Macros
++%endif
++
++Macros:
++# clang utils
++%__ar_clang llvm-ar
++%__ranlib_clang llvm-ranlib
++%__cc_clang %{_host}-clang
++%__cxx_clang %{_host}-clang++
++%__optflags_toolchain_clang -Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict %{?___optflags_toolchain_clang:%{___optflags_toolchain_clang}}
++
++# gcc utils
++%__ar_gcc gcc-ar
++%__ranlib_gcc gcc-ranlib
++%__cc_gcc %{_host}-gcc
++%__cxx_gcc %{_host}-g++
++%__optflags_toolchain_gcc -O2 -fno-inline-functions -fstack-protector-strong %{?___optflags_toolchain_gcc:%{___optflags_toolchain_gcc}}
++
++%_toolchain %{?_toolchain_override}%{!?_toolchain_override:clang}
++%toolchain_is() %((echo "%_toolchain" | %{__grep} -qE "%{1}") && echo 1 || echo 0)
++
++%__ar %{expand:%%{__ar_%{_toolchain}}}
++%__ranlib %{expand:%%{__ranlib_%{_toolchain}}}
++%__cc %{expand:%%{__cc_%{_toolchain}}}
++%__cxx %{expand:%%{__cxx_%{_toolchain}}}
++%__optflags_toolchain %{expand:%%{__optflags_toolchain_%{_toolchain}}}
++
++# toolchain-specific tail of the VD flag macros: nothing for gcc (the macros are the GCC text), the Clang adaptations for clang
++%__vd_flags_toolchain_gcc %{nil}
++%__vd_flags_toolchain_clang -Os -Wno-unknown-warning-option -Wno-cast-function-type-strict
++%__vd_flags_toolchain %{expand:%%{__vd_flags_toolchain_%{_toolchain}}}
++
++%prep %%prep\
++export AR=%{__ar} RANLIB=%{__ranlib};\
++%{nil}
++
++%__spec_prep_pre %{___build_pre}\
++export AR=%{__ar} RANLIB=%{__ranlib};\
++export CC=%{__cc} CXX=%{__cxx};\
++%{nil}
++
++%build %%build\
++export AR=%{__ar} RANLIB=%{__ranlib};\
++export CC=%{__cc} CXX=%{__cxx};\
++%{nil}
++
++%install %{?_enable_debug_packages:%{?buildsubdir:%{debug_package}}}\
++%%install\
++export AR=%{__ar} RANLIB=%{__ranlib};\
++export CC=%{__cc} CXX=%{__cxx};\
++%{nil}
++:Macros
++%endif
+ ################################### targets ####################################
+ 
+ %ifarch i586
+@@ -217,6 +283,8 @@
+ %ifarch armv7l
+ Preinstall: qemu-accel-%{build_hostarch}-armv7l
+ Runscripts: qemu-accel-%{build_hostarch}-armv7l
++Preinstall: clang-accel-%{build_hostarch}-armv7l
++Runscripts: clang-accel-%{build_hostarch}-armv7l
+ Preinstall: libmount libblkid libuuid
+ %endif
+ 
+@@ -325,8 +393,14 @@
+ 
+ VMinstall: perl libmount libblkid libext2fs libuuid  grep libpcre util-linux libsmartcols procps-ng
+ 
++%ifarch armv7l x86_64
++Required: binutils glibc rpm-build libtool
++Support: gcc gcc-c++
++Support: clang llvm-devel
++%else
+ Required: binutils gcc glibc rpm-build libtool
+ Required: gcc-c++
++%endif
+ 
+ Support: glibc-locale
+ Support: perl
+@@ -363,6 +437,9 @@
+ Keep: setup
+ Keep: update-alternatives
+ Keep: cpp
++%ifarch armv7l x86_64
++Keep: clang llvm libllvm llvm-devel
++%endif
+ Keep: gcc-c++
+ Keep: libatomic
+ Keep: libgomp
+@@ -380,12 +457,13 @@
+ ############################## compilation flags ###############################
+ 
+ %define __global_cflags -O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed
+-
+-Optflags: armv7l %{__global_cflags} --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb
++%define __optflags %{__optflags_toolchain} -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed
++
++Optflags: armv7l %{__optflags}  -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb
+ Optflags: armv7hl %{__global_cflags} --param=ssp-buffer-size=4 -mcpu=cortex-a53 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=hard -mthumb -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb
+ Optflags: aarch64 %{__global_cflags} -feliminate-unused-debug-types -Wformat -march=armv8-a -Wl,-z,max-page-size=0x1000 -Wl,-O1 -Wl,--hash-style=gnu
+ Optflags: i686 %{__global_cflags} -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m32 -march=i686 -mtune=i686 -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -mstackrealign
+-Optflags: x86_64 %{__global_cflags} -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer
++Optflags: x86_64 %{__optflags} -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer
+ Optflags: riscv64 %{__global_cflags} -feliminate-unused-debug-types -Wformat -mabi=lp64d -march=rv64gc -Wl,-O1 -Wl,--hash-style=gnu
+ 
+ ###################### profile specific for normalization ######################
+@@ -405,8 +483,8 @@
+ %_prelink_enable y
+ 
+ # Define VD specific definitions
+-%__vd_cflags -O2 -Wall -Wcast-align -Werror -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wmissing-field-initializers -Wmissing-parameter-type -Wold-style-declaration -Woverride-init -Wsign-compare -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -fno-strict-aliasing
+-%__vd_cxxflags -O2 -Wall -Wcast-align -Werror -Wnon-virtual-dtor -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wdeprecated-copy -Wmissing-field-initializers -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -Wno-narrowing -fno-strict-aliasing
++%__vd_cflags -O2 -Wall -Wcast-align -Werror -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wmissing-field-initializers -Wmissing-parameter-type -Wold-style-declaration -Woverride-init -Wsign-compare -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -fno-strict-aliasing %{?__vd_flags_toolchain}
++%__vd_cxxflags -O2 -Wall -Wcast-align -Werror -Wnon-virtual-dtor -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wdeprecated-copy -Wmissing-field-initializers -Wshift-negative-value -Wno-unused-parameter -Wno-ignored-qualifiers -Wno-narrowing -fno-strict-aliasing %{?__vd_flags_toolchain}
+ 
+ # BUILD THREAD OPTION
+ %_smp_mflags -j8

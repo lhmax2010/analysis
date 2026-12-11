@@ -1,0 +1,5 @@
+Ubuntu clang version 22.1.8 (++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80)
+Upstream 358ff9556edceba1e8689fbfd1fc67588d8ab6cb; patch -p1 applied with fuzz=0
+armv7-unknown-linux-gnueabi: original SOS warning reproduced and patched SOS clean under -Werror; DAC control clean
+x86_64-unknown-linux-gnu: original SOS warning reproduced and patched SOS clean under -Werror; DAC control clean
+RPM 4.18 fixture: existing %setup plus %patch -P 1001 -p1 applied to the versioned Source0 tree

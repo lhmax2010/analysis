@@ -30,6 +30,7 @@ def sha(data):
 def protected(line):
     m = re.match(r"\s*Optflags:\s*(\S+)", line)
     return ("sec_buildconf" in line or "gcc_warning" in line or line.lstrip().startswith("Order:")
+            or "Build Config Item Version" in line
             or m is not None and m[1] not in ARCHES)
 
 
@@ -64,6 +65,7 @@ def apply_recipe(original, recipe):
 def split_config(conf, arch):
     """Keep every active Macros block in source order; fail on unclear eligibility."""
     blocks, stack, opt = [], [], []
+    speedpython = False
     content = None
     directive = re.compile(r"^%(ifn?arch|ifn?os|if|else|endif)\b(?:\s+(.*))?$")
     for n, line in enumerate(conf.splitlines(keepends=True), 1):
@@ -82,9 +84,14 @@ def split_config(conf, arch):
         if m:
             key, args = m[1], m[2] or ""
             if key.startswith("if"):
-                if key in ("ifarch", "ifnarch") and all(re.fullmatch(r"[A-Za-z0-9_]+", a) for a in args.split()):
-                    state = arch in args.split()
+                tokens = args.split()
+                if (key in ("ifarch", "ifnarch") and tokens
+                        and all(a == "%arm" or re.fullmatch(r"[A-Za-z0-9_]+", a) for a in tokens)):
+                    # RPM's %arm includes armv7l but not x86_64, the only two probe targets.
+                    state = arch in tokens or "%arm" in tokens and arch == "armv7l"
                     stack.append((state if key == "ifarch" else not state, False))
+                elif key == "if" and args == "%speedpython":
+                    stack.append((speedpython, False))
                 else:
                     stack.append((None, False))
             elif key == "else":
@@ -96,6 +103,9 @@ def split_config(conf, arch):
                 stack.pop()
             continue
         need(s != ":Macros", f"unmatched Macros end at line {n}")
+        speed = re.fullmatch(r"%define\s+speedpython\s+([01])", s)
+        if speed and not any(x is False for x, _ in stack):
+            speedpython = bool(int(speed[1])) if all(x is not None for x, _ in stack) else None
         flag = re.match(rf"^Optflags:\s+{arch}\s+(.*)$", s)
         if s != "Macros:" and not flag:
             continue
@@ -110,7 +120,8 @@ def split_config(conf, arch):
 
 
 def rpm_eval(macros, arch, expr, *defines):
-    args = ["rpm", "--macros", MACRO_PATH + ":" + str(macros), "--define", "_target_cpu " + arch]
+    args = ["rpm", "--macros", MACRO_PATH + ":" + str(macros), "--define", "_target_cpu " + arch,
+            "--define", f"_host {arch}-tizen-linux"]
     for item in defines:
         args += ["--define", item]
     result = subprocess.run(args + ["--eval", expr], capture_output=True, text=True, check=True, timeout=20)
@@ -125,6 +136,8 @@ def without_exports(expansion):
 
 def verify(original, candidate):
     receipt = []
+    need(not re.search(r"clang[_-](?:un)?force|U1_PREP_PROBE", candidate, re.I),
+         "the Lite baseline candidate must not enable U1 forcing")
     with tempfile.TemporaryDirectory(dir=HERE, prefix=".rpm-eval-") as scratch:
         root = Path(scratch)
         for arch in ARCHES:
@@ -153,9 +166,9 @@ def verify(original, candidate):
                     need(resolved[1].endswith("-gcc") and resolved[2].endswith("-g++")
                          and resolved[3:] == ["gcc-ar", "gcc-ranlib"], f"unexpected GCC override tools: {resolved}")
                 flags = rpm_eval(dst, arch, new_opt, *defs)
-                need("%{" not in flags and ("-mthumb" not in old_expanded.split() or flags.split().count("-mthumb") == 1),
-                     f"unresolved Optflags or changed Thumb default on {arch}/{toolchain}")
-                need(arch != "armv7l" or "-mthumb" in flags.split(), "armv7l -mthumb missing")
+                thumb_count = flags.split().count("-mthumb")
+                need("%{" not in flags and thumb_count == (1 if arch == "armv7l" else 0),
+                     f"unresolved Optflags or incorrect -mthumb count on {arch}/{toolchain}")
                 required = ("-Os", "-fstack-protector") if toolchain == "clang" else ("-O2", "-fstack-protector-strong")
                 need(all(f in flags.split() for f in required), f"unexpected optimization flags for {arch}/{toolchain}")
                 hooks = {}
@@ -177,9 +190,10 @@ def verify(original, candidate):
                         need("export CC=probe-cc CXX=probe-cxx;" in after,
                              f"effective CC export missing in {hook} on {arch}/{toolchain}")
                     hooks[hook] = after
-                guises[toolchain] = {"tools": resolved, "optflags": flags, "hooks": hooks}
+                guises[toolchain] = {"tools": resolved, "optflags": flags, "thumb_count": thumb_count, "hooks": hooks}
             receipt.append({"arch": arch, "ordered_macro_blocks": [[start, end] for start, end, _ in new],
-                            "baseline_optflags": old_expanded, "modes": guises})
+                            "baseline_optflags": old_expanded, "modes": guises,
+                            "probe_host": f"{arch}-tizen-linux", "u1_forcing": False})
     return receipt
 
 
