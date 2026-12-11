@@ -20,7 +20,7 @@ Benchmarks are medians in seconds, in this order: gzip / xz / file I/O / one mil
 
 **Open xz regression.** A′ +9.6% and C′ +10.8% vs G. GCC build.conf defaults include `-O2 -fno-inline-functions` and the Clang build.conf defaults include `-Os`. This is a lead only. The xz/liblzma spec, configure options, actual build-log argv and selected CRC path are not yet verified. The matched Clang `-Os` vs `-O2` build is conditional on the measured shipping flag difference. Board timing waits until the operator releases the board. [Approved A′ publication-binding launcher](xz-a-prime-publication-binding.md)
 
-**U1 pre-QB hold.** The Native run passed the exact files, Base wrapper and effective prep-hook edit. The RPM stage rejected multiple Macros blocks and the old A′ Product expired. The proposed rerun reads all blocks in order and binds to the unchanged rebuild of **A′ 37992109** once its Product URL is available. A new test-only build.conf still needs an HQ submit after every required gate passes and the PM reviews the run. [Pinned rebuilt-Product command](u1-native-audit-rebuilt-product-review.md) · [Operator steps](u1-operator-followup.md)
+**U1 pre-QB hold.** Rebuilt Official **38075781** (CL 14427407, 20261211.1) is the designated clone source. The Native audit passed the exact config and hook checks, all seven macro probes, the rebuilt publication identity and 6,770-row roster, and both Base-wrapper checks. The exempt scan and several local GBS cases failed, with about 20 cases unbuilt at the budget cap. Current shipped LLVM and GCC ISA must be established before further U1 builds. No HQ request. [Pinned ISA-first follow-up](u1-isa-followup-review.md) · [Pending operator steps](u1-operator-followup.md)
 
 ## Detailed measurements
 
@@ -118,7 +118,7 @@ B’s five fixed-Home cold measurements all recorded TV Viewer in the background
 
 **PM memory comparison ruling.** G vs A′ uses the measured fixed-Home MemAvailable with no numerical adjustment. Both images: qse-daemon and mbr-daemon failed (base 20261113.1). Comparisons with B, C′ or D′ must note their differing product/base and service-set context. G’s separate svc_db_backup failure is tracked by boot. [PM ruling and A′ exit evidence](../../../artifacts/evidence/board/0013bh/a-prime-pm-followups.json)
 
-All `-moutline` configurations are **blocked pending compiler fix**, including B/D′ kernels, K5, U2 user space and the outlined LTO paths (BFD IR, LLD IR, and fat-object native fallback). U1 Thumb-2 without outlining continues. Do not retry D′ playback or run 4K on B. D′ boot, fixed-Home memory and bounded benchmark results stand. The idle-Home soak is separate from playback.
+All `-moutline` configurations are **blocked pending compiler fix**, including B/D′ kernels, K5, U2 user space and the outlined LTO paths (BFD IR, LLD IR, and fat-object native fallback). U1 without outlining is on hold for the shipped-ISA decision. Do not retry D′ playback or run 4K on B. D′ boot, fixed-Home memory and bounded benchmark results stand. The idle-Home soak is separate from playback.
 
 
 Wednesday board order is **A′ 37992109 (required), G 37564293, C′ 37992127**, each with 4K. Verify the image and boot identity and record decoder start, EOS or failure for each. Keep A’s historical EOS separate from A′’s new run. The final table is due Wednesday evening. The PM is handling the compiler fix and will add the technical cause to the director report.
