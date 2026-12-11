@@ -2,11 +2,11 @@
 
 状态：工作站已将 release 路径和命名模板绑定到 Native 命令，待 PM 审核。父目录可列性仍待操作员实测。未在 Native 执行，未提交或推送。常规线隔离。
 
-来源为本会话 2026-12-11 用户交接和后续的 Native 入口回传，原文另存于工作站。工作站 Python 3.10.12 的 11 项测试通过，覆盖父目录 403/404 不读 release、按数字序号选版、保留双架构原 XML、跨日变化、x86_64 独有 shelf 包、坏 SHA 拒绝执行、真实 RPM 多段宏和 SRPM 索引哈希。以上不是 PM 审核回执。见 `SHA256SUMS`。
+来源为本会话 2026-12-11 用户交接和后续的 Native 入口回传，原文另存于工作站。工作站测试覆盖父目录 403/404 不读 release、按数字序号选版、保留双架构原 XML、跨日变化、x86_64 独有 shelf 包、输出目录边界、坏 SHA 拒绝执行、真实 RPM 多段宏和 SRPM 索引哈希。以上不是 PM 审核回执。见 `SHA256SUMS`。
 
 ## 每日基线命令
 
-把 `native-daily-command.txt` 的整个文件视为**一条**粘贴命令，替代未绑定源的旧审核稿。命令以 Bash heredoc 携带可审阅的 Python 源码，执行前校验 payload SHA-256。给操作员前，由 PM 审核整个粘贴块 SHA-256、payload SHA-256 和内嵌的 `source.lite.json`。无 GitHub 网络、P4、OBS 或 SDB 操作。数据面只进行本地文件读取或 HTTP GET，对 Native 的写入仅限 `/home1/chengkai/vd-tree/workspace/temp/lite/`。
+把 `native-daily-command.txt` 的整个文件视为**一条**粘贴命令，替代旧审核稿。命令以 Bash heredoc 携带可审阅的 Python 源码，执行前校验 payload SHA-256。给操作员前，由 PM 审核整个粘贴块 SHA-256、payload SHA-256 和内嵌的 `source.lite.json`。无 GitHub 网络、P4、OBS 或 SDB 操作。对 Native 的写入仅限 `/home1/chengkai/vd-tree/manifest/lite/`。索引、锁、快照和临时归档都在这个目录下，不写入或重命名 `manifest/` 内其他条目，不迁移旧 workspace 文件。若父目录不是预期的实际目录，或 Lite 输出目录被符号链接重定向，则停止。
 
 第一步从用户给出的父目录做无代理 GET。返回 403/404 时显示 `HOLD stage=release-index` 和 HTTP 状态，不尝试任何 release。成功后打印解析出的发布名单并保留原索引与完整名单，目录过长时只在终端展开最近 180 项，完整名单留档并可随压缩包回传。随后打印 `SELECTED` 与当天最小数字序号，之后才取该版文件。没有当天版本则显示 `HOLD stage=release-selection`，不回退到已知的 20261117.2 或 QB。发布日默认按 Native 本地时钟，终端显示日期和 UTC 偏移。当前命令不需要先创建 `source.json`，也不允许该文件覆盖内嵌发布源。
 
@@ -14,7 +14,7 @@
 
 ### 两份维护输入
 
-基线 XML 存在每天的 `baselines/YYYY-MM-DD/base-manifest.xml`。Lite 的有效 shelf 清单位于该工作目录的 `shelve-manifest.txt`，每行一项 `//depot/path/...@CL`。仅 PM / 操作员确认无适配 shelf 时才提供 0 字节文件。命令不写入活动清单，也不拷贝常规 930 行清单。
+基线 XML 存在 `/home1/chengkai/vd-tree/manifest/lite/baselines/YYYY-MM-DD/base-manifest.xml`。Lite 的有效 shelf 清单从 `/home1/chengkai/vd-tree/manifest/lite/shelve-manifest.txt` 读取，每行一项 `//depot/path/...@CL`。仅 PM / 操作员确认无适配 shelf 时才提供 0 字节文件。命令不写入活动清单，也不拷贝常规 930 行清单。
 
 另用 `shelf-bases.tsv` 跟踪每个 shelf 每个源码包的实际适配基线。每行用 `shelf_scope`、`shelf_cl`、`project_path`、`source_package`、`adapted_base_cl`、`evidence`（适配制作时的只读回执或已审阅出处）。宜从实际制作该 TEST-ONLY shelf 的工作记录填写，不能把 `shelf_cl` 当作 `adapted_base_cl`。缺少该 shelf 的证据时标为 `missing_provenance`，不能标记当日无需重做。仅在两个架构都找不到该包时列为 `project_removed`，不会把仍在 x86_64 的包判为删除。CL 与当初适配不同则列为 `needs_readaptation` 并标明架构。D4 读不全时保留合格的 D1–D3，终端状态 3。发布源或基线校验出错则状态 2。
 

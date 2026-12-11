@@ -153,6 +153,55 @@ class DailyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved"):
             daily.projects(b'<manifest><include name="something"/></manifest>')
 
+    def run_native_entry_fixture(self, parent):
+        run = daily.run
+        fixed = datetime(2026, 12, 11, 1, tzinfo=timezone.utc)
+        with (patch.object(daily, "MANIFEST_PARENT", parent),
+              patch.object(daily.sys, "argv", ["fixture", json.dumps(self.config)]),
+              patch.object(daily, "run", side_effect=lambda out, cfg, _: run(out, cfg, fixed)),
+              redirect_stdout(io.StringIO())):
+            return daily.main()
+
+    def test_native_entry_keeps_output_inside_manifest_lite(self):
+        parent = Path(self.temp.name) / "manifest"
+        parent.mkdir()
+        sibling = parent / "regular-shelves.txt"
+        sibling.write_bytes(b"regular line stays untouched\n")
+        original = sibling.stat()
+        release = manifest([("lite-src", "100")])
+        self.publish("20261211.1", release)
+        self.assertEqual(self.run_native_entry_fixture(parent), 3)  # no active Lite shelves manifest
+        lite = parent / "lite"
+        self.assertEqual({p.name for p in parent.iterdir()}, {"lite", sibling.name})
+        self.assertEqual((lite / "baselines/2026-12-11/base-manifest.xml").read_bytes(), release)
+        self.assertTrue((lite / ".daily.lock").is_file())
+        self.assertTrue((lite / "release-indexes").is_dir())
+        self.assertTrue((lite / "shelf-reports").is_dir())
+        self.assertEqual(sibling.read_bytes(), b"regular line stays untouched\n")
+        self.assertEqual((sibling.stat().st_ino, sibling.stat().st_mtime_ns), (original.st_ino, original.st_mtime_ns))
+
+    def test_native_entry_refuses_parent_lite_and_archive_symlinks(self):
+        parent = Path(self.temp.name) / "manifest"
+        parent.mkdir()
+        outside = Path(self.temp.name) / "outside-lite"
+        outside.mkdir()
+        parent_link = Path(self.temp.name) / "parent-link"
+        parent_link.symlink_to(parent, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "unexpected Native manifest parent"):
+            self.run_native_entry_fixture(parent_link)
+        self.assertFalse(list(parent.iterdir()))
+        lite = parent / "lite"
+        lite.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "invalid output directory"):
+            self.run_native_entry_fixture(parent)
+        self.assertFalse(list(outside.iterdir()))
+        lite.unlink()
+        lite.mkdir()
+        (lite / "release-indexes").symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "invalid output directory"):
+            self.run_native_entry_fixture(parent)
+        self.assertFalse(list(outside.iterdir()))
+
 
 if __name__ == "__main__":
     unittest.main()

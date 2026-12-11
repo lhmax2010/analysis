@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 import zlib
 
 
-WORKSPACE = Path("/home1/chengkai/vd-tree/workspace/temp")
+MANIFEST_PARENT = Path("/home1/chengkai/vd-tree/manifest")
 PRODUCT_ROOT = "PRECEDENCE/26_Tizen_Lite/KantSU2e"
 ARCHES = ("armv7l", "x86_64")
 MANIFEST_FILES = {"armv7l": "base-manifest.xml", "x86_64": "base-manifest.x86_64.xml"}
@@ -302,6 +302,7 @@ def reconcile(shelves, ledger, today):
 
 
 def directory(path):
+    need(not path.is_symlink(), f"invalid output directory: {path}")
     path.mkdir(mode=0o700, exist_ok=True)
     need(path.is_dir() and not path.is_symlink(), f"invalid output directory: {path}")
     return path
@@ -479,8 +480,10 @@ def run(out, cfg, now):
 
 
 def main():
-    need(WORKSPACE.resolve(strict=True) == WORKSPACE, "unexpected Native workspace path")
-    out = directory(WORKSPACE / "lite")
+    need(MANIFEST_PARENT.resolve(strict=True) == MANIFEST_PARENT and MANIFEST_PARENT.is_dir(),
+         "unexpected Native manifest parent path")
+    out = directory(MANIFEST_PARENT / "lite")
+    need(out.resolve(strict=True) == out, "unexpected Native Lite manifest path")
     config = out / "source.json"
     cfg = json.loads(sys.argv[1]) if len(sys.argv) == 2 else None
     if config.exists() or config.is_symlink():
@@ -496,7 +499,7 @@ def main():
     need(cfg is not None, f"missing {config}; need PM-confirmed Lite publication root and repo XML relative path")
     need(isinstance(cfg, dict), "expected a JSON object in source.json")
     lock = out / ".daily.lock"
-    # O_NOFOLLOW prevents opening a linked file outside the Lite workspace.
+    # O_NOFOLLOW prevents following a linked lock outside the Lite manifest directory.
     import os
     with os.fdopen(os.open(lock, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600), "r+") as stream:
         fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
