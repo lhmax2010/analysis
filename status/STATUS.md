@@ -1,5 +1,13 @@
 # Status
 
+## 10–11 December 2026 · latest checkpoint
+
+- **Delivered:** Director report. The release measurements stand. The PM accepted C′ 37992127's 4K follow-up, **12/12 hardware EOS** on one boot (2 h 6 min, median 630.286 s), no crash, reboot or OOM marker. This is not a full 12-hour qualification. [Verified results](../reports/director/2026-12-09/verified-results.md)
+- **Rebuilds:** Official **38075781** and Custom **38075783** (CL 14427407) are the next attended board pair, in that order. Outline **38075830** and **38075837** (CL 14507546) are on hold with no flash plan. Preserve the two no-outline PERF bundles before private publication expiry (about 14 Dec). [QB locations](../handover/03_sources_rpms_image.md#11-december-2026--cosmos-rebuilds) · [Board-day kit](../handover/13_board_day_2026-12-11.md)
+- **U1:** Standard armv7l `Optflags` already contain `-mthumb` in both GCC and Clang build.conf. Clang adds `-Wa,-mimplicit-it=thumb`. U1 is limited to user-space packages proven to bypass those flags and still emit ARM. The old global patch is not the implementation. **U1 baseline packet pending.** No HQ request before baseline review. build.conf cannot be shelved. Any future build.conf change must be submitted by HQ. [Baseline review sheet](../reports/director/2026-12-09/u1-baseline-packet-review-sheet.md)
+- **Other open items:** xz shipped `xz`/`liblzma` compile-flag comparison pending (`-Os` vs `-O2` is a lead only). Basic versus strong SSP is the user's policy decision. Kernel AutoFDO **T0 output pending**. No board or Native tests were run in this workstation handoff.
+
+
 ## 0013e · overnight disk headroom
 
 The native census measured 28.779 GiB across 27 allowlisted historical leaves. The operator requires published SHA-256 recovery proof before pruning either original RPM directory. Pinned historical dry-run/apply, active-lane follower, package reclaimer, post-run sweep and selective K4/K5 recovery are ready for PM review. Native recovery and remaining disk headroom await readback. [Commands and ledger](../comms/codex_to_claude/0013e_reply.md)

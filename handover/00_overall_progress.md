@@ -1,5 +1,12 @@
 # Overall progress — evidence checkpoint, 2026-11-17
 
+## Current handoff · 10–11 December 2026
+
+The director report was delivered. C′ 37992127's follow-up reached hardware EOS on **12/12** loops on one boot and was accepted by the PM. The next board pair is rebuilt Official 38075781 then Custom 38075783, both no-outline. The two outline rebuilds stay held. [Verified results](../reports/director/2026-12-09/verified-results.md) · [Board-day kit](13_board_day_2026-12-11.md)
+
+GCC and Clang already set `-mthumb` in armv7l standard optflags. U1 now investigates only packages that bypass them and still generate ARM. The baseline packet and xz flag comparison are pending. The user has the basic vs strong SSP decision. Kernel AutoFDO T0 output has not returned. Any build.conf change requires HQ submission because it cannot be shelved. [Current status](../status/STATUS.md#1011-december-2026--latest-checkpoint)
+
+
 [Verified] This is an export/reconciliation of retained project records, not a fresh reconstruction from recollection. Original sources and hashes are in [source manifest](../artifacts/source-manifest.csv): `claude_mem/docs/LLVM_Parallel_Validation_Plan_20261116.md`, `LLVM_Optimization_Plan_20261114.md`, `HQ_Clang_Work_Tracker_20261116.tsv`, the Base/SDK reports and `tizen-llvm-handover/current-priorities-20261117.json` under the local workspace.
 
 [Verified] The full historical action tracker contains **986 rows / 942 distinct package labels**, preserved in three [CSV parts](../artifacts/historical-tracker/README.md). These are action rows, not successful builds. The consolidated milestone tracker below groups overlapping plans; it does not imply every package is complete. O1–O12 preserve the optimization plan's workstreams. See [machine-readable tracker](../artifacts/progress_tracker.csv) for the same milestones, detailed evidence and date qualifications.

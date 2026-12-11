@@ -1,5 +1,8 @@
 # handover index
 
+[Current status · 10–11 December](../status/STATUS.md#1011-december-2026--latest-checkpoint) · [Next board-day kit](13_board_day_2026-12-11.md) · [U1 baseline review sheet](../reports/director/2026-12-09/u1-baseline-packet-review-sheet.md)
+
+
 [Project overview](../README.md)
 
 - [00_overall_progress.md](00_overall_progress.md)

@@ -1,5 +1,12 @@
 # Runtime, ABI and stability
 
+## 10–11 December 2026 · accepted playback and next board day
+
+C′ 37992127 completed **12/12** hardware 4K loops to video-sink EOS on the same boot, about 2 h 6 min total and 630.286 s median to EOS. No crash, reboot or OOM marker was observed. The PM accepted the separate idle and playback follow-up. It is not a full 12-hour pre-release soak. The director report was delivered. [Verified C′ follow-up](../artifacts/evidence/board/0013bh/37992127/4k-followup-20261210T080906Z/followup-verdict.json) · [Measurement table](../reports/director/2026-12-09/verified-results.md)
+
+The 11 December rebuilds have no new runtime measurement. On the next attended board day, run Official 38075781 then Custom 38075783. Keep 38075830 and 38075837 on outline hold. [Operator kit](13_board_day_2026-12-11.md)
+
+
 [Verified: user confirmation and target capture] A 10.0 LLVM product image has booted on KantSU2E. Current metadata collection saw 5,120 ARM ELF paths in the recorded scan scope. This neither proves the image is entirely Clang-built nor establishes complete functional acceptance.
 
 ## Passed scope

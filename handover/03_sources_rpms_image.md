@@ -1,8 +1,24 @@
 # Sources, toolchain selection, RPMs and image
 
-## Fixed inputs
+## 11 December 2026 · Cosmos rebuilds
 
-[Verified: user-supplied configuration; current checkpoint]
+| QB | Lane | CL | Release | Product URL or retained path | Status |
+| --- | --- | --- | --- | --- | --- |
+| **38075781** | Official, no outline | 14427407 | 20261211.1 | [Product](http://repos.vd.sec.samsung.net/priv/168.219.236.46:81/PRV/builds/b709/19608709/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.1/) | U1 baseline reference, board first |
+| **38075783** | Custom, no outline | 14427407 | 20261211.4 | `/PRV/builds/b708/19608708/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.4/` | Board second |
+| **38075830** | Official + `-moutline` | 14507546 | 20261211.2 | `/PRV/builds/b760/19608760/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.2/` | Held, no flash |
+| **38075837** | Custom + `-moutline` | 14507546 | 20261211.3 | `/PRV/builds/b763/19608763/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.3/` | Held, no flash |
+
+The retained handoff omitted the private worker host for the three path-only entries. Their full URL is the exact Product emitted by the corresponding Cosmos job, in the form `http://repos.vd.sec.samsung.net/priv/<worker-host>:81` plus the listed path. Do not infer it from the Official worker. Preserve the two no-outline archives and accompanying identity evidence before approximately 14 December. [Archive names and retention checklist](13_board_day_2026-12-11.md#preserve-both-publications-before-about-14-december)
+
+### 10–11 December build configuration
+
+Both GCC and Clang armv7l `Optflags` already contain `-mthumb`. Clang also includes `-Wa,-mimplicit-it=thumb`. Standard user-space builds already reflect Thumb-2. The existing LLVM size and memory comparisons do not isolate a Thumb-only contribution. U1 now looks only for verified flag-bypassing user-space packages that still emit ARM. build.conf is not shelvable, so any change requires HQ submission. No U1 configuration is ready to submit. [U1 baseline review sheet](../reports/director/2026-12-09/u1-baseline-packet-review-sheet.md)
+
+
+## Historical fixed inputs · November
+
+[Verified: user-supplied configuration at that checkpoint]
 
 ```text
 Config: /home1/chengkai/vd-tree/config/gbs_vd_llvm_11.16_qb37627297.conf

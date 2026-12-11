@@ -1,5 +1,8 @@
 # Proposed KantSU2E measurement protocol
 
+For the next attended 11 December rebuild comparison, use the [accepted A′/C′ board-day kit](13_board_day_2026-12-11.md), not the historical proposed repetition counts below. It keeps cold x5 and warm fixed-Home samples separate and does not include the outline builds.
+
+
 [Assumption/Memory: D-013 proposal] Freeze physical board identity, image Build ID, checksum and source inputs, firmware/MICOM, update policy, display mode, attached peripherals, network, ambient/board temperature and software workload. Hold these constant within blocked alternated control and candidate runs. Record actual start/end, run ID, scenario, versioned media inputs and raw logs. Predefine valid-run criteria.
 
 | Scenario | Definition | Repetitions | Metrics |

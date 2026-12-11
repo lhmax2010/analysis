@@ -1,5 +1,13 @@
 # Next execution proposal
 
+## Current queue · 11 December 2026
+
+1. Retain the two same-CL no-outline rebuild publications before expiry (about 14 December). On the next attended board day, run Official 38075781 then Custom 38075783 under the accepted protocol. No outline flash. [Board-day kit](13_board_day_2026-12-11.md)
+2. Review the pending U1 baseline packet for G and rebuilt Official. Investigate confirmed user-space exceptions only. No global forcing, and no HQ request before baseline confirmation. Any eventual build.conf change is HQ-submitted, not shelved. [PM review sheet](../reports/director/2026-12-09/u1-baseline-packet-review-sheet.md)
+3. Await the actual shipped xz/liblzma build flags and CRC evidence. Keep the xz difference open without causal attribution. [Publication-binding request](../reports/director/2026-12-09/xz-a-prime-publication-binding.md)
+4. Await the user's SSP basic vs strong decision and the kernel AutoFDO T0 output. Neither is a new acceptance result.
+
+
 Round 0002 defines the active 18–20 November priorities. The retained table below provides background effort estimates. See the [current reply and task states](../comms/codex_to_claude/0002_reply.md) and [D-011 through D-020](../decisions/DECISIONS.md).
 
 [Assumption/Memory: Codex estimates] These are effort ranges for planning, not approved start dates or elapsed-build guarantees. This handover starts none of them. 10.1 remains parallel subject to shared capacity.
