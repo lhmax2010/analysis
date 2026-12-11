@@ -34,7 +34,7 @@ C′ also reached functional hardware EOS and reported 19.17% CPU busy over the 
 
 ## Outline hold
 
-D′ 4K failed because of a compiler issue in `-moutline`, as confirmed by PM analysis. The no-outline C′ build was clean in that analysis. Kernel outlining, U2 user space and outlining on LTO routes are blocked pending the compiler fix. Thumb-2 without outlining (U1) continues. D′ playback will not be repeated and B playback is skipped. The PM is handling the technical cause and fix. [Verified results](verified-results.md)
+D′ 4K failed because of a compiler issue in `-moutline`, as confirmed by PM analysis. The no-outline C′ build was clean in that analysis. Kernel outlining, U2 user space and outlining on LTO routes are blocked pending the compiler fix. The standard GCC and Clang armv7l optflags already request Thumb-2. The reported LLVM size and memory results already reflect this build mode and do not isolate its contribution. U1 now targets only user-space packages that bypass the standard optflags and still emit ARM. Shipped ISA confirmation is pending, and nothing goes to HQ before it is reviewed. D′ playback will not be repeated and B playback is skipped. The PM is handling the technical cause and fix. [Verified results](verified-results.md)
 
 ### Outline hold: technical cause (PM)
 
