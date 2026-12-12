@@ -130,6 +130,35 @@ class DailyQBTest(unittest.TestCase):
         self.assertTrue((self.root / name / qb.BASE_NAME).is_file())
         self.assertTrue((self.root / name / qb.PAIR_NAME).is_file())
 
+    def test_base_union_keeps_pair_on_arm_and_records_arch_counts(self):
+        self.set_gcc(("arm-only", 1), ("shared", 2))
+        self.llvm.write_bytes(xml(("arm-only", 1), ("shared", 2)))
+        x86 = self.work / "gcc-x86_64.xml"
+        x86.write_bytes(xml(("shared", 99), ("x86-only", 4), ("x86-only", 4)))
+        _, files, receipt = qb.run(self.root, time(11), self.gcc, self.llvm, gcc_x86_path=x86)
+        self.assertEqual(files[qb.BASE_NAME].splitlines(), [
+            b"//TIZEN/[MAIN]/arm-only/...", b"//TIZEN/[MAIN]/shared/...", b"//TIZEN/[MAIN]/x86-only/..."])
+        self.assertEqual(receipt["base"]["per_arch_unique_paths"], {"armv7l": 2, "x86_64": 2})
+        self.assertEqual(receipt["base"]["paths_shared_by_both_arches"], 1)
+        self.assertEqual(receipt["inputs"]["gcc_x86_64"]["deduplicated_package_rows"], 1)
+        self.assertEqual(receipt["inputs"]["gcc_x86_64"]["sha256"], hashlib.sha256(x86.read_bytes()).hexdigest())
+        self.assertTrue(receipt["pair"]["sources_match"])
+        _, _, legacy = qb.run(self.root, time(11, 2), self.gcc)
+        self.assertEqual(set(legacy["inputs"]), {"gcc"})
+        self.assertNotIn("per_arch_unique_paths", legacy["base"])
+
+    def test_arm_only_snapshot_is_byte_identical_to_534f08d(self):
+        self.set_gcc(("unchanged-format", 23), ("other", 5))
+        old = (HERE / "native-latest-cl-command.txt").read_bytes()
+        _, embedded = old.split(b" <<'" + DELIMITER + b"'\n", 1)
+        namespace = {"__name__": "old_workstation_fixture"}
+        exec(embedded[:-len(DELIMITER + b"\n")], namespace)
+        alternative = self.work / "old-manifest"
+        alternative.mkdir()
+        previous = namespace["run"](alternative / "lite", time(11), self.gcc)
+        current = qb.run(self.root, time(11), self.gcc)
+        self.assertEqual(previous, current)
+
     def test_refuses_unexpected_input_shapes_before_output(self):
         for bad in (b"", b"<packages/>", b'<other revision="//x/y/...@19"/>',
                     b'<package revision="//x/../y/...@19"/>', b'<package revision="//x/y/..."/>',
@@ -182,7 +211,10 @@ class DailyQBTest(unittest.TestCase):
 
     def test_paste_block_and_embedded_payload(self):
         payload = (HERE / "daily_qb.py").read_bytes()
-        command = (HERE / "native-latest-cl-command.txt").read_bytes()
+        command = (HERE / "native-latest-cl-dualarch-command.txt").read_bytes()
+        legacy = (HERE / "native-latest-cl-command.txt").read_bytes()
+        self.assertEqual(hashlib.sha256(legacy).hexdigest(),
+                         "7a2d6622bce56d3b9ae3a9709bf97316a7d32df38b10b6f26e255c6faa979722")
         self.assertEqual(command, render(payload))
         head, embedded = command.split(b" <<'" + DELIMITER + b"'\n", 1)
         self.assertIn(hashlib.sha256(payload).hexdigest().encode(), head)

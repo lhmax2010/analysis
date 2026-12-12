@@ -4,16 +4,20 @@
 
 ## One Native paste block
 
-PM reviews [the complete replacement command](native-latest-cl-command.txt) and both hashes in [SHA256SUMS](SHA256SUMS) before the operator runs it. Paste the entire file as one block in an interactive Native terminal. It verifies the embedded payload before running `/usr/bin/python3` 3.12 with the standard library. There are no repository, P4, OBS, SDB, or publication service calls.
+PM reviews [the dual-architecture command](native-latest-cl-dualarch-command.txt) and both hashes in [SHA256SUMS](SHA256SUMS) before the operator runs it. Paste the entire file as one block in an interactive Native terminal. It verifies the embedded payload before running `/usr/bin/python3` 3.12 with the standard library.
 
 | Prompt mode | Operator input | Result |
 | --- | --- | --- |
 | `base` (default) | Absolute path to the GCC Lite QB full package list | Unpinned base and previous-day comparison |
+| `base-x86` | Absolute paths to the GCC Lite armv7l and x86_64 full lists | Unpinned union, per-arch counts and previous-day comparison |
 | `both` | Absolute paths to both full lists, plus the common QB UTC day | Baseline and QB-pair audit in the same new snapshot |
+| `both-x86` | Both GCC full lists, the LLVM armv7l full list, and the common QB UTC day | Unpinned base union and armv7l QB-pair audit |
 | `pair` | Same two lists and common QB UTC day | Only the QB-pair audit, not another base snapshot |
 | `export` | An archived UTC timestamp, report filename, and optionally a numbered part | Bounded zlib+base64 terminal readback, no writes |
 
 Use the **full** GCC list, such as the full list from QB 19619485, not its failed/passed subset. The parser accepts UTF-8 XML with either an enclosing element or a sequence of `<package revision="//depot/path/...@CL"/>` elements. It hashes the original bytes and records physical input lines, package elements, duplicates removed, distinct paths and CL conflicts. An empty or malformed package list is rejected, not archived as an empty baseline.
+
+The QB 19619485 x86_64 list is `hq_alt_19619485__full_package_tizen_20261211.19619485_x86_64.xml` (5,377 bytes) under `/home1/chengkai/vd-tree/workspace/temp/lite-t0-20261211T133106Z/`. The receipt records its SHA-256 and input counts, each architecture's count of unique paths, and the number of shared paths. The armv7l-only modes retain the `534f08d` receipt and base format. The first Native baseline at `20261212T102359.603158Z` has 2,242 paths from armv7l.
 
 ## Snapshot layout
 

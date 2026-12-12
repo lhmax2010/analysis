@@ -232,14 +232,19 @@ def create_snapshot(root, name, files):
         os.close(directory)
 
 
-def run(root, now, gcc_path, llvm_path=None, make_base=True, pair_day=None):
+def run(root, now, gcc_path, llvm_path=None, make_base=True, pair_day=None, gcc_x86_path=None):
     today = utc(now).date()
     name = stamp(now)
     need(make_base or llvm_path is not None, "nothing requested")
+    need(make_base or gcc_x86_path is None, "x86_64 input requires a base snapshot")
     gcc, gcc_meta = input_index(gcc_path)
     files = {}
     receipt = {"schema": SCHEMA, "snapshot_utc": name, "utc_day": today.isoformat(),
                "inputs": {"gcc": gcc_meta}}
+    x86 = None
+    if gcc_x86_path is not None:
+        x86, x86_meta = input_index(gcc_x86_path)
+        receipt["inputs"]["gcc_x86_64"] = x86_meta
     if llvm_path is not None:
         llvm, llvm_meta = input_index(llvm_path)
         receipt["inputs"]["llvm"] = llvm_meta
@@ -249,8 +254,13 @@ def run(root, now, gcc_path, llvm_path=None, make_base=True, pair_day=None):
     with open_output(root, create_lite=True) as directory:
         if make_base:
             current = set(gcc)
+            if x86 is not None:
+                current.update(x86)
             files[BASE_NAME] = base_bytes(current)
             receipt["base"] = {"lines": len(current), "sha256": sha(files[BASE_NAME])}
+            if x86 is not None:
+                receipt["base"]["per_arch_unique_paths"] = {"armv7l": len(gcc), "x86_64": len(x86)}
+                receipt["base"]["paths_shared_by_both_arches"] = len(gcc.keys() & x86.keys())
             files[DIFF_NAME], receipt["base_diff"] = base_diff(directory, today, current)
         receipt["report_sha256"] = {path: sha(blob) for path, blob in files.items()}
         files[REPORT_NAME] = json_bytes(receipt)
@@ -297,6 +307,8 @@ def announce(root, name, files, receipt):
     payload = {}
     if "base" in receipt:
         print(f"BASE output_lines={receipt['base']['lines']} sha256={receipt['base']['sha256']}")
+        if "per_arch_unique_paths" in receipt["base"]:
+            print("BASE_ARCHES", json.dumps(receipt["base"]["per_arch_unique_paths"], sort_keys=True))
         print("BASE_DIFF", json.dumps(receipt["base_diff"], sort_keys=True))
         payload[DIFF_NAME] = files[DIFF_NAME].decode()
     if "pair" in receipt:
@@ -314,8 +326,9 @@ def absolute_input(value):
 
 
 def interactive():
-    mode = input("Lite latest CL [base / both / pair / export] (base): ").strip() or "base"
-    need(mode in ("base", "both", "pair", "export"), "expected base, both, pair or export")
+    modes = ("base", "base-x86", "both", "both-x86", "pair", "export")
+    mode = input(f"Lite latest CL [{' / '.join(modes)}] (base): ").strip() or "base"
+    need(mode in modes, "unknown mode")
     if mode == "export":
         name = input("UTC snapshot directory name: ").strip()
         filename = input("Report filename: ").strip()
@@ -323,13 +336,16 @@ def interactive():
         export(NATIVE_ROOT, name, filename, int(part) if part else None)
         return 0
     gcc = absolute_input(input("Absolute GCC Lite QB full package-list path: ").strip())
+    x86 = None
+    if mode in ("base-x86", "both-x86"):
+        x86 = absolute_input(input("Absolute GCC Lite x86_64 QB full package-list path: ").strip())
     llvm, pair_day = None, None
-    if mode in ("both", "pair"):
+    if mode in ("both", "both-x86", "pair"):
         llvm = absolute_input(input("Absolute LLVM Lite QB full package-list path: ").strip())
         day = input("Confirm the common QB UTC date (YYYY-MM-DD): ").strip()
         need(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day), "enter the common QB UTC date")
         pair_day = date.fromisoformat(day)
-    result = run(NATIVE_ROOT, datetime.now(timezone.utc), gcc, llvm, mode != "pair", pair_day)
+    result = run(NATIVE_ROOT, datetime.now(timezone.utc), gcc, llvm, mode != "pair", pair_day, x86)
     return announce(NATIVE_ROOT, *result)
 
 
