@@ -9,6 +9,8 @@ Start after HQ submits the PM-approved Lite Clang build.conf and the operator co
 3. Verify the pending TEST-ONLY shelf description, the spec edit and the SOS patch add. Use the shelf kit's receipt JSON as input to the workstation generator `make_shelve_manifest.py`. The generator emits exactly one `//depot/path/...@CL` line for the verified coreclr shelf. Record the output SHA-256 and use that file as the separate shelf manifest. [Shelf kit](../coreclr-diagnostics/shelve_kit/README.md)
 4. Confirm the QB job uses armv7l and x86_64, the approved Lite repositories and the submitted build.conf. Inspect its effective inputs with the operator before launch.
 
+Use the [regular-line shelf forecast](predicted-shelves.md) to triage likely Clang failures and compiler-selection gaps. The initial shelf manifest stays coreclr-only pending PM's decision.
+
 ## Post-QB checks
 
 1. Capture the job ID, selected build.conf revision, full package and resolved-CL lists, and failures per architecture. The corrected GCC Lite QB `19619485` armv7l Build_Report lists one actual failure, `coreclr-diagnostics-8.0.547301-37`. Confirm the LLVM run builds the shelved coreclr package and emits a binary RPM. Review every other LLVM failure against the corrected GCC report and capture the corresponding first error.

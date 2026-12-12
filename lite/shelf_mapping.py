@@ -1,4 +1,4 @@
-"""Compare regular-line shelf scopes with one Lite repo manifest. Read-only."""
+"""Compare regular shelf scopes with a Lite repo manifest or QB rosters."""
 
 import argparse
 import csv
@@ -96,12 +96,19 @@ def mapping(shelf_text, manifest, prefix=None):
     return rows, sorted(unidentified)
 
 
-def main():
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["predict"]:
+        if __package__:
+            from .qb_plan.render_shelf_forecast import main as predict
+        else:
+            from qb_plan.render_shelf_forecast import main as predict
+        return predict(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("regular_shelves", type=Path)
     parser.add_argument("lite_product_manifest", type=Path)
     parser.add_argument("--depot-prefix", help="explicit Perforce root for relative repo project names")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         rows, unknown = mapping(read(args.regular_shelves).decode("utf-8-sig"),
                                 read(args.lite_product_manifest), args.depot_prefix)
