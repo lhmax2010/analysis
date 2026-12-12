@@ -5,11 +5,18 @@
 | QB | Lane | CL | Release | Product URL or retained path | Status |
 | --- | --- | --- | --- | --- | --- |
 | **38075781** | Official, no outline | 14427407 | 20261211.1 | [Product](http://repos.vd.sec.samsung.net/priv/168.219.236.46:81/PRV/builds/b709/19608709/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.1/) | U1 baseline reference, board first |
-| **38075783** | Custom, no outline | 14427407 | 20261211.4 | `/PRV/builds/b708/19608708/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.4/` | Board second |
+| **38075783** | Custom, no outline | 14427407 | 20261211.4 | [Product](http://repos.vd.sec.samsung.net/priv/168.219.246.225:81/PRV/builds/b708/19608708/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.4/) | Board second |
 | **38075830** | Official + `-moutline` | 14507546 | 20261211.2 | `/PRV/builds/b760/19608760/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.2/` | Held, no flash |
 | **38075837** | Custom + `-moutline` | 14507546 | 20261211.3 | `/PRV/builds/b763/19608763/artifacts/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261211.3/` | Held, no flash |
 
-The retained handoff omitted the private worker host for the three path-only entries. Their full URL is the exact Product emitted by the corresponding Cosmos job, in the form `http://repos.vd.sec.samsung.net/priv/<worker-host>:81` plus the listed path. Do not infer it from the Official worker. Preserve the two no-outline archives and accompanying identity evidence before approximately 14 December. [Archive names and retention checklist](13_board_day_2026-12-11.md#preserve-both-publications-before-about-14-december)
+The operator retained both no-outline builds under Native `/home1/chengkai/vd-tree/workspace/qb-evidence/`.
+
+| QB | Retained directory | PERF tar.gz SHA-256 |
+| --- | --- | --- |
+| Official 38075781 | `38075781-20261211.1/` | `997107460a61a679333ac0a627035ed948c88ec79042a5d19bf4a439f2cac03d` |
+| Custom 38075783 · Base 20261118.1 | `38075783-20261211.4/` | `a6b455d80b76c0403208686c708859bb7aa9c5359d340b86cdcb993146f55132` |
+
+Official also has the full Product armv7l mirror in `38075781-20261211.1/product-armv7l-packages/`. The operator reported 5,880 RPMs, 9.5 GB, and RPM list SHA-256 `5906c23cfb978114cb7bd0e2ba34127911709570e7964920399373ec4314c8b3`. The outline rows retain their previously supplied job paths and hold status. [Board-day archive and staging checklist](13_board_day_2026-12-11.md#retained-perf-archives)
 
 ### 10–11 December build configuration
 
