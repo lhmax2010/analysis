@@ -1,0 +1,32 @@
+# 12–13 December · Native commands for PM review
+
+The weekly report is on `origin/main` at publication commit `fcd830e55dc35b4b5af3c4c95212aaf5c13ed37a`. Its Git blob SHA-256 is `f4748866594d5aec91fee2f1aae5a96d2184bea83e045442a057c833f3aaad22`. The board kit now uses the two retained PERF archives. [Weekly report](../../weekly/2026-12-11/Weekly_Report_20261211.md) · [Retained archives](../../../handover/13_board_day_2026-12-11.md#retained-perf-archives)
+
+Both commands use payload commit `f3e315a3c5ad30893be747a87d90ce5c1f283c32`. Verify each complete command file as downloaded, including its final newline. Each command then verifies the two payloads it downloads. The commands require Native `/usr/bin/python3` 3.12 and write receipts under a fresh private `/home1/chengkai/vd-tree/workspace/temp/pm-dec12-*` directory. The Python RPM, ELF and DWARF readers use the standard library. Zstandard payloads use the system `libzstd.so.1` through `ctypes`. Repository HTTP reads bypass the proxy. The xz fallback uses the existing `osc` executable.
+
+| Command for PM review | Whole-command SHA-256 | Main payload SHA-256 |
+| --- | --- | --- |
+| [U1 Product ISA census](../../../artifacts/scripts/r0013bh/native-dec12-u1-review-command.sh) | `6b6444bc40c3d0eaa6d908d7d35ca656bf3c57bc19824ece18f7b3eacdb86dec` | `56c75d47d29391bdbe24ca75f9e016076b59bc2dff9181f325a2e33a4d261c50` |
+| [xz Base flag receipt](../../../artifacts/scripts/r0013bh/native-dec12-xz-review-command.sh) | `becca72b072cefa852d6951ace42cbb5310c28587d3641e9dbd40f987a672402` | `dc4247df9edd284bb492e956d9d16ccbd81ce91d83bdfb8f6db99ff1da1413b2` |
+
+The shared reader SHA-256 is `354fbdb9b5985289a51f55498af5ba755c88844dc03b9c69b3ad7ba3124cc86e`. [Shared payload](../../../artifacts/scripts/r0013bh/native-arm-evidence.py)
+
+## U1 Product ISA census
+
+The operator reported Base coreutils, zlib, xz, sed, gzip and bash as predominantly Thumb in both lanes, with three to five ARM startup functions. GCC G tv-viewer had 6,602 Thumb and one ARM function. Official LLVM tv-viewer had 7,460 ARM and zero Thumb. The reported tvcontrol-notify-manager counts were 619 Thumb on G and 606 ARM on Official. The leading hypothesis is that code which bypasses standard optflags falls back to different driver target modes. Confirm this per package using effective compile arguments. [Prior baseline packet review](u1-baseline-packet-review-sheet.md)
+
+The census reads the retained Official Product mirror and G's permanent Product Primary index. It excludes debug and development-only RPMs and compares linked ARM ELF payloads by binary package name. It uses the prior baseline's ARM mapping symbols and the Thumb bit in defined function symbols. Mapping extents or sized function intervals supply byte counts. Aliased functions and overlapping intervals are deduplicated. Unattributed executable bytes remain visible, and a dominant mode must exceed the other mode plus unknown code bytes. The ledgers include actual NEVRAs, per-ELF bytes, per-package `.text`, unpaired and ambiguous rows, ARM totals, flip rank by LLVM ARM bytes, and ARM in both lanes. For the top 20 flips the tool records local P4 specs and build-file line numbers for flag replacements, optflags, explicit modes and CMake toolchain settings. The local source revision and actual argv still need to be bound to the shipped binary before assigning a cause.
+
+The two baseline driver probes failed at the GBS stage per the reported receipt. The recorded wrapper message gives only the nonzero result. The retained Native logs were unavailable on the workstation. The command verifies the prior JSON's SHA-256 `189504baf0ce76e4e922cfcb6696535bf309f2b1466927231d55ef4a3d622d38` and extracts diagnostics and nearby lines from both driver logs for PM review. The census reads shipped bytes directly and requires no successful GBS probe. Its result can establish where to inspect compile flags. The retained diagnostics will determine what to repair if a driver probe is needed for attribution.
+
+Use one process per census. It reads approximately 9.5 GB from the LLVM mirror and streams the eligible GCC Product RPMs one at a time, with at most one downloaded RPM in the workdir at a time. Budget several gigabytes of network transfer and up to 768 MiB for the current download, plus ledgers. Allow the transfer to complete. Coverage and digest failures are reported in the receipt. The full ledgers stay local. Return `U1_PRODUCT_ISA_BEGIN`, all numbered parts and `U1_PRODUCT_ISA_END`.
+
+## xz Base compile flags
+
+The compared Base sources are GCC **20260919.1 × 5.8.1-1.15** and LLVM **20261113.1 × 5.8.1-1.65**. The Product rebuilds do not change this selection. The command binds the exact armv7l runtime and debuginfo RPMs through Base Primary metadata, verifies each RPM SHA-256 and matches the debug ELF to the runtime GNU build ID. It reads DWARF root compilation-unit producers and any producer flags, then records compiler comments, build attributes and retained command-line sections. Compiler banners and build IDs establish provenance. Missing flag categories remain unrecorded.
+
+For LLVM, if flags for either component are still missing, the command can request the specified read-only OBS build log with a 120 s timeout. It checks for the shipped 5.8.1-1.65 release and separately groups visible xz and liblzma compiler argv. The packet includes optimization, ARM/Thumb options, SSP, LTO and inline settings plus the source evidence. A confirmed `-Os` versus `-O2` difference establishes a build difference that can be tested against the timing gap. Return `XZ_BASE_FLAGS_BEGIN`, all numbered parts and `XZ_BASE_FLAGS_END`.
+
+## Workstation verification
+
+Python 3.12 loaded all three payloads. Real linked ARM and Thumb ELF fixtures exercised mapping-symbol byte accounting and stripped dynamic-function fallback. Local xz- and Zstandard-compressed RPM fixtures exercised archive parsing, classification and hash holds. A package fixture checked flip, both-ARM and ambiguous code accounting. GCC DWARF 4 and Clang DWARF 4/5 fixtures exercised producer extraction, including indexed strings and GCC's GNU and ELF zlib-compressed formats. An OBS fixture verified release binding and compiler argv on direct and relative source paths. A GBS fixture verified that retained diagnostics bind to the prior receipt and log digests. Both launchers passed `bash -n`, and their embedded payload digests matched the immutable commit.
