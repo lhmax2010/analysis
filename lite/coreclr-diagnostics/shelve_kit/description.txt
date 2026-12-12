@@ -1,0 +1,8 @@
+TEST-ONLY – DO NOT SUBMIT
+
+Tizen Lite KantSU2E LLVM trial for coreclr-diagnostics 8.0.547301.
+
+Clang 20+ can diagnose the typed ZeroMemory destination in SOSEHInfo as
+-Wnontrivial-memcall. Cast this to void* at that call and apply the narrow SOS
+patch after the existing RPM %setup. The bytewise zero-initialization remains
+the same. This is a temporary shelf for the first LLVM Lite QB trial.

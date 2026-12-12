@@ -8,6 +8,12 @@ Workstation RPM 4.18.2 expanded the prep/build/install hooks and compiler macros
 
 ## Local GBS results
 
-Pending operator execution and PM review. Attach the audit receipt with the selected Base and Product, five package/variant pairs, pass/fail, first errors, elapsed seconds, RPM sizes, build-root macro evidence and viewer ARM/Thumb coverage. For coreclr, record whether the unpatched Clang run reproduced the SOS diagnostic and whether both patched runs passed. [Audit procedure](../gbs_verify/README.md)
+The operator started the audit on 12 December. Results are pending the Monday receipt. [Audit procedure](../gbs_verify/README.md) · [Workstation receipt reader](read_receipts.py)
+
+## HQ submission
 
 HQ submits the file after the local build findings are resolved and PM approves the candidate. QB verification follows the HQ submission.
+
+On the workstation, run `read_receipts.py gbs RECEIPT` to preview the section and add `--write-hq` to update this draft. The reader accepts the Native JSON file or a complete terminal packet. A detached packet needs `--sha256` from the original GBS packet header. Exit 3 marks an HQ blocker.
+
+Use `read_receipts.py base RECEIPT CURRENT_BASE FIRST_BASE` to reconcile the architecture counts and list added and removed paths against `20261212T102359.603158Z`. The first baseline can also be reconstructed from the pinned original GCC armv7l full list with `--first-arm-qb`. The base reader accepts raw files or the existing Native export packets.

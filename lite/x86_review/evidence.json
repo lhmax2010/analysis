@@ -1,0 +1,267 @@
+{
+  "lite_warning_lists_unchanged": true,
+  "recipe_matches_candidate": true,
+  "regular_warning_token_counts": {
+    "%gcc_warning_opensource_pkgs": {
+      "added": 2,
+      "removed": 12
+    },
+    "%gcc_warning_sr_pkgs": {
+      "added": 1,
+      "removed": 19
+    },
+    "%gcc_warning_thirdparty_pkgs": {
+      "added": 1,
+      "removed": 2
+    }
+  },
+  "sha256": {
+    "Lite candidate": "7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65",
+    "g_gcc.conf": "5e78db500271042c3d3d58c5f6933e6ef8365aaf1a039af45b9259bdbba20ba0",
+    "lite_gcc.conf": "878e6918fe497e0575479ebca509fad16b5a7949fd45d51f97dc7657dcbe458b",
+    "reg_clang.conf": "98690f234ec8b79c728ae624f3ea91b12e6db5d918c70cfacb277d798dc95e03"
+  },
+  "x86_64_checks": {
+    "lite": {
+      "arch": "x86_64",
+      "baseline_optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer",
+      "modes": {
+        "clang": {
+          "hooks": {
+            "__spec_build_pre": "echo LITE_PREP_PROBE",
+            "__spec_install_pre": "echo LITE_PREP_PROBE",
+            "__spec_prep_pre": "echo LITE_PREP_PROBE\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "build": "%build\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "install": "%install\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "prep": "%prep\nexport AR=probe-ar RANLIB=probe-ranlib;"
+          },
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -momit-leaf-frame-pointer -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer",
+          "thumb_count": 0,
+          "tools": [
+            "clang",
+            "x86_64-tizen-linux-clang",
+            "x86_64-tizen-linux-clang++",
+            "llvm-ar",
+            "llvm-ranlib"
+          ]
+        },
+        "gcc": {
+          "hooks": {
+            "__spec_build_pre": "echo LITE_PREP_PROBE",
+            "__spec_install_pre": "echo LITE_PREP_PROBE",
+            "__spec_prep_pre": "echo LITE_PREP_PROBE\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "build": "%build\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "install": "%install\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "prep": "%prep\nexport AR=probe-ar RANLIB=probe-ranlib;"
+          },
+          "optflags": "-O2 -fno-inline-functions -fstack-protector-strong --param=ssp-buffer-size=4 -feliminate-unused-debug-types -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer",
+          "thumb_count": 0,
+          "tools": [
+            "gcc",
+            "x86_64-tizen-linux-gcc",
+            "x86_64-tizen-linux-g++",
+            "gcc-ar",
+            "gcc-ranlib"
+          ]
+        }
+      },
+      "ordered_macro_blocks": [
+        [
+          42,
+          44
+        ],
+        [
+          47,
+          67
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          99,
+          101
+        ],
+        [
+          106,
+          108
+        ],
+        [
+          128,
+          131
+        ],
+        [
+          146,
+          148
+        ],
+        [
+          155,
+          157
+        ],
+        [
+          164,
+          166
+        ],
+        [
+          173,
+          175
+        ],
+        [
+          180,
+          182
+        ],
+        [
+          194,
+          197
+        ],
+        [
+          200,
+          248
+        ],
+        [
+          271,
+          273
+        ],
+        [
+          472,
+          474
+        ],
+        [
+          476,
+          625
+        ],
+        [
+          628,
+          635
+        ],
+        [
+          642,
+          769
+        ]
+      ],
+      "probe_host": "x86_64-tizen-linux",
+      "u1_forcing": false
+    },
+    "regular": {
+      "arch": "x86_64",
+      "baseline_optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer",
+      "modes": {
+        "clang": {
+          "hooks": {
+            "__spec_build_pre": "echo LITE_PREP_PROBE",
+            "__spec_install_pre": "echo LITE_PREP_PROBE",
+            "__spec_prep_pre": "echo LITE_PREP_PROBE\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "build": "%build\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "install": "%install\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "prep": "%prep\nexport AR=probe-ar RANLIB=probe-ranlib;"
+          },
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -momit-leaf-frame-pointer -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer",
+          "thumb_count": 0,
+          "tools": [
+            "clang",
+            "x86_64-tizen-linux-clang",
+            "x86_64-tizen-linux-clang++",
+            "llvm-ar",
+            "llvm-ranlib"
+          ]
+        },
+        "gcc": {
+          "hooks": {
+            "__spec_build_pre": "echo LITE_PREP_PROBE",
+            "__spec_install_pre": "echo LITE_PREP_PROBE",
+            "__spec_prep_pre": "echo LITE_PREP_PROBE\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "build": "%build\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "install": "%install\nexport AR=probe-ar RANLIB=probe-ranlib;\nexport CC=probe-cc CXX=probe-cxx;",
+            "prep": "%prep\nexport AR=probe-ar RANLIB=probe-ranlib;"
+          },
+          "optflags": "-O2 -fno-inline-functions -fstack-protector-strong --param=ssp-buffer-size=4 -feliminate-unused-debug-types -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer",
+          "thumb_count": 0,
+          "tools": [
+            "gcc",
+            "x86_64-tizen-linux-gcc",
+            "x86_64-tizen-linux-g++",
+            "gcc-ar",
+            "gcc-ranlib"
+          ]
+        }
+      },
+      "ordered_macro_blocks": [
+        [
+          42,
+          44
+        ],
+        [
+          47,
+          67
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          99,
+          101
+        ],
+        [
+          106,
+          108
+        ],
+        [
+          128,
+          131
+        ],
+        [
+          146,
+          148
+        ],
+        [
+          155,
+          157
+        ],
+        [
+          164,
+          166
+        ],
+        [
+          173,
+          175
+        ],
+        [
+          180,
+          182
+        ],
+        [
+          198,
+          201
+        ],
+        [
+          204,
+          252
+        ],
+        [
+          274,
+          276
+        ],
+        [
+          471,
+          473
+        ],
+        [
+          475,
+          624
+        ],
+        [
+          627,
+          634
+        ],
+        [
+          641,
+          765
+        ]
+      ],
+      "probe_host": "x86_64-tizen-linux",
+      "u1_forcing": false
+    }
+  },
+  "x86_64_effective_lite_and_regular_modes_match": true
+}
