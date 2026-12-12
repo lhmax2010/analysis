@@ -1,6 +1,6 @@
 # 12–13 December · Native commands for PM review
 
-The weekly report is on `origin/main` at publication commit `fcd830e55dc35b4b5af3c4c95212aaf5c13ed37a`. Its Git blob SHA-256 is `f4748866594d5aec91fee2f1aae5a96d2184bea83e045442a057c833f3aaad22`. The board kit now uses the two retained PERF archives. [Weekly report](../../weekly/2026-12-11/Weekly_Report_20261211.md) · [Retained archives](../../../handover/13_board_day_2026-12-11.md#retained-perf-archives)
+The weekly report is on `origin/main` at publication commit `fcd830e55dc35b4b5af3c4c95212aaf5c13ed37a`. Its Git blob SHA-256 is `f4748866594d5aec91fee2f1aae5a96d2184bea83e045442a057c833f3aaad22`. The board kit now uses the two retained PERF archives. The installed-image comparison has a separate [PERF census command](dec12-perf-census-review.md). [Weekly report](../../weekly/2026-12-11/Weekly_Report_20261211.md) · [Retained archives](../../../handover/13_board_day_2026-12-11.md#retained-perf-archives)
 
 Both commands use payload commit `f3e315a3c5ad30893be747a87d90ce5c1f283c32`. Verify each complete command file as downloaded, including its final newline. Each command then verifies the two payloads it downloads. The commands require Native `/usr/bin/python3` 3.12 and write receipts under a fresh private `/home1/chengkai/vd-tree/workspace/temp/pm-dec12-*` directory. The Python RPM, ELF and DWARF readers use the standard library. Zstandard payloads use the system `libzstd.so.1` through `ctypes`. Repository HTTP reads bypass the proxy. The xz fallback uses the existing `osc` executable.
 
