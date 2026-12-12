@@ -1,0 +1,9 @@
+--- a/llvm.spec
++++ b/llvm.spec
+@@ -404,2 +404,6 @@
+ EOF
++# TEST-ONLY U1 prototype: select Thumb for the armv7l Clang driver default.
++%ifarch armv7l
++echo -mthumb >> %{buildroot}/%{_prefix}/bin/clang.cfg
++%endif
+ ln -sf clang.cfg %{buildroot}/%{_prefix}/bin/clang++.cfg
