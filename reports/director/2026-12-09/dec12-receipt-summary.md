@@ -1,0 +1,7 @@
+# 12 December Native receipts
+
+The verbatim transcript matched SHA-256 `f80beb428dfe03ade9bb06bdb09436f21e764f189492f18774f23e8d8e05ba59`. Both decoded packet hashes matched their END records. [Raw transcript](../../../artifacts/evidence/0013bh/dec12/native-20261212-receipts.txt) · [xz JSON](../../../artifacts/evidence/0013bh/dec12/xz-base-flags.json) · [U1 JSON](../../../artifacts/evidence/0013bh/dec12/u1-product-isa.json)
+
+- **Installed image census.** GCC reproduced **735,633,578 B**. Official and Custom each measured **4,793 ELFs**, **701,762,092 executable bytes**, **300,990,787 B estimated A32** and **162 unclassified**. All four totals match the historical Official 37777148 census. The receipt has distinct AVControl hashes across the two rebuilds. [Rendered table](dec12-receipt-perf.md) · [Historical table](../../weekly/2026-11-27/draft-data.md#installed-executable-census-and-relr)
+- **xz.** Every flag category remains unrecorded in this run. All four debuginfo RPM scans hit `ELF section exceeds file`. The OBS log was readable but lacked 5.8.1-1.65 provenance. [Rendered flag table](dec12-receipt-xz.md)
+- **U1.** The Product census found 108 flips, of which the packet carried 40. The rendered table shows the 20 ranked entries with source collection. The installed-only list awaits the join with Official's platform and prd census. [Rendered flip table](dec12-receipt-u1.md) · [U1 options](u1-options.md)

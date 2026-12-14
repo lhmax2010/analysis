@@ -2,6 +2,19 @@
 
 The standard armv7l optflags in both GCC and LLVM already include `-mthumb`. The operator's baseline reported two Product packages with a different result. **tv-viewer** had 6,602 Thumb functions and one ARM function with GCC, and 7,460 ARM functions with LLVM. **tvcontrol-notify-manager** had 619 Thumb functions with GCC and 606 ARM functions with LLVM. Use the pending Product census to rank candidates, then verify the shipped source and effective compiler arguments for each hit. [Reported baseline and census](dec12-native-review.md#u1-product-isa-census)
 
+## 12 December Product census
+
+| Population | Linked ARM ELFs | Classified ARM bytes | Classified Thumb bytes | Unknown executable bytes |
+| --- | ---: | ---: | ---: | ---: |
+| GCC G 37564293 | 6,391 | 383,038,492 | 698,517,088 | 55,949,702 |
+| Official LLVM 38075781 | 6,362 | 417,670,540 | 612,148,934 | 50,101,516 |
+
+The Product repository census reported **108** matches that are mainly Thumb under GCC and mainly ARM under LLVM, plus **175** classified mainly ARM in both. It counted available RPMs. Four RPMs in each lane had partial ELF coverage, and one GCC RPM was held. The Product census uses classified code bytes. The separate installed-image census estimates A32 across platform and prd. [Product top flips](dec12-receipt-u1.md) · [Installed-image census](dec12-receipt-perf.md)
+
+The installed-only flip list is pending the hash-bound join with Official 38075781's platform and prd ledgers. Package names alone do not establish which ELF bytes reached the image. The earlier driver probe stopped with `No source package found` in its probe directory. The census and join use shipped ELFs and need no driver probe rerun.
+
+## Options
+
 | | A · Per-package build-option fixes | B · Thumb default in LLVM Base Clang |
 | --- | --- | --- |
 | Files changed | Each confirmed source package's RPM spec, CMake or Makefile, or package toolchain file at the point where it drops the standard optflags. Record one evidence and control pair per change. | LLVM Base `llvm.spec` adds armv7l `-mthumb` to the generated `clang.cfg`. Installed `clang++.cfg` follows the existing symlink. The existing `clang-force-options` mechanism could deliver the default for an audited set of builds, using its prep/build hooks and exclusions. |

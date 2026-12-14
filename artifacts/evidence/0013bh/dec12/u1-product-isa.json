@@ -1,0 +1,3200 @@
+{
+  "both_arm_count": 175,
+  "flip_count": 108,
+  "lanes": {
+    "GCC": {
+      "identity": {
+        "primary_sha256": "a7fb622546a1b75c7e390999c057d2483bb3fc4c61414c14b764a3e90612ab0a",
+        "primary_url": "http://repos.vd.sec.samsung.net/products/tv/development/DO_NOT_DELETE/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261113.1/repos/product/armv7l/packages/repodata/a7fb622546a1b75c7e390999c057d2483bb3fc4c61414c14b764a3e90612ab0a-primary.xml.gz",
+        "repomd_sha256": "2868ca93fc53f0cf5f0d57a136db38740f999aa21fb9f8fb74e5c965edf7dc0b",
+        "rows": 5880,
+        "url": "http://repos.vd.sec.samsung.net/products/tv/development/DO_NOT_DELETE/TIZEN-ASAN-PUBLIC-KantSU2e-RELEASE_20261113.1/repos/product/armv7l/packages/"
+      },
+      "status_counts": {
+        "HOLD": 1,
+        "excluded debug/devel RPM": 1240,
+        "partial ELF coverage": 4,
+        "scanned": 4635
+      },
+      "totals": {
+        "arm_bytes": 383038492,
+        "arm_functions": 842099,
+        "data_bytes": 72894154,
+        "linked_arm_elf": 6391,
+        "mapped_bytes": 1130496086,
+        "symbol_bytes": 23953648,
+        "text_bytes": 1197339768,
+        "thumb_bytes": 698517088,
+        "thumb_functions": 2915928,
+        "unknown_bytes": 55949702
+      }
+    },
+    "LLVM": {
+      "identity": {
+        "expected_rpm_count": 5880,
+        "individual_rpm_pins": 5880,
+        "list_digest_matched": true,
+        "list_file": "/home1/chengkai/vd-tree/workspace/qb-evidence/38075781-20261211.1/product-armv7l-packages.SHA256SUMS",
+        "observed_rpm_count": 5880,
+        "path": "/home1/chengkai/vd-tree/workspace/qb-evidence/38075781-20261211.1/product-armv7l-packages",
+        "reported_list_sha256": "5906c23cfb978114cb7bd0e2ba34127911709570e7964920399373ec4314c8b3"
+      },
+      "status_counts": {
+        "excluded debug/devel RPM": 1240,
+        "partial ELF coverage": 4,
+        "scanned": 4636
+      },
+      "totals": {
+        "arm_bytes": 417670540,
+        "arm_functions": 1019225,
+        "data_bytes": 67210376,
+        "linked_arm_elf": 6362,
+        "mapped_bytes": 1073193292,
+        "symbol_bytes": 23836558,
+        "text_bytes": 1134206966,
+        "thumb_bytes": 612148934,
+        "thumb_functions": 2907534,
+        "unknown_bytes": 50101516
+      }
+    }
+  },
+  "match_counts": {
+    "arm/arm": 175,
+    "arm/thumb": 1,
+    "mixed_or_unresolved/arm": 1,
+    "mixed_or_unresolved/mixed_or_unresolved": 26,
+    "mixed_or_unresolved/thumb": 1,
+    "partial": 4,
+    "thumb/arm": 108,
+    "thumb/thumb": 2432,
+    "unpaired": 5
+  },
+  "prior_driver_failure": {
+    "GCC": {
+      "available_logs": 1,
+      "exit": 1,
+      "hold": "unpatched driver probe build did not pass",
+      "logs": [
+        {
+          "diagnostics": [
+            {
+              "match": [
+                7,
+                "error: <gbs>some packages failed to be built"
+              ],
+              "preceding": [
+                [
+                  2,
+                  "warning: No local package repository for arch armv7l"
+                ],
+                [
+                  3,
+                  "\u001b[32minfo: \u001b[0mstart building packages from: /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/GCC/driver/src (git)"
+                ],
+                [
+                  4,
+                  "2026-12-11 22:23 +0800"
+                ],
+                [
+                  5,
+                  "gbs 2.1.0"
+                ],
+                [
+                  6,
+                  "\u001b[31merror: \u001b[0mNo source package found at /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/GCC/driver/src"
+                ]
+              ]
+            }
+          ],
+          "log": "gbs.log",
+          "packet_digest_matched": false,
+          "sha256": "2cd4e06706fb9efa28a3fb5e4cc1d93fee7da6e1310cfc6743b8f59444321312",
+          "tail": [
+            [
+              3,
+              "\u001b[32minfo: \u001b[0mstart building packages from: /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/GCC/driver/src (git)"
+            ],
+            [
+              4,
+              "2026-12-11 22:23 +0800"
+            ],
+            [
+              5,
+              "gbs 2.1.0"
+            ],
+            [
+              6,
+              "\u001b[31merror: \u001b[0mNo source package found at /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/GCC/driver/src"
+            ],
+            [
+              7,
+              "error: <gbs>some packages failed to be built"
+            ]
+          ]
+        }
+      ]
+    },
+    "LLVM": {
+      "available_logs": 1,
+      "exit": 1,
+      "hold": "unpatched driver probe build did not pass",
+      "logs": [
+        {
+          "diagnostics": [
+            {
+              "match": [
+                7,
+                "error: <gbs>some packages failed to be built"
+              ],
+              "preceding": [
+                [
+                  2,
+                  "warning: No local package repository for arch armv7l"
+                ],
+                [
+                  3,
+                  "\u001b[32minfo: \u001b[0mstart building packages from: /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/LLVM/driver/src (git)"
+                ],
+                [
+                  4,
+                  "2026-12-11 22:23 +0800"
+                ],
+                [
+                  5,
+                  "gbs 2.1.0"
+                ],
+                [
+                  6,
+                  "\u001b[31merror: \u001b[0mNo source package found at /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/LLVM/driver/src"
+                ]
+              ]
+            }
+          ],
+          "log": "gbs.log",
+          "packet_digest_matched": false,
+          "sha256": "926264d6d1eed658a3dad6bb878efc0db53d39100ea317f60511e6f2bdd82224",
+          "tail": [
+            [
+              3,
+              "\u001b[32minfo: \u001b[0mstart building packages from: /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/LLVM/driver/src (git)"
+            ],
+            [
+              4,
+              "2026-12-11 22:23 +0800"
+            ],
+            [
+              5,
+              "gbs 2.1.0"
+            ],
+            [
+              6,
+              "\u001b[31merror: \u001b[0mNo source package found at /home1/chengkai/vd-tree/workspace/temp/pm-u1-isa.eil9p5/LLVM/driver/src"
+            ],
+            [
+              7,
+              "error: <gbs>some packages failed to be built"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Product RPMs only",
+  "top20_sources": {
+    "bm_graphic_ui": {
+      "evidence": [
+        {
+          "indications": [],
+          "line": 23,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_ui/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CXXFLAGS}\")"
+        }
+      ],
+      "evidence_count": 1,
+      "files_examined": 2,
+      "indications": [],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_ui/packaging/bm_graphic_ui.spec"
+      ],
+      "srpm": "bm_graphic_ui-5.1-1.src.rpm"
+    },
+    "capi-multiprofile-tv": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 90,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec",
+          "text": "export CFLAGS=\"-Wall -Werror -fPIE -fstack-protector-strong -DTIZEN -D_FORTIFY_SOURCE=2 -O2\" LDFLAGS=\"-Wl,-z,relro\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 91,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec",
+          "text": "export CXXFLAGS=\"-Wall -Werror -fPIE -fstack-protector-strong -DTIZEN -D_FORTIFY_SOURCE=2 -O2\" LDFLAGS=\"-Wl,-z,relro\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 93,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec",
+          "text": "export CFLAGS=\"-Wall -Werror -fPIE -Wl,-z,relro -fstack-protector-strong -DTIZEN -D_FORTIFY_SOURCE=2 -O2\" LDFLAGS=\"-pie\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 94,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec",
+          "text": "export CXXFLAGS=\"-Wall -Werror -fPIE -Wl,-z,relro -fstack-protector-strong -DTIZEN -D_FORTIFY_SOURCE=2 -O2\" LDFLAGS=\"-pie\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 106,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 107,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [],
+          "line": 85,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/CMakeLists.txt",
+          "text": "target_compile_options(multiprofile-mapi PRIVATE"
+        },
+        {
+          "indications": [],
+          "line": 90,
+          "path": "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/tc/CMakeLists.txt",
+          "text": "target_compile_options(multiprofile_mapi_test PRIVATE"
+        }
+      ],
+      "evidence_count": 8,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/SERVICE/Multiprofile/capi-multiprofile-service/packaging/capi-multiprofile-tv.spec"
+      ],
+      "srpm": "capi-multiprofile-tv-1.4.2-1.src.rpm"
+    },
+    "capi-multiview-tv-ut-component-tomato": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 55,
+          "path": "PLATFORM/DOTNETAPP/MultiScreen/capi-multiview-tv/packaging/capi-multiview-tv.spec",
+          "text": "export CFLAGS+=\" -DEFL_BETA_API_SUPPORT\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 57,
+          "path": "PLATFORM/DOTNETAPP/MultiScreen/capi-multiview-tv/packaging/capi-multiview-tv.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 58,
+          "path": "PLATFORM/DOTNETAPP/MultiScreen/capi-multiview-tv/packaging/capi-multiview-tv.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [],
+          "line": 17,
+          "path": "PLATFORM/DOTNETAPP/MultiScreen/capi-multiview-tv/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 18,
+          "path": "PLATFORM/DOTNETAPP/MultiScreen/capi-multiview-tv/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        }
+      ],
+      "evidence_count": 5,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/DOTNETAPP/MultiScreen/capi-multiview-tv/packaging/capi-multiview-tv.spec"
+      ],
+      "srpm": "capi-multiview-tv-1.0-1.src.rpm"
+    },
+    "com.samsung.tv.broadcastingmenu": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 131,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/packaging/com.samsung.tv.broadcastingmenu.spec",
+          "text": "export CFLAGS+=\" -DEFL_BETA_API_SUPPORT -D_FORTIFY_SOURCE=2\""
+        },
+        {
+          "indications": [],
+          "line": 144,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLGAS} -fPIC\")"
+        },
+        {
+          "indications": [],
+          "line": 145,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} -fPIE -fPIC\")"
+        },
+        {
+          "indications": [],
+          "line": 148,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/CMakeLists.txt",
+          "text": "string(REGEX REPLACE \"-flto( |$)\" \"-flto=auto\\\\1\" CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 149,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/CMakeLists.txt",
+          "text": "message(\"CMAKE_CXX_FLAGS after LTO fix: ${CMAKE_CXX_FLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 238,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/CMakeLists.txt",
+          "text": "target_compile_options(${PROJECT_NAME} PRIVATE\t$<$<CXX_COMPILER_ID:GNU>:-Wno-psabi>)"
+        },
+        {
+          "indications": [],
+          "line": 256,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/CMakeLists.txt",
+          "text": "target_compile_options(${LIB_CSHARP_NAME} PRIVATE\t$<$<CXX_COMPILER_ID:GNU>:-Wno-psabi>)"
+        },
+        {
+          "indications": [],
+          "line": 75,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/csharpGadgetSupport/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -fPIE -fvisibility=hidden -fvisibility-inlines-hidden -O2 ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 76,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/csharpGadgetSupport/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -std=c++17 -Wall -Wextra -Wnon-virtual-dtor -Wno-variadic-macros -Werror\")"
+        }
+      ],
+      "evidence_count": 31,
+      "files_examined": 11,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Broadcast-app/broadcastingmenu/packaging/com.samsung.tv.broadcastingmenu.spec"
+      ],
+      "srpm": "com.samsung.tv.broadcastingmenu-0.1-1.src.rpm"
+    },
+    "esg-api-ut-component-tomato": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 69,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/packaging/esg-api.spec",
+          "text": "export CFLAGS=\"$CFLAGS\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 70,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/packaging/esg-api.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS \""
+        },
+        {
+          "indications": [],
+          "line": 48,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CFLGAS} -std=gnu++14 -fstack-protector-strong -Wl,-z,relro -D_FORTIFY_SOURCE=2 -fPIC\")"
+        },
+        {
+          "indications": [],
+          "line": 50,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -lgcov -coverage -g -fprofile-arcs -ftest-coverage\")"
+        },
+        {
+          "indications": [],
+          "line": 52,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CXXFLGAS}\")"
+        },
+        {
+          "indications": [],
+          "line": 53,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS_DEBUG \"-O0 -g\")"
+        },
+        {
+          "indications": [],
+          "line": 54,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS_RELEASE \"-O2\")"
+        },
+        {
+          "indications": [],
+          "line": 21,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/unit_test/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 22,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/esg-api/unit_test/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        }
+      ],
+      "evidence_count": 11,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Broadcast-mw/esg-api/packaging/esg-api.spec"
+      ],
+      "srpm": "esg-api-0.1-1.src.rpm"
+    },
+    "libpisa-ipc": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 95,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/packaging/libpisa-ipc.spec",
+          "text": "export CFLAGS=\"-Wall -Werror -fPIE -Wl,-z,relro -fstack-protector-strong -DTIZEN -D_FORTIFY_SOURCE=2 -O2\" LDFLAGS=\"-pie\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 96,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/packaging/libpisa-ipc.spec",
+          "text": "export CXXFLAGS=\"-Wall -Werror -fPIE -Wl,-z,relro -fstack-protector-strong -DTIZEN -D_FORTIFY_SOURCE=2 -O2\" LDFLAGS=\"-pie\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 108,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/packaging/libpisa-ipc.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 109,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/packaging/libpisa-ipc.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [],
+          "line": 53,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 54,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CFLAGS}  -std=c++11\")"
+        },
+        {
+          "indications": [],
+          "line": 57,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -Wno-unused-command-line-argument\")"
+        },
+        {
+          "indications": [],
+          "line": 58,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} -Wno-unused-command-line-argument\")"
+        },
+        {
+          "indications": [],
+          "line": 40,
+          "path": "PLATFORM/SERVICE/PISA/pisa-ipc/pisa-ipc-echo-service/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"-w ${CMAKE_C_FLAGS} ${EXTRA_FLAGS} \")"
+        }
+      ],
+      "evidence_count": 20,
+      "files_examined": 5,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/SERVICE/PISA/pisa-ipc/packaging/libpisa-ipc.spec"
+      ],
+      "srpm": "libpisa-ipc-2.10.11-1.src.rpm"
+    },
+    "libslive-provider": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 63,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/packaging/slive-provider.spec",
+          "text": "export CFLAGS=\"$CFLAGS\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 64,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/packaging/slive-provider.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS \""
+        },
+        {
+          "indications": [],
+          "line": 59,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CFLGAS} -std=c++0x -fstack-protector-strong -Wl,-z,relro -D_FORTIFY_SOURCE=2 -fPIE -pie\")"
+        },
+        {
+          "indications": [],
+          "line": 60,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CXXFLGAS}\")"
+        },
+        {
+          "indications": [],
+          "line": 61,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS_DEBUG \"-O0 -g\")"
+        },
+        {
+          "indications": [],
+          "line": 62,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS_RELEASE \"-O2\")"
+        },
+        {
+          "indications": [],
+          "line": 18,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/src/watcher/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${flag}\")"
+        },
+        {
+          "indications": [],
+          "line": 25,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 26,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS} -std=c++0x\" )"
+        }
+      ],
+      "evidence_count": 13,
+      "files_examined": 5,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/packaging/slive-provider.spec"
+      ],
+      "srpm": "libslive-provider-0.2-1.src.rpm"
+    },
+    "libslive-provider-ut-component-tomato": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 63,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/packaging/slive-provider.spec",
+          "text": "export CFLAGS=\"$CFLAGS\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 64,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/packaging/slive-provider.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS \""
+        },
+        {
+          "indications": [],
+          "line": 59,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CFLGAS} -std=c++0x -fstack-protector-strong -Wl,-z,relro -D_FORTIFY_SOURCE=2 -fPIE -pie\")"
+        },
+        {
+          "indications": [],
+          "line": 60,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CXXFLGAS}\")"
+        },
+        {
+          "indications": [],
+          "line": 61,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS_DEBUG \"-O0 -g\")"
+        },
+        {
+          "indications": [],
+          "line": 62,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS_RELEASE \"-O2\")"
+        },
+        {
+          "indications": [],
+          "line": 18,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/src/watcher/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${flag}\")"
+        },
+        {
+          "indications": [],
+          "line": 25,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 26,
+          "path": "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS} -std=c++0x\" )"
+        }
+      ],
+      "evidence_count": 13,
+      "files_examined": 5,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/HYBRIDSERVICE/TVPlusService/slive-provider/packaging/slive-provider.spec"
+      ],
+      "srpm": "libslive-provider-0.2-1.src.rpm"
+    },
+    "org.tizen.AVControl": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 68,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/avcontrol-app/packaging/org.tizen.AVControl.spec",
+          "text": "export CXXFLAGS=\" -DEFL_BETA_API_SUPPORT \""
+        },
+        {
+          "indications": [],
+          "line": 127,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/avcontrol-app/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CXXFLGAS} -std=c++11 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wl,-z,relro -fPIE -pie\")"
+        }
+      ],
+      "evidence_count": 2,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Core-app/tv-control/avcontrol-app/packaging/org.tizen.AVControl.spec"
+      ],
+      "srpm": "org.tizen.AVControl-0.2.0-1.src.rpm"
+    },
+    "org.tizen.pvr-service": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 113,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/packaging/org.tizen.pvr-service.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 114,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/packaging/org.tizen.pvr-service.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 6,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"-std=c++0x\")"
+        },
+        {
+          "indications": [],
+          "line": 231,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLGAS}\")"
+        },
+        {
+          "indications": [],
+          "line": 232,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} -fno-strict-aliasing\")"
+        },
+        {
+          "indications": [],
+          "line": 234,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} -fno-strict-aliasing -Wall -fPIE -pie\")"
+        },
+        {
+          "indications": [],
+          "line": 235,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CFLAGS} -fstack-protector-strong -Wl,-z,relro -D_FORTIFY_SOURCE=2 -Os -fPIE -pie -Wno-format-truncation\")"
+        },
+        {
+          "indications": [],
+          "line": 237,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "MESSAGE(\"CMAKE_CXX_FLAGS: ${CMAKE_CXX_FLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 241,
+          "path": "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} -fprofile-arcs -ftest-coverage\")"
+        }
+      ],
+      "evidence_count": 12,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Broadcast-mw/pvr-service/packaging/org.tizen.pvr-service.spec"
+      ],
+      "srpm": "org.tizen.pvr-service-5.18.1-1.src.rpm"
+    },
+    "org.tizen.stand-by-scan": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 59,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/stand-by-scan/packaging/org.tizen.stand-by-scan.spec",
+          "text": "export CFLAGS=\"-Wl,-z,relro -D_FORTIFY_SOURCE=2\""
+        },
+        {
+          "indications": [],
+          "line": 62,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/stand-by-scan/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLGAS} -fPIE -pie -Wl,-z,relro -fstack-protector-strong -D_FORTIFY_SOURCE=2\")"
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 63,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/stand-by-scan/CMakeLists.txt",
+          "text": "set(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} -std=gnu++14\")"
+        }
+      ],
+      "evidence_count": 3,
+      "files_examined": 2,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Broadcast-app/stand-by-scan/packaging/org.tizen.stand-by-scan.spec"
+      ],
+      "srpm": "org.tizen.stand-by-scan-0.3-1.src.rpm"
+    },
+    "org.tizen.tv-viewer": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 223,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\" -DEFL_BETA_API_SUPPORT\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 225,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\"-Wl,--as-needed ${CFLAGS}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 226,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS=\"-Wl,--as-needed ${CXXFLAGS}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 228,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\"$CFLAGS -DTIZEN_VD_EMULATOR\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 229,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS -DTIZEN_VD_EMULATOR\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 233,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage -DGCOV\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 234,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage -DGCOV\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 283,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\"$CFLAGS %{?__vd_cflags}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 284,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS %{?__vd_cxxflags}\""
+        }
+      ],
+      "evidence_count": 54,
+      "files_examined": 43,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec"
+      ],
+      "srpm": "org.tizen.tv-viewer-0.3.8-1.src.rpm"
+    },
+    "org.tizen.tv-viewer-ut-component-tomato": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 223,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\" -DEFL_BETA_API_SUPPORT\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 225,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\"-Wl,--as-needed ${CFLAGS}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 226,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS=\"-Wl,--as-needed ${CXXFLAGS}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 228,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\"$CFLAGS -DTIZEN_VD_EMULATOR\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 229,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS -DTIZEN_VD_EMULATOR\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 233,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage -DGCOV\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 234,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage -DGCOV\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 283,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CFLAGS=\"$CFLAGS %{?__vd_cflags}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 284,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS %{?__vd_cxxflags}\""
+        }
+      ],
+      "evidence_count": 54,
+      "files_examined": 43,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app/packaging/org.tizen.tv-viewer.spec"
+      ],
+      "srpm": "org.tizen.tv-viewer-0.3.8-1.src.rpm"
+    },
+    "org.tizen.tv.ci-app": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 97,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/ci-app/packaging/org.tizen.tv.ci-app.spec",
+          "text": "export CXXFLAGS+=\" -DEFL_BETA_API_SUPPORT \""
+        },
+        {
+          "indications": [],
+          "line": 135,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/ci-app/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS} ${GCC_COMPILE_FLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 136,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/ci-app/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CFLAGS} ${GCC_COMPILE_FLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 139,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/ci-app/CMakeLists.txt",
+          "text": "execute_process( COMMAND ${CMAKE_CXX_COMPILER} -dumpversion OUTPUT_VARIABLE GCC_VERSION )"
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 144,
+          "path": "PLATFORM/BROADCAST/Broadcast-app/ci-app/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -std=c++17\")"
+        }
+      ],
+      "evidence_count": 5,
+      "files_examined": 4,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Broadcast-app/ci-app/packaging/org.tizen.tv.ci-app.spec"
+      ],
+      "srpm": "org.tizen.tv.ci-app-4.01-1.src.rpm"
+    },
+    "org.tizen.volume-app": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 97,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/packaging/org.tizen.volume-app.spec",
+          "text": "export CFLAGS=\" -DEFL_BETA_API_SUPPORT \""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 124,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/packaging/org.tizen.volume-app.spec",
+          "text": "export CFLAGS=\"$CFLAGS %{?__vd_cflags}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 125,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/packaging/org.tizen.volume-app.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS %{?__vd_cxxflags}\""
+        },
+        {
+          "indications": [],
+          "line": 135,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS} -Werror=return-type\")"
+        },
+        {
+          "indications": [],
+          "line": 138,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS} -Werror=return-type  -DVCS=\\\\\\\"${_VCS}\\\\\\\"\")"
+        },
+        {
+          "indications": [],
+          "line": 141,
+          "path": "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} -fstack-protector-strong -D_FORTIFY_SOURCE=2 -O1 -Wl,-z,relro -fPIE -pie\")"
+        }
+      ],
+      "evidence_count": 6,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/BROADCAST/Core-app/tv-control/volume-app/packaging/org.tizen.volume-app.spec"
+      ],
+      "srpm": "org.tizen.volume-app-0.1.4-1.src.rpm"
+    },
+    "pkgmgr-extension": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 77,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/packaging/pkgmgr-extension.spec",
+          "text": "export CFLAGS=\"$CFLAGS %{?__vd_cflags}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 78,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/packaging/pkgmgr-extension.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS %{?__vd_cxxflags}\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 13,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"-std=c++17 -O2\")"
+        },
+        {
+          "indications": [],
+          "line": 17,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/lib/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"-Wall -Werror -fvisibility=hidden -fPIC -fstack-protector-strong -std=c++17 ${CMAKE_CXX_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 19,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/plugin_parser/buildinfo_parser/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"-Wall -Werror -fvisibility=hidden -fPIC ${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        },
+        {
+          "indications": [],
+          "line": 23,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/tools/appfw_db_recovery/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${flag}\")"
+        },
+        {
+          "indications": [],
+          "line": 25,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/tools/appfw_db_recovery/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIE\")"
+        },
+        {
+          "indications": [],
+          "line": 20,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/tools/pkg_clean/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${flag}\")"
+        },
+        {
+          "indications": [],
+          "line": 22,
+          "path": "PLATFORM/APPFW/Appfw/pkgmgr-extension/tools/pkg_clean/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIE\")"
+        }
+      ],
+      "evidence_count": 16,
+      "files_examined": 12,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/APPFW/Appfw/pkgmgr-extension/packaging/pkgmgr-extension.spec"
+      ],
+      "srpm": "pkgmgr-extension-1.13.4-1.src.rpm"
+    },
+    "qte-bm": {
+      "evidence": [
+        {
+          "indications": [],
+          "line": 115,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec",
+          "text": "unset CFLAGS CXXFLAGS LDFLAGS"
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 121,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec",
+          "text": "export CFLAGS=\"-O2 -Wall -fno-common -fsigned-char -fno-strict-aliasing -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-strong -D_FORTIFY_SOURCE=2 -U__ARM_NEON__\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 122,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec",
+          "text": "export CXXFLAGS=\"-O2 -Wall -fno-common -fsigned-char -fno-strict-aliasing -fPIE -pie -Wl,-z,relro,-z,now -fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wno-enum-constexpr-conversion -U__ARM_NEON__\""
+        },
+        {
+          "indications": [],
+          "line": 125,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec",
+          "text": "echo QMAKE_CXXFLAGS += ${CXXFLAGS} >>./src/qt-everywhere-opensource-src-5.5.1/qtbase/mkspecs/common/g++-base.conf"
+        },
+        {
+          "indications": [],
+          "line": 126,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec",
+          "text": "echo QMAKE_CFLAGS += ${CFLAGS} >>./src/qt-everywhere-opensource-src-5.5.1/qtbase/mkspecs/common/g++-base.conf"
+        },
+        {
+          "indications": [],
+          "line": 226,
+          "path": "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec",
+          "text": "Cflags: -I${includedir} @PC_CFLAGS@"
+        }
+      ],
+      "evidence_count": 6,
+      "files_examined": 1,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/PLATFORM_PORTING/BM/BM_GUI/bm_graphic_base/qte-bm/packaging/qte-bm.spec"
+      ],
+      "srpm": "qte-bm-5.5.1-1.src.rpm"
+    },
+    "resource-center-api-ut-component-tomato": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 81,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/packaging/resource-center-api.spec",
+          "text": "export CXXFLAGS=\"$CXXFLAGS %{?__vd_cxxflags} -Wno-error\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 86,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/packaging/resource-center-api.spec",
+          "text": "export CFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 87,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/packaging/resource-center-api.spec",
+          "text": "export CXXFLAGS+=\" -fprofile-arcs -ftest-coverage\""
+        },
+        {
+          "indications": [],
+          "line": 32,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${EXTRA_CXXFLAGS} -fPIC -Wall -Werror\")"
+        },
+        {
+          "indications": [],
+          "line": 33,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS_DEBUG \"-O0 -g\")"
+        },
+        {
+          "indications": [],
+          "line": 31,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_C_FLAGS \"${EXTRA_CFLAGS} -fPIC\")"
+        },
+        {
+          "indications": [],
+          "line": 32,
+          "path": "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/ut/CMakeLists.txt",
+          "text": "SET(CMAKE_CXX_FLAGS \"${CMAKE_C_FLAGS} ${EXTRA_CFLAGS}\")"
+        }
+      ],
+      "evidence_count": 7,
+      "files_examined": 3,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/SYSTEM/Resource-mgr/resource-center-api/packaging/resource-center-api.spec"
+      ],
+      "srpm": "resource-center-api-0.9-0.src.rpm"
+    },
+    "webapi-openvpn-plugin-ut-component-tomato": {
+      "evidence": [],
+      "evidence_count": 0,
+      "files_examined": 1,
+      "indications": [],
+      "interpretation": "No flag-setting lines found in the inspected local files.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/WEB/Ws-sef/webapi/webapi-openvpn-plugin/packaging/webapi-openvpn-plugin.spec"
+      ],
+      "srpm": "webapi-openvpn-plugin-2.0-3.src.rpm"
+    },
+    "webapi-tvs-plugin": {
+      "evidence": [
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 59,
+          "path": "PLATFORM/WEB/Ws-sef/webapi/webapi-tvs-plugin/packaging/webapi-tvs-plugin.spec",
+          "text": "export CFLAGS=\"-Wl,--as-needed $CFLAGS\""
+        },
+        {
+          "indications": [
+            "flag assignment"
+          ],
+          "line": 60,
+          "path": "PLATFORM/WEB/Ws-sef/webapi/webapi-tvs-plugin/packaging/webapi-tvs-plugin.spec",
+          "text": "export CXXFLAGS=\"-Wl,--as-needed $CXXFLAGS\""
+        }
+      ],
+      "evidence_count": 2,
+      "files_examined": 1,
+      "indications": [
+        "flag assignment"
+      ],
+      "interpretation": "Review actual argv to distinguish inherited, replaced or unused optflags.",
+      "source_binding": "local P4 tree, exact shipped revision unverified",
+      "spec_candidates": [
+        "PLATFORM/WEB/Ws-sef/webapi/webapi-tvs-plugin/packaging/webapi-tvs-plugin.spec"
+      ],
+      "srpm": "webapi-tvs-plugin-1.5-1.src.rpm"
+    }
+  },
+  "top_both_arm": [
+    {
+      "GCC": {
+        "arm_bytes": 133439748,
+        "arm_functions": 192696,
+        "data_bytes": 1917484,
+        "mapped_bytes": 136456080,
+        "symbol_bytes": 0,
+        "text_bytes": 136382552,
+        "thumb_bytes": 1098848,
+        "thumb_functions": 3252,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 133439556,
+        "arm_functions": 192696,
+        "data_bytes": 1916954,
+        "mapped_bytes": 136448546,
+        "symbol_bytes": 0,
+        "text_bytes": 136375238,
+        "thumb_bytes": 1092036,
+        "thumb_functions": 3263,
+        "unknown_bytes": 0
+      },
+      "package": "vd_memps",
+      "srpm": "vd_memps-0.3.5-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 24221092,
+        "arm_functions": 60757,
+        "data_bytes": 1055360,
+        "mapped_bytes": 25276560,
+        "symbol_bytes": 0,
+        "text_bytes": 25272488,
+        "thumb_bytes": 108,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 24221092,
+        "arm_functions": 60757,
+        "data_bytes": 1055360,
+        "mapped_bytes": 25276560,
+        "symbol_bytes": 0,
+        "text_bytes": 25272488,
+        "thumb_bytes": 108,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "lib-opengl-es-g52-tv-tools",
+      "srpm": "lib-opengl-es-g52-tv-54.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 21603096,
+        "arm_functions": 61928,
+        "data_bytes": 1410636,
+        "mapped_bytes": 22598948,
+        "symbol_bytes": 1618504,
+        "text_bytes": 26277948,
+        "thumb_bytes": 1203720,
+        "thumb_functions": 3539,
+        "unknown_bytes": 2318776
+      },
+      "LLVM": {
+        "arm_bytes": 21602112,
+        "arm_functions": 61928,
+        "data_bytes": 1376050,
+        "mapped_bytes": 22309100,
+        "symbol_bytes": 1618504,
+        "text_bytes": 25989084,
+        "thumb_bytes": 949442,
+        "thumb_functions": 4212,
+        "unknown_bytes": 2318776
+      },
+      "package": "bluetooth-impl-sec-oal",
+      "srpm": "bluetooth-impl-sec-26.09.29-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 23060936,
+        "arm_functions": 66109,
+        "data_bytes": 2378128,
+        "mapped_bytes": 25439176,
+        "symbol_bytes": 0,
+        "text_bytes": 25427304,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 21017044,
+        "arm_functions": 69747,
+        "data_bytes": 2713796,
+        "mapped_bytes": 23730952,
+        "symbol_bytes": 0,
+        "text_bytes": 23719332,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "nodejs",
+      "srpm": "nodejs-21.3.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 24491644,
+        "arm_functions": 19901,
+        "data_bytes": 1290958,
+        "mapped_bytes": 26062976,
+        "symbol_bytes": 0,
+        "text_bytes": 26034332,
+        "thumb_bytes": 280374,
+        "thumb_functions": 968,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 19950528,
+        "arm_functions": 22159,
+        "data_bytes": 993254,
+        "mapped_bytes": 21299304,
+        "symbol_bytes": 0,
+        "text_bytes": 21271612,
+        "thumb_bytes": 355522,
+        "thumb_functions": 1120,
+        "unknown_bytes": 0
+      },
+      "package": "gingancl",
+      "srpm": "gingancl-5.6.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 14497756,
+        "arm_functions": 73001,
+        "data_bytes": 514792,
+        "mapped_bytes": 17196328,
+        "symbol_bytes": 0,
+        "text_bytes": 17192320,
+        "thumb_bytes": 2183780,
+        "thumb_functions": 12223,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 14812328,
+        "arm_functions": 88768,
+        "data_bytes": 504042,
+        "mapped_bytes": 16355892,
+        "symbol_bytes": 0,
+        "text_bytes": 16352124,
+        "thumb_bytes": 1039522,
+        "thumb_functions": 6227,
+        "unknown_bytes": 0
+      },
+      "package": "vulkan-validation-layers",
+      "srpm": "vulkan-validation-layers-1.3.296-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 9499044,
+        "arm_functions": 12957,
+        "data_bytes": 300478,
+        "mapped_bytes": 10572008,
+        "symbol_bytes": 0,
+        "text_bytes": 10547744,
+        "thumb_bytes": 772486,
+        "thumb_functions": 1732,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 9754784,
+        "arm_functions": 12700,
+        "data_bytes": 349720,
+        "mapped_bytes": 10430716,
+        "symbol_bytes": 0,
+        "text_bytes": 10406740,
+        "thumb_bytes": 326212,
+        "thumb_functions": 822,
+        "unknown_bytes": 0
+      },
+      "package": "gst-ffmpeg",
+      "srpm": "gst-ffmpeg-1.45.0.tv-74.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 7493692,
+        "arm_functions": 15192,
+        "data_bytes": 195192,
+        "mapped_bytes": 7688996,
+        "symbol_bytes": 0,
+        "text_bytes": 7684356,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 7476732,
+        "arm_functions": 15193,
+        "data_bytes": 195208,
+        "mapped_bytes": 7672052,
+        "symbol_bytes": 0,
+        "text_bytes": 7667424,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "tensorflow2-lite-util",
+      "srpm": "tensorflow2-2.18.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 6220292,
+        "arm_functions": 10595,
+        "data_bytes": 157876,
+        "mapped_bytes": 6387364,
+        "symbol_bytes": 0,
+        "text_bytes": 6316140,
+        "thumb_bytes": 9196,
+        "thumb_functions": 74,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 6207164,
+        "arm_functions": 10594,
+        "data_bytes": 157672,
+        "mapped_bytes": 6372928,
+        "symbol_bytes": 0,
+        "text_bytes": 6301792,
+        "thumb_bytes": 8092,
+        "thumb_functions": 82,
+        "unknown_bytes": 0
+      },
+      "package": "nnstreamer-tensorflow2-lite",
+      "srpm": "nnstreamer-2.4.4-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 6216416,
+        "arm_functions": 10572,
+        "data_bytes": 158316,
+        "mapped_bytes": 6391348,
+        "symbol_bytes": 0,
+        "text_bytes": 6321100,
+        "thumb_bytes": 16616,
+        "thumb_functions": 58,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 6203904,
+        "arm_functions": 10575,
+        "data_bytes": 157712,
+        "mapped_bytes": 6371944,
+        "symbol_bytes": 0,
+        "text_bytes": 6301728,
+        "thumb_bytes": 10328,
+        "thumb_functions": 64,
+        "unknown_bytes": 0
+      },
+      "package": "inference-engine-tflite",
+      "srpm": "inference-engine-tflite-0.0.9-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 5469452,
+        "arm_functions": 6822,
+        "data_bytes": 118472,
+        "mapped_bytes": 5600052,
+        "symbol_bytes": 0,
+        "text_bytes": 5595544,
+        "thumb_bytes": 12128,
+        "thumb_functions": 112,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 5404044,
+        "arm_functions": 6831,
+        "data_bytes": 150884,
+        "mapped_bytes": 5560036,
+        "symbol_bytes": 0,
+        "text_bytes": 5555552,
+        "thumb_bytes": 5108,
+        "thumb_functions": 49,
+        "unknown_bytes": 0
+      },
+      "package": "libav-common",
+      "srpm": "libav-common-0.1.0+tv-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 5302104,
+        "arm_functions": 6672,
+        "data_bytes": 317376,
+        "mapped_bytes": 5623288,
+        "symbol_bytes": 0,
+        "text_bytes": 5567112,
+        "thumb_bytes": 3808,
+        "thumb_functions": 136,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 5298160,
+        "arm_functions": 7051,
+        "data_bytes": 282876,
+        "mapped_bytes": 5584844,
+        "symbol_bytes": 0,
+        "text_bytes": 5527132,
+        "thumb_bytes": 3808,
+        "thumb_functions": 136,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-plugins",
+      "srpm": "webapi-plugins-2.92-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 5112840,
+        "arm_functions": 13051,
+        "data_bytes": 233760,
+        "mapped_bytes": 5452320,
+        "symbol_bytes": 0,
+        "text_bytes": 5430216,
+        "thumb_bytes": 105720,
+        "thumb_functions": 490,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 5112320,
+        "arm_functions": 13047,
+        "data_bytes": 233736,
+        "mapped_bytes": 5451776,
+        "symbol_bytes": 0,
+        "text_bytes": 5429672,
+        "thumb_bytes": 105720,
+        "thumb_functions": 490,
+        "unknown_bytes": 0
+      },
+      "package": "com.samsung.tv.cobalt",
+      "srpm": "com.samsung.tv.cobalt-25.lts.30.1034943-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 5112840,
+        "arm_functions": 13051,
+        "data_bytes": 233760,
+        "mapped_bytes": 5452320,
+        "symbol_bytes": 0,
+        "text_bytes": 5430216,
+        "thumb_bytes": 105720,
+        "thumb_functions": 490,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 5112320,
+        "arm_functions": 13047,
+        "data_bytes": 233736,
+        "mapped_bytes": 5451776,
+        "symbol_bytes": 0,
+        "text_bytes": 5429672,
+        "thumb_bytes": 105720,
+        "thumb_functions": 490,
+        "unknown_bytes": 0
+      },
+      "package": "com.samsung.tv.cobalt-perf",
+      "srpm": "com.samsung.tv.cobalt-25.lts.30.1034943-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 3963644,
+        "arm_functions": 10926,
+        "data_bytes": 432984,
+        "mapped_bytes": 4445548,
+        "symbol_bytes": 0,
+        "text_bytes": 4355460,
+        "thumb_bytes": 48920,
+        "thumb_functions": 256,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 3963632,
+        "arm_functions": 10926,
+        "data_bytes": 430952,
+        "mapped_bytes": 4432840,
+        "symbol_bytes": 0,
+        "text_bytes": 4342756,
+        "thumb_bytes": 38256,
+        "thumb_functions": 266,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.tts-engine-vd",
+      "srpm": "org.tizen.tts-engine-neural-0.1-2.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 3809108,
+        "arm_functions": 7216,
+        "data_bytes": 107566,
+        "mapped_bytes": 4057840,
+        "symbol_bytes": 0,
+        "text_bytes": 4009860,
+        "thumb_bytes": 141166,
+        "thumb_functions": 324,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 3794720,
+        "arm_functions": 7217,
+        "data_bytes": 103646,
+        "mapped_bytes": 4020104,
+        "symbol_bytes": 0,
+        "text_bytes": 3972692,
+        "thumb_bytes": 121738,
+        "thumb_functions": 323,
+        "unknown_bytes": 0
+      },
+      "package": "sensor-hal-accelerometer-sensor",
+      "srpm": "sensor-hal-accelerometer-sensor-1.0.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 3364964,
+        "arm_functions": 6627,
+        "data_bytes": 254892,
+        "mapped_bytes": 3620076,
+        "symbol_bytes": 0,
+        "text_bytes": 3612724,
+        "thumb_bytes": 220,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 3587756,
+        "arm_functions": 5416,
+        "data_bytes": 216252,
+        "mapped_bytes": 3804232,
+        "symbol_bytes": 0,
+        "text_bytes": 3797036,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "deviced-ut-component-tomato",
+      "srpm": "deviced-1.0.3-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2601168,
+        "arm_functions": 9143,
+        "data_bytes": 197596,
+        "mapped_bytes": 2798764,
+        "symbol_bytes": 0,
+        "text_bytes": 2789264,
+        "thumb_bytes": 0,
+        "thumb_functions": 0,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 2676872,
+        "arm_functions": 8643,
+        "data_bytes": 196636,
+        "mapped_bytes": 2873508,
+        "symbol_bytes": 0,
+        "text_bytes": 2863936,
+        "thumb_bytes": 0,
+        "thumb_functions": 0,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.ssoservice-gt-tomato",
+      "srpm": "org.tizen.ssoservice-26.09251-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2370320,
+        "arm_functions": 11865,
+        "data_bytes": 313968,
+        "mapped_bytes": 4657404,
+        "symbol_bytes": 0,
+        "text_bytes": 4611080,
+        "thumb_bytes": 1973116,
+        "thumb_functions": 7500,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 2364440,
+        "arm_functions": 11933,
+        "data_bytes": 269428,
+        "mapped_bytes": 4421652,
+        "symbol_bytes": 0,
+        "text_bytes": 4391944,
+        "thumb_bytes": 1787784,
+        "thumb_functions": 7620,
+        "unknown_bytes": 0
+      },
+      "package": "widevine-cdm",
+      "srpm": "widevine-27.19.7-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2008976,
+        "arm_functions": 3995,
+        "data_bytes": 87232,
+        "mapped_bytes": 2096640,
+        "symbol_bytes": 0,
+        "text_bytes": 2084180,
+        "thumb_bytes": 432,
+        "thumb_functions": 16,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 2317944,
+        "arm_functions": 4253,
+        "data_bytes": 96920,
+        "mapped_bytes": 2415312,
+        "symbol_bytes": 0,
+        "text_bytes": 2402912,
+        "thumb_bytes": 448,
+        "thumb_functions": 16,
+        "unknown_bytes": 0
+      },
+      "package": "security-tests",
+      "srpm": "security-tests-25.12.31.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2179776,
+        "arm_functions": 10321,
+        "data_bytes": 127980,
+        "mapped_bytes": 2307756,
+        "symbol_bytes": 0,
+        "text_bytes": 2303636,
+        "thumb_bytes": 0,
+        "thumb_functions": 0,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 2122452,
+        "arm_functions": 11116,
+        "data_bytes": 106228,
+        "mapped_bytes": 2228680,
+        "symbol_bytes": 0,
+        "text_bytes": 2224548,
+        "thumb_bytes": 0,
+        "thumb_functions": 0,
+        "unknown_bytes": 0
+      },
+      "package": "capi-coba-core-tv-mapi",
+      "srpm": "capi-coba-core-tv-mapi-1.0.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2000832,
+        "arm_functions": 9453,
+        "data_bytes": 216116,
+        "mapped_bytes": 3427728,
+        "symbol_bytes": 0,
+        "text_bytes": 3418628,
+        "thumb_bytes": 1210780,
+        "thumb_functions": 4643,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 2000524,
+        "arm_functions": 9453,
+        "data_bytes": 181388,
+        "mapped_bytes": 3249290,
+        "symbol_bytes": 0,
+        "text_bytes": 3240526,
+        "thumb_bytes": 1067378,
+        "thumb_functions": 5029,
+        "unknown_bytes": 0
+      },
+      "package": "widevine-cdm-test",
+      "srpm": "widevine-27.19.7-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1907728,
+        "arm_functions": 3306,
+        "data_bytes": 210326,
+        "mapped_bytes": 2490996,
+        "symbol_bytes": 0,
+        "text_bytes": 2459944,
+        "thumb_bytes": 372942,
+        "thumb_functions": 1475,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1908036,
+        "arm_functions": 3306,
+        "data_bytes": 199390,
+        "mapped_bytes": 2403316,
+        "symbol_bytes": 0,
+        "text_bytes": 2371924,
+        "thumb_bytes": 295890,
+        "thumb_functions": 1583,
+        "unknown_bytes": 0
+      },
+      "package": "playready",
+      "srpm": "playready-26.09.16.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1896928,
+        "arm_functions": 3298,
+        "data_bytes": 225802,
+        "mapped_bytes": 2667296,
+        "symbol_bytes": 0,
+        "text_bytes": 2646760,
+        "thumb_bytes": 544566,
+        "thumb_functions": 2456,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1897704,
+        "arm_functions": 3298,
+        "data_bytes": 215038,
+        "mapped_bytes": 2575632,
+        "symbol_bytes": 0,
+        "text_bytes": 2554288,
+        "thumb_bytes": 462890,
+        "thumb_functions": 2327,
+        "unknown_bytes": 0
+      },
+      "package": "playready-ut-component-tomato",
+      "srpm": "playready-26.09.16.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1856648,
+        "arm_functions": 7527,
+        "data_bytes": 146124,
+        "mapped_bytes": 2002996,
+        "symbol_bytes": 0,
+        "text_bytes": 1946984,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1809896,
+        "arm_functions": 7235,
+        "data_bytes": 145052,
+        "mapped_bytes": 1955172,
+        "symbol_bytes": 0,
+        "text_bytes": 1917184,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-plugins-avplay",
+      "srpm": "webapi-plugins-avplay-7.3-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1760876,
+        "arm_functions": 3041,
+        "data_bytes": 55416,
+        "mapped_bytes": 862656,
+        "symbol_bytes": 1434656,
+        "text_bytes": 2546240,
+        "thumb_bytes": 481020,
+        "thumb_functions": 1614,
+        "unknown_bytes": 269244
+      },
+      "LLVM": {
+        "arm_bytes": 1761668,
+        "arm_functions": 3041,
+        "data_bytes": 51934,
+        "mapped_bytes": 828668,
+        "symbol_bytes": 1408710,
+        "text_bytes": 2473944,
+        "thumb_bytes": 423776,
+        "thumb_functions": 1773,
+        "unknown_bytes": 257718
+      },
+      "package": "playready-test",
+      "srpm": "playready-26.09.16.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1870512,
+        "arm_functions": 3575,
+        "data_bytes": 102960,
+        "mapped_bytes": 1983808,
+        "symbol_bytes": 0,
+        "text_bytes": 1953072,
+        "thumb_bytes": 10336,
+        "thumb_functions": 96,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1721684,
+        "arm_functions": 3659,
+        "data_bytes": 105436,
+        "mapped_bytes": 1831528,
+        "symbol_bytes": 0,
+        "text_bytes": 1799124,
+        "thumb_bytes": 4408,
+        "thumb_functions": 47,
+        "unknown_bytes": 0
+      },
+      "package": "gst-plugins-dash",
+      "srpm": "gst-plugins-dash-0.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1736056,
+        "arm_functions": 11303,
+        "data_bytes": 101860,
+        "mapped_bytes": 1838140,
+        "symbol_bytes": 0,
+        "text_bytes": 1830440,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1686704,
+        "arm_functions": 13721,
+        "data_bytes": 114540,
+        "mapped_bytes": 1801468,
+        "symbol_bytes": 0,
+        "text_bytes": 1793852,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.mbr-daemon",
+      "srpm": "org.tizen.mbr-daemon-0.2.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1658940,
+        "arm_functions": 5145,
+        "data_bytes": 73322,
+        "mapped_bytes": 1849488,
+        "symbol_bytes": 0,
+        "text_bytes": 1846048,
+        "thumb_bytes": 117226,
+        "thumb_functions": 311,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1658988,
+        "arm_functions": 5145,
+        "data_bytes": 71232,
+        "mapped_bytes": 1819914,
+        "symbol_bytes": 0,
+        "text_bytes": 1816422,
+        "thumb_bytes": 89694,
+        "thumb_functions": 499,
+        "unknown_bytes": 0
+      },
+      "package": "argot",
+      "srpm": "argot-0.6.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1596564,
+        "arm_functions": 4145,
+        "data_bytes": 34944,
+        "mapped_bytes": 1631844,
+        "symbol_bytes": 0,
+        "text_bytes": 1624416,
+        "thumb_bytes": 336,
+        "thumb_functions": 12,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1593012,
+        "arm_functions": 4121,
+        "data_bytes": 41136,
+        "mapped_bytes": 1634484,
+        "symbol_bytes": 0,
+        "text_bytes": 1627140,
+        "thumb_bytes": 336,
+        "thumb_functions": 12,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.webserver",
+      "srpm": "org.tizen.webserver-0.4-1.src.rpm"
+    }
+  ],
+  "top_flips": [
+    {
+      "GCC": {
+        "arm_bytes": 180124,
+        "arm_functions": 60,
+        "data_bytes": 340598,
+        "mapped_bytes": 6664012,
+        "symbol_bytes": 0,
+        "text_bytes": 6504964,
+        "thumb_bytes": 6143290,
+        "thumb_functions": 27877,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 9102356,
+        "arm_functions": 28080,
+        "data_bytes": 357712,
+        "mapped_bytes": 9460964,
+        "symbol_bytes": 0,
+        "text_bytes": 9333816,
+        "thumb_bytes": 896,
+        "thumb_functions": 32,
+        "unknown_bytes": 0
+      },
+      "package": "qte-bm",
+      "srpm": "qte-bm-5.5.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 18656,
+        "arm_functions": 32,
+        "data_bytes": 595052,
+        "mapped_bytes": 5630976,
+        "symbol_bytes": 0,
+        "text_bytes": 5612416,
+        "thumb_bytes": 5017268,
+        "thumb_functions": 11670,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 8813916,
+        "arm_functions": 23141,
+        "data_bytes": 445720,
+        "mapped_bytes": 9260532,
+        "symbol_bytes": 0,
+        "text_bytes": 9240736,
+        "thumb_bytes": 896,
+        "thumb_functions": 32,
+        "unknown_bytes": 0
+      },
+      "package": "resource-center-api-ut-component-tomato",
+      "srpm": "resource-center-api-0.9-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 12312,
+        "arm_functions": 21,
+        "data_bytes": 134034,
+        "mapped_bytes": 3402916,
+        "symbol_bytes": 0,
+        "text_bytes": 3390576,
+        "thumb_bytes": 3256570,
+        "thumb_functions": 16284,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 5979128,
+        "arm_functions": 48117,
+        "data_bytes": 179298,
+        "mapped_bytes": 6193500,
+        "symbol_bytes": 0,
+        "text_bytes": 6181568,
+        "thumb_bytes": 35074,
+        "thumb_functions": 293,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.tv-viewer-ut-component-tomato",
+      "srpm": "org.tizen.tv-viewer-0.3.8-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2992,
+        "arm_functions": 5,
+        "data_bytes": 3008,
+        "mapped_bytes": 159716,
+        "symbol_bytes": 3768868,
+        "text_bytes": 4177992,
+        "thumb_bytes": 3922584,
+        "thumb_functions": 7221,
+        "unknown_bytes": 266476
+      },
+      "LLVM": {
+        "arm_bytes": 4918612,
+        "arm_functions": 8066,
+        "data_bytes": 15080,
+        "mapped_bytes": 218596,
+        "symbol_bytes": 4715208,
+        "text_bytes": 5019980,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 102744
+      },
+      "package": "org.tizen.tv-viewer",
+      "srpm": "org.tizen.tv-viewer-0.3.8-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 30384,
+        "arm_functions": 19,
+        "data_bytes": 232546,
+        "mapped_bytes": 1750984,
+        "symbol_bytes": 0,
+        "text_bytes": 1719844,
+        "thumb_bytes": 1488054,
+        "thumb_functions": 4566,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1855960,
+        "arm_functions": 4870,
+        "data_bytes": 157304,
+        "mapped_bytes": 2013936,
+        "symbol_bytes": 0,
+        "text_bytes": 1984104,
+        "thumb_bytes": 672,
+        "thumb_functions": 24,
+        "unknown_bytes": 0
+      },
+      "package": "com.samsung.tv.broadcastingmenu",
+      "srpm": "com.samsung.tv.broadcastingmenu-0.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 22184,
+        "arm_functions": 7,
+        "data_bytes": 160168,
+        "mapped_bytes": 1360324,
+        "symbol_bytes": 0,
+        "text_bytes": 1337732,
+        "thumb_bytes": 1177972,
+        "thumb_functions": 4829,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 1203344,
+        "arm_functions": 3998,
+        "data_bytes": 118832,
+        "mapped_bytes": 1385104,
+        "symbol_bytes": 0,
+        "text_bytes": 1360228,
+        "thumb_bytes": 62928,
+        "thumb_functions": 1166,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.pvr-service",
+      "srpm": "org.tizen.pvr-service-5.18.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 12336,
+        "arm_functions": 22,
+        "data_bytes": 41090,
+        "mapped_bytes": 501436,
+        "symbol_bytes": 0,
+        "text_bytes": 489156,
+        "thumb_bytes": 448010,
+        "thumb_functions": 1594,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 872072,
+        "arm_functions": 2015,
+        "data_bytes": 43544,
+        "mapped_bytes": 916288,
+        "symbol_bytes": 0,
+        "text_bytes": 897844,
+        "thumb_bytes": 672,
+        "thumb_functions": 24,
+        "unknown_bytes": 0
+      },
+      "package": "libpisa-ipc",
+      "srpm": "libpisa-ipc-2.10.11-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 3712,
+        "arm_functions": 4,
+        "data_bytes": 27432,
+        "mapped_bytes": 254336,
+        "symbol_bytes": 0,
+        "text_bytes": 250688,
+        "thumb_bytes": 223192,
+        "thumb_functions": 962,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 697636,
+        "arm_functions": 5435,
+        "data_bytes": 43016,
+        "mapped_bytes": 740764,
+        "symbol_bytes": 0,
+        "text_bytes": 736944,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.AVControl",
+      "srpm": "org.tizen.AVControl-0.2.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 4540,
+        "arm_functions": 4,
+        "data_bytes": 37170,
+        "mapped_bytes": 455344,
+        "symbol_bytes": 0,
+        "text_bytes": 450816,
+        "thumb_bytes": 413634,
+        "thumb_functions": 1007,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 491848,
+        "arm_functions": 1033,
+        "data_bytes": 26632,
+        "mapped_bytes": 518592,
+        "symbol_bytes": 0,
+        "text_bytes": 514124,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.volume-app",
+      "srpm": "org.tizen.volume-app-0.1.4-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2920,
+        "arm_functions": 4,
+        "data_bytes": 5096,
+        "mapped_bytes": 258980,
+        "symbol_bytes": 0,
+        "text_bytes": 256088,
+        "thumb_bytes": 250964,
+        "thumb_functions": 1261,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 474188,
+        "arm_functions": 3136,
+        "data_bytes": 15624,
+        "mapped_bytes": 489924,
+        "symbol_bytes": 0,
+        "text_bytes": 486788,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "libslive-provider-ut-component-tomato",
+      "srpm": "libslive-provider-0.2-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 8520,
+        "arm_functions": 10,
+        "data_bytes": 33456,
+        "mapped_bytes": 427432,
+        "symbol_bytes": 0,
+        "text_bytes": 418880,
+        "thumb_bytes": 385456,
+        "thumb_functions": 1716,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 430468,
+        "arm_functions": 2546,
+        "data_bytes": 31128,
+        "mapped_bytes": 576852,
+        "symbol_bytes": 0,
+        "text_bytes": 566148,
+        "thumb_bytes": 115256,
+        "thumb_functions": 966,
+        "unknown_bytes": 0
+      },
+      "package": "libslive-provider",
+      "srpm": "libslive-provider-0.2-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 11576,
+        "arm_functions": 7,
+        "data_bytes": 21672,
+        "mapped_bytes": 261236,
+        "symbol_bytes": 0,
+        "text_bytes": 248176,
+        "thumb_bytes": 227988,
+        "thumb_functions": 1125,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 365732,
+        "arm_functions": 1110,
+        "data_bytes": 19484,
+        "mapped_bytes": 387612,
+        "symbol_bytes": 0,
+        "text_bytes": 376024,
+        "thumb_bytes": 2396,
+        "thumb_functions": 17,
+        "unknown_bytes": 0
+      },
+      "package": "bm_graphic_ui",
+      "srpm": "bm_graphic_ui-5.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2752,
+        "arm_functions": 4,
+        "data_bytes": 3932,
+        "mapped_bytes": 159612,
+        "symbol_bytes": 0,
+        "text_bytes": 156928,
+        "thumb_bytes": 152928,
+        "thumb_functions": 728,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 313264,
+        "arm_functions": 2628,
+        "data_bytes": 8820,
+        "mapped_bytes": 322196,
+        "symbol_bytes": 0,
+        "text_bytes": 319264,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "esg-api-ut-component-tomato",
+      "srpm": "esg-api-0.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 8444,
+        "arm_functions": 7,
+        "data_bytes": 23784,
+        "mapped_bytes": 234192,
+        "symbol_bytes": 0,
+        "text_bytes": 225576,
+        "thumb_bytes": 201964,
+        "thumb_functions": 803,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 296580,
+        "arm_functions": 813,
+        "data_bytes": 19020,
+        "mapped_bytes": 315828,
+        "symbol_bytes": 0,
+        "text_bytes": 307168,
+        "thumb_bytes": 228,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.tv.ci-app",
+      "srpm": "org.tizen.tv.ci-app-4.01-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1420,
+        "arm_functions": 4,
+        "data_bytes": 3004,
+        "mapped_bytes": 141756,
+        "symbol_bytes": 0,
+        "text_bytes": 140412,
+        "thumb_bytes": 137332,
+        "thumb_functions": 654,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 267420,
+        "arm_functions": 1262,
+        "data_bytes": 10456,
+        "mapped_bytes": 277988,
+        "symbol_bytes": 0,
+        "text_bytes": 276616,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "capi-multiview-tv-ut-component-tomato",
+      "srpm": "capi-multiview-tv-1.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1936,
+        "arm_functions": 4,
+        "data_bytes": 16052,
+        "mapped_bytes": 177048,
+        "symbol_bytes": 0,
+        "text_bytes": 175172,
+        "thumb_bytes": 159060,
+        "thumb_functions": 731,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 232616,
+        "arm_functions": 698,
+        "data_bytes": 11656,
+        "mapped_bytes": 244384,
+        "symbol_bytes": 0,
+        "text_bytes": 242640,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-openvpn-plugin-ut-component-tomato",
+      "srpm": "webapi-openvpn-plugin-2.0-3.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 4664,
+        "arm_functions": 7,
+        "data_bytes": 8892,
+        "mapped_bytes": 75944,
+        "symbol_bytes": 0,
+        "text_bytes": 71248,
+        "thumb_bytes": 62388,
+        "thumb_functions": 306,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 229948,
+        "arm_functions": 1249,
+        "data_bytes": 14240,
+        "mapped_bytes": 244412,
+        "symbol_bytes": 0,
+        "text_bytes": 233772,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.stand-by-scan",
+      "srpm": "org.tizen.stand-by-scan-0.3-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 3364,
+        "arm_functions": 3,
+        "data_bytes": 15616,
+        "mapped_bytes": 163848,
+        "symbol_bytes": 0,
+        "text_bytes": 160392,
+        "thumb_bytes": 144868,
+        "thumb_functions": 668,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 215528,
+        "arm_functions": 707,
+        "data_bytes": 11264,
+        "mapped_bytes": 226904,
+        "symbol_bytes": 0,
+        "text_bytes": 221860,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "capi-multiprofile-tv",
+      "srpm": "capi-multiprofile-tv-1.4.2-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2548,
+        "arm_functions": 3,
+        "data_bytes": 17228,
+        "mapped_bytes": 201096,
+        "symbol_bytes": 0,
+        "text_bytes": 198560,
+        "thumb_bytes": 181320,
+        "thumb_functions": 490,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 211608,
+        "arm_functions": 476,
+        "data_bytes": 12604,
+        "mapped_bytes": 224324,
+        "symbol_bytes": 0,
+        "text_bytes": 221944,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-tvs-plugin",
+      "srpm": "webapi-tvs-plugin-1.5-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 7772,
+        "arm_functions": 31,
+        "data_bytes": 13864,
+        "mapped_bytes": 164252,
+        "symbol_bytes": 0,
+        "text_bytes": 157016,
+        "thumb_bytes": 142616,
+        "thumb_functions": 494,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 211572,
+        "arm_functions": 578,
+        "data_bytes": 10364,
+        "mapped_bytes": 226344,
+        "symbol_bytes": 0,
+        "text_bytes": 219408,
+        "thumb_bytes": 4408,
+        "thumb_functions": 55,
+        "unknown_bytes": 0
+      },
+      "package": "pkgmgr-extension",
+      "srpm": "pkgmgr-extension-1.13.4-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1792,
+        "arm_functions": 4,
+        "data_bytes": 11852,
+        "mapped_bytes": 89436,
+        "symbol_bytes": 0,
+        "text_bytes": 87624,
+        "thumb_bytes": 75792,
+        "thumb_functions": 888,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 188204,
+        "arm_functions": 1563,
+        "data_bytes": 7836,
+        "mapped_bytes": 196152,
+        "symbol_bytes": 0,
+        "text_bytes": 194408,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.contents-recognition-api-ut-component-tomato",
+      "srpm": "org.tizen.contents-recognition-api-1.0.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1264,
+        "arm_functions": 4,
+        "data_bytes": 1940,
+        "mapped_bytes": 91780,
+        "symbol_bytes": 0,
+        "text_bytes": 90592,
+        "thumb_bytes": 88576,
+        "thumb_functions": 410,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 179864,
+        "arm_functions": 542,
+        "data_bytes": 12120,
+        "mapped_bytes": 192096,
+        "symbol_bytes": 0,
+        "text_bytes": 190616,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.pvr-io-proxy",
+      "srpm": "org.tizen.pvr-io-proxy-9.25.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1784,
+        "arm_functions": 8,
+        "data_bytes": 2712,
+        "mapped_bytes": 79976,
+        "symbol_bytes": 0,
+        "text_bytes": 78304,
+        "thumb_bytes": 75480,
+        "thumb_functions": 812,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 161880,
+        "arm_functions": 1376,
+        "data_bytes": 6936,
+        "mapped_bytes": 169040,
+        "symbol_bytes": 0,
+        "text_bytes": 167304,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "zone-framework-ut-component-tomato",
+      "srpm": "zone-framework-5.0.3-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1648,
+        "arm_functions": 3,
+        "data_bytes": 4418,
+        "mapped_bytes": 51876,
+        "symbol_bytes": 0,
+        "text_bytes": 50236,
+        "thumb_bytes": 45810,
+        "thumb_functions": 144,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 156888,
+        "arm_functions": 1014,
+        "data_bytes": 7264,
+        "mapped_bytes": 164264,
+        "symbol_bytes": 0,
+        "text_bytes": 158080,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-unipicture-plugin",
+      "srpm": "webapi-unipicture-plugin-1.0.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1756,
+        "arm_functions": 3,
+        "data_bytes": 8718,
+        "mapped_bytes": 95596,
+        "symbol_bytes": 0,
+        "text_bytes": 93840,
+        "thumb_bytes": 85122,
+        "thumb_functions": 277,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 155252,
+        "arm_functions": 296,
+        "data_bytes": 6316,
+        "mapped_bytes": 161680,
+        "symbol_bytes": 0,
+        "text_bytes": 159816,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-allshare-pepper-plugin",
+      "srpm": "webapi-allshare-pepper-plugin-1.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1960,
+        "arm_functions": 3,
+        "data_bytes": 7124,
+        "mapped_bytes": 110644,
+        "symbol_bytes": 0,
+        "text_bytes": 108692,
+        "thumb_bytes": 101560,
+        "thumb_functions": 240,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 145512,
+        "arm_functions": 273,
+        "data_bytes": 4588,
+        "mapped_bytes": 150212,
+        "symbol_bytes": 0,
+        "text_bytes": 148276,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-systemcontrol-pepper-plugin",
+      "srpm": "webapi-systemcontrol-pepper-plugin-1.7-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1324,
+        "arm_functions": 3,
+        "data_bytes": 7784,
+        "mapped_bytes": 94368,
+        "symbol_bytes": 0,
+        "text_bytes": 93056,
+        "thumb_bytes": 85260,
+        "thumb_functions": 194,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 141236,
+        "arm_functions": 262,
+        "data_bytes": 6588,
+        "mapped_bytes": 147936,
+        "symbol_bytes": 0,
+        "text_bytes": 146660,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-broadcast-pepper-plugin",
+      "srpm": "webapi-broadcast-pepper-plugin-2.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 988,
+        "arm_functions": 4,
+        "data_bytes": 10086,
+        "mapped_bytes": 91860,
+        "symbol_bytes": 0,
+        "text_bytes": 90944,
+        "thumb_bytes": 80786,
+        "thumb_functions": 400,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 135856,
+        "arm_functions": 687,
+        "data_bytes": 5940,
+        "mapped_bytes": 141908,
+        "symbol_bytes": 0,
+        "text_bytes": 140908,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "display-capture-api-ut-component-tomato",
+      "srpm": "display-capture-api-0.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1420,
+        "arm_functions": 4,
+        "data_bytes": 2564,
+        "mapped_bytes": 87616,
+        "symbol_bytes": 0,
+        "text_bytes": 86280,
+        "thumb_bytes": 83632,
+        "thumb_functions": 770,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 127572,
+        "arm_functions": 519,
+        "data_bytes": 8524,
+        "mapped_bytes": 136208,
+        "symbol_bytes": 0,
+        "text_bytes": 134908,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "settings-api-ut-component-tomato",
+      "srpm": "settings-api-0.1.3-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2488,
+        "arm_functions": 3,
+        "data_bytes": 7788,
+        "mapped_bytes": 46376,
+        "symbol_bytes": 0,
+        "text_bytes": 43900,
+        "thumb_bytes": 36100,
+        "thumb_functions": 183,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 125928,
+        "arm_functions": 597,
+        "data_bytes": 11676,
+        "mapped_bytes": 137716,
+        "symbol_bytes": 0,
+        "text_bytes": 130092,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "org.tizen.contents-recognition-api",
+      "srpm": "org.tizen.contents-recognition-api-1.0.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2416,
+        "arm_functions": 3,
+        "data_bytes": 5236,
+        "mapped_bytes": 79476,
+        "symbol_bytes": 0,
+        "text_bytes": 77044,
+        "thumb_bytes": 71824,
+        "thumb_functions": 237,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 114332,
+        "arm_functions": 298,
+        "data_bytes": 3916,
+        "mapped_bytes": 118360,
+        "symbol_bytes": 0,
+        "text_bytes": 115044,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-debugtool-plugin",
+      "srpm": "webapi-debugtool-plugin-1.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2080,
+        "arm_functions": 3,
+        "data_bytes": 7624,
+        "mapped_bytes": 80220,
+        "symbol_bytes": 0,
+        "text_bytes": 78164,
+        "thumb_bytes": 70516,
+        "thumb_functions": 118,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 105224,
+        "arm_functions": 123,
+        "data_bytes": 5980,
+        "mapped_bytes": 111316,
+        "symbol_bytes": 0,
+        "text_bytes": 109116,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "settings-api",
+      "srpm": "settings-api-0.1.3-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1384,
+        "arm_functions": 3,
+        "data_bytes": 5260,
+        "mapped_bytes": 81876,
+        "symbol_bytes": 0,
+        "text_bytes": 80508,
+        "thumb_bytes": 75232,
+        "thumb_functions": 150,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 104312,
+        "arm_functions": 214,
+        "data_bytes": 4208,
+        "mapped_bytes": 108632,
+        "symbol_bytes": 0,
+        "text_bytes": 107272,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-timer-pepper-plugin",
+      "srpm": "webapi-timer-pepper-plugin-2.1-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 916,
+        "arm_functions": 3,
+        "data_bytes": 4092,
+        "mapped_bytes": 48116,
+        "symbol_bytes": 0,
+        "text_bytes": 47212,
+        "thumb_bytes": 43108,
+        "thumb_functions": 90,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 97572,
+        "arm_functions": 94,
+        "data_bytes": 3568,
+        "mapped_bytes": 101252,
+        "symbol_bytes": 0,
+        "text_bytes": 100384,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-billing-pepper-plugin",
+      "srpm": "webapi-billing-pepper-plugin-1.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1360,
+        "arm_functions": 3,
+        "data_bytes": 5078,
+        "mapped_bytes": 68072,
+        "symbol_bytes": 0,
+        "text_bytes": 66728,
+        "thumb_bytes": 61634,
+        "thumb_functions": 134,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 90148,
+        "arm_functions": 158,
+        "data_bytes": 3856,
+        "mapped_bytes": 94116,
+        "symbol_bytes": 0,
+        "text_bytes": 92576,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-productinfo-pepper-plugin",
+      "srpm": "webapi-productinfo-pepper-plugin-4.1-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1972,
+        "arm_functions": 3,
+        "data_bytes": 6634,
+        "mapped_bytes": 78600,
+        "symbol_bytes": 0,
+        "text_bytes": 76608,
+        "thumb_bytes": 69994,
+        "thumb_functions": 212,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 90004,
+        "arm_functions": 228,
+        "data_bytes": 5496,
+        "mapped_bytes": 95612,
+        "symbol_bytes": 0,
+        "text_bytes": 93640,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-appcommon-pepper-plugin",
+      "srpm": "webapi-appcommon-pepper-plugin-3.9-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 4040,
+        "arm_functions": 7,
+        "data_bytes": 11854,
+        "mapped_bytes": 112608,
+        "symbol_bytes": 0,
+        "text_bytes": 108624,
+        "thumb_bytes": 96714,
+        "thumb_functions": 405,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 88544,
+        "arm_functions": 809,
+        "data_bytes": 10762,
+        "mapped_bytes": 152924,
+        "symbol_bytes": 0,
+        "text_bytes": 141464,
+        "thumb_bytes": 53618,
+        "thumb_functions": 258,
+        "unknown_bytes": 0
+      },
+      "package": "feature-config-daemon",
+      "srpm": "feature-config-daemon-1.0.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1480,
+        "arm_functions": 3,
+        "data_bytes": 5212,
+        "mapped_bytes": 75960,
+        "symbol_bytes": 0,
+        "text_bytes": 74484,
+        "thumb_bytes": 69268,
+        "thumb_functions": 152,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 86428,
+        "arm_functions": 220,
+        "data_bytes": 4068,
+        "mapped_bytes": 90608,
+        "symbol_bytes": 0,
+        "text_bytes": 89296,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-broadcastapputil-plugin",
+      "srpm": "webapi-broadcastapputil-plugin-1.0-1.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 2372,
+        "arm_functions": 6,
+        "data_bytes": 6464,
+        "mapped_bytes": 72868,
+        "symbol_bytes": 0,
+        "text_bytes": 70520,
+        "thumb_bytes": 64032,
+        "thumb_functions": 129,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 80552,
+        "arm_functions": 134,
+        "data_bytes": 5020,
+        "mapped_bytes": 85796,
+        "symbol_bytes": 0,
+        "text_bytes": 83508,
+        "thumb_bytes": 224,
+        "thumb_functions": 8,
+        "unknown_bytes": 0
+      },
+      "package": "webapi-aifw-plugin",
+      "srpm": "webapi-aifw-plugin-1.0-0.src.rpm"
+    },
+    {
+      "GCC": {
+        "arm_bytes": 1000,
+        "arm_functions": 4,
+        "data_bytes": 8272,
+        "mapped_bytes": 64752,
+        "symbol_bytes": 0,
+        "text_bytes": 63836,
+        "thumb_bytes": 55480,
+        "thumb_functions": 576,
+        "unknown_bytes": 0
+      },
+      "LLVM": {
+        "arm_bytes": 80232,
+        "arm_functions": 392,
+        "data_bytes": 5848,
+        "mapped_bytes": 86192,
+        "symbol_bytes": 0,
+        "text_bytes": 85348,
+        "thumb_bytes": 112,
+        "thumb_functions": 4,
+        "unknown_bytes": 0
+      },
+      "package": "coreapp-api-ut-component-tomato",
+      "srpm": "coreapp-api-0.1.1-1.src.rpm"
+    }
+  ]
+}
