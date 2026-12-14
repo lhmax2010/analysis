@@ -1,7 +1,7 @@
 # Monday PM review · S18 shelf head audit
 
-Review the [single Native paste block](native-shelf-head-command.txt) and
-[both command hashes](shelf-prediction.sha256) before giving it to the operator.
+PM approved the [single Native paste block](native-shelf-head-command.txt) from
+`f98b0ad`. Confirm [both command hashes](shelf-prediction.sha256) before execution.
 The audit is for Monday 14 December Pacific time or later, on Native
 `chengkai@risc-v-Alienware-Aurora-R16`. The operator confirms PM approval and
 an active `p4 login` at the audit prompt. The command uses `/usr/bin/python3`
@@ -9,7 +9,8 @@ and the Python standard library.
 
 It reads the pinned armv7l snapshot and the retained x86_64 QB 19619485 full list.
 The armv7l count and SHA-256 are fixed. The x86_64 byte count is fixed and its
-SHA-256 is recorded at collection. The embedded S18 manifest is checked against
+SHA-256 is recorded at collection. The workstation reader checks that hash
+against the 12 December receipt. The embedded S18 manifest is checked against
 the 930-line historical SHA-256 and supplies the matched regular shelf CLs.
 
 The command uses only `p4 -G describe -S -s` and `p4 -G files`, in batches.
@@ -34,6 +35,12 @@ more packet parts, use the same reviewed paste block in `export` mode and
 give the workdir basename, artifact name and `PACKET_NEXT_PART` value.
 Save the packet pages for each artifact in a separate transcript. The runtime
 is dominated by P4 queries and contains no builds, board activity or GitHub writes.
+
+On the workstation, run `/usr/bin/python3 -B lite/shelf_mapping.py predict --packet forecast-transcript.txt`
+to verify and preview the A/B/C counts, full candidate table and shelf freshness.
+Add `--write-plan` after review to update the forecast. The reader validates the
+packet SHA-256, the S18 and Lite roster identities, and the known counts of
+2,242 armv7l, 43 x86_64 and 39 shared paths.
 
 The first QB remains coreclr-only until PM decides. The audit makes no P4,
 OBS or QB changes and writes no manifest files. [Forecast](predicted-shelves.md)

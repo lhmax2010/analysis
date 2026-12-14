@@ -15,6 +15,7 @@ LITE = HERE.parent
 sys.path.insert(0, str(LITE))
 from hq_submission.read_receipts import unpack_if_packet
 from qb_plan.make_shelf_head_command import DELIMITER, make_payload
+from qb_plan import render_shelf_forecast
 from qb_plan.render_shelf_forecast import load_catalog, render, validate_receipt
 from shelf_prediction import FIRST_ARM_COUNT, FIRST_ARM_SHA, REGULAR_SHA, SCHEMA, lite_roster, map_forecast
 
@@ -70,7 +71,11 @@ class MappingTests(unittest.TestCase):
         packet = (f"PACKET forecast.json encoding=zlib+base64 sha256={sha256(raw).hexdigest()} parts=1\n"
                   f"PART 0001/0001 {base64.b64encode(zlib.compress(raw)).decode()}\n").encode()
         receipt = json.loads(unpack_if_packet(packet))
-        validate_receipt(receipt, ENTRIES)
+        with self.assertRaisesRegex(ValueError, "audit roster identity"):
+            validate_receipt(receipt, ENTRIES)
+        pinned_fixture = {"X86_SHA": forecast["x86_sha256"], "BASELINE_COUNTS": forecast["architecture_counts"]}
+        with patch.multiple(render_shelf_forecast, **pinned_fixture):
+            validate_receipt(receipt, ENTRIES)
         report = render({"entries": ENTRIES, "gcc_cohort": [{"package": "something-else", "shelf_cl": "2"}]},
                         receipt, forecast["x86_sha256"])
         self.assertIn("| A · Exact path | 1 |", report)
@@ -79,7 +84,8 @@ class MappingTests(unittest.TestCase):
         self.assertIn("needs_rebase_or_conflict_review", report)
         self.assertNotIn("No Lite target", report)
         receipt["rows"][0]["matches"][0][0] = "//lite/Product/substituted"
-        with self.assertRaisesRegex(ValueError, "path relation"):
+        with (patch.multiple(render_shelf_forecast, **pinned_fixture),
+              self.assertRaisesRegex(ValueError, "path relation")):
             validate_receipt(receipt, ENTRIES)
 
     def test_pinned_catalog_and_hq_cohort(self):

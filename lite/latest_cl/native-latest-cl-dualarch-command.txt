@@ -1,7 +1,7 @@
 bash -o pipefail -c 'src=$(cat && printf .) || exit 2
 src=${src%.}
 digest=$(printf "%s" "$src" | sha256sum) || exit 2
-[ "${digest%% *}" = "cc97d0755005f15f7983b3a772941cc19e62e191d09e89cd57a0395df809844a" ] || { printf "%s\n" LITE_PAYLOAD_SHA256_MISMATCH >&2; exit 2; }
+[ "${digest%% *}" = "111f2114ec26eda9f01f5b1a42acb3048bce91209e36f27a2a2e178a97406d70" ] || { printf "%s\n" LITE_PAYLOAD_SHA256_MISMATCH >&2; exit 2; }
 exec /usr/bin/python3 -I -B -c "$src" </dev/tty' <<'LITE_LATEST_CL_VERIFIED_PYTHON'
 """Snapshot an unpinned Lite base and compare two QB-resolved source lists."""
 
@@ -183,9 +183,8 @@ def utc(now):
 
 
 def previous_base(directory, today):
-    day = today - timedelta(days=1)
-    prefix = day.strftime("%Y%m%dT")
-    names = (name for name in os.listdir(directory) if name.startswith(prefix) and UTC_STAMP.fullmatch(name))
+    cutoff = today.strftime("%Y%m%d")
+    names = (name for name in os.listdir(directory) if UTC_STAMP.fullmatch(name) and name[:8] < cutoff)
     for name in sorted(names, reverse=True):
         snapshot = os.open(name, DIR_FLAGS, dir_fd=directory)
         try:
@@ -201,10 +200,11 @@ def previous_base(directory, today):
             need(sha(blob) == receipt["base"]["sha256"], f"previous-day base SHA-256 mismatch: {name}")
             prior = read_archived_base(blob)
             need(len(prior) == receipt["base"]["lines"], f"previous-day base line count mismatch: {name}")
-            return day, name, prior
+            prior_day = datetime.strptime(name[:8], "%Y%m%d").date()
+            return prior_day, name, prior
         finally:
             os.close(snapshot)
-    return day, None, None
+    return today - timedelta(days=1), None, None
 
 
 def base_diff(directory, today, current):

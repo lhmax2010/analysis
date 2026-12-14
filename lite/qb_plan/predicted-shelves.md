@@ -30,7 +30,8 @@ rosters are on Native. Armv7l is the 2,242-path first snapshot
 `20261212T102359.603158Z` with SHA-256
 `2fad7003ad5b211d6e6991126c6c29b39af5622af974e31f954564dc8fd9814b`.
 The retained x86_64 full list is from QB `19619485` and is 5,377 bytes.
-The audit records its SHA-256 and per-architecture path counts.
+Its confirmed SHA-256 is `91d3434bca6afdae3b95fc4f46f9adc09c6a8d686c47806708736257b1db00fc`.
+The receipt reader expects 43 x86_64 and 39 shared paths.
 
 The [Native audit](shelf-head-review.md) returns a verified receipt containing the full membership.
 Run `/usr/bin/python3 -B lite/shelf_mapping.py predict --packet forecast-transcript.txt --write-plan`

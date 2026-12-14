@@ -90,12 +90,31 @@ class DailyQBTest(unittest.TestCase):
         self.assertEqual(files[qb.DIFF_NAME].decode().splitlines(),
                          ["change\tpath", "added\t//TIZEN/[MAIN]/added/...", "removed\t//TIZEN/[MAIN]/removed/..."])
 
-    def test_no_previous_day_does_not_fall_back(self):
-        self.add_baseline(9, ("stale", 1))
-        self.set_gcc(("today", 2))
-        _, files, receipt = qb.run(self.root, time(11), self.gcc)
+    def test_no_earlier_day_excludes_same_day(self):
+        self.add_baseline(12, ("arm-only", 1), hour=10)
+        self.set_gcc(("arm-only", 2))
+        x86 = self.work / "gcc-x86_64.xml"
+        x86.write_bytes(xml(("x86-only", 1)))
+        _, files, receipt = qb.run(self.root, time(12, 15), self.gcc, gcc_x86_path=x86)
         self.assertEqual(files[qb.DIFF_NAME], b"change\tpath\n")
         self.assertEqual(receipt["base_diff"]["status"], "no_previous_day_baseline")
+
+    def test_next_daily_run_compares_with_latest_completed_snapshot_across_gap(self):
+        self.add_baseline(12, ("arm-only", 1), hour=10)
+        x86 = self.work / "gcc-x86_64.xml"
+        x86.write_bytes(xml(("x86-only", 1)))
+        self.set_gcc(("arm-only", 2))
+        wanted = qb.run(self.root, time(12, 15), self.gcc, gcc_x86_path=x86)[0]
+        self.llvm.write_bytes(self.gcc.read_bytes())
+        qb.run(self.root, time(13), self.gcc, self.llvm, make_base=False)
+        (self.root / qb.stamp(time(13, 2))).mkdir()
+        self.set_gcc(("arm-only", 3), ("fresh", 1))
+        _, files, receipt = qb.run(self.root, time(14), self.gcc, gcc_x86_path=x86)
+        self.assertEqual(receipt["base_diff"], {
+            "previous_snapshot_utc": wanted, "previous_utc_day": "2026-12-12",
+            "status": "compared", "added": 1, "removed": 0,
+        })
+        self.assertEqual(files[qb.DIFF_NAME], b"change\tpath\nadded\t//TIZEN/[MAIN]/fresh/...\n")
 
     def test_pair_reports_every_mismatch_with_both_cl_values(self):
         self.set_gcc(("equal", 4), ("change", 100), ("gcc_only", 1), ("conflict_same", 9), ("conflict_same", 10))

@@ -5,7 +5,6 @@ from collections import Counter
 from html import escape
 import json
 from pathlib import Path
-import re
 import sys
 from xml.etree.ElementTree import ParseError
 
@@ -23,6 +22,8 @@ else:
     )
 
 HERE = Path(__file__).resolve().parent
+X86_SHA = "91d3434bca6afdae3b95fc4f46f9adc09c6a8d686c47806708736257b1db00fc"
+BASELINE_COUNTS = {"armv7l": FIRST_ARM_COUNT, "x86_64": 43, "shared": 39}
 STATUSES = {"at_head", "at_head_with_adds", "needs_rebase_or_conflict_review", "manual_review", "shelf_unverified"}
 ORDER = (
     ("Exact-path build fixes", "Review the first QB candidates against Lite head and the first LLVM diagnostics."),
@@ -63,7 +64,7 @@ def load_catalog():
 def validate_receipt(receipt, entries):
     require(receipt.get("schema") == SCHEMA and receipt.get("s18_sha256") == REGULAR_SHA
             and receipt.get("arm_sha256") == FIRST_ARM_SHA
-            and re.fullmatch(r"[0-9a-f]{64}", receipt["x86_sha256"]), "audit roster identity differs")
+            and receipt.get("x86_sha256") == X86_SHA, "audit roster identity differs")
     rows = receipt["rows"]
     by_cl = {entry["cl"]: entry for entry in entries}
     require(len(rows) == len(by_cl) and {row["cl"] for row in rows} == by_cl.keys(), "audit shelf roster differs")
@@ -88,8 +89,7 @@ def validate_receipt(receipt, entries):
     head = receipt["head_status"]
     require(head.keys() == matched and set(head.values()) <= STATUSES, "missing or invalid head status")
     counts = receipt["architecture_counts"]
-    require(all(type(counts[key]) is int for key in (*ARCHES, "shared"))
-            and counts["armv7l"] == FIRST_ARM_COUNT and 0 < counts["x86_64"]
+    require(counts == BASELINE_COUNTS and all(type(counts[key]) is int for key in (*ARCHES, "shared"))
             and all(len(observed[arch]) <= counts[arch] for arch in ARCHES)
             and len(observed["armv7l"] & observed["x86_64"]) <= counts["shared"] <= min(counts[a] for a in ARCHES),
             "audit architecture counts differ")
@@ -165,11 +165,12 @@ def main(argv=None):
         if args.arm:
             require(args.x86 and not args.receipt_sha256, "--arm requires --x86")
             arm, x86 = read_bytes(args.arm), read_bytes(args.x86)
-            require(shelf_sha(arm) == FIRST_ARM_SHA and len(x86) == FIRST_X86_SIZE,
+            require(shelf_sha(arm) == FIRST_ARM_SHA and len(x86) == FIRST_X86_SIZE and shelf_sha(x86) == X86_SHA,
                     "retained Lite roster identity differs")
             arm_roster, x86_roster = lite_roster(arm), lite_roster(x86)
             require(len(arm_roster) == FIRST_ARM_COUNT, "first armv7l path count differs")
             forecast = map_forecast(catalog["entries"], arm_roster, x86_roster)
+            require(forecast["architecture_counts"] == BASELINE_COUNTS, "Lite roster counts differ")
             rendered = render(catalog, forecast, shelf_sha(x86))
         else:
             require(not args.x86, "--x86 is only used with --arm")

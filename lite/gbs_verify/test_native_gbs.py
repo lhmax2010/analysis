@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tarfile
 import tempfile
@@ -56,16 +57,99 @@ class NativeGBSTest(unittest.TestCase):
         seen = []
         def run(argv, **kwargs):
             seen.append(argv)
-            Path(argv[4]).write_bytes(b"staged bytes")
+            staged = Path(argv[4])
+            staged.write_bytes(b"staged bytes")
+            staged.chmod(0o444)
             return subprocess.CompletedProcess(argv, 0, b"", b"")
         with patch.object(gbs, "p4_files", return_value=data), patch.object(gbs.subprocess, "run", side_effect=run):
             rows = gbs.print_head(root, self.work / "source")
         self.assertEqual(seen[0][:4], ["p4", "print", "-q", "-o"])
         self.assertEqual(seen[0][-1], root + "/foo%40bar#3")
         self.assertEqual(rows[0]["sha256"], gbs.digest(b"staged bytes"))
-        self.assertTrue((self.work / "source/foo@bar").stat().st_mode & 0o111)
+        self.assertEqual(stat.S_IMODE((self.work / "source/foo@bar").stat().st_mode), 0o755)
         with self.assertRaises(ValueError):
             gbs.relative_depot("a/../b")
+
+    def test_stage_read_only_spec_source0_and_packaging_patch(self):
+        scope = "//TIZEN/fixture"
+        spec_path, archive_path, patch_path = ("packaging/fixture.spec", "packaging/fixture-1.0.tar.gz",
+                                               "packaging/vendor.patch")
+        original = self.work / "print-input"
+        (original / "packaging").mkdir(parents=True)
+        (original / spec_path).write_text("Name: fixture\nVersion: 1.0\nSource0: %{name}-%{version}.tar.gz\n"
+                                         "Patch0: vendor.patch\n%prep\n%setup -q\n%build\n: compile\n")
+        (original / patch_path).write_bytes(b"retained vendor patch\n")
+        tree = self.work / "fixture-1.0"
+        tree.mkdir()
+        (tree / "source.c").write_text("int main(void) { return 0; }\n")
+        with tarfile.open(original / archive_path, "w:gz") as archive:
+            archive.add(tree, arcname=tree.name)
+        rows = [{"depotFile": scope + "/" + file, "rev": "1", "change": "10", "type": "text"}
+                for file in (spec_path, archive_path, patch_path)]
+        for file in (spec_path, archive_path, patch_path):
+            (original / file).chmod(0o444)
+        run = subprocess.run
+        unarchive = gbs.materialize_source0
+
+        def print_fixture(argv, **kwargs):
+            if argv[:2] == ["p4", "print"]:
+                relative = argv[-1].removeprefix(scope + "/").removesuffix("#1")
+                shutil.copy2(original / relative, Path(argv[4]))
+                return subprocess.CompletedProcess(argv, 0, b"", b"")
+            return run(argv, **kwargs)
+
+        def check_staged_modes(root, spec):
+            for file in (spec_path, archive_path, patch_path):
+                self.assertEqual(stat.S_IMODE((root / file).stat().st_mode), 0o644)
+            return unarchive(root, spec)
+
+        with (patch.object(gbs, "p4_files", return_value=rows),
+              patch.object(gbs.subprocess, "run", side_effect=print_fixture),
+              patch.object(gbs, "materialize_source0", side_effect=check_staged_modes)):
+            stage, metadata = gbs.stage(self.work, "x86_64-package", [scope], os.environ.copy())
+        self.assertIn("LITE_GBS_PROBE phase=prep", (stage / spec_path).read_text())
+        self.assertTrue((stage / "source.c").is_file())
+        self.assertFalse((stage / archive_path).exists())
+        self.assertEqual(metadata["source0_sha256"], gbs.file_sha(original / archive_path))
+        self.assertEqual((stage / patch_path).read_bytes(), (original / patch_path).read_bytes())
+        self.assertTrue(all(stat.S_IMODE((original / path).stat().st_mode) == 0o444
+                            for path in (spec_path, archive_path, patch_path)))
+
+    def test_refuses_to_chmod_linked_stage_files(self):
+        unchanged = self.work / "original"
+        unchanged.write_text("source")
+        unchanged.chmod(0o444)
+        linked = self.work / "linked"
+        linked.symlink_to(unchanged)
+        with self.assertRaises(OSError):
+            gbs.staged_file_sha(linked, "text")
+        linked.unlink()
+        os.link(unchanged, linked)
+        with self.assertRaisesRegex(ValueError, "private"):
+            gbs.staged_file_sha(linked, "text")
+        self.assertEqual(stat.S_IMODE(unchanged.stat().st_mode), 0o444)
+
+    def test_lane_blockers_name_the_operation(self):
+        indexes = ({"//TIZEN/fixture": "1"}, {})
+        feed = {"base/armv7l": "http://fixture/"}
+        report = {}
+        scopes = {"product-lib": ["//TIZEN/fixture"]}
+        audit = self.work / "audit"
+        audit.mkdir()
+        source = self.work / "source"
+        source.mkdir()
+        with (patch.object(gbs, "repository_inputs", return_value=(gbs.PRODUCT, feed, {"base/armv7l": gbs.digest(b"r")})),
+              patch.object(gbs, "config_text", return_value=""),
+              patch.object(gbs, "choose_sources", return_value=scopes),
+              patch.object(gbs, "stage", return_value=(source, {"scope": "//TIZEN/fixture", "spec": "fixture.spec"})),
+              patch.object(gbs, "exec_metadata", side_effect=PermissionError("fixture access denied")),
+              patch.object(gbs, "fetch", return_value=b"r"),
+              patch.object(gbs, "summary_packet", side_effect=lambda _, data: report.update(data))):
+            self.assertEqual(gbs.audit(audit, b"GCC", b"Clang", b"patch", indexes, {}), 3)
+        self.assertTrue(report["repository_metadata_unchanged"])
+        self.assertEqual([row["status"] for row in report["lanes"]], ["blocked", "blocked"])
+        for row in report["lanes"]:
+            self.assertRegex(row["reason"], r"^run GBS build \(.+/gbs.log\): fixture access denied$")
 
     def test_arm_mapping_spans(self):
         sections = """  [ 7] .text PROGBITS 00000100 000800 000040 00 AX 0 0 4

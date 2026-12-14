@@ -8,7 +8,24 @@ Workstation RPM 4.18.2 expanded the prep/build/install hooks and compiler macros
 
 ## Local GBS results
 
-The operator started the audit on 12 December. Results are pending the Monday receipt. [Audit procedure](../gbs_verify/README.md) · [Workstation receipt reader](read_receipts.py)
+**HQ handoff blocked.** Run `lite-gbs-verify-20261212T153311Z-7j7yxnw6` stopped
+on `[Errno 13] Permission denied` in the staged specs before GBS started.
+Repository metadata matched before and after the audit. The rerun uses
+LLVM Base `tizen-10.0-base-dev-llvm-standard_20261113.1` and GCC Lite QB
+`19619485` Product dependencies in both lanes. [GBS rerun](../gbs_verify/README.md)
+
+| Package / variant | Architecture | GCC | Clang | Staged spec |
+|---|---|---|---|---|
+| libmm-common | armv7l | Blocked | Blocked | `libmm-common.spec` |
+| org.tizen.tv-viewer | armv7l | Blocked | Blocked | `org.tizen.tv-viewer.spec` |
+| coreclr-diagnostics, unpatched | armv7l | Blocked | Blocked | `coreclr-diagnostics.spec` |
+| coreclr-diagnostics, patched | armv7l | Blocked | Blocked | `coreclr-diagnostics.spec` |
+| capi-base-common | x86_64 | Blocked | Blocked | `capi-base-common.spec` |
+
+Build times, RPM sizes, build-root compiler and Optflags evidence, viewer
+ARM/Thumb counts, and coreclr patch checks are pending the rerun.
+
+GBS packet SHA-256 `0a9afe9fe198a40eb5316e3533b13a26c1c2d83c15fb1a10f5309ef059ee2ca6`.
 
 ## HQ submission
 

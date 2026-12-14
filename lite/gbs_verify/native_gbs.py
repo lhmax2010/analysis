@@ -2,6 +2,7 @@
 
 import base64
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -52,6 +53,23 @@ printf 'LITE_GBS_PROBE phase=PHASE rpm_CXX=%%s\\n' '%{?__cxx}'
 def need(ok, explanation):
     if not ok:
         raise ValueError(explanation)
+
+
+OPERATION_ERRORS = (OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError, tarfile.TarError)
+
+
+class OperationError(ValueError):
+    pass
+
+
+@contextmanager
+def operation(label):
+    try:
+        yield
+    except OperationError:
+        raise
+    except OPERATION_ERRORS as exc:
+        raise OperationError(f"{label}: {exc}") from exc
 
 
 def digest(blob):
@@ -159,18 +177,36 @@ def relative_depot(path):
     return Path(*parts)
 
 
+def staged_file_sha(path, file_type):
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+    with os.fdopen(os.open(path, flags), "rb") as source:
+        info = os.fstat(source.fileno())
+        need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == os.geteuid(),
+             f"expected a private, owner-held regular P4 copy: {path}")
+        mode = stat.S_IMODE(info.st_mode) | stat.S_IWUSR
+        if "x" in file_type.partition("+")[2] or file_type.startswith("x"):
+            mode |= 0o111
+        if mode != stat.S_IMODE(info.st_mode):
+            os.fchmod(source.fileno(), mode)
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
 def print_head(scope, dest):
     dest.mkdir()
-    rows = p4_files(scope)
-    need(rows, f"no files at P4 head: {scope}")
+    with operation(f"list P4 head files for {scope}"):
+        rows = p4_files(scope)
+        need(rows, f"no files at P4 head: {scope}")
     links = []
     for row in rows:
         path = dest / relative_depot(row["depotFile"][len(scope) + 1:])
         path.parent.mkdir(parents=True, exist_ok=True)
         need(not path.exists() and not path.is_symlink(), f"duplicate P4 destination: {path}")
-        result = subprocess.run(["p4", "print", "-q", "-o", str(path), row["depotFile"] + "#" + row["rev"]],
-                                cwd=WORKSPACE, capture_output=True, timeout=600)
-        need(not result.returncode and not result.stderr.strip(), f"p4 print failed: {row['depotFile']}#{row['rev']}")
+        file_rev = row["depotFile"] + "#" + row["rev"]
+        with operation(f"p4 print {file_rev}"):
+            result = subprocess.run(["p4", "print", "-q", "-o", str(path), file_rev],
+                                    cwd=WORKSPACE, capture_output=True, timeout=600)
+            need(not result.returncode and not result.stderr.strip(),
+                 result.stderr.decode(errors="replace").strip() or f"exit status {result.returncode}")
         if row["type"].split("+")[0] == "symlink":
             target = os.readlink(path) if path.is_symlink() else path.read_text().rstrip("\n")
             need(target and not os.path.isabs(target) and (path.parent / target).resolve().is_relative_to(dest),
@@ -179,10 +215,8 @@ def print_head(scope, dest):
             links.append((path, target))
             row["sha256"] = digest(os.fsencode(target))
         else:
-            need(path.is_file() and not path.is_symlink(), f"invalid staged P4 file: {path}")
-            if "x" in row["type"].partition("+")[2] or row["type"].startswith("x"):
-                path.chmod(path.stat().st_mode | 0o111)
-            row["sha256"] = file_sha(path)
+            with operation(f"make staged P4 copy owner-writable and hash it ({path})"):
+                row["sha256"] = staged_file_sha(path, row["type"])
     for path, target in links:
         path.symlink_to(target)
         need(path.resolve().is_relative_to(dest), f"symlink escapes staged source: {path}")
@@ -275,28 +309,35 @@ def stage(work, label, scopes, env):
     candidates = work / "p4" / label
     candidates.mkdir(parents=True)
     for number, scope in enumerate(scopes, 1):
-        if not p4_files(scope, "packaging/*.spec"):
+        with operation(f"look up packaging spec at P4 head for {scope}"):
+            specs = p4_files(scope, "packaging/*.spec")
+        if not specs:
             continue
         source = candidates / str(number)
         records = print_head(scope, source)
-        spec = spec_file(source, names.get(label, (scope.rsplit("/", 1)[-1],)))
-        spec_text = spec.read_text()
+        with operation(f"select and read staged packaging spec in {source}"):
+            spec = spec_file(source, names.get(label, (scope.rsplit("/", 1)[-1],)))
+            spec_text = spec.read_text()
         if label == "product-lib" and not re.search(r"%(?:\{\??optflags\}|optflags\b|cmake\b|configure\b|meson\b)", spec_text):
             continue
         if label == "coreclr-diagnostics":
             need(re.search(r"(?mi)^Version:\s*8\.0\.547301\s*$", spec_text), "coreclr P4 head is not 8.0.547301")
-        src0 = materialize_source0(source, spec)
+        with operation(f"materialize Source0 for {spec}"):
+            src0 = materialize_source0(source, spec)
         if label == "org.tizen.tv-viewer":
             need(re.search(r"\bcmake\b|%cmake", spec_text, re.I) or next(source.rglob("CMakeLists.txt"), None),
                  "expected tv-viewer CMake sources")
         relative = spec.relative_to(source)
-        instrument(spec)
-        commit = make_git(source, env)
+        with operation(f"instrument staged spec {spec}"):
+            instrument(spec)
+        with operation(f"create local staged Git snapshot in {source}"):
+            commit = make_git(source, env)
         result = {"scope": scope, "spec": str(relative), "p4_head_files": len(records),
                   "p4_head_max_cl": max(int(r["change"]) for r in records), "local_commit": commit, **src0}
         ledger = candidates / f"{number}-head.json"
-        ledger.write_bytes(json_blob(records))
-        result["p4_head_receipt_sha256"] = file_sha(ledger)
+        with operation(f"write and hash staged P4 inventory {ledger}"):
+            ledger.write_bytes(json_blob(records))
+            result["p4_head_receipt_sha256"] = file_sha(ledger)
         return source, result
     raise ValueError(f"no qualifying P4 head project for {label} in the Lite roster")
 
@@ -494,32 +535,36 @@ def config_text(arch, urls):
 
 def build_one(work, variant, lane, arch, source, src, config, env):
     here = work / "runs" / variant / lane
-    here.mkdir(parents=True)
     local = here / "package"
-    shutil.copytree(source, local, symlinks=True)
     root = here / "GBS-ROOT"
     conf = work / f"{lane}.conf"
     log = here / "gbs.log"
     job_env = env.copy()
-    for key, subdir in (("TMPDIR", "tmp"), ("XDG_CACHE_HOME", "cache"), ("NUGET_PACKAGES", "nuget"),
-                        ("DOTNET_CLI_HOME", "dotnet")):
-        directory = here / subdir
-        directory.mkdir()
-        job_env[key] = str(directory)
+    with operation(f"prepare local GBS lane in {here}"):
+        here.mkdir(parents=True)
+        shutil.copytree(source, local, symlinks=True)
+        for key, subdir in (("TMPDIR", "tmp"), ("XDG_CACHE_HOME", "cache"), ("NUGET_PACKAGES", "nuget"),
+                            ("DOTNET_CLI_HOME", "dotnet")):
+            directory = here / subdir
+            directory.mkdir()
+            job_env[key] = str(directory)
     print(f"GBS_START {variant} {lane} {arch} {src['scope']} log={log}", flush=True)
-    code, seconds = exec_metadata(local, config, conf, root, arch, src["spec"], log, job_env)
-    paths = rpm_artifacts(root)
-    first, probes, cmake, diagnostic = extract_build_evidence([*artifact_logs(root), log])
-    for cache in (root / "local/BUILD-ROOTS").glob("*/home/*/rpmbuild/BUILD/**/CMakeCache.txt"):
-        for line in cache.read_text(errors="replace").splitlines():
-            match = re.match(r"(CMAKE_(?:C|CXX)_COMPILER):[^=]+=(.+)", line)
-            if match:
-                cmake.setdefault(match[1], match[2])
+    with operation(f"run GBS build ({log})"):
+        code, seconds = exec_metadata(local, config, conf, root, arch, src["spec"], log, job_env)
+    with operation(f"read GBS build evidence in {root}"):
+        paths = rpm_artifacts(root)
+        first, probes, cmake, diagnostic = extract_build_evidence([*artifact_logs(root), log])
+        for cache in (root / "local/BUILD-ROOTS").glob("*/home/*/rpmbuild/BUILD/**/CMakeCache.txt"):
+            for line in cache.read_text(errors="replace").splitlines():
+                match = re.match(r"(CMAKE_(?:C|CXX)_COMPILER):[^=]+=(.+)", line)
+                if match:
+                    cmake.setdefault(match[1], match[2])
+        rpms = [{"file": p.name, "bytes": p.stat().st_size} for p in paths]
     has_binary = any(not p.name.endswith((".src.rpm", ".nosrc.rpm")) for p in paths)
     row = {"package": variant, "lane": lane, "arch": arch, "scope": src["scope"],
            "status": "pass" if code == 0 and has_binary else "fail", "exit_code": code, "build_seconds": seconds,
            "first_error": first, "in_root": probes, "cmake_compilers": cmake, "sos_memcall_diagnostic": diagnostic,
-           "log": str(log), "rpms": [{"file": p.name, "bytes": p.stat().st_size} for p in paths]}
+           "log": str(log), "rpms": rpms}
     if code == 0 and not has_binary and first is None:
         row["first_error"] = {"line": "GBS returned success without a binary RPM", "log": str(log)}
     if code != 0 and first is None:
@@ -565,12 +610,19 @@ def source_rosters():
 
 def prepare_patched(work, source, patch_bytes, env):
     fixed = work / "coreclr-patched"
-    shutil.copytree(source, fixed, symlinks=True)
     patch_path = work / "fix-clang22-disasm-nontrivial-memcall.patch"
-    patch_path.write_bytes(patch_bytes)
-    subprocess.run(["git", "apply", "--check", "-p1", str(patch_path)], cwd=fixed, check=True, env=env, timeout=60)
-    subprocess.run(["git", "apply", "-p1", str(patch_path)], cwd=fixed, check=True, env=env, timeout=60)
-    commit = make_git(fixed, env)
+    with operation(f"copy staged source for the SOS patch in {fixed}"):
+        shutil.copytree(source, fixed, symlinks=True)
+    with operation(f"write staged SOS patch {patch_path}"):
+        with patch_path.open("xb") as file:
+            file.write(patch_bytes)
+    for label, args in (("check staged SOS patch", ["--check"]), ("apply staged SOS patch", [])):
+        with operation(f"{label} {patch_path}"):
+            result = subprocess.run(["git", "apply", *args, "-p1", str(patch_path)], cwd=fixed,
+                                    env=env, timeout=60, capture_output=True, text=True)
+            need(result.returncode == 0, result.stderr.strip() or f"git apply exited {result.returncode}")
+    with operation(f"commit local SOS-patched GBS input in {fixed}"):
+        commit = make_git(fixed, env)
     return fixed, commit
 
 
@@ -620,17 +672,18 @@ def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
             arch = "x86_64" if label == "x86_64-package" else "armv7l"
             variants = ["coreclr-unpatched", "coreclr-patched"] if label == "coreclr-diagnostics" else [label]
             try:
-                source, source_metadata = stage(work, label, scopes, env)
-                report["inputs"][label] = dict(source_metadata, qb_published_cl=indexes[ARCHES.index(arch)][source_metadata["scope"]])
+                with operation(f"stage P4 sources for {label}"):
+                    source, source_metadata = stage(work, label, scopes, env)
+                    report["inputs"][label] = dict(source_metadata, qb_published_cl=indexes[ARCHES.index(arch)][source_metadata["scope"]])
                 jobs = {variants[0]: (source, source_metadata)}
                 if label == "coreclr-diagnostics":
                     try:
                         fixed, fixed_commit = prepare_patched(work, source, patch_bytes, env)
                         jobs[variants[1]] = (fixed, dict(source_metadata, local_commit=fixed_commit))
                         report["inputs"]["coreclr-patched"] = {"local_commit": fixed_commit}
-                    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    except OperationError as exc:
                         jobs[variants[1]] = str(exc)
-            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            except OperationError as exc:
                 jobs = dict.fromkeys(variants, str(exc))
             for variant in variants:
                 for lane in ("GCC", "Clang"):
@@ -640,8 +693,9 @@ def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
                     else:
                         source, src = job
                         try:
-                            row = build_one(work, variant, lane, arch, source, src, work / f"gbs-{arch}.conf", env)
-                        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                            with operation(f"collect GBS result for {variant}/{lane}"):
+                                row = build_one(work, variant, lane, arch, source, src, work / f"gbs-{arch}.conf", env)
+                        except OperationError as exc:
                             row = {"package": variant, "lane": lane, "arch": arch, "status": "blocked",
                                    "scope": src["scope"], "reason": str(exc)[:750]}
                     report["lanes"].append(row)
