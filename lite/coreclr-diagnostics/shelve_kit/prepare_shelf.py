@@ -1,4 +1,4 @@
-"""Verify the GBS gate and open exactly two files in a fresh P4 client."""
+"""Verify the GBS gate and shelve two files in the dedicated Lite P4 client."""
 
 import base64
 from datetime import date, datetime, timezone
@@ -11,11 +11,11 @@ import re
 import shlex
 import subprocess
 import tempfile
-from uuid import uuid4
 from zoneinfo import ZoneInfo
 import zlib
 
 WORKSPACE = Path("/home1/chengkai/vd-tree/workspace/temp")
+CLIENT = "DEV-Toolchain-Tizen_Lite"
 SCOPE = "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics"
 SPEC_REL = "packaging/coreclr-diagnostics.spec"
 PATCH_REL = "packaging/fix-clang22-disasm-nontrivial-memcall.patch"
@@ -90,7 +90,7 @@ def verified_heads(report, ledger):
     return index
 
 
-def p4(args, client=None, data=None, tagged=False, show=True):
+def p4(args, client=None, data=None, tagged=False, show=True, cwd=None):
     command = ["p4"]
     if client is not None:
         command += ["-c", client]
@@ -99,7 +99,8 @@ def p4(args, client=None, data=None, tagged=False, show=True):
     command += args
     if show:
         print(shlex.join(command), flush=True)
-    result = subprocess.run(command, cwd=WORKSPACE, input=data, capture_output=True, timeout=360)
+    result = subprocess.run(command, cwd=cwd if cwd is not None else WORKSPACE,
+                            input=data, capture_output=True, timeout=360)
     if not tagged:
         need(result.returncode == 0 and not result.stderr.strip(), result.stderr.decode(errors="replace").strip()
              or result.stdout.decode(errors="replace").strip() or f"p4 {args[0]} failed")
@@ -108,18 +109,47 @@ def p4(args, client=None, data=None, tagged=False, show=True):
     rows = []
     while stream.tell() < len(result.stdout):
         rows.append(marshal.load(stream))
+    if (args == ["opened"] and len(rows) == 1 and not result.stderr.strip()
+            and rows[0].get(b"code") == b"error" and rows[0].get(b"generic") == 17
+            and rows[0].get(b"data", b"").strip() == b"File(s) not opened on this client."):
+        return []
     errors = [row.get(b"data", b"").decode(errors="replace") for row in rows if row.get(b"code") == b"error"]
     need(result.returncode == 0 and not errors and not result.stderr.strip(),
          "P4 tagged command failed: " + " ".join(errors + [result.stderr.decode(errors="replace")]))
     return [row for row in rows if row.get(b"code") == b"stat"]
 
 
-def make_client_form(client, owner, root):
-    return (f"Client: {client}\nOwner: {owner}\nRoot: {root}\n"
+def client_view():
+    return (f"View:\n\t{SPEC} //{CLIENT}/{SPEC_REL}\n"
+            f"\t{PATCH} //{CLIENT}/{PATCH_REL}\n").encode()
+
+
+def make_client_form(owner, root):
+    return (f"Client: {CLIENT}\nOwner: {owner}\nRoot: {root}\n"
             "Description:\n\tIsolated Tizen Lite coreclr TEST-ONLY shelf.\n"
-            "LineEnd: unix\nView:\n"
-            f"\t{SPEC} //{client}/{SPEC_REL}\n"
-            f"\t{PATCH} //{client}/{PATCH_REL}\n").encode()
+            "LineEnd: unix\n").encode() + client_view()
+
+
+def update_client_form(previous, owner, root):
+    for label, expected in ((b"Client", CLIENT.encode()), (b"Owner", owner.encode())):
+        values = re.findall(rb"(?m)^" + label + rb":[ \t]*([^\r\n]*)", previous)
+        need(values == [expected], f"existing client {label.decode()} does not match {expected.decode()}")
+    need(not re.search(rb"(?m)^Stream:[ \t]*\S", previous), "existing client view is managed by a stream")
+    updated, roots = re.subn(rb"(?m)^Root:[^\r\n]*$", lambda _: f"Root:\t{root}".encode(), previous)
+    updated, views = re.subn(rb"(?m)^View:[ \t]*\n(?:[ \t]+[^\r\n]+\n)*", lambda _: client_view(), updated)
+    need(roots == views == 1, "expected one Root and one View in the existing client form")
+    return updated
+
+
+def prepare_client(owner, root):
+    rows = p4(["clients", "-e", CLIENT], tagged=True)
+    if not rows:
+        return make_client_form(owner, root), None
+    need(len(rows) == 1 and rows[0].get(b"client") == CLIENT.encode(), "unexpected client listing")
+    previous = p4(["client", "-o", CLIENT])
+    client_form = update_client_form(previous, owner, root)
+    need(not p4(["opened"], CLIENT, tagged=True), f"{CLIENT} has opened files")
+    return client_form, previous
 
 
 def make_change_form(client, owner, description):
@@ -141,43 +171,48 @@ def shelf(index, patch_bytes, description, work):
     need(len(owner_rows) == 1, "could not identify the P4 operator")
     owner = owner_rows[0][b"userName"].decode()
     need(re.fullmatch(r"[A-Za-z0-9_.@-]+", owner), "invalid P4 user name")
-    client = f"tizen-lite-coreclr-test-{uuid4().hex[:20]}"
-    need(not p4(["clients", "-e", client], tagged=True), "generated client name already exists")
     root = work / "client"
+    client_form, previous = prepare_client(owner, root)
+    previous_spec = previous.decode() if previous is not None else None
     root.mkdir()
-    client_form = make_client_form(client, owner, root)
-    change_form = make_change_form(client, owner, description)
+    change_form = make_change_form(CLIENT, owner, description)
+    if previous is not None:
+        (work / "previous-client.form").write_bytes(previous)
     (work / "client.form").write_bytes(client_form)
     (work / "change.form").write_bytes(change_form)
-    print(f"LITE_CORECLR_WORKDIR {work} CLIENT {client}", flush=True)
-    p4(["client", "-i"], client, client_form)
-    p4(["sync", "-q", f"{SPEC}#{version}"], client)
+    print(f"LITE_CORECLR_WORKDIR {work} CLIENT {CLIENT}", flush=True)
+    p4(["client", "-i"], CLIENT, client_form)
     local_spec, local_patch = root / SPEC_REL, root / PATCH_REL
+    mappings = p4(["where", SPEC, PATCH], CLIENT, tagged=True, cwd=root)
+    expected_paths = {SPEC.encode(): bytes(local_spec), PATCH.encode(): bytes(local_patch)}
+    need(len(mappings) == 2 and {r.get(b"depotFile"): r.get(b"path") for r in mappings} == expected_paths,
+         "client View does not map both packaging files into the fresh Root")
+    p4(["sync", "-q", "-f", f"{SPEC}#{version}"], CLIENT, cwd=root)
     need(local_spec.is_file() and not local_spec.is_symlink() and digest(local_spec.read_bytes()) == checksum,
          "isolated client spec differs from the printed preimage")
-    change = p4(["change", "-i"], client, change_form)
+    change = p4(["change", "-i"], CLIENT, change_form, cwd=root)
     number = re.fullmatch(rb"Change ([1-9][0-9]*) created\.\s*", change)
     need(number, f"could not read the pending CL number: {change!r}")
     cl = number[1].decode()
     print(f"LITE_CORECLR_PENDING_CL {cl}", flush=True)
-    p4(["edit", "-c", cl, SPEC], client)
+    p4(["edit", "-c", cl, SPEC], CLIENT, cwd=root)
     local_spec.write_bytes(updated)
     with local_patch.open("xb") as stream:
         stream.write(patch_bytes)
-    p4(["add", "-c", cl, str(local_patch)], client)
+    p4(["add", "-c", cl, str(local_patch)], CLIENT, cwd=root)
     expected = {SPEC: "edit", PATCH: "add"}
-    opened = p4(["opened", "-c", cl], client, tagged=True)
+    opened = p4(["opened", "-c", cl], CLIENT, tagged=True, cwd=root)
     need(len(opened) == 2 and {r[b"depotFile"].decode(): r[b"action"].decode() for r in opened} == expected,
          "opened set differs from the two planned packaging files")
-    p4(["shelve", "-c", cl, SPEC, PATCH], client)
-    rows = p4(["describe", "-S", "-s", cl], client, tagged=True)
+    p4(["shelve", "-c", cl, SPEC, PATCH], CLIENT, cwd=root)
+    rows = p4(["describe", "-S", "-s", cl], CLIENT, tagged=True, cwd=root)
     need(len(rows) == 1 and rows[0].get(b"change") == cl.encode()
          and rows[0].get(b"desc", b"").decode().startswith("TEST-ONLY – DO NOT SUBMIT"), "shelf identity differs")
     record = rows[0]
     shelved = {record[key].decode(): record[b"action" + key[9:]].decode() for key in record
                if re.fullmatch(rb"depotFile[0-9]+", key)}
     need(shelved == expected, "shelved files differ from the opened set")
-    return {"cl": cl, "client": client, "files": expected,
+    return {"cl": cl, "client": CLIENT, "previous_client_spec": previous_spec, "files": expected,
             "head_spec_rev": version, "head_spec_sha256": checksum,
             "shelved_spec_sha256": digest(updated), "patch_sha256": digest(patch_bytes)}
 
