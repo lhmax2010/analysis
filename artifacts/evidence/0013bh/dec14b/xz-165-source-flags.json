@@ -1,0 +1,286 @@
+{
+  "arch": "armv7l",
+  "build_window": {
+    "basis": "RPM build timestamps only; full build interval unproven",
+    "end": 0,
+    "start": 0
+  },
+  "osc_requests": [
+    {
+      "argv": [
+        "osc",
+        "-A",
+        "http://168.219.245.220:80",
+        "api",
+        "-X",
+        "GET",
+        "/build/Tizen:10.0:Base:Dev:LLVM/standard/armv7l/xz/_history?limit=500"
+      ],
+      "exit": 0,
+      "file": "xz-build-history.xml",
+      "sha256": "88c15bff934fec6430e609ebe9380d034d07297e763edb76bbb6b822ecf58529"
+    },
+    {
+      "argv": [
+        "osc",
+        "-A",
+        "http://168.219.245.220:80",
+        "api",
+        "-X",
+        "GET",
+        "/source/Tizen:10.0:Base:Dev:LLVM/xz/_history"
+      ],
+      "exit": 0,
+      "file": "xz-source-history.xml",
+      "sha256": "26b4a636de443673dca4f3767926e399f7560e03bc4efdc9965209d5cfd48239"
+    },
+    {
+      "argv": [
+        "osc",
+        "-A",
+        "http://168.219.245.220:80",
+        "api",
+        "-X",
+        "GET",
+        "/source/Tizen:10.0:Base:Dev:LLVM/xz?rev=f3f92786fb40b2566cdb3be427b4bdb1"
+      ],
+      "exit": 0,
+      "file": "xz-source-list.xml",
+      "sha256": "bdfdd92e70163d48a097b7270b4ce1c68874886a4557f5fd66a7dba747e93d55"
+    },
+    {
+      "argv": [
+        "osc",
+        "-A",
+        "http://168.219.245.220:80",
+        "cat",
+        "-r",
+        "f3f92786fb40b2566cdb3be427b4bdb1",
+        "Tizen:10.0:Base:Dev:LLVM",
+        "xz",
+        "xz.spec"
+      ],
+      "exit": 0,
+      "file": "osc-cat-xz.spec",
+      "sha256": "1d991564916e731316a2858d2ac518a0f6634dc76b9052f7ff21d35f990c8c54"
+    },
+    {
+      "argv": [
+        "osc",
+        "-A",
+        "http://168.219.245.220:80",
+        "api",
+        "-X",
+        "GET",
+        "/source/Tizen:10.0:Base:Dev:LLVM/_project/_history?meta=1"
+      ],
+      "exit": 0,
+      "file": "project-meta-history.xml",
+      "sha256": "3d00634576c89a59abb739e62466c7fe2d57603d412c5673b8dbcc39156a09ed"
+    },
+    {
+      "argv": [
+        "osc",
+        "-A",
+        "http://168.219.245.220:80",
+        "api",
+        "-X",
+        "GET",
+        "/build/Tizen:10.0:Base:Dev:LLVM/standard/armv7l/xz/_log?last=1&nostream=1"
+      ],
+      "exit": 0,
+      "file": "xz-last-finished.log",
+      "sha256": "0f2ae038a2c4d1f91fa21503d957f5d15164bb45b35e87c52b1c92760afc78b1"
+    }
+  ],
+  "prior_debug_cus": {
+    "binding": "debug build ID, debug ELF SHA-256 and observed producer counts",
+    "flag_bearing_units": [
+      {
+        "build_id": "67514c193499da4cb1b22bb4bdd482355587b714",
+        "component": "xz",
+        "name": "abi-note.c",
+        "options": {
+          "inline": [
+            "-fgnu89-inline",
+            "-fno-inline-functions"
+          ],
+          "lto": [],
+          "optimization": [
+            "-O2",
+            "-O2"
+          ],
+          "ssp": [
+            "-fno-stack-protector"
+          ],
+          "thumb": [
+            "-marm"
+          ]
+        },
+        "producer": "GNU C11 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mtls-dialect=gnu -marm -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -g -g -O2 -O2 -std=gnu11 -fgnu89-inline -fno-inline-functions -fmessage-length=0 -funwind-tables -fmerge-all-constants -frounding-math -fno-stack-protector -fno-common -fmath-errno -fPIE -ftls-model=initial-exec --param=ssp-buffer-size=4"
+      },
+      {
+        "build_id": "67514c193499da4cb1b22bb4bdd482355587b714",
+        "component": "xz",
+        "name": "init.c",
+        "options": {
+          "inline": [
+            "-fgnu89-inline",
+            "-fno-inline-functions"
+          ],
+          "lto": [],
+          "optimization": [
+            "-O2",
+            "-O2"
+          ],
+          "ssp": [
+            "-fno-stack-protector"
+          ],
+          "thumb": [
+            "-marm"
+          ]
+        },
+        "producer": "GNU C11 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mtls-dialect=gnu -marm -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -g -g -O2 -O2 -std=gnu11 -fgnu89-inline -fno-inline-functions -fmessage-length=0 -funwind-tables -fmerge-all-constants -frounding-math -fno-stack-protector -fno-common -fmath-errno -fPIE -ftls-model=initial-exec --param=ssp-buffer-size=4"
+      }
+    ],
+    "source_file_sha256": "990806046aad41cc7224371fa1b8d12d1028e36c0cabf7ba3e4fb70e58b1b4cf"
+  },
+  "prior_receipt_sha256": "0f2eb58b2832e2383d1126cc61b7a2564b8f37d9459e4760fded7369bd20ac08",
+  "project": "Tizen:10.0:Base:Dev:LLVM",
+  "project_config": {
+    "hold": "project configuration history does not predate the observed build window"
+  },
+  "recorded_argv": {
+    "hold": "OBS log lacks both source MD5 and exact shipped binary output"
+  },
+  "rpm_sources": [
+    {
+      "buildtime": 0,
+      "disturl": "obs://private/Tizen:10.0:Base:Dev:LLVM/standard/f3f92786fb40b2566cdb3be427b4bdb1-xz",
+      "name": "liblzma",
+      "rpm_sha256": "cc3021c206a6ecc2621263a54c1cc58012f6aa19833dcf02bf9f6809f9320e00",
+      "source_md5": "f3f92786fb40b2566cdb3be427b4bdb1",
+      "source_rpm": "xz-5.8.1-1.65.src.rpm"
+    },
+    {
+      "buildtime": 0,
+      "disturl": "obs://private/Tizen:10.0:Base:Dev:LLVM/standard/f3f92786fb40b2566cdb3be427b4bdb1-xz",
+      "name": "xz",
+      "rpm_sha256": "2df0dcf2fe0a2309926d4f9f5af7aa3b183d7ab1faf305c66b48bf6df4fe95df",
+      "source_md5": "f3f92786fb40b2566cdb3be427b4bdb1",
+      "source_rpm": "xz-5.8.1-1.65.src.rpm"
+    }
+  ],
+  "source_binding": {
+    "basis": "shipped RPM DISTURL with exact release history",
+    "build_history": [
+      {
+        "bcnt": "65",
+        "duration": "99",
+        "rev": "1",
+        "srcmd5": "f3f92786fb40b2566cdb3be427b4bdb1",
+        "time": "1794488762",
+        "versrel": "5.8.1-1"
+      }
+    ],
+    "source_history": [
+      {
+        "comment": "osc copypac from project:home:prj_admin:LLVM package:xz revision:2",
+        "rev": "1",
+        "srcmd5": "f3f92786fb40b2566cdb3be427b4bdb1",
+        "time": "1787109833",
+        "user": "Admin",
+        "version": "5.8.1",
+        "vrev": "1"
+      }
+    ],
+    "srcmd5": "f3f92786fb40b2566cdb3be427b4bdb1"
+  },
+  "spec": {
+    "lines": [
+      {
+        "conditions": [],
+        "line": 86,
+        "stage": "%build",
+        "text": "export CFLAGS+=\" -fPIC\""
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}"
+        ],
+        "line": 91,
+        "stage": "%build",
+        "text": "export CFLAGS=\"%{optflags} %{cflags_profile_generate}=$profiledir -fprofile-correction -fPIC\""
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}"
+        ],
+        "line": 93,
+        "stage": "%build",
+        "text": "%configure --disable-static --with-pic --docdir=%{_docdir}/%{name}  SKIP_WERROR_CHECK=yes"
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}"
+        ],
+        "line": 96,
+        "stage": "%build",
+        "text": "CFLAGS=\"%{optflags}\""
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}",
+          "%if %{defined _toolchain}",
+          "%if %{toolchain_is clang}"
+        ],
+        "line": 101,
+        "stage": "%build",
+        "text": "CFLAGS+=\" %{cflags_profile_feedback}=$profiledir/default.profdata\""
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}",
+          "%if %{defined _toolchain}",
+          "%if %{toolchain_is clang} → %else"
+        ],
+        "line": 104,
+        "stage": "%build",
+        "text": "CFLAGS+=\" %{cflags_profile_feedback}=$profiledir\""
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}",
+          "%if %{defined _toolchain} → %else"
+        ],
+        "line": 108,
+        "stage": "%build",
+        "text": "CFLAGS+=\" %{cflags_profile_feedback}=$profiledir\""
+      },
+      {
+        "conditions": [
+          "%if %{do_profiling}"
+        ],
+        "line": 111,
+        "stage": "%build",
+        "text": "CFLAGS+=\" -Wno-coverage-mismatch -fprofile-correction -fPIC\""
+      },
+      {
+        "conditions": [],
+        "line": 114,
+        "stage": "%build",
+        "text": "%configure --disable-shared --with-pic --docdir=%{_docdir}/%{name} SKIP_WERROR_CHECK=yes"
+      },
+      {
+        "conditions": [],
+        "line": 118,
+        "stage": "%build",
+        "text": "%configure --disable-static --with-pic --docdir=%{_docdir}/%{name} SKIP_WERROR_CHECK=yes"
+      }
+    ],
+    "obs_md5": "6395ba9c3fe9e6d222cfbf0ee4961da5",
+    "sha256": "1d991564916e731316a2858d2ac518a0f6634dc76b9052f7ff21d35f990c8c54"
+  },
+  "status": "HOLD",
+  "version_release": "5.8.1-1.65"
+}

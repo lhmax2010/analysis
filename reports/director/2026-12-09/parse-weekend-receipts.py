@@ -284,15 +284,132 @@ def u1_installed_table(text):
 
 
 
+def u1_image_tables(text, prior_text, product_text):
+    packet = decode_packet(text, 'U1_IMAGE_PROVIDERS')
+    need(packet.get('qb') == '38075781', 'unexpected installed image')
+    prior = decode_packet(prior_text, 'U1_INSTALLED_FLIPS')
+    prior_raw = (json.dumps(prior,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
+    need(sha(prior_raw) == packet['prior_join_sha256'], 'installed join digest differs')
+    product = decode_packet(product_text, 'U1_PRODUCT_ISA')
+    flips = {row['package']: row for row in map(json_object, prior['original_flip_jsonl'].splitlines())}
+    paths = packet['paths']
+    packages = packet['packages']
+    need(set(flips) == set(packages) and len(packages) == 108, 'unexpected package roster')
+    need(packet['perf_ledger_sha256'] == prior['perf_ledger_sha256'], 'PERF ledger digest differs')
+    summary = packet['summary']
+    metrics = ('exec_bytes', 'a32_est_bytes')
+    bindings = {}
+    by_mode = {}
+    by_provider = {}
+    for path, row in paths.items():
+        need(path == row['path'] and all(type(row[k]) is int and row[k] >= 0 for k in metrics)
+             and row['a32_est_bytes'] <= row['exec_bytes'], 'invalid image path or counters')
+        need(row['flip_packages'] and len(set(row['flip_packages'])) == len(row['flip_packages']),
+             'empty or duplicate package relationship')
+        for name in row['flip_packages']:
+            bindings.setdefault(name, set()).add(path)
+        for index, key in ((by_mode, row['mode']), (by_provider, row['provider_status'])):
+            counts = index.setdefault(key, {'paths': 0, **dict.fromkeys(metrics, 0)})
+            counts['paths'] += 1
+            for metric in metrics:
+                counts[metric] += row[metric]
+    need(by_mode == summary['by_image_mode'] and by_provider == summary['provider_breakdown']
+         and len(paths) == summary['unique_image_paths']
+         and all(sum(row[k] for row in paths.values()) == summary['installed_'+k] for k in metrics),
+         'path counters do not reconcile with the summary')
+    ranks = []
+    for name, package in packages.items():
+        names = package['candidate_image_paths']
+        need(set(names) == bindings.get(name, set()) and len(set(names)) == len(names),
+             'inconsistent package paths for '+name)
+        if names:
+            elfs = [paths[path] for path in names]
+            ranks.append((name, len(names), sum(r['mode']=='ARM' for r in elfs),
+                          *(sum(r[k] for r in elfs) for k in metrics)))
+    ranks.sort(key=lambda r: (-r[-1], r[0]))
+    rows = [[name, str(n), str(arm), f'{size:,}', f'{a32:,}'] for name,n,arm,size,a32 in ranks]
+    evidence_rows = []
+    for name, *_ in ranks[:15]:
+        srpm = flips[name]['srpm']
+        source = product['top20_sources'].get(name)
+        if source:
+            need(srpm == source['srpm'], 'source evidence SRPM mismatch for '+name)
+        lines = [
+            field_text(f'{line["path"]}:{line["line"]} — {line["text"]}')
+            for line in (source or {}).get('evidence', [])
+        ]
+        evidence_rows.append([name, srpm, '<br>'.join(lines) or
+                              'No build-file lines in the returned packet. Native evidence pending.'])
+    def counts_table(population, title):
+        return table([title,'Paths','Executable bytes','Estimated A32 bytes'],
+                     [[label, *(f'{r[k]:,}' for k in ('paths', *metrics))]
+                      for label,r in sorted(population.items())])
+
+    installed = '\n'.join([
+        f'**{len(ranks)} of {len(packages)} packages** have image paths. The distinct paths total '
+        f'**{len(paths)}** ({by_mode.get("ARM",{}).get("paths",0)} ARM), '
+        f'**{summary["installed_exec_bytes"]:,} executable bytes** and '
+        f'**{summary["installed_a32_est_bytes"]:,} B estimated A32**.',
+        '', counts_table(by_mode, 'Image ISA mode'), '',
+        'Package rows are sorted by estimated A32 bytes. A path associated with multiple '
+        'package names appears in each applicable row and counts once in the totals above.',
+        '', table(['Package','Image paths','ARM paths','Executable bytes','Estimated A32 bytes'],rows),
+        '', '### Matched build-file evidence for the top 15', '',
+        'Evidence is from the retained local P4 source scan matched by package and Product SRPM. '
+        'The exact shipped source revision and effective compile argv are unverified.',
+        '', table(['Package','Product source RPM','Retained build-file lines'],evidence_rows),
+    ])
+    provider = '\n'.join([
+        '## Exact-byte provider search · Official 38075781', '',
+        f'The scan covered {packet["coverage"]["scanned_rpms"]:,} Product RPMs and '
+        f'{packet["coverage"]["hashed_elf_members"]:,} ELF members.', '',
+        counts_table(by_provider, 'Provider result'),
+    ])
+    return installed, provider
+
+
+def xz_source_table(text):
+    packet = decode_packet(text, 'XZ_165_SOURCE_FLAGS')
+    need((packet.get('version_release'),packet.get('arch')) == ('5.8.1-1.65','armv7l'),
+         'unexpected xz source receipt')
+    binding = packet['source_binding']
+    spec = packet['spec']
+    producers = packet['prior_debug_cus']['flag_bearing_units']
+    rows = [[field_text(row['name']),field_text(row['component']),
+             field_text(' '.join(flag for group in row['options'].values() for flag in group))]
+            for row in producers]
+    return '\n'.join([
+        '## LLVM xz 5.8.1-1.65 · HOLD with conclusion', '',
+        table(['Evidence','Result'], [
+            ['Shipped source revision',f'`{binding["srcmd5"]}` · {field_text(binding["basis"])}'],
+            ['Matching spec',f'SHA-256 `{spec["sha256"]}` · uses `%{{optflags}}` plus `-fPIC`'],
+            ['Historical project Optflags',field_text(packet['project_config']['hold'])],
+            ['Actual compile argv',field_text(packet['recorded_argv']['hold'])],
+        ]), '',
+        'The flag-bearing GNU C units in the LLVM xz executable are glibc startup objects.', '',
+        table(['Startup unit','Linked executable','Recorded flags'],rows), '',
+        'The historical project configuration starts after the 12 November build. The Clang '
+        'optflags and compiler command lines for xz and liblzma remain unproven. This receipt '
+        'does not resolve the measured xz regression. The OBS investigation is closed.',
+    ])
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('format',choices=('perf','xz','u1','u1-installed'))
+    parser.add_argument('format',choices=('perf','xz','u1','u1-installed','u1-image','u1-providers','xz-source'))
     parser.add_argument('receipt',help='text file or - for stdin')
+    parser.add_argument('--prior-installed', type=Path)
+    parser.add_argument('--product-census', type=Path)
     args=parser.parse_args(argv)
     try:
         text=sys.stdin.read() if args.receipt=='-' else Path(args.receipt).read_text()
-        methods={'perf':perf_table,'xz':xz_table,'u1':u1_table,'u1-installed':u1_installed_table}
-        print(methods[args.format](text))
+        methods={'perf':perf_table,'xz':xz_table,'u1':u1_table,'u1-installed':u1_installed_table,'xz-source':xz_source_table}
+        if args.format in ('u1-image','u1-providers'):
+            need(args.prior_installed and args.product_census, 'supply both source receipts')
+            reports = u1_image_tables(text,args.prior_installed.read_text(),args.product_census.read_text())
+            print(reports[args.format == 'u1-providers'])
+        else:
+            print(methods[args.format](text))
     except (ValueError,TypeError,AttributeError,KeyError,OSError,binascii.Error,zlib.error) as error:
         print(f'Receipt held · {error}',file=sys.stderr)
         return 2

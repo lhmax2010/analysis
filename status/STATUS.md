@@ -1,11 +1,11 @@
 # Status
 
-## 10–11 December 2026 · latest checkpoint
+## 14 December 2026 · latest checkpoint
 
 - **Delivered:** Director report. The release measurements stand. The PM accepted C′ 37992127's 4K follow-up, **12/12 hardware EOS** on one boot (2 h 6 min, median 630.286 s), no crash, reboot or OOM marker. This is not a full 12-hour qualification. [Verified results](../reports/director/2026-12-09/verified-results.md)
 - **Rebuilds:** Official **38075781** and Custom **38075783** (CL 14427407) are the next attended board pair, in that order. Outline **38075830** and **38075837** (CL 14507546) are on hold with no flash plan. Both no-outline PERF bundles are retained on Native with operator-supplied SHA-256. [QB locations](../handover/03_sources_rpms_image.md#11-december-2026--cosmos-rebuilds) · [Board-day kit](../handover/13_board_day_2026-12-11.md)
-- **U1:** Standard armv7l `Optflags` already contain `-mthumb` in both GCC and Clang build.conf. Clang adds `-Wa,-mimplicit-it=thumb`. U1 is limited to user-space packages proven to bypass those flags and still emit ARM. The old global patch is not the implementation. The operator returned the baseline: sampled Base code was mainly Thumb in both lanes, while tv-viewer and tvcontrol-notify-manager flipped from GCC Thumb to LLVM ARM. The whole-Product census is ready for PM review. build.conf cannot be shelved. Any future build.conf change must be submitted by HQ. [Census and xz commands](../reports/director/2026-12-09/dec12-native-review.md)
-- **Other open items:** xz shipped `xz`/`liblzma` compile-flag comparison pending (`-Os` vs `-O2` is a lead only). Basic versus strong SSP is the user's policy decision. Kernel AutoFDO **T0 output pending**. No board or Native tests were run in this workstation handoff.
+- **U1:** Standard armv7l `Optflags` already contain `-mthumb` in both GCC and Clang build.conf. Clang adds `-Wa,-mimplicit-it=thumb`. U1 is limited to user-space packages proven to bypass those flags and still emit ARM. The old global patch is not the implementation. The operator returned the baseline: sampled Base code was mainly Thumb in both lanes, while tv-viewer and tvcontrol-notify-manager flipped from GCC Thumb to LLVM ARM. The PM accepted the installed U1 census: 75 packages, 111 ELF paths and 23,987,398 B estimated A32. The first five package-level Thumb measurements await PM approval. build.conf cannot be shelved. Any future build.conf change must be submitted by HQ. [In-image U1 table](../reports/director/2026-12-09/u1-options.md)
+- **Other open items:** xz source investigation is on hold. LLVM 1.65 is source-bound and the historical project Optflags and compile argv remain unproven. [Source conclusion](../reports/director/2026-12-09/dec14b-receipt-xz-source.md) Basic versus strong SSP is the user's policy decision. Kernel AutoFDO **T0 output pending**. No board or Native tests were run in this workstation handoff.
 
 
 ## 0013e · overnight disk headroom

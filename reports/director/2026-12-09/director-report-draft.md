@@ -28,7 +28,7 @@ C′ also reached functional hardware EOS and reported 19.17% CPU busy over the 
 
 ## Open items
 
-**xz regression.** A′ +9.6% and C′ +10.8% against G. Cause unknown. Compare xz/liblzma build flags and configure options, especially GCC-only or assembly fast paths and CRC implementation selection, then profile xz on the board. The exact LLVM xz package build receipts are still needed. [Investigation and profiling plan](pm-morning-handoff.md)
+**xz regression.** A′ +9.6% and C′ +10.8% against G. The source lookup is on hold with a conclusion. The shipped LLVM xz 5.8.1-1.65 spec uses `%{optflags}` plus `-fPIC`. The recorded GNU C flags belong to glibc startup units. Historical Clang Optflags and compile argv remain unproven, so the regression has no established cause. [Source receipt and conclusion](dec14b-receipt-xz-source.md)
 
 **C′ overnight soak.** Not started. The board answered ping and its SDB port accepted TCP, but SDB did not attach after reconnect and workstation-server restart. No warm reboot was issued. There are no memory trend, loop or warning results, and no basis to make a stability claim. [Preflight verdict](../../../artifacts/evidence/board/0013bh/37992127/night-soak-20261209T165540Z/preflight-retry-verdict.json)
 
