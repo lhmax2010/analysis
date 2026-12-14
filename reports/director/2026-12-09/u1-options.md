@@ -11,7 +11,7 @@ The standard armv7l optflags in both GCC and LLVM already include `-mthumb`. The
 
 The Product repository census reported **108** matches that are mainly Thumb under GCC and mainly ARM under LLVM, plus **175** classified mainly ARM in both. It counted available RPMs. Four RPMs in each lane had partial ELF coverage, and one GCC RPM was held. The Product census uses classified code bytes. The separate installed-image census estimates A32 across platform and prd. [Product top flips](dec12-receipt-u1.md) · [Installed-image census](dec12-receipt-perf.md)
 
-The installed-only flip list is pending the hash-bound join with Official 38075781's platform and prd ledgers. Package names alone do not establish which ELF bytes reached the image. The earlier driver probe stopped with `No source package found` in its probe directory. The census and join use shipped ELFs and need no driver probe rerun.
+The installed-only flip list is pending the hash-bound join with Official 38075781's platform and prd ledgers. Package names alone do not establish which ELF bytes reached the image. The earlier driver probe stopped with `No source package found` in its probe directory. The census and join use shipped ELFs and need no driver probe rerun. [Installed-only join for PM review](dec13-native-review.md#u1-installed-only-list)
 
 ## Options
 
