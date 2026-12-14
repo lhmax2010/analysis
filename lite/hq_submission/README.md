@@ -8,24 +8,79 @@ Workstation RPM 4.18.2 expanded the prep/build/install hooks and compiler macros
 
 ## Local GBS results
 
-**HQ handoff blocked.** Run `lite-gbs-verify-20261212T153311Z-7j7yxnw6` stopped
-on `[Errno 13] Permission denied` in the staged specs before GBS started.
-Repository metadata matched before and after the audit. The rerun uses
-LLVM Base `tizen-10.0-base-dev-llvm-standard_20261113.1` and GCC Lite QB
-`19619485` Product dependencies in both lanes. [GBS rerun](../gbs_verify/README.md)
+**HQ handoff blocked.**
 
-| Package / variant | Architecture | GCC | Clang | Staged spec |
-|---|---|---|---|---|
-| libmm-common | armv7l | Blocked | Blocked | `libmm-common.spec` |
-| org.tizen.tv-viewer | armv7l | Blocked | Blocked | `org.tizen.tv-viewer.spec` |
-| coreclr-diagnostics, unpatched | armv7l | Blocked | Blocked | `coreclr-diagnostics.spec` |
-| coreclr-diagnostics, patched | armv7l | Blocked | Blocked | `coreclr-diagnostics.spec` |
-| capi-base-common | x86_64 | Blocked | Blocked | `capi-base-common.spec` |
+Both armv7l product packages stopped during dependency resolution in both lanes.
+The existing LLVM 10.0 Base plus Lite Product leaves requirements unresolved.
+The viewer did not produce an ELF for ARM/Thumb measurement. The next decision
+depends on PM's review of the four-repository provider audit. [Base decision](../repo_audit/README.md)
 
-Build times, RPM sizes, build-root compiler and Optflags evidence, viewer
-ARM/Thumb counts, and coreclr patch checks are pending the rerun.
+Coreclr built with Clang 22 in both lanes. Both unpatched runs reproduced the
+same SOS error at `disasm.h:80`, and both patched runs produced binary RPMs.
+The x86_64 package passed in both lanes. Its Clang build-root Optflags matched
+the candidate, including `-Os`, `-fstack-protector` and zero `-mthumb` occurrences.
+[Verified receipt and hashes](evidence/20261214c/SHA256SUMS)
 
-GBS packet SHA-256 `0a9afe9fe198a40eb5316e3533b13a26c1c2d83c15fb1a10f5309ef059ee2ca6`.
+Receipt SHA-256 `6d5967b2086f016c704b95bc5d29ab3dcf7f3631fd56f0da4c41acb4342fd142`
+Shared repositories · Base `http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/` · Product `http://repos.vd.sec.samsung.net/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/`
+
+| Package | Lane | Arch | Result | Seconds | RPM sizes (bytes) | First error / reason |
+| --- | --- | --- | --- | ---: | --- | --- |
+| libmm-common | GCC | armv7l | fail | 4.833 | — | nothing provides shared-mime-info needed by libgio |
+| libmm-common | Clang | armv7l | fail | 3.687 | — | nothing provides shared-mime-info needed by libgio |
+| org.tizen.tv-viewer | GCC | armv7l | fail | 3.976 | — | nothing provides dbus |
+| org.tizen.tv-viewer | Clang | armv7l | fail | 3.817 | — | nothing provides dbus |
+| coreclr-unpatched | GCC | armv7l | fail | 355.359 | — | /home/abuild/rpmbuild/BUILD/coreclr-diagnostics-8.0.547301/src/SOS/Strike/disasm.h:80:32: error: first argument in call to &#x27;memset&#x27; is a pointer to non-trivially copyable type &#x27;SOSEHInfo&#x27; [-Werror,-Wnontrivial-memcall] |
+| coreclr-unpatched | Clang | armv7l | fail | 317.261 | — | /home/abuild/rpmbuild/BUILD/coreclr-diagnostics-8.0.547301/src/SOS/Strike/disasm.h:80:32: error: first argument in call to &#x27;memset&#x27; is a pointer to non-trivially copyable type &#x27;SOSEHInfo&#x27; [-Werror,-Wnontrivial-memcall] |
+| coreclr-patched | GCC | armv7l | pass | 332.83 | coreclr-dbgshim-8.0.547301-37.armv7l.rpm · 151631<br>coreclr-dbgshim-debuginfo-8.0.547301-37.armv7l.rpm · 742962<br>coreclr-diagnostics-8.0.547301-37.armv7l.rpm · 4059627<br>coreclr-diagnostics-debuginfo-8.0.547301-37.armv7l.rpm · 2333956<br>coreclr-diagnostics-debugsource-8.0.547301-37.armv7l.rpm · 1154877<br>coreclr-diagnostics-8.0.547301-37.src.rpm · 1366084379 | — |
+| coreclr-patched | Clang | armv7l | pass | 340.021 | coreclr-dbgshim-8.0.547301-37.armv7l.rpm · 151683<br>coreclr-dbgshim-debuginfo-8.0.547301-37.armv7l.rpm · 743018<br>coreclr-diagnostics-8.0.547301-37.armv7l.rpm · 4059679<br>coreclr-diagnostics-debuginfo-8.0.547301-37.armv7l.rpm · 2334013<br>coreclr-diagnostics-debugsource-8.0.547301-37.armv7l.rpm · 1154904<br>coreclr-diagnostics-8.0.547301-37.src.rpm · 1366084380 | — |
+| capi-base-common | GCC | x86_64 | pass | 142.217 | capi-base-common-0.4.82-1.x86_64.rpm · 37951<br>capi-base-common-debuginfo-0.4.82-1.x86_64.rpm · 12532<br>capi-base-common-debugsource-0.4.82-1.x86_64.rpm · 29311<br>capi-base-common-devel-0.4.82-1.x86_64.rpm · 13965<br>capi-base-common-devel-static-0.4.82-1.x86_64.rpm · 28241<br>capi-base-common-0.4.82-1.src.rpm · 57887 | — |
+| capi-base-common | Clang | x86_64 | pass | 87.578 | capi-base-common-0.4.82-1.x86_64.rpm · 37362<br>capi-base-common-debuginfo-0.4.82-1.x86_64.rpm · 19586<br>capi-base-common-debugsource-0.4.82-1.x86_64.rpm · 29361<br>capi-base-common-devel-0.4.82-1.x86_64.rpm · 14011<br>capi-base-common-devel-static-0.4.82-1.x86_64.rpm · 27225<br>capi-base-common-0.4.82-1.src.rpm · 57886 | — |
+
+### Build-root evidence
+
+- **coreclr-unpatched/GCC prep** · toolchain `&lt;undefined&gt;` · CC `&lt;unset&gt;` · CXX `&lt;unset&gt;` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-unpatched/GCC build** · toolchain `&lt;undefined&gt;` · CC `&lt;unset&gt;` · CXX `&lt;unset&gt;` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-unpatched/GCC CMake** · CMAKE_CXX_COMPILER `/bin/clang++-22` · CMAKE_C_COMPILER `/bin/clang-22`
+- **coreclr-unpatched/Clang prep** · toolchain `clang` · CC `armv7l-tizen-linux-gnueabi-clang` · CXX `armv7l-tizen-linux-gnueabi-clang++` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-unpatched/Clang build** · toolchain `clang` · CC `armv7l-tizen-linux-gnueabi-clang` · CXX `armv7l-tizen-linux-gnueabi-clang++` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-unpatched/Clang CMake** · CMAKE_CXX_COMPILER `/bin/clang++-22` · CMAKE_C_COMPILER `/bin/clang-22`
+- **coreclr-patched/GCC prep** · toolchain `&lt;undefined&gt;` · CC `&lt;unset&gt;` · CXX `&lt;unset&gt;` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-patched/GCC build** · toolchain `&lt;undefined&gt;` · CC `&lt;unset&gt;` · CXX `&lt;unset&gt;` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-patched/GCC CMake** · CMAKE_CXX_COMPILER `/bin/clang++-22` · CMAKE_C_COMPILER `/bin/clang-22`
+- **coreclr-patched/Clang prep** · toolchain `clang` · CC `armv7l-tizen-linux-gnueabi-clang` · CXX `armv7l-tizen-linux-gnueabi-clang++` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-patched/Clang build** · toolchain `clang` · CC `armv7l-tizen-linux-gnueabi-clang` · CXX `armv7l-tizen-linux-gnueabi-clang++` · rpm_CC `armv7l-tizen-linux-gnueabi-clang` · rpm_CXX `armv7l-tizen-linux-gnueabi-clang++` · -mthumb count 1
+  · Optflags `-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g`
+- **coreclr-patched/Clang CMake** · CMAKE_CXX_COMPILER `/bin/clang++-22` · CMAKE_C_COMPILER `/bin/clang-22`
+- **x86_64-package/GCC prep** · toolchain `&lt;undefined&gt;` · CC `&lt;unset&gt;` · CXX `&lt;unset&gt;` · rpm_CC `x86_64-tizen-linux-gnu-clang` · rpm_CXX `x86_64-tizen-linux-gnu-clang++` · -mthumb count 0
+  · Optflags `-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g`
+- **x86_64-package/GCC build** · toolchain `&lt;undefined&gt;` · CC `&lt;unset&gt;` · CXX `&lt;unset&gt;` · rpm_CC `x86_64-tizen-linux-gnu-clang` · rpm_CXX `x86_64-tizen-linux-gnu-clang++` · -mthumb count 0
+  · Optflags `-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g`
+- **x86_64-package/GCC CMake** · CMAKE_CXX_COMPILER `/bin/c++` · CMAKE_C_COMPILER `/bin/cc`
+- **x86_64-package/Clang prep** · toolchain `clang` · CC `x86_64-tizen-linux-gnu-clang` · CXX `x86_64-tizen-linux-gnu-clang++` · rpm_CC `x86_64-tizen-linux-gnu-clang` · rpm_CXX `x86_64-tizen-linux-gnu-clang++` · -mthumb count 0
+  · Optflags `-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -momit-leaf-frame-pointer -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g`
+- **x86_64-package/Clang build** · toolchain `clang` · CC `x86_64-tizen-linux-gnu-clang` · CXX `x86_64-tizen-linux-gnu-clang++` · rpm_CC `x86_64-tizen-linux-gnu-clang` · rpm_CXX `x86_64-tizen-linux-gnu-clang++` · -mthumb count 0
+  · Optflags `-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -momit-leaf-frame-pointer -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g`
+- **x86_64-package/Clang CMake** · CMAKE_CXX_COMPILER `/bin/x86_64-tizen-linux-gnu-clang++` · CMAKE_C_COMPILER `/bin/x86_64-tizen-linux-gnu-clang`
+
+### Viewer executable coverage
+
+| Lane | Mode | ARM bytes | Thumb bytes | Mapping data | Unmapped | Ambiguous | Mapping source |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| GCC | — | — | — | — | — | — | — |
+| Clang | — | — | — | — | — | — | — |
+
+### Coreclr patch checks
+
+- Unpatched Clang SOS diagnostic · reproduced.
+- Patched package · GCC pass, Clang pass.
 
 ## HQ submission
 

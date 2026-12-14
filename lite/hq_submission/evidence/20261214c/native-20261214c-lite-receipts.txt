@@ -1,0 +1,63 @@
+chengkai@risc-v-Alienware-Aurora-R16:~$ cd /home1/chengkai/vd-tree/workspace/temp
+curl -fsSL -o pm-dec14-lite-shelf-head.txt https://raw.githubusercontent.com/lhmax2010/analysis/f98b0ad4bf020f0f1eb3c31b622a89f69cdee137/lite/qb_plan/native-shelf-head-command.txt
+echo "1dc666a6e76caffb56af120fb3265dd35cb3b0062ef680572625d3ff0d7ac97e  pm-dec14-lite-shelf-head.txt" | sha256sum --check && bash pm-dec14-lite-shelf-head.txt
+pm-dec14-lite-shelf-head.txt: OK
+LITE_S18_STOP hold until Monday 14 December Pacific time
+chengkai@risc-v-Alienware-Aurora-R16:temp$ cd /home1/chengkai/vd-tree/workspace/temp
+curl -fsSL -o pm-dec14-lite-gbs.txt https://raw.githubusercontent.com/lhmax2010/analysis/ace8483dc8bb2a33ffadaeaa16f5d37054d63420/lite/gbs_verify/native-gbs-command.txt
+echo "3dcf3fe60da3cd34f1dda125e308807359656747fcd7b072971e36a5afb47593  pm-dec14-lite-gbs.txt" | sha256sum --check && bash pm-dec14-lite-gbs.txt
+pm-dec14-lite-gbs.txt: OK
+Lite local GBS [build / export] (build): build
+Confirm operator has completed p4 login [yes]: yes
+User hao.lin ticket expires in 11 hours 57 minutes.
+GBS_WORKDIR /home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h
+GBS_START product-lib GCC armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/MULTIMEDIA/Mmfw/libmm-common log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/product-lib/GCC/gbs.log
+GBS_RESULT product-lib GCC fail 4.833
+GBS_START product-lib Clang armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/MULTIMEDIA/Mmfw/libmm-common log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/product-lib/Clang/gbs.log
+GBS_RESULT product-lib Clang fail 3.687
+GBS_START org.tizen.tv-viewer GCC armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/org.tizen.tv-viewer/GCC/gbs.log
+GBS_RESULT org.tizen.tv-viewer GCC fail 3.976
+GBS_START org.tizen.tv-viewer Clang armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/org.tizen.tv-viewer/Clang/gbs.log
+GBS_RESULT org.tizen.tv-viewer Clang fail 3.817
+GBS_START coreclr-unpatched GCC armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-unpatched/GCC/gbs.log
+GBS_RESULT coreclr-unpatched GCC fail 355.359
+GBS_START coreclr-unpatched Clang armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-unpatched/Clang/gbs.log
+
+GBS_RESULT coreclr-unpatched Clang fail 317.261
+GBS_START coreclr-patched GCC armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-patched/GCC/gbs.log
+GBS_RESULT coreclr-patched GCC pass 332.83
+GBS_START coreclr-patched Clang armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-patched/Clang/gbs.log
+GBS_RESULT coreclr-patched Clang pass 340.021
+GBS_START x86_64-package GCC x86_64 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/api/common log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/x86_64-package/GCC/gbs.log
+GBS_RESULT x86_64-package GCC pass 142.217
+GBS_START x86_64-package Clang x86_64 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/api/common log=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/x86_64-package/Clang/gbs.log
+GBS_RESULT x86_64-package Clang pass 87.578
+GBS_PACKET sha256=6d5967b2086f016c704b95bc5d29ab3dcf7f3631fd56f0da4c41acb4342fd142 parts=28 summary=/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/summary.json
+PART 0001/0028 eNrtXFlz20YSfs+vYOklDzaIuYFxrbbKkZ1d1caRy1bW2aRSqDlJrEAAAUDZypb/+/aAFA+J1OlISsIXicAc3dP9Tfc3A2D+99VgsKdV67LG1dXei8HeuOvqF3EcLtvhqR22zgxbNWmn5WhYui6udEsIirv8N1dG
+PART 0002/0028 TavmvzAaoih0FFl3GhXF6SRuO1Va1ditNaLzGhlBRGCM6RDHe897laZ5YU1V+qwdK8IFaPY/uA8lB4UqR0HRhGNqHUbSGJMSL4UxXqbMIKmRccZq57AkymGBEaFCYcmRFsoRy41zgveCoMN/HByE7tIkdULi1Dsm
+PART 0003/0028 E4d4wlkinTaKI+mVxUJzlUgmvWXccuxlYk0iOPzVjvFU70Fvn3vdQW0zbRpXdtlIt9l/wWIgAPdlPi9V0dt6Yi8NLRgnVs3kNCmCRhbDECxJufNWOc+oIdrBoKXioIx2RiBJNGJMKO1QYhHnxlJNDVOYG+POB9h3
+PART 0004/0028 +ykVmWChW+q8ooJBFzxhCEF3FPuEecZoIr1R0Nhr7YRR2CQKpAsuGSMI5AsjVXLebd1Udmq6VYUThaAVttgKhQROEUEUNNTMKk4oUh5rIinGoLpKDKMaeiY44dQqyi262PNSZ2bABdBQSGKpsOAQg8EvQqeppiRh
+PART 0005/0028 4YrbVApupRGWUKhrpUtp6q3kkiydk5f1tGuXNjdV40zRRDZXo7Jqu9wsC6H4JC9tUKBrlDlx4LJq2hiXdY07Ny9UKioDTjXVZJJ3oTJxPJVaJtRyaVNOME8Z9p4oloCPENIcA0oxX/ZQs2zslM18XrgeLJJIcal0
+PART 0006/0028 oj5lJlgaE4kpSvClGjAWl9fdEll7wulEgz81TqjhIkHIwy8ufIJSi1WKWZJYq0XqCDZacZlgxD1HjjPvJbVLHX/VWT3VRd6OwQ69GnvneiwrtaaqXSiK4+PDn15/H//85uXh97/EP/dXb98dvcreNv+F68Pvj3+J
+PART 0007/0028 33738vjbo3dv4oOjN2+Ovo/fNlWwQFwXqvNVM4mDd2JbdSHwrHpoKa92JoirwT1qlJejeINDh32tvsnn5+tur1VnYDyrLr/ozZSl2lITIggCIFMmpQDMKp4K8HKaMG14kiK0LqBqRsM+7g270+g0dx9dc39cEaGV
+PART 0008/0028 YgzCArGYUEkRZo4SjBMGv2WYAgla9dklXNGUXgErxnlKUnYDWDFsuBfIYSYYTS2DWIkZM07bFFFmPUngfmIJRxjMZKT1qaPaJ4kHlFFkroYVdIkEQfeG1Tfvjl6+Onj5/jg+AH9Hqq5j8AbE566pinjhmFBwFaQ2
+PART 0009/0028 +HIDpOZRKypyfW9Pc4h2VHoqIStB6DVOpeAb77jW8ANJZSDkQULb7mnKrvIzJYRhchM/W8iWnKVMUIkUJEAOIKTcIMgQCWbepRBOmLNMqlR4RFJFvfEQjiF1YmrkdX7u9bi3n9/88N3x4ZvXrw5fxm8m/mMMLphM
+PART 0010/0028 omDOqrzKsav1Nnh0ln+iWX13b6ciDNkJEjp2nCjJBVJWW0xhCsOUsDbFQCUEmPaK6UuSL5IUGDAISTXWkiDhoJ2jiWdISUcppAmYpgYbx+GucoIyTrRFyqhUc48d5vwJJAVV5/H1DjZQbcY5Lzt5QQmAUPbW/bm/
+PART 0011/0028 v/Cxasw49DbnNwspPTXNgBZXpQ3N2DCly6BqJurEBafXoHPTc4nPi0L3Ke+gzLpzPtjf9XnTdplrmmo1RQTF8rI3W1l1YxjNACLMaW5dOwBPNs5Gk3ziorz01aAEoujsQJ8NANKjvFpo28Owp8vxuJo4HEO2K0cn
+PART 0012/0028 Ko9PbRTgGn+smpMWLObizk1qmBKdi4C2Rqeuyf1Z1DNzgtkxCnw7+SkanRRt/hsbx820bOOVoBcDkY6h5TAInItfDj0vs6aqunV7BMsH3QIFX5k2j6DvctIsJvtaQF+UN/Wkx8ovDxSzqjabuAkEkiJbMhqQ5lXR
+PART 0013/0028 umW1TnXToNeeV3mxFsVujWc6FGmyw7OO+5XmHRE9W6U+PKbXdd6hegXVMhEPi2qrp+2DAXcDR/1DBOTr9N4E4U1rqy8P5bstHh4D2SlO/mLI/qOE5ut13+H7WnxzPqRcXoXwJRIP3rz81+vs4McfM1g9vD387vW7
+PART 0014/0028 3jA6L2MT7P7sWUTIKnTnDbZUD5UvoeuOs6hHWKz64cXgxdmPb344/O7Vpk2rKB2iIWcJRThuGxO/P3ofv++a/MTFNm9VOxmOX6ToBSUvBr1QcEHQYKCa0XTiym6Ql4PgpkFXDb4Gl7Wu+3qQtwM1qKu87FwTCsqq
+PART 0015/0028 BJjnpzlUPBsAjs6ULtygO6vd4GuQ+Pqfh0DHvh78HH3ohTyPPpQBIH2LaA6EXx4sFJybaVrO9+36VPGPb95H746OjuN+wT17ctH3PN+ahvujNg5AvMbOEU1C3WH3qbsypixH2/tw7VaAVP884W+gsOv+vmKbUPTj
+PART 0016/0028 j1vLJt14OtEArGnZrSJrtp1Yd75Qo35KRUdkEPmyAqocsBX5aWm6vCrbQTSCkpH9qBofsUFU5+DG6EMAQfShfh69ymDiHx9++5/s/dEP7w5e74d+3Cfj6nlzD/PWnEQQ5ztnuqqJWogFEPijD2HhrboIZuW0ybuz
+PART 0017/0028 xR1oM3FtC4ErKsDV3XgfQVnxPPrteeOKpnoeRaqN5nQ+imrVqMl+29aRnnoPwQWc6/ZB1Uk3Ld0+uKdznyLFKdwJ8WE/eDCN1DPTGLgFTu0KF7kS/FfCta+n+6UDDJ/6+jT04osKtFQ6328r3/k6dBysej5+GPi3
+PART 0018/0028 x9++zbKZkkd49j8aq3YMgz0r3P6onAabPQ+rkbrITd5Febc/72W07jKYxdnM2zOkRbMnXeCV6acIOnKgSWTW8s2y3QwK1zV89my9aVdVhRmrvJzjyDoPGLB/31tU+rwyG2uYDDt47uD5lOB5KbI+/KJjcx65ipJd
+PART 0019/0028 avE7ELK7PwTbRsq6Zvo7cTKcDMHCO06242SX59JsgfM0WdntAuEdg+AtUuWGrDYI/gRznpTVxzKCZFnC2juq+iR4XjZtne131VRpoz7LLiDW1ygVIONj3udGuDSq7RZ5OApICqkzN93g3jl5kWgv5+DbpN5dgr1L
+PART 0020/0028 gp11fUvmt5sCuynw550CW9nlQ277bcuJO4Z5c4ZJyTClT5Ngoi0Es5wWxW6/aLcg3+0X7eC5g+efcL/otrtFWzP5YnRrM02fdbPX/DgWdH3ChHy92rPVo3acT9aXycOZ9YcgZeP03igsYUQKciNh1unpKLyf8wXE
+PART 0021/0028 MsRBbHK13G37AXeSSCilkosbS/ySo8WYszRJbid79lLpl5BOhUBp+LzjjuZuG3NB4vzXE2Sk2x5E16pt70lJGRoigv9CnHS3VbDbKtjtlu2mwG4K7HbLHo5d33yv7B78erm39Lvza2icPg6/vjPhuyO/ZgjTR+PX
+PART 0022/0028 ErFH5tcp2vHrK/j1/HPurfwaMzIkV7/KfDN+vRYCryDW5g+4zYv+hPto3hX5JC8VZI05U+nnZ8872qu22fzqlDJVUTWQ3SHpQBYX7JwRlG6sCjeBy7Z1bEh6GgA6jqFHsINX7VlpxjCgatqCfCBBkNXCKxftzJzV
+PART 0023/0028 BDK6Bw1cdP6Wxva0Pv9k9EJ2vialX9Xoqe7n7nC4w+HT37hd/4L72n3bCx9835JW0kTyLbu2Fz5DjtCQDVMS4eFM4i3pBuGU3EzOkmPdS2J/aMstJM6Z1f1GSaXgN5V56op7jjAlDN9GWiA+ubmfUJ6kaXJLwDwS
+PART 0024/0028 Vdz4uf3DU8Q0GYLR7s0QbxzotpPHKwPsw9PKm8f7O8T6W6T+x96eiiZ9miyc8pdy5ZPYt/qrU4U7bcLu0L1D9x8S3U9if/UCCb5+e/W+NJgK8hA0WPJUPDQNFg9OgxnC+OFocEIIfwwaLP6aNPirucJ7/ZOMlRO6
+PART 0025/0028 NA1H9THFnBDhtFEsELceSySokcpLlHKqKUQEKpBjElvuU46swsar1NPZ+XrnZ73c+GzXuslPYyzSIcFySKgY0uRFiuO37/4d99yzjTVLeYylwDL8UE2Xe2W6dnbEazYPRHi4qDHT41cNbLbtVin63uLY0MUiYGUt
+PART 0026/0028 RldO1ALTjG8bHDt0HhTxMaYUI/FTPP41U0WXnauWZR4IdzYPctmWAWTz5wGfJsXemka9ooQtz9Bb+g57pI10FCGniJVcsUR5K6RVCunU6iRRhjBDhPFMGYMQ0dJz8BxXyCuCNx1Ct8lOnCbJE7HSfNpvtBKjG2wE
+PART 0027/0028 iKWMMm2UUOF0W6ol94Z5JrxU1iBphEqtSIVhSYpEgtKQVXiisdUI+UtnuO1O1H20E3X7aJIDFT6DMNgpqzqVAXkdA8voD1Y9/0RgteK0KdqtXnrsE6hnnyquKBXP4d/GWwDwhDSeKXVZ48vYevhkMFNzXZPtmt7c
+PART 0028/0028 vL+3ppdsusB+T8Bzo8IqKsvbdrpykOTehbMGB+GjmMXLCnuXTm27UL7lYKwb1FrrLTCMrz5/9X9gaFvI

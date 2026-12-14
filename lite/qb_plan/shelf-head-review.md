@@ -7,6 +7,10 @@ The audit is for Monday 14 December Pacific time or later, on Native
 an active `p4 login` at the audit prompt. The command uses `/usr/bin/python3`
 and the Python standard library.
 
+The 14 December Lite transcript contains only the Pacific-time gate stop from
+the first attempt. Use the same approved block for the rerun. The reader is
+waiting for the `forecast.json` packet. [Verified transcript hashes](../hq_submission/evidence/20261214c/SHA256SUMS)
+
 It reads the pinned armv7l snapshot and the retained x86_64 QB 19619485 full list.
 The armv7l count and SHA-256 are fixed. The x86_64 byte count is fixed and its
 SHA-256 is recorded at collection. The workstation reader checks that hash

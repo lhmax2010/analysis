@@ -1,0 +1,496 @@
+{
+  "base_repo": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/",
+  "buildconf_sha256": {
+    "Clang": "7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65",
+    "GCC": "878e6918fe497e0575479ebca509fad16b5a7949fd45d51f97dc7657dcbe458b"
+  },
+  "concurrent_gbs_jobs": 1,
+  "final_repomd_sha256": {
+    "base/armv7l": "d1beed285efdaef43c2be5139a56b5bec6092b0446abe07d055cd3b3c4a15cce",
+    "base/x86_64": "3efa3646b55740039a31f74f44379fcaa15fbbe6ca1c7a85e659442043c6c9a7",
+    "product/armv7l": "d7a0ca11d1d6a061802032b0b4da5230af1b29311ec6a7c43b59421753da35d0",
+    "product/x86_64": "4cfad311692d36d9fac15096b88b3274c1505d8965d9c6d23311d9e838fd9592"
+  },
+  "inputs": {
+    "coreclr-diagnostics": {
+      "kind": "tracked_source_tree",
+      "local_commit": "2e589b973d59d85215841ff2a4705500b51c0915",
+      "p4_head_files": 19296,
+      "p4_head_max_cl": 12913071,
+      "p4_head_receipt_sha256": "6eb7bfbbb173c56700f17356f708d1a81477ddb68e21cba597105f50e54ff93d",
+      "qb_published_cl": "12913071",
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics",
+      "spec": "packaging/coreclr-diagnostics.spec"
+    },
+    "coreclr-patched": {
+      "local_commit": "848bd3c36a104da34996175a58689b874bc57800"
+    },
+    "org.tizen.tv-viewer": {
+      "kind": "tracked_source_tree",
+      "local_commit": "226baa44bee2d12393014e321174930905d8703d",
+      "p4_head_files": 1383,
+      "p4_head_max_cl": 14558284,
+      "p4_head_receipt_sha256": "41c5f60e146438d4479144cebd8034df276437d2501868c9df8e3bf77f1cb30c",
+      "qb_published_cl": "14380620",
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app",
+      "spec": "packaging/org.tizen.tv-viewer.spec"
+    },
+    "product-lib": {
+      "kind": "tracked_source_tree",
+      "local_commit": "5ad339f39878420cea8455fe5bb84509ac4c1195",
+      "p4_head_files": 34,
+      "p4_head_max_cl": 14322412,
+      "p4_head_receipt_sha256": "4dd5c54846390aa79522635c0bbe714fe8f174ed49a86f028a3fcfc159eb13c9",
+      "qb_published_cl": "14322412",
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/MULTIMEDIA/Mmfw/libmm-common",
+      "spec": "packaging/libmm-common.spec"
+    },
+    "x86_64-package": {
+      "kind": "tracked_source_tree",
+      "local_commit": "015d9ed21e52a9560adbd1314ecb3dd81dcb65c0",
+      "p4_head_files": 127,
+      "p4_head_max_cl": 12913071,
+      "p4_head_receipt_sha256": "4a5693b1b9206e291e37f40a9e3373cf77c1ce5e37ae63452bd0aca8b5f1e155",
+      "qb_published_cl": "12913071",
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/api/common",
+      "spec": "packaging/capi-base-common.spec"
+    }
+  },
+  "lanes": [
+    {
+      "arch": "armv7l",
+      "build_seconds": 4.833,
+      "cmake_compilers": {},
+      "exit_code": 1,
+      "first_error": {
+        "line": "nothing provides shared-mime-info needed by libgio",
+        "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/product-lib/GCC/gbs.log"
+      },
+      "in_root": {},
+      "lane": "GCC",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/product-lib/GCC/gbs.log",
+      "package": "product-lib",
+      "rpms": [],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/MULTIMEDIA/Mmfw/libmm-common",
+      "sos_memcall_diagnostic": false,
+      "status": "fail"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 3.687,
+      "cmake_compilers": {},
+      "exit_code": 1,
+      "first_error": {
+        "line": "nothing provides shared-mime-info needed by libgio",
+        "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/product-lib/Clang/gbs.log"
+      },
+      "in_root": {},
+      "lane": "Clang",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/product-lib/Clang/gbs.log",
+      "package": "product-lib",
+      "rpms": [],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/MULTIMEDIA/Mmfw/libmm-common",
+      "sos_memcall_diagnostic": false,
+      "status": "fail"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 3.976,
+      "cmake_compilers": {},
+      "exit_code": 1,
+      "first_error": {
+        "line": "nothing provides dbus",
+        "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/org.tizen.tv-viewer/GCC/gbs.log"
+      },
+      "in_root": {},
+      "lane": "GCC",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/org.tizen.tv-viewer/GCC/gbs.log",
+      "package": "org.tizen.tv-viewer",
+      "rpms": [],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app",
+      "sos_memcall_diagnostic": false,
+      "status": "fail"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 3.817,
+      "cmake_compilers": {},
+      "exit_code": 1,
+      "first_error": {
+        "line": "nothing provides dbus",
+        "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/org.tizen.tv-viewer/Clang/gbs.log"
+      },
+      "in_root": {},
+      "lane": "Clang",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/org.tizen.tv-viewer/Clang/gbs.log",
+      "package": "org.tizen.tv-viewer",
+      "rpms": [],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/BROADCAST/Core-app/tv-control/tv-viewer-app",
+      "sos_memcall_diagnostic": false,
+      "status": "fail"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 355.359,
+      "cmake_compilers": {
+        "CMAKE_CXX_COMPILER": "/bin/clang++-22",
+        "CMAKE_C_COMPILER": "/bin/clang-22"
+      },
+      "exit_code": 1,
+      "first_error": {
+        "line": "/home/abuild/rpmbuild/BUILD/coreclr-diagnostics-8.0.547301/src/SOS/Strike/disasm.h:80:32: error: first argument in call to 'memset' is a pointer to non-trivially copyable type 'SOSEHInfo' [-Werror,-Wnontrivial-memcall]",
+        "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-unpatched/GCC/GBS-ROOT/local/repos/lite/armv7l/logs/fail/coreclr-diagnostics-8.0.547301-37/log.txt"
+      },
+      "in_root": {
+        "build": {
+          "CC": "<unset>",
+          "CXX": "<unset>",
+          "mthumb_count": 1,
+          "optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "<undefined>"
+        },
+        "prep": {
+          "CC": "<unset>",
+          "CXX": "<unset>",
+          "mthumb_count": 1,
+          "optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "<undefined>"
+        }
+      },
+      "lane": "GCC",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-unpatched/GCC/gbs.log",
+      "package": "coreclr-unpatched",
+      "rpms": [],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics",
+      "sos_memcall_diagnostic": true,
+      "status": "fail"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 317.261,
+      "cmake_compilers": {
+        "CMAKE_CXX_COMPILER": "/bin/clang++-22",
+        "CMAKE_C_COMPILER": "/bin/clang-22"
+      },
+      "exit_code": 1,
+      "first_error": {
+        "line": "/home/abuild/rpmbuild/BUILD/coreclr-diagnostics-8.0.547301/src/SOS/Strike/disasm.h:80:32: error: first argument in call to 'memset' is a pointer to non-trivially copyable type 'SOSEHInfo' [-Werror,-Wnontrivial-memcall]",
+        "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-unpatched/Clang/GBS-ROOT/local/repos/lite/armv7l/logs/fail/coreclr-diagnostics-8.0.547301-37/log.txt"
+      },
+      "in_root": {
+        "build": {
+          "CC": "armv7l-tizen-linux-gnueabi-clang",
+          "CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "mthumb_count": 1,
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "clang"
+        },
+        "prep": {
+          "CC": "armv7l-tizen-linux-gnueabi-clang",
+          "CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "mthumb_count": 1,
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "clang"
+        }
+      },
+      "lane": "Clang",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-unpatched/Clang/gbs.log",
+      "package": "coreclr-unpatched",
+      "rpms": [],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics",
+      "sos_memcall_diagnostic": true,
+      "status": "fail"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 332.83,
+      "cmake_compilers": {
+        "CMAKE_CXX_COMPILER": "/bin/clang++-22",
+        "CMAKE_C_COMPILER": "/bin/clang-22"
+      },
+      "exit_code": 0,
+      "first_error": null,
+      "in_root": {
+        "build": {
+          "CC": "<unset>",
+          "CXX": "<unset>",
+          "mthumb_count": 1,
+          "optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "<undefined>"
+        },
+        "prep": {
+          "CC": "<unset>",
+          "CXX": "<unset>",
+          "mthumb_count": 1,
+          "optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "<undefined>"
+        }
+      },
+      "lane": "GCC",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-patched/GCC/gbs.log",
+      "package": "coreclr-patched",
+      "rpms": [
+        {
+          "bytes": 151631,
+          "file": "coreclr-dbgshim-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 742962,
+          "file": "coreclr-dbgshim-debuginfo-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 4059627,
+          "file": "coreclr-diagnostics-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 2333956,
+          "file": "coreclr-diagnostics-debuginfo-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 1154877,
+          "file": "coreclr-diagnostics-debugsource-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 1366084379,
+          "file": "coreclr-diagnostics-8.0.547301-37.src.rpm"
+        }
+      ],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics",
+      "sos_memcall_diagnostic": false,
+      "status": "pass"
+    },
+    {
+      "arch": "armv7l",
+      "build_seconds": 340.021,
+      "cmake_compilers": {
+        "CMAKE_CXX_COMPILER": "/bin/clang++-22",
+        "CMAKE_C_COMPILER": "/bin/clang-22"
+      },
+      "exit_code": 0,
+      "first_error": null,
+      "in_root": {
+        "build": {
+          "CC": "armv7l-tizen-linux-gnueabi-clang",
+          "CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "mthumb_count": 1,
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "clang"
+        },
+        "prep": {
+          "CC": "armv7l-tizen-linux-gnueabi-clang",
+          "CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "mthumb_count": 1,
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict  -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb -g",
+          "rpm_CC": "armv7l-tizen-linux-gnueabi-clang",
+          "rpm_CXX": "armv7l-tizen-linux-gnueabi-clang++",
+          "toolchain": "clang"
+        }
+      },
+      "lane": "Clang",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/coreclr-patched/Clang/gbs.log",
+      "package": "coreclr-patched",
+      "rpms": [
+        {
+          "bytes": 151683,
+          "file": "coreclr-dbgshim-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 743018,
+          "file": "coreclr-dbgshim-debuginfo-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 4059679,
+          "file": "coreclr-diagnostics-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 2334013,
+          "file": "coreclr-diagnostics-debuginfo-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 1154904,
+          "file": "coreclr-diagnostics-debugsource-8.0.547301-37.armv7l.rpm"
+        },
+        {
+          "bytes": 1366084380,
+          "file": "coreclr-diagnostics-8.0.547301-37.src.rpm"
+        }
+      ],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics",
+      "sos_memcall_diagnostic": false,
+      "status": "pass"
+    },
+    {
+      "arch": "x86_64",
+      "build_seconds": 142.217,
+      "cmake_compilers": {
+        "CMAKE_CXX_COMPILER": "/bin/c++",
+        "CMAKE_C_COMPILER": "/bin/cc"
+      },
+      "exit_code": 0,
+      "first_error": null,
+      "in_root": {
+        "build": {
+          "CC": "<unset>",
+          "CXX": "<unset>",
+          "mthumb_count": 0,
+          "optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g",
+          "rpm_CC": "x86_64-tizen-linux-gnu-clang",
+          "rpm_CXX": "x86_64-tizen-linux-gnu-clang++",
+          "toolchain": "<undefined>"
+        },
+        "prep": {
+          "CC": "<unset>",
+          "CXX": "<unset>",
+          "mthumb_count": 0,
+          "optflags": "-O2 -fno-inline-functions -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wl,-z,relro,--as-needed -feliminate-unused-debug-types --param=ssp-buffer-size=4 -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g",
+          "rpm_CC": "x86_64-tizen-linux-gnu-clang",
+          "rpm_CXX": "x86_64-tizen-linux-gnu-clang++",
+          "toolchain": "<undefined>"
+        }
+      },
+      "lane": "GCC",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/x86_64-package/GCC/gbs.log",
+      "package": "x86_64-package",
+      "rpms": [
+        {
+          "bytes": 37951,
+          "file": "capi-base-common-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 12532,
+          "file": "capi-base-common-debuginfo-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 29311,
+          "file": "capi-base-common-debugsource-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 13965,
+          "file": "capi-base-common-devel-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 28241,
+          "file": "capi-base-common-devel-static-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 57887,
+          "file": "capi-base-common-0.4.82-1.src.rpm"
+        }
+      ],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/api/common",
+      "sos_memcall_diagnostic": false,
+      "status": "pass"
+    },
+    {
+      "arch": "x86_64",
+      "build_seconds": 87.578,
+      "cmake_compilers": {
+        "CMAKE_CXX_COMPILER": "/bin/x86_64-tizen-linux-gnu-clang++",
+        "CMAKE_C_COMPILER": "/bin/x86_64-tizen-linux-gnu-clang"
+      },
+      "exit_code": 0,
+      "first_error": null,
+      "in_root": {
+        "build": {
+          "CC": "x86_64-tizen-linux-gnu-clang",
+          "CXX": "x86_64-tizen-linux-gnu-clang++",
+          "mthumb_count": 0,
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -momit-leaf-frame-pointer -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g",
+          "rpm_CC": "x86_64-tizen-linux-gnu-clang",
+          "rpm_CXX": "x86_64-tizen-linux-gnu-clang++",
+          "toolchain": "clang"
+        },
+        "prep": {
+          "CC": "x86_64-tizen-linux-gnu-clang",
+          "CXX": "x86_64-tizen-linux-gnu-clang++",
+          "mthumb_count": 0,
+          "optflags": "-Os -fstack-protector -Wno-unknown-warning-option -Wno-unused-command-line-argument -Wno-narrowing -Wno-cast-function-type-strict -momit-leaf-frame-pointer -g2 -gdwarf-4 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -Wformat -Wformat-security -fmessage-length=0 -Wl,-z,relro,--as-needed -fdiagnostics-color=never -m64 -march=nehalem -msse4.2 -mfpmath=sse -fasynchronous-unwind-tables -fno-omit-frame-pointer -g",
+          "rpm_CC": "x86_64-tizen-linux-gnu-clang",
+          "rpm_CXX": "x86_64-tizen-linux-gnu-clang++",
+          "toolchain": "clang"
+        }
+      },
+      "lane": "Clang",
+      "log": "/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-20261214T075137Z-gklsiz4h/runs/x86_64-package/Clang/gbs.log",
+      "package": "x86_64-package",
+      "rpms": [
+        {
+          "bytes": 37362,
+          "file": "capi-base-common-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 19586,
+          "file": "capi-base-common-debuginfo-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 29361,
+          "file": "capi-base-common-debugsource-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 14011,
+          "file": "capi-base-common-devel-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 27225,
+          "file": "capi-base-common-devel-static-0.4.82-1.x86_64.rpm"
+        },
+        {
+          "bytes": 57886,
+          "file": "capi-base-common-0.4.82-1.src.rpm"
+        }
+      ],
+      "scope": "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/api/common",
+      "sos_memcall_diagnostic": false,
+      "status": "pass"
+    }
+  ],
+  "patch_sha256": "b313834a4e66d51f1605df19063c9af90853b3ace360e491d5f850da1cfa8f3c",
+  "product_repo": "http://repos.vd.sec.samsung.net/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/",
+  "qb_rosters": {
+    "armv7l": {
+      "bytes": 282333,
+      "path": "/home1/chengkai/vd-tree/workspace/temp/lite-t0-20261211T133106Z/hq_alt_19619485__full_package_tizen_20261211.19619485_armv7l.xml",
+      "paths": 2242,
+      "sha256": "1f0bc9e300ea2d95a47afd69daa0b8db77ac24c26cf4acc002b9f51cf5a0fa21"
+    },
+    "x86_64": {
+      "bytes": 5377,
+      "path": "/home1/chengkai/vd-tree/workspace/temp/lite-t0-20261211T133106Z/hq_alt_19619485__full_package_tizen_20261211.19619485_x86_64.xml",
+      "paths": 43,
+      "sha256": "91d3434bca6afdae3b95fc4f46f9adc09c6a8d686c47806708736257b1db00fc"
+    }
+  },
+  "repomd_sha256": {
+    "base/armv7l": "d1beed285efdaef43c2be5139a56b5bec6092b0446abe07d055cd3b3c4a15cce",
+    "base/x86_64": "3efa3646b55740039a31f74f44379fcaa15fbbe6ca1c7a85e659442043c6c9a7",
+    "product/armv7l": "d7a0ca11d1d6a061802032b0b4da5230af1b29311ec6a7c43b59421753da35d0",
+    "product/x86_64": "4cfad311692d36d9fac15096b88b3274c1505d8965d9c6d23311d9e838fd9592"
+  },
+  "repository_metadata_unchanged": true,
+  "repository_urls": {
+    "base/armv7l": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/packages/",
+    "base/x86_64": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/x86_64/packages/",
+    "product/armv7l": "http://repos.vd.sec.samsung.net/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/repos/product/armv7l/packages/",
+    "product/x86_64": "http://repos.vd.sec.samsung.net/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/repos/product/x86_64/packages/"
+  },
+  "verification_issues": [
+    "product-lib/GCC failed",
+    "product-lib/Clang failed",
+    "org.tizen.tv-viewer/GCC failed",
+    "org.tizen.tv-viewer/Clang failed"
+  ]
+}
