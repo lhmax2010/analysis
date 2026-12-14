@@ -280,7 +280,7 @@ def u1_installed_table(text):
                           '<br>'.join(evidence)])
     return '\n'.join(['## Installed U1 flips · Official 38075781','',
           table(['Package','Verified ELFs','Classified ARM bytes','Historical A32 estimate (B)','Installed paths','Local build-file evidence'],installed),
-          '',*(f'- Join hold · {notice}' for notice in holds)])
+          *(['']+[f'- Join hold · {notice}' for notice in holds] if holds else [])])
 
 
 

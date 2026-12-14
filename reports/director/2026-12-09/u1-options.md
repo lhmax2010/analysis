@@ -11,7 +11,7 @@ The standard armv7l optflags in both GCC and LLVM already include `-mthumb`. The
 
 The Product repository census reported **108** matches that are mainly Thumb under GCC and mainly ARM under LLVM, plus **175** classified mainly ARM in both. It counted available RPMs. Four RPMs in each lane had partial ELF coverage, and one GCC RPM was held. The Product census uses classified code bytes. The separate installed-image census estimates A32 across platform and prd. [Product top flips](dec12-receipt-u1.md) · [Installed-image census](dec12-receipt-perf.md)
 
-The installed-only flip list is pending the hash-bound join with Official 38075781's platform and prd ledgers. Package names alone do not establish which ELF bytes reached the image. The earlier driver probe stopped with `No source package found` in its probe directory. The census and join use shipped ELFs and need no driver probe rerun. [Installed-only join for PM review](dec13-native-review.md#u1-installed-only-list)
+The first installed join confirmed eight exact ELF paths across five Product packages: org.tizen.tv-viewer, pkgmgr-extension, soc-ir-interface, vdlinux-usb-modules and vdlinux-usb-modules-perf. One path is shared. Their unique-path totals are **4,968,752 classified ARM bytes** and **4,962,294 B historical A32 estimate**. A further 70 packages had paths with different ELF hashes, and 33 had no expected path. The full installed-impact and provider accounting awaits the redeployed-byte search. The earlier driver probe stopped with `No source package found`. Shipped ELF accounting needs no driver probe. [14 December installed join](dec14-receipt-summary.md#installed-u1-join)
 
 ## Options
 

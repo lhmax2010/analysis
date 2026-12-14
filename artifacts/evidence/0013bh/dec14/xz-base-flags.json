@@ -1,0 +1,476 @@
+{
+  "interpretation": "An empty flag category is unrecorded. Only GNU-build-ID-bound debug or a release-identified OBS argv can be assigned to the shipped binary. Compiler version and build ID are provenance.",
+  "lanes": {
+    "GCC": {
+      "base": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/",
+      "binaries": [
+        {
+          "build_id": "92b936c4e2c032a148eadc62d1fee8216afe7e39",
+          "component": "liblzma",
+          "flag_evidence": "DW_AT_producer",
+          "matched_debuginfo": [
+            {
+              "build_id": "92b936c4e2c032a148eadc62d1fee8216afe7e39",
+              "dwarf_holds": 0,
+              "path": "usr/lib/debug/usr/lib/liblzma.so.5.8.1.debug",
+              "rpm": "liblzma-debuginfo",
+              "sha256": "3dbc5620ef9ba8b98cf409a2b7ef453918c12c92bf6f1aaabe8b064412bbe840"
+            }
+          ],
+          "notes": {
+            "comment": [
+              "GCC: (Tizen GCC 14.2.0 20240801 1.3) 14.2.0"
+            ],
+            "gnu_build_attributes": [],
+            "recorded_switches": []
+          },
+          "path": "usr/lib/liblzma.so.5.8.1",
+          "producer_groups": [
+            {
+              "compile_units": 79,
+              "flags": {
+                "inline": [
+                  "-fno-inline-functions"
+                ],
+                "lto": [],
+                "optimization": [
+                  "-O2"
+                ],
+                "ssp": [
+                  "-fstack-protector-strong"
+                ],
+                "thumb": [
+                  "-mthumb"
+                ]
+              },
+              "producer": "GNU C17 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -mtls-dialect=gnu -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -O2 -fvisibility=hidden -fno-inline-functions -fexceptions -fstack-protector-strong -fmessage-length=0 -fPIC --param=ssp-buffer-size=4",
+              "producer_flags": null
+            },
+            {
+              "compile_units": 2,
+              "flags": {
+                "inline": [],
+                "lto": [],
+                "optimization": [],
+                "ssp": [],
+                "thumb": []
+              },
+              "producer": "GNU AS 2.43",
+              "producer_flags": null
+            }
+          ],
+          "rpm": "liblzma"
+        },
+        {
+          "build_id": "ba8e88fd72f0a9ff826f64e4cabc6f60955ea37e",
+          "component": "xz",
+          "flag_evidence": "DW_AT_producer",
+          "matched_debuginfo": [
+            {
+              "build_id": "ba8e88fd72f0a9ff826f64e4cabc6f60955ea37e",
+              "dwarf_holds": 0,
+              "path": "usr/lib/debug/usr/bin/xz.debug",
+              "rpm": "xz-debuginfo",
+              "sha256": "0a71af3fde559a739a522edb6aac9cc33858dc5231d45fa6b7c0503b7e0dbeb5"
+            }
+          ],
+          "notes": {
+            "comment": [
+              "GCC: (Tizen GCC 14.2.0 20240801 1.3) 14.2.0"
+            ],
+            "gnu_build_attributes": [],
+            "recorded_switches": []
+          },
+          "path": "usr/bin/xz",
+          "producer_groups": [
+            {
+              "compile_units": 20,
+              "flags": {
+                "inline": [
+                  "-fno-inline-functions"
+                ],
+                "lto": [],
+                "optimization": [
+                  "-O2"
+                ],
+                "ssp": [
+                  "-fstack-protector-strong"
+                ],
+                "thumb": [
+                  "-mthumb"
+                ]
+              },
+              "producer": "GNU C17 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -mtls-dialect=gnu -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -O2 -fvisibility=hidden -fno-inline-functions -fexceptions -fstack-protector-strong -fmessage-length=0 -fPIC --param=ssp-buffer-size=4",
+              "producer_flags": null
+            },
+            {
+              "compile_units": 3,
+              "flags": {
+                "inline": [],
+                "lto": [],
+                "optimization": [],
+                "ssp": [],
+                "thumb": []
+              },
+              "producer": "GNU AS 2.43",
+              "producer_flags": null
+            },
+            {
+              "compile_units": 2,
+              "flags": {
+                "inline": [
+                  "-fgnu89-inline",
+                  "-fno-inline-functions"
+                ],
+                "lto": [],
+                "optimization": [
+                  "-O2",
+                  "-O2"
+                ],
+                "ssp": [
+                  "-fno-stack-protector"
+                ],
+                "thumb": [
+                  "-marm"
+                ]
+              },
+              "producer": "GNU C11 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mtls-dialect=gnu -marm -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -g -g -O2 -O2 -std=gnu11 -fgnu89-inline -fno-inline-functions -fmessage-length=0 -funwind-tables -fmerge-all-constants -frounding-math -fno-stack-protector -fno-common -fmath-errno -fPIE -ftls-model=initial-exec --param=ssp-buffer-size=4",
+              "producer_flags": null
+            }
+          ],
+          "rpm": "xz"
+        }
+      ],
+      "debug_repository_attempts": [
+        {
+          "matching": 2,
+          "primary_sha256": "be718a96f628436716140dbf878bdcb70b5cae52e1fd07a53d7b87e9e95ba90b",
+          "primary_url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/debug/repodata/be718a96f628436716140dbf878bdcb70b5cae52e1fd07a53d7b87e9e95ba90b-primary.xml.gz",
+          "repomd_sha256": "344379de539e518d8edefbdecc33ec43000792bbed9362cad4df9c1ac68dc7e2",
+          "rows": 594,
+          "url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/debug/"
+        }
+      ],
+      "debuginfo": [
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "liblzma-debuginfo",
+          "release": "1.15",
+          "sha256": "80f73352ada1a1a34cb5bc6135b82314f53d9801ae12d7bafb4da909bb8f4046",
+          "size": 302180,
+          "srpm": "xz-5.8.1-1.15.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/debug/liblzma-debuginfo-5.8.1-1.15.armv7l.rpm",
+          "version": "5.8.1"
+        },
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "xz-debuginfo",
+          "release": "1.15",
+          "sha256": "cc666a390368e4dcfa534e4c86cf687988ddbbc111c2e1c25ca952a3829b95db",
+          "size": 127771,
+          "srpm": "xz-5.8.1-1.15.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/debug/xz-debuginfo-5.8.1-1.15.armv7l.rpm",
+          "version": "5.8.1"
+        }
+      ],
+      "metadata": {
+        "primary_sha256": "f5906cc7403d2d935325dd845ec97cf1747d6de942b08e321c2d99e8c600ef9c",
+        "primary_url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/packages/repodata/f5906cc7403d2d935325dd845ec97cf1747d6de942b08e321c2d99e8c600ef9c-primary.xml.gz",
+        "repomd_sha256": "b98f7391c2f836a878a8a8c61e97ddb64c0228a0876df584a8ecf6f9e3e09faa",
+        "rows": 875,
+        "url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/packages/"
+      },
+      "missing_compile_flags": [
+        "liblzma",
+        "xz"
+      ],
+      "problems": [],
+      "release": "1.15",
+      "runtime": [
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "liblzma",
+          "release": "1.15",
+          "sha256": "9a5e6f49e70ad2584a52ad6f7b61f4f0cd08057f0b1cc2fa0fa053ae1e2e4b4e",
+          "size": 98079,
+          "srpm": "xz-5.8.1-1.15.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/packages/armv7l/liblzma-5.8.1-1.15.armv7l.rpm",
+          "version": "5.8.1"
+        },
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "xz",
+          "release": "1.15",
+          "sha256": "ecf77613d4d01ca1ddbc280366436a2a9aa1703db92b5e952f2f51d20b09d180",
+          "size": 83828,
+          "srpm": "xz-5.8.1-1.15.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20260919.1/repos/base/armv7l/packages/armv7l/xz-5.8.1-1.15.armv7l.rpm",
+          "version": "5.8.1"
+        }
+      ],
+      "unrecorded_categories": {
+        "liblzma": [
+          "lto"
+        ],
+        "xz": [
+          "lto"
+        ]
+      },
+      "version": "5.8.1"
+    },
+    "LLVM": {
+      "base": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/",
+      "binaries": [
+        {
+          "build_id": "98b63b90eb7faddc2ffe5523ca93ef0cfd9f447d",
+          "component": "liblzma",
+          "flag_evidence": "optimization unknown",
+          "matched_debuginfo": [
+            {
+              "build_id": "98b63b90eb7faddc2ffe5523ca93ef0cfd9f447d",
+              "dwarf_holds": 0,
+              "path": "usr/lib/debug/usr/lib/liblzma.so.5.8.1.debug",
+              "rpm": "liblzma-debuginfo",
+              "sha256": "667b910aadbedacaef50fc4249d1e995713f3981de5df4b87203aa509d2e1039"
+            }
+          ],
+          "notes": {
+            "comment": [
+              "GCC: (Tizen GCC 14.2.0 20240801 1.44) 14.2.0",
+              "clang version 22.1.8"
+            ],
+            "gnu_build_attributes": [],
+            "recorded_switches": []
+          },
+          "path": "usr/lib/liblzma.so.5.8.1",
+          "producer_groups": [
+            {
+              "compile_units": 79,
+              "flags": {
+                "inline": [],
+                "lto": [],
+                "optimization": [],
+                "ssp": [],
+                "thumb": []
+              },
+              "producer": "clang version 22.1.8",
+              "producer_flags": null
+            },
+            {
+              "compile_units": 2,
+              "flags": {
+                "inline": [],
+                "lto": [],
+                "optimization": [],
+                "ssp": [],
+                "thumb": []
+              },
+              "producer": "GNU AS 2.43",
+              "producer_flags": null
+            }
+          ],
+          "rpm": "liblzma"
+        },
+        {
+          "build_id": "67514c193499da4cb1b22bb4bdd482355587b714",
+          "component": "xz",
+          "flag_evidence": "DW_AT_producer",
+          "matched_debuginfo": [
+            {
+              "build_id": "67514c193499da4cb1b22bb4bdd482355587b714",
+              "dwarf_holds": 0,
+              "path": "usr/lib/debug/usr/bin/xz.debug",
+              "rpm": "xz-debuginfo",
+              "sha256": "a2f9b97c212e6264420020b2d55c89072c764e11958888722cef82e06a91329d"
+            }
+          ],
+          "notes": {
+            "comment": [
+              "GCC: (Tizen GCC 14.2.0 20240801 1.44) 14.2.0",
+              "clang version 22.1.8"
+            ],
+            "gnu_build_attributes": [],
+            "recorded_switches": []
+          },
+          "path": "usr/bin/xz",
+          "producer_groups": [
+            {
+              "compile_units": 19,
+              "flags": {
+                "inline": [],
+                "lto": [],
+                "optimization": [],
+                "ssp": [],
+                "thumb": []
+              },
+              "producer": "clang version 22.1.8",
+              "producer_flags": null
+            },
+            {
+              "compile_units": 3,
+              "flags": {
+                "inline": [],
+                "lto": [],
+                "optimization": [],
+                "ssp": [],
+                "thumb": []
+              },
+              "producer": "GNU AS 2.43",
+              "producer_flags": null
+            },
+            {
+              "compile_units": 2,
+              "flags": {
+                "inline": [
+                  "-fgnu89-inline",
+                  "-fno-inline-functions"
+                ],
+                "lto": [],
+                "optimization": [
+                  "-O2",
+                  "-O2"
+                ],
+                "ssp": [
+                  "-fno-stack-protector"
+                ],
+                "thumb": [
+                  "-marm"
+                ]
+              },
+              "producer": "GNU C11 14.2.0 -mtune=cortex-a53 -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mtls-dialect=gnu -marm -march=armv8-a+crc+simd -g2 -gdwarf-4 -g -g -g -O2 -O2 -std=gnu11 -fgnu89-inline -fno-inline-functions -fmessage-length=0 -funwind-tables -fmerge-all-constants -frounding-math -fno-stack-protector -fno-common -fmath-errno -fPIE -ftls-model=initial-exec --param=ssp-buffer-size=4",
+              "producer_flags": null
+            }
+          ],
+          "rpm": "xz"
+        }
+      ],
+      "debug_repository_attempts": [
+        {
+          "matching": 2,
+          "primary_sha256": "66a9ca7c1cd3f379398d9c162eaede6faf5052520802515767a48870fa1ad13f",
+          "primary_url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/debug/repodata/66a9ca7c1cd3f379398d9c162eaede6faf5052520802515767a48870fa1ad13f-primary.xml.gz",
+          "repomd_sha256": "799db1b00ccd3bd9e4e93b525bc562818ef2ee33f873c79642478d98cc5894e7",
+          "rows": 604,
+          "url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/debug/"
+        }
+      ],
+      "debuginfo": [
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "liblzma-debuginfo",
+          "release": "1.65",
+          "sha256": "f90cb5be624ca7e403f4085886c3598299997488da6435a0fe5e6efcda7873af",
+          "size": 204248,
+          "srpm": "xz-5.8.1-1.65.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/debug/liblzma-debuginfo-5.8.1-1.65.armv7l.rpm",
+          "version": "5.8.1"
+        },
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "xz-debuginfo",
+          "release": "1.65",
+          "sha256": "bde16f8bfcc8c92467b613d6c1bfd67226b8ddaee380f147162f0c85ca179966",
+          "size": 85904,
+          "srpm": "xz-5.8.1-1.65.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/debug/xz-debuginfo-5.8.1-1.65.armv7l.rpm",
+          "version": "5.8.1"
+        }
+      ],
+      "metadata": {
+        "primary_sha256": "cc73002914a63fbbaed4ba0edcda3b7ee555b3f98aa24b6c072477baf3633021",
+        "primary_url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/packages/repodata/cc73002914a63fbbaed4ba0edcda3b7ee555b3f98aa24b6c072477baf3633021-primary.xml.gz",
+        "repomd_sha256": "d1beed285efdaef43c2be5139a56b5bec6092b0446abe07d055cd3b3c4a15cce",
+        "rows": 890,
+        "url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/packages/"
+      },
+      "obs_fallback": {
+        "attempts": [
+          {
+            "argv": [
+              "osc",
+              "-A",
+              "http://168.219.245.220:80",
+              "remotebuildlog",
+              "--lastsucceeded",
+              "Tizen:10.0:Base:Dev:LLVM",
+              "xz",
+              "standard",
+              "armv7l"
+            ],
+            "exit": 1,
+            "hold": "OBS log command failed",
+            "log": "llvm-obs-remotebuildlog-last-success.txt",
+            "sha256": "5260fef3b799828a7d8bc0583cf1f2f932ee8b0ce68b8f3de25df2fdfb82742a"
+          },
+          {
+            "argv": [
+              "osc",
+              "-A",
+              "http://168.219.245.220:80",
+              "remotebuildlog",
+              "Tizen:10.0:Base:Dev:LLVM",
+              "xz",
+              "standard",
+              "armv7l"
+            ],
+            "exit": 0,
+            "hold": "current OBS log lacks a build/output line for the shipped source version-release",
+            "log": "llvm-obs-remotebuildlog-current.txt",
+            "nevra_evidence": [],
+            "sha256": "5f6515de1fc8c69f35c50fd72b083db600d07e94a18a7a7bead22347941bdb2c"
+          }
+        ],
+        "hold": "No release-bound OBS compile argv found in the logs queried"
+      },
+      "obs_fallback_components": [
+        "liblzma",
+        "xz"
+      ],
+      "problems": [],
+      "release": "1.65",
+      "runtime": [
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "liblzma",
+          "release": "1.65",
+          "sha256": "cc3021c206a6ecc2621263a54c1cc58012f6aa19833dcf02bf9f6809f9320e00",
+          "size": 94440,
+          "srpm": "xz-5.8.1-1.65.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/packages/armv7l/liblzma-5.8.1-1.65.armv7l.rpm",
+          "version": "5.8.1"
+        },
+        {
+          "arch": "armv7l",
+          "epoch": "0",
+          "name": "xz",
+          "release": "1.65",
+          "sha256": "2df0dcf2fe0a2309926d4f9f5af7aa3b183d7ab1faf305c66b48bf6df4fe95df",
+          "size": 79384,
+          "srpm": "xz-5.8.1-1.65.src.rpm",
+          "url": "http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/repos/base/armv7l/packages/armv7l/xz-5.8.1-1.65.armv7l.rpm",
+          "version": "5.8.1"
+        }
+      ],
+      "unrecorded_categories": {
+        "liblzma": [
+          "optimization",
+          "thumb",
+          "ssp",
+          "lto",
+          "inline"
+        ],
+        "xz": [
+          "lto"
+        ]
+      },
+      "version": "5.8.1"
+    }
+  }
+}
