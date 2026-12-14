@@ -103,7 +103,7 @@ def perf_paths():
                 size,arm=int(row['exec_bytes']),int(row['a32_est_bytes'])
                 need(0<=arm<=size,'unexpected installed ELF executable/A32 byte counts')
                 paths[name] = dict(path=name,partition=part,sha256=row['sha256'],
-                                   exec_bytes=size,a32_est_bytes=arm,basis=row['basis'])
+                                   exec_bytes=size,a32_est_bytes=arm,basis=row['basis'],mode=row['mode'])
                 counters.update(dict(elfs=1,exec_bytes=size,a32_est_bytes=arm,
                                      unclassified=int(row['basis']=='none')))
         need(counters==details['census'],'PERF ledger totals do not match '+part)
