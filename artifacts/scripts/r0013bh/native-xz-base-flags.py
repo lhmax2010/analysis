@@ -285,33 +285,38 @@ def role(path):
     return 'liblzma' if re.search(r'(^|/)liblzma[.]so',path) else 'xz'
 
 
-def obs_log(work, release):
+def obs_build_log(work, release, last_success=False):
     if not shutil.which('osc'):
         return dict(hold='osc not available for the LLVM fallback')
     # Keep authentication configuration readable. All proxy overrides are disabled for the OBS request.
     env = {k:v for k,v in os.environ.items() if k.lower() not in
            ('http_proxy','https_proxy','all_proxy','ftp_proxy','no_proxy')}
     env.update(NO_PROXY='168.219.245.220',no_proxy='168.219.245.220')
-    target = work/'llvm-obs-remotebuildlog.txt'
+    tag = 'last-success' if last_success else 'current'
+    target = work/('llvm-obs-remotebuildlog-'+tag+'.txt')
+    argv = OBS[:4]+['--lastsucceeded']+OBS[4:] if last_success else OBS
 
     def limit():
         resource.setrlimit(resource.RLIMIT_FSIZE,(96*lib['MIB'],96*lib['MIB']))
 
     with target.open('xb') as f:
         try:
-            proc = subprocess.run(OBS,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,
+            proc = subprocess.run(argv,stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.STDOUT,
                                   env=env,timeout=120,preexec_fn=limit)
         except subprocess.TimeoutExpired:
             return dict(hold='OBS log request timed out')
-    receipt=dict(argv=OBS,exit=proc.returncode,sha256=lib['file_sha'](target))
+    receipt=dict(argv=argv,log=target.name,exit=proc.returncode,sha256=lib['file_sha'](target))
     if proc.returncode:
         return receipt | dict(hold='OBS log command failed')
     text=target.read_text(errors='replace')
-    exact = re.compile(r'(?<![\w.])(?:xz[-_]5[.]8[.]1-'+re.escape(release)+r')(?:[.]src[.]rpm|[.]armv7l\.rpm|\b)')
-    references = [(i,line[:330]) for i,line in enumerate(text.splitlines(),1) if exact.search(line)]
+    exact = re.compile(r'(?<![\w.])xz[-_]5[.]8[.]1-'+re.escape(release)+
+                       r"(?=(?:[.]src[.]rpm|[.]armv7l[.]rpm)?(?:[\s\"']|$))")
+    artifact = re.compile(r'\bwrote:|\b(?:building|built|rpmbuild)\b',re.I)
+    references = [(i,line[:330]) for i,line in enumerate(text.splitlines(),1)
+                  if exact.search(line) and artifact.search(line)]
     receipt['nevra_evidence']=references[:12]
     if not references:
-        return receipt | dict(hold='current OBS log lacks the shipped source version-release')
+        return receipt | dict(hold=tag+' OBS log lacks a build/output line for the shipped source version-release')
     evidence=[]
     counts=Counter()
     directory_components={}
@@ -357,6 +362,20 @@ def obs_log(work, release):
     if not evidence:
         receipt['hold']='OBS log has no qualifying xz/liblzma compile argv'
     return receipt
+
+
+def obs_log(work,release):
+    attempts=[]
+    for last_success in (True,False):
+        result=obs_build_log(work,release,last_success)
+        if not result.get('hold'):
+            result['prior_attempts']=attempts
+            return result
+        attempts.append(result)
+        if result['hold']=='osc not available for the LLVM fallback':
+            break
+    return dict(hold='No release-bound OBS compile argv found in the logs queried',
+                attempts=attempts)
 
 
 def collect_lane(lane, work):

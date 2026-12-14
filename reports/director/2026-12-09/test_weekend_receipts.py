@@ -110,6 +110,25 @@ class TestReceipts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'encoded SHA'):
             PARSER['u1_table']('\n'.join([original[0],' '.join(parts),original[-1]]))
 
+    def test_installed_flip_table_covers_all_packages(self):
+        names=['package'+str(i) for i in range(108)]
+        raw=''.join(json.dumps({'package':n})+'\n' for n in names)
+        items=[dict(package=n,hits=[],status='No installed ELF path match',
+                    installed_elf_count=0,installed_arm_bytes=0) for n in names]
+        items[1].update(hits=[dict(path='/usr/lib/installed.so')],installed_elf_count=1,
+                        installed_arm_bytes=6000,historical_a32_est_bytes=2500,
+                        optflags_classification=[dict(route='Spec overwrites CFLAGS/CXXFLAGS',
+                        evidence=[dict(path='app.spec',line=2,text='export CFLAGS=-Os')])])
+        report=dict(qb='38075781',original_flip_jsonl=raw,flip_count=108,
+                    original_flip_sha256=PARSER['sha'](raw.encode()),installed_join=items)
+        text=PARSER['u1_installed_table'](packet('U1_INSTALLED_FLIPS',report))
+        self.assertIn('/usr/lib/installed.so',text)
+        self.assertIn('6,000',text)
+        self.assertNotIn('package100',text)
+        report['installed_join'].pop()
+        with self.assertRaisesRegex(ValueError,'does not cover'):
+            PARSER['u1_installed_table'](packet('U1_INSTALLED_FLIPS',report))
+
     def test_packet_end_digest_is_independent(self):
         original=packet('XZ_BASE_FLAGS',xz_fixture()).splitlines()
         original[-1]='XZ_BASE_FLAGS_END '+'0'*64

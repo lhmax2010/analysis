@@ -250,14 +250,48 @@ def u1_table(text):
     return '\n'.join(parts)
 
 
+def u1_installed_table(text):
+    packet=decode_packet(text,'U1_INSTALLED_FLIPS')
+    need(packet.get('status')!='HOLD',packet.get('reason','installed join held'))
+    need(packet.get('qb')=='38075781','unexpected installed image')
+    ledger=packet['original_flip_jsonl'].encode()
+    need(sha(ledger)==packet['original_flip_sha256'],'raw flip ledger SHA-256 mismatch')
+    packages=[json_object(line)['package'] for line in ledger.splitlines()]
+    need(len(packages)==len(set(packages))==packet['flip_count']==108,'incomplete flip list')
+    results=packet['installed_join']
+    need(len(results)==len(packages) and {r['package'] for r in results}==set(packages),
+         'installed join does not cover the flip list')
+    installed=[]
+    holds=[]
+    for r in sorted(results,key=lambda x:(-x['installed_arm_bytes'],x['package'])):
+        if r['status']=='HOLD':
+            holds.append(field_text(r['package']+' · '+r.get('reason','reason unreported')))
+        if not r['installed_elf_count']:
+            continue
+        evidence=[]
+        for group in r['optflags_classification']:
+            evidence.append(field_text(group['route']))
+            for line in group['evidence']:
+                evidence.append(field_text(f'{line["path"]}:{line["line"]} — {line["text"]}'))
+        paths=sorted({hit['path'] for hit in r['hits']})
+        need(len(paths)==r['installed_elf_count'],'installed ELF path count differs from receipt')
+        installed.append([field_text(r['package']),str(len(paths)),f'{r["installed_arm_bytes"]:,}',
+                          f'{r["historical_a32_est_bytes"]:,}','<br>'.join(map(field_text,paths)),
+                          '<br>'.join(evidence)])
+    return '\n'.join(['## Installed U1 flips · Official 38075781','',
+          table(['Package','Verified ELFs','Classified ARM bytes','Historical A32 estimate (B)','Installed paths','Local build-file evidence'],installed),
+          '',*(f'- Join hold · {notice}' for notice in holds)])
+
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('format',choices=('perf','xz','u1'))
+    parser.add_argument('format',choices=('perf','xz','u1','u1-installed'))
     parser.add_argument('receipt',help='text file or - for stdin')
     args=parser.parse_args(argv)
     try:
         text=sys.stdin.read() if args.receipt=='-' else Path(args.receipt).read_text()
-        methods={'perf':perf_table,'xz':xz_table,'u1':u1_table}
+        methods={'perf':perf_table,'xz':xz_table,'u1':u1_table,'u1-installed':u1_installed_table}
         print(methods[args.format](text))
     except (ValueError,TypeError,AttributeError,KeyError,OSError,binascii.Error,zlib.error) as error:
         print(f'Receipt held · {error}',file=sys.stderr)

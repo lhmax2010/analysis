@@ -36,8 +36,11 @@ def sha(raw):
 
 
 def file_sha(path):
+    digest = hashlib.sha256()
     with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
+        for block in iter(lambda: stream.read(MIB), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def read_exact(stream, size):
@@ -298,19 +301,23 @@ class ELF:
             self.names[text_at(strings,sec[0])] = sec
 
     def contents(self, section):
+        # SHT_NULL has no payload. SHT_NOBITS describes memory size, including
+        # the placeholders in a debug companion produced by objcopy.
+        if section[1] in (0,8):
+            return b''
         offset,size = section[4:6]
-        need(section[1] != 8 and offset+size <= len(self.raw), 'ELF section exceeds file')
+        need(offset+size <= len(self.raw), 'ELF section exceeds file')
         return self.raw[offset:offset+size]
 
     def by_name(self, name):
         sec = self.names.get(name)
         if sec is None and name.startswith('.debug_'):
             sec = self.names.get('.zdebug_'+name[7:])
-            if sec:
+            if sec and sec[1] not in (0,8):
                 raw = self.contents(sec)
                 need(raw.startswith(b'ZLIB') and len(raw)>=12, 'invalid GNU compressed DWARF section')
                 return unzlib(raw[12:],int.from_bytes(raw[4:12],'big'))
-        if sec is None:
+        if sec is None or sec[1] in (0,8):
             return b''
         raw = self.contents(sec)
         if sec[2]&0x800:
