@@ -1,5 +1,6 @@
 import base64
 from copy import deepcopy
+import csv
 from hashlib import sha256
 import io
 import json
@@ -23,6 +24,21 @@ from shelf_prediction import FIRST_ARM_COUNT, FIRST_ARM_SHA, REGULAR_SHA, SCHEMA
 ARM = b"//depot/Product/a/...\n//lite/Product/same-name/...\n"
 X86 = (b'<package revision="//depot/Product/a/...@101"/>\n'
        b'<package name="known-name" revision="//lite/Product/new-fork/...@202"/>\n')
+
+
+class FallbackFixtureTest(unittest.TestCase):
+    def test_exact_build_fixes_exclude_gcc_selection_and_optimization(self):
+        # The real fallback is built from the same validated catalog and head schema.
+        catalog = {"gcc_cohort": [{"shelf_cl": "2"}], "entries": [
+            dict(cl=str(n), kind=kind, reason=reason, scope=f"//d/p{n}", package=f"p{n}", category="fixture")
+            for n, kind, reason in ((1, "build fix", "missing header"), (2, "build fix", "compiler selection"),
+                                    (3, "optimization", "speed"), (4, "build fix", "hard-coded GCC"),
+                                    (5, "build fix", "format warning"))
+        ]}
+        forecast = {"rows": [{"cl": str(n), "class": "b" if n == 5 else "a"} for n in range(1, 6)],
+                    "head_status": {"1": "needs_rebase_or_conflict_review"}}
+        rows = list(csv.DictReader(io.StringIO(render_shelf_forecast.fallback(catalog, forecast)), delimiter="\t"))
+        self.assertEqual([(row["cl"], row["status"]) for row in rows], [("1", "needs_rebase_or_conflict_review")])
 ENTRIES = [
     {"cl": "1", "scope": "//depot/Product/a", "package": "alt-a", "kind": "build fix",
      "category": "Clang build", "reason": "Template instantiation rejected"},

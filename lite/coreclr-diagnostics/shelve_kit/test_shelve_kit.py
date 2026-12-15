@@ -90,14 +90,19 @@ class ShelveKitTest(unittest.TestCase):
                         return previous
                     self.assertEqual(data.count(b"\n\t//TIZEN/"), 2)
                     self.assertIn(kit.CLIENT.encode(), data)
+                    view = data.split(b"View:\n", 1)[1].split()
+                    self.assertEqual(view[::2], [f"{kit.SCOPE}/{folder}/...".encode()
+                                                 for folder in ("packaging", "src")])
+                    self.assertEqual(view[1::2], [f"//{kit.CLIENT}/src/{kit.SCOPE[2:].replace('[', '').replace(']', '')}/{folder}/...".encode()
+                                                   for folder in ("packaging", "src")])
                 if args[0] == "where":
                     self.assertEqual(cwd, work / "client")
-                    return [{b"depotFile": path.encode(), b"path": bytes(cwd / rel)}
+                    return [{b"depotFile": path.encode(), b"path": bytes(cwd / kit.CLIENT_SOURCE / rel)}
                             for path, rel in ((kit.SPEC, kit.SPEC_REL), (kit.PATCH, kit.PATCH_REL))]
                 if args[0] == "sync":
                     self.assertEqual(args, ["sync", "-q", "-f", f"{kit.SPEC}#5"])
-                    local = work / "client" / kit.SPEC_REL
-                    local.parent.mkdir()
+                    local = work / "client" / kit.CLIENT_SOURCE / kit.SPEC_REL
+                    local.parent.mkdir(parents=True)
                     local.write_bytes(SPEC)
                 if args[0] == "change":
                     self.assertIn("TEST-ONLY – DO NOT SUBMIT".encode(), data)
@@ -114,8 +119,8 @@ class ShelveKitTest(unittest.TestCase):
                 receipt = kit.shelf(index, patch_bytes, description, work)
             self.assertEqual(receipt["cl"], "777")
             self.assertEqual(receipt["client"], "DEV-Toolchain-Tizen_Lite")
-            self.assertEqual((work / "client" / kit.PATCH_REL).read_bytes(), patch_bytes)
-            self.assertEqual((work / "client" / kit.SPEC_REL).read_bytes(), kit.edit_spec(SPEC))
+            self.assertEqual((work / "client" / kit.CLIENT_SOURCE / kit.PATCH_REL).read_bytes(), patch_bytes)
+            self.assertEqual((work / "client" / kit.CLIENT_SOURCE / kit.SPEC_REL).read_bytes(), kit.edit_spec(SPEC))
             prior_check = ["client", "opened"] if previous else []
             self.assertEqual([row[0] for row in called],
                              ["files", "print", "info", "clients", *prior_check, "client", "where",

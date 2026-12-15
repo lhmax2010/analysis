@@ -7,9 +7,13 @@ The audit is for Monday 14 December Pacific time or later, on Native
 an active `p4 login` at the audit prompt. The command uses `/usr/bin/python3`
 and the Python standard library.
 
-The 14 December Lite transcript contains only the Pacific-time gate stop from
-the first attempt. Use the same approved block for the rerun. The reader is
-waiting for the `forecast.json` packet. [Verified transcript hashes](../hq_submission/evidence/20261214c/SHA256SUMS)
+The 15 December run completed. The verified forecast covers all 930 S18
+shelves. It reports 845 class A, 75 class B and 10 class C. Across A and B,
+528 are at head, two are at head with adds, and 390 require rebase or
+conflict review. The class-A Clang build fallback excludes compiler-selection,
+GCC follow-up and optimization work.
+[Forecast](predicted-shelves.md) · [Fallback rows](clang-build-fallback.tsv) ·
+[Receipt hashes](../hq_submission/evidence/20261215/SHA256SUMS)
 
 It reads the pinned armv7l snapshot and the retained x86_64 QB 19619485 full list.
 The armv7l count and SHA-256 are fixed. The x86_64 byte count is fixed and its
@@ -46,5 +50,5 @@ Add `--write-plan` after review to update the forecast. The reader validates the
 packet SHA-256, the S18 and Lite roster identities, and the known counts of
 2,242 armv7l, 43 x86_64 and 39 shared paths.
 
-The first QB remains coreclr-only until PM decides. The audit makes no P4,
+The first QB plan retains glibc and the coreclr TEST-ONLY shelf. The audit makes no P4,
 OBS or QB changes and writes no manifest files. [Forecast](predicted-shelves.md)

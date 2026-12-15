@@ -17,28 +17,30 @@ import subprocess
 import tarfile
 import tempfile
 import time
-from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 import xml.etree.ElementTree as ET
 import zlib
 
 
 WORKSPACE = Path("/home1/chengkai/vd-tree/workspace/temp")
-INPUT_DIR = WORKSPACE / "lite-t0-20261211T133106Z"
 GCC_CONF = WORKSPACE / "lite-t0b-20261211T134805Z/lite_gcc.conf"
 GCC_SHA = "878e6918fe497e0575479ebca509fad16b5a7949fd45d51f97dc7657dcbe458b"
 CLANG_SHA = "7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65"
 ARM_LIST_SHA = "1f0bc9e300ea2d95a47afd69daa0b8db77ac24c26cf4acc002b9f51cf5a0fa21"
 HOST = "repos.vd.sec.samsung.net"
-BASE = f"http://{HOST}/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/"
-PRODUCT = f"http://{HOST}/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/"
-FALLBACK = (f"http://{HOST}/products/tv/development/PRECEDENCE/26_Tizen_Lite/KantSU2e/"
+LEGACY_BASE = f"http://{HOST}/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/"
+LEGACY_PRODUCT = f"http://{HOST}/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/"
+LEGACY_FALLBACK = (f"http://{HOST}/products/tv/development/PRECEDENCE/26_Tizen_Lite/KantSU2e/"
             "TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261117.2/")
+BASE = f"http://{HOST}/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20261022.1/"
+PRODUCT = (f"http://{HOST}/priv/168.219.236.28:81/PRV/builds/b821/19641821/artifacts/"
+           "TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261215.2/")
+GCC_REV = "//SHARED/PLATFORM_LICENSE/REL_BUILD_CONFIG/TV/TIZENPROD_Prj/TV/TIZEN_KantSU2e_build.conf@14404267"
+CASE_RECEIPT_SHA = "6d5967b2086f016c704b95bc5d29ab3dcf7f3631fd56f0da4c41acb4342fd142"
 ARCHES = ("armv7l", "x86_64")
-DIAGNOSTICS = "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics"
+PRODUCT_CAPABILITIES = ("dbus", "shared-mime-info")
 ASSETS = {}  # Replaced by the workstation renderer.
 MAIN_EXE = "usr/apps/org.tizen.tv-viewer/bin/tv-viewer"
-SCOPE = re.compile(r"(//[^\s@#*\\]+?)/\.\.\.@([1-9][0-9]*)")
 ERROR = re.compile(r"(?:\bfatal error:|\berror:|^ERROR\b|CMake Error|nothing provides|unresolvable|"
                    r"have choice for|permission denied|not found:|\*\*\*.*\bError [0-9]+)", re.I)
 PROBE = """printf 'LITE_GBS_PROBE phase=PHASE optflags=%%s\\n' '%{?optflags}'
@@ -55,7 +57,7 @@ def need(ok, explanation):
         raise ValueError(explanation)
 
 
-OPERATION_ERRORS = (OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError, tarfile.TarError)
+OPERATION_ERRORS = (OSError, ValueError, KeyError, AttributeError, SyntaxError, subprocess.SubprocessError, tarfile.TarError)
 
 
 class OperationError(ValueError):
@@ -89,26 +91,6 @@ def resource(name):
     return zlib.decompress(base64.b64decode(ASSETS[name], validate=True))
 
 
-def roster(blob):
-    text = blob.decode("utf-8-sig")
-    need(not re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.I), "unexpected QB XML DTD")
-    try:
-        root = ET.fromstring(text)
-    except ET.ParseError:
-        text = re.sub(r"\A\s*<\?xml\s+[^?]*\?>", "", text, count=1)
-        root = ET.fromstring("<qb>" + text + "</qb>")
-    nodes = [root] if root.tag.rsplit("}", 1)[-1] == "package" else list(root)
-    result = {}
-    for node in nodes:
-        m = SCOPE.fullmatch(node.get("revision", ""))
-        need(node.tag.rsplit("}", 1)[-1] == "package" and m and
-             all(p not in ("", ".", "..", "...") for p in m[1][2:].split("/")), "invalid QB package scope")
-        need(m[1] not in result or result[m[1]] == m[2], "ambiguous CL in QB roster")
-        result[m[1]] = m[2]
-    need(result, "empty QB roster")
-    return result
-
-
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ValueError(f"unexpected repository redirect for {req.full_url}")
@@ -126,27 +108,26 @@ def repository_inputs(work):
     def leaves(root, name):
         return {f"{name}/{arch}": root + f"repos/{name}/{arch}/packages/" for arch in ARCHES}
 
-    def probes(urls):
-        return {key: fetch(url + "repodata/repomd.xml") for key, url in urls.items()}
-
-    base = leaves(BASE, "base")
-    blobs = probes(base)
-    product = leaves(PRODUCT, "product")
-    try:
-        product_blobs = probes(product)
-        chosen = PRODUCT
-    except HTTPError as exc:
-        if exc.code not in (404, 410):
-            raise
-        product = leaves(FALLBACK, "product")
-        product_blobs = probes(product)
-        chosen = FALLBACK
-    urls = base | product
-    blobs.update(product_blobs)
+    urls = leaves(BASE, "base") | leaves(PRODUCT, "product")
+    blobs = {key: fetch(url + "repodata/repomd.xml") for key, url in urls.items()}
     for key, data in blobs.items():
         (work / ("repomd-" + key.replace("/", "-") + ".xml")).write_bytes(data)
-    return chosen, urls, {key: digest(data) for key, data in blobs.items()}
+    return PRODUCT, urls, {key: digest(data) for key, data in blobs.items()}
 
+
+def product_gate(root, repomd):
+    if "repodata" in ASSETS:
+        module = {"__name__": "lite_repodata"}
+        exec(compile(resource("repodata"), "lite-repodata", "exec"), module)
+        repository = module["repository"]
+        covered = module["provider_coverage"]
+    else:
+        from lite.repo_audit.native_coverage import repository, provider_coverage as covered
+    evidence = repository(root, PRODUCT_CAPABILITIES, repomd=repomd)
+    missing = [name for name, row in evidence["requirements"].items()
+               if covered(row["status"], row["providers"], "armv7l", name) is not True]
+    need(not missing, "Product 19641821 armv7l missing required capabilities: " + ", ".join(missing))
+    return evidence
 
 def p4_files(scope, pattern="..."):
     result = subprocess.run(["p4", "-G", "files", "-e", f"{scope}/{pattern}"],
@@ -223,11 +204,6 @@ def print_head(scope, dest):
     return rows
 
 
-def preferred(index, names):
-    by_leaf = {name: [p for p in index if p.rsplit("/", 1)[-1] == name] for name in names}
-    return [by_leaf[name][0] for name in names if len(by_leaf[name]) == 1]
-
-
 def spec_file(root, expected):
     files = sorted((root / "packaging").glob("*.spec"))
     matches = [p for p in files if p.stem in expected]
@@ -291,16 +267,6 @@ def make_git(source, environment):
     for args in (["init", "--quiet"], ["add", "--force", "--", "."], ["commit", "--quiet", "-m", "GBS test input"]):
         subprocess.run(common + args, cwd=source, check=True, stdout=subprocess.DEVNULL, timeout=600, env=environment)
     return subprocess.check_output(common + ["rev-parse", "HEAD"], cwd=source, text=True, env=environment).strip()
-
-
-def choose_sources(arm, x86):
-    library = preferred(arm, ("libmm-common", "libpng", "libffi", "zlib", "libxml2"))
-    viewer = preferred(arm, ("tv-viewer-app", "org.tizen.tv-viewer"))
-    native = preferred(x86, ("gcc-warning-build-env", "pkg-config", "python-accel-x86_64-armv7l",
-                             "clang-accel-x86_64-armv7l"))
-    native += sorted(x86.keys() - set(native))
-    return {"product-lib": library, "org.tizen.tv-viewer": viewer,
-            "coreclr-diagnostics": [DIAGNOSTICS] if DIAGNOSTICS in arm else [], "x86_64-package": native}
 
 
 def stage(work, label, scopes, env):
@@ -591,23 +557,6 @@ def summary_packet(work, report):
         print("GBS_PACKET_RETAINED", work / "summary.zlib-base64.txt")
 
 
-def source_rosters():
-    prefix = "hq_alt_19619485__full_package_tizen_20261211.19619485_"
-    arm_path = INPUT_DIR / (prefix + "armv7l.xml")
-    if not arm_path.is_file():
-        matches = [path for path in INPUT_DIR.glob("hq_alt_19619485__*armv7l.xml")
-                   if path.is_file() and file_sha(path) == ARM_LIST_SHA]
-        need(len(matches) == 1, "expected one hash-matched GCC armv7l full list in the retained QB directory")
-        arm_path = matches[0]
-    x86_path = INPUT_DIR / (prefix + "x86_64.xml")
-    arm, x86 = arm_path.read_bytes(), x86_path.read_bytes()
-    need(digest(arm) == ARM_LIST_SHA, "armv7l QB full list differs from the PM-pinned 19619485 input")
-    need(len(x86) == 5377, "unexpected byte count for the x86_64 QB full list")
-    indexes = roster(arm), roster(x86)
-    return indexes, {arch: {"path": str(path), "sha256": digest(blob), "paths": len(index), "bytes": len(blob)}
-                     for arch, path, blob, index in zip(ARCHES, (arm_path, x86_path), (arm, x86), indexes)}
-
-
 def prepare_patched(work, source, patch_bytes, env):
     fixed = work / "coreclr-patched"
     patch_path = work / "fix-clang22-disasm-nontrivial-memcall.patch"
@@ -650,11 +599,12 @@ def evaluate_matrix(rows):
     return issues
 
 
-def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
+def audit(work, gcc, clang, patch_bytes, cases):
     (work / "GCC.conf").write_bytes(gcc)
     (work / "Clang.conf").write_bytes(clang)
     report = {"base_repo": BASE, "buildconf_sha256": {"GCC": digest(gcc), "Clang": digest(clang)},
-              "patch_sha256": digest(patch_bytes), "qb_rosters": roster_receipt, "lanes": [],
+              "patch_sha256": digest(patch_bytes), "gcc_buildconf_rev": GCC_REV,
+              "case_reference_sha256": CASE_RECEIPT_SHA, "lanes": [],
               "inputs": {}, "concurrent_gbs_jobs": 1}
     env = os.environ.copy()
     for key in ("CC", "CXX", "CFLAGS", "CXXFLAGS", "CPPFLAGS", "LDFLAGS", "MAKEFLAGS"):
@@ -663,18 +613,21 @@ def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
         env[key] = ",".join(part for part in (env.get(key), HOST) if part)
     env.update(LC_ALL="C", CCACHE_DISABLE="1")
     try:
-        selected, urls, repomd = repository_inputs(work)
+        with operation("read Base 20261022.1 and Product 19641821 repomd"):
+            selected, urls, repomd = repository_inputs(work)
         report.update(product_repo=selected, repository_urls=urls, repomd_sha256=repomd)
+        with operation("check Product 19641821 armv7l provider metadata"):
+            report["product_preflight"] = product_gate(
+                urls["product/armv7l"], (work / "repomd-product-armv7l.xml").read_bytes())
         for arch in ARCHES:
             (work / f"gbs-{arch}.conf").write_text(config_text(arch, urls))
-        staging = choose_sources(*indexes)
-        for label, scopes in staging.items():
+        for label, scope in cases.items():
             arch = "x86_64" if label == "x86_64-package" else "armv7l"
             variants = ["coreclr-unpatched", "coreclr-patched"] if label == "coreclr-diagnostics" else [label]
             try:
                 with operation(f"stage P4 sources for {label}"):
-                    source, source_metadata = stage(work, label, scopes, env)
-                    report["inputs"][label] = dict(source_metadata, qb_published_cl=indexes[ARCHES.index(arch)][source_metadata["scope"]])
+                    source, source_metadata = stage(work, label, [scope], env)
+                    report["inputs"][label] = source_metadata
                 jobs = {variants[0]: (source, source_metadata)}
                 if label == "coreclr-diagnostics":
                     try:
@@ -703,8 +656,9 @@ def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
         final = {key: digest(fetch(url + "repodata/repomd.xml")) for key, url in urls.items()}
         report["repository_metadata_unchanged"] = final == repomd
         report["final_repomd_sha256"] = final
-    except (OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, KeyError, AttributeError, SyntaxError, subprocess.SubprocessError) as exc:
         report["audit_error"] = str(exc)
+        print(f"GBS_AUDIT_ERROR {exc}", flush=True)
     report["verification_issues"] = evaluate_matrix(report["lanes"])
     summary_packet(work, report)
     if "audit_error" in report or not report.get("repository_metadata_unchanged"):
@@ -739,17 +693,17 @@ def main():
     need(digest(gcc) == GCC_SHA and digest(clang) == CLANG_SHA, "pinned build.conf SHA-256 mismatch")
     need(b"-D_FILE_OFFSET_BITS=64" not in clang, "candidate violates the PM flag decision")
     need(digest(patch_bytes) == ASSETS["disasm_sha256"], "embedded SOS patch SHA-256 mismatch")
-    indexes, roster_receipt = source_rosters()
+    cases = json.loads(resource("cases"))
     subprocess.run(["p4", "login", "-s"], cwd=WORKSPACE, timeout=30, check=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     work = Path(tempfile.mkdtemp(dir=WORKSPACE, prefix=f"lite-gbs-verify-{timestamp}-"))
     print(f"GBS_WORKDIR {work}", flush=True)
-    return audit(work, gcc, clang, patch_bytes, indexes, roster_receipt)
+    return audit(work, gcc, clang, patch_bytes, cases)
 
 
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (EOFError, OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError) as exc:
+    except (EOFError, OSError, ValueError, KeyError, AttributeError, SyntaxError, subprocess.SubprocessError) as exc:
         print(f"LITE_GBS_STOP {exc}", flush=True)
         raise SystemExit(2)

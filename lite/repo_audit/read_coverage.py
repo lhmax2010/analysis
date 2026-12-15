@@ -8,7 +8,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from hq_submission.read_receipts import load_json
-from repo_audit.native_coverage import ARCHES, CONF_SHA, GBS_SHA, REPOS, SCHEMA, need
+from repo_audit.base_recheck import QB_BASE, QB_BASE_SCHEMA
+from repo_audit.native_coverage import ARCHES, CONF_SHA, GBS_SHA, REPOS, SCHEMA, need, provider_coverage
 
 LABELS = (*REPOS, "regular-product-mirror")
 TOOLCHAIN = ("clang", "llvm-devel", "llvm", "libllvm", "compiler-rt", "libomp")
@@ -29,12 +30,7 @@ def query(result, repo, arch, text):
 
 def available(result, repo, arch, text):
     status, providers = query(result, repo, arch, text)
-    if status != "checked":
-        return None
-    host_tool = text.startswith(("clang-accel-x86_64-", "qemu-accel-x86_64-", "qemu-linux-user-x86_64-"))
-    allowed = {"noarch", "x86_64" if host_tool else arch}
-    matches = [row[5] for row in providers if row[2] in allowed]
-    return True if True in matches else None if None in matches else False
+    return provider_coverage(status, providers, arch, text)
 
 
 def decision(result):
@@ -49,6 +45,13 @@ def decision(result):
                       else "unverified" if None in compiler else "all queried LLVM packages and runtimes present")
     if result["log_issues"] or None in deps or None in compiler:
         finding = "Retain the HQ hold. Unreadable metadata or unresolved log evidence blocks a Base decision."
+    elif (all(compiler) and all(
+            available(result, "llvm-base", "armv7l", text) is False
+            and available(result, "gcc-lite-base", "armv7l", text) is False
+            and available(result, "regular-product-mirror", "armv7l", text) is True for text in holes)):
+        finding = ("The unresolved capabilities are Product dependencies and the audited Lite 10.1 Base supplies "
+                   "the toolchain. Use Lite 10.1 for the first QB after checking the exact QB snapshot and Product. "
+                   "OBS Lite migration stays off the first QB critical path.")
     elif all(deps) and all(compiler):
         finding = ("GCC Lite Base 10.1 is a candidate for the first LLVM Lite QB. Rerun the GBS matrix and "
                    "verify build-root closure before selecting it. OBS migration is conditional on those results.")
@@ -105,6 +108,37 @@ def render(result, sha):
     return "\n".join(lines) + "\n"
 
 
+def render_base(result, sha):
+    need(result.get("schema") == QB_BASE_SCHEMA and result.get("base") == QB_BASE
+         and result.get("qb") == "19641821" and result.get("buildconf_sha256") == CONF_SHA,
+         "unexpected QB Base audit identity")
+    need(set(result["repos"]) == set(ARCHES) == set(result["queries"]), "QB Base audit is incomplete")
+    lines = ["# Lite QB 19641821 Base coverage", "", f"Receipt SHA-256 `{sha}`.", ""]
+    computed = {}
+    for arch in ARCHES:
+        entry = result["repos"][arch]
+        lines += [f"## {arch}", "", md(entry.get("repomd_sha256", entry.get("error"))), ""]
+        if entry["status"] != "checked":
+            computed[arch] = None
+            continue
+        need(entry["requirements"].keys() == result["queries"][arch].keys(), "incomplete Base provider rows")
+        computed[arch] = []
+        lines += ["| Capability | Directive | Providers | Coverage |", "|---|---|---|---|"]
+        for name, tags in result["queries"][arch].items():
+            row = entry["requirements"][name]
+            present = provider_coverage(row["status"], row["providers"], arch, name)
+            if present is not True:
+                computed[arch].append(name)
+            providers = ", ".join(f"{p[0]} {p[1]} ({p[2]})" for p in row["providers"])
+            lines.append(f"| {md(name)} | {md(', '.join(tags))} | {md(providers) or '—'} | "
+                         f"{ {True: 'yes', False: 'missing', None: 'unverified'}[present]} |")
+        lines.append("")
+    need(computed == result["missing_or_unverified"]
+         and result["all_resolve"] is all(items == [] for items in computed.values()), "Base summary differs from provider rows")
+    lines[4:4] = ["All queries resolve." if result["all_resolve"] else "Base capability coverage is incomplete.", ""]
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("receipt", type=Path)
@@ -112,7 +146,8 @@ def main():
     args = parser.parse_args()
     try:
         result, sha = load_json(args.receipt, args.sha256)
-        print(render(result, sha), end="")
+        reader = render_base if result.get("schema") == QB_BASE_SCHEMA else render
+        print(reader(result, sha), end="")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(2, f"LITE_REPO_RECEIPT_ERROR {exc}\n")
 

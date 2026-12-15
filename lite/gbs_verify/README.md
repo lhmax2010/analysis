@@ -1,15 +1,28 @@
-# Lite Clang local GBS verification · 12–13 December 2026
+# Lite Clang local GBS recheck · GCC QB 19641821 inputs
 
-PM reviews the Native paste block and its two hashes before operator execution. The block uses the operator's interactive terminal and checks the payload hash at startup. The build mode asks the operator to confirm their existing P4 login and uses `p4 login -s` to verify the ticket. GBS can request sudo in that terminal. [Native command](native-gbs-command.txt) · [SHA-256 manifest](SHA256SUMS) · [Embedded payload SHA-256](embedded-payload.sha256)
+Both lanes use Product `19641821` and Lite 10.1 Base `20261022.1`. GCC
+uses the SHA-verified Lite GCC `@14404267` config. Clang uses the reviewed
+candidate with SHA-256 `7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65`.
+[QB input pins](../qb_plan/README.md)
 
-The 12 December run stopped on permission errors in the staged specs in all ten lanes. Both repository checks returned the same metadata. The revised command makes each regular `p4 print` copy owner-writable before further staging, and blocked lane rows identify the failing operation. [12 December results](../hq_submission/README.md#local-gbs-results)
+Before P4 source staging or any build, the command checks the exact Product
+armv7l Primary RPM metadata for eligible `dbus` and `shared-mime-info`
+providers. If either is missing, it prints the missing capability and stops.
+The provider check uses the recorded Product repomd. The receipt includes
+providers and end-of-run metadata hashes. [Base capability check](../repo_audit/README.md)
 
-The audit writes to a new `/home1/chengkai/vd-tree/workspace/temp/lite-gbs-verify-*` directory. Each run has its own GBS root, exported source, compiler evidence and logs. P4 reads are head inventories followed by `p4 print` at the exact file revisions from the inventory. Permission changes are limited to private regular files created by those prints inside the fresh audit workdir. Each variant gets a single staged Git commit for both lanes. GBS builds locally with one worker and reads the dependency repositories over HTTP without a proxy. [Tizen GBS build reference](https://github.com/Samsung/tizen-docs/blob/master/docs/platform/reference/gbs/gbs-build.md)
+The five cases are libmm-common, org.tizen.tv-viewer, unpatched
+coreclr-diagnostics, SOS-patched coreclr-diagnostics and x86_64 capi-base-common.
+They keep the exact P4 scopes from the verified 14 December receipt. The
+audit records immutable per-file P4 head revisions during staging. Each
+variant uses one local source commit in both lanes. The patch is embedded
+and SHA-verified. [Previous GBS matrix](../hq_submission/README.md#local-gbs-results)
 
-Both GCC and Clang use LLVM Base `tizen-10.0-base-dev-llvm-standard_20261113.1`. Product dependencies come from GCC Lite QB 19619485 for both architectures. HTTP 404/410 for either Product architecture switches **both** to the same PRECEDENCE `TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261117.2` Product. The receipt lists the selected URLs and compares each repository's repomd SHA-256 before and after the matrix. GCC uses the pinned Native Lite GCC file. Clang uses the embedded PM candidate, which omits `-D_FILE_OFFSET_BITS=64`.
-
-The workstation has the QB roster identities. The Native command opens the retained rosters to resolve the full product scopes. It prefers **libmm-common** as the plain C/C++ library and qualifies the chosen spec by Optflags or a standard RPM build macro. It prefers **gcc-warning-build-env** for x86_64. The deterministic fallback order is in the payload. The actual selected scope and spec will appear in the Native receipt. The viewer source is `tv-viewer-app` or `org.tizen.tv-viewer` from the armv7l list. The coreclr head spec must still be version 8.0.547301. The patched variant applies the SOS patch to the staged source preimage before export. If P4 stores the Source0 tarball, the command expands it locally and records its SHA-256 before GBS generates the test archive.
-
-The matrix has ten package/lane rows. It records the GBS return code and wall seconds, first error line, RPM sizes and RPM build-root Optflags, toolchain and CC/CXX in the prep and build logs. GCC's unset environment values and RPM compiler macros are recorded separately. The viewer main ELF is extracted from the binary RPM. ARM/Thumb byte coverage comes from mapping symbols in that ELF or from a matching Build ID with symbols. The receipt reports unavailable coverage explicitly when the build strips those symbols and matching evidence is absent.
-
-The unpatched Clang coreclr run is expected to reproduce the SOS diagnostic. The helper evaluates the positive package cases, this negative control, build-root evidence and viewer coverage. It returns a compact zlib+base64 receipt, with full JSON and logs under the audit directory. The same paste block's export mode can return numbered packet parts. Workstation checks included a real local GBS export and RPM parsing on synthetic source. The ten-lane build matrix requires the operator run on Native.
+PM reviews the paste block and both hashes before operator execution. The
+block uses system Python and direct internal repo connections. Build mode
+requires an existing P4 ticket and may request sudo for GBS. One build runs at
+a time in fresh per-lane GBS roots under Native `workspace/temp/`. The
+receipt records RPMs, diagnostics, timings, compiler evidence and viewer ELF
+mapping when available. Export mode returns numbered packet parts.
+[Native paste block](native-gbs-command.txt) · [Command hash](SHA256SUMS) ·
+[Embedded Python hash](embedded-payload.sha256)

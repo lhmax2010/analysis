@@ -1,7 +1,7 @@
 bash -o pipefail -c 'src=$(cat && printf .) || exit 2
 src=${src%.}
 digest=$(printf "%s" "$src" | sha256sum) || exit 2
-[ "${digest%% *}" = "9fd3f57922ea221bf26d1406fa0aee4d5d305fa9ec8988ec1c6a4a9295ba5209" ] || { printf "%s\n" LITE_PAYLOAD_SHA256_MISMATCH >&2; exit 2; }
+[ "${digest%% *}" = "6efe3245351e8d37823956aa455b1914b3b9cb3c6265cd2b3d24add7e41519b6" ] || { printf "%s\n" LITE_PAYLOAD_SHA256_MISMATCH >&2; exit 2; }
 exec /usr/bin/python3 -I -B -c "$src" </dev/tty' <<'LITE_GBS_VERIFIED_PYTHON'
 """Local two-lane Lite GBS verification from QB rosters and P4 head snapshots."""
 
@@ -22,27 +22,30 @@ import subprocess
 import tarfile
 import tempfile
 import time
-from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 import xml.etree.ElementTree as ET
 import zlib
 
 
 WORKSPACE = Path("/home1/chengkai/vd-tree/workspace/temp")
-INPUT_DIR = WORKSPACE / "lite-t0-20261211T133106Z"
 GCC_CONF = WORKSPACE / "lite-t0b-20261211T134805Z/lite_gcc.conf"
 GCC_SHA = "878e6918fe497e0575479ebca509fad16b5a7949fd45d51f97dc7657dcbe458b"
 CLANG_SHA = "7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65"
 ARM_LIST_SHA = "1f0bc9e300ea2d95a47afd69daa0b8db77ac24c26cf4acc002b9f51cf5a0fa21"
 HOST = "repos.vd.sec.samsung.net"
-BASE = f"http://{HOST}/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/"
-PRODUCT = f"http://{HOST}/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/"
-FALLBACK = (f"http://{HOST}/products/tv/development/PRECEDENCE/26_Tizen_Lite/KantSU2e/"
+LEGACY_BASE = f"http://{HOST}/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261113.1/"
+LEGACY_PRODUCT = f"http://{HOST}/priv/168.219.236.37:81/PRV/builds/b485/19619485/artifacts/tizen_20261211.19619485/"
+LEGACY_FALLBACK = (f"http://{HOST}/products/tv/development/PRECEDENCE/26_Tizen_Lite/KantSU2e/"
             "TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261117.2/")
+BASE = f"http://{HOST}/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20261022.1/"
+PRODUCT = (f"http://{HOST}/priv/168.219.236.28:81/PRV/builds/b821/19641821/artifacts/"
+           "TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261215.2/")
+GCC_REV = "//SHARED/PLATFORM_LICENSE/REL_BUILD_CONFIG/TV/TIZENPROD_Prj/TV/TIZEN_KantSU2e_build.conf@14404267"
+CASE_RECEIPT_SHA = "6d5967b2086f016c704b95bc5d29ab3dcf7f3631fd56f0da4c41acb4342fd142"
 ARCHES = ("armv7l", "x86_64")
-DIAGNOSTICS = "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics"
+PRODUCT_CAPABILITIES = ("dbus", "shared-mime-info")
 ASSETS = {
-    "clang": (
+    'clang': (
         'eNq1fWt33DaS6Hf9CtzN9Y69MWWpZTuO72R3ZclOfOPXWnaS2bPn8LBJdDfdfJkg+6EZ//dbDwAESbAlT3x9EjVRhTcKhUKhCvjuu2'
         '/77+g78fbZlXhXl59k3Ii4LBbpUizKWnxIr2Xx9MNvRxjn/XNENVHcqKcIANAmzZ8KJRuh9oDY/aQqGQPuW9fv6F3UNLIumn0ln4q6'
         'yoM8gbrklTp6LzMZKYD+9eJlePHmw78f//UZ/R5dtVVV1s1TMW/TLBkEA0wd1VKH8vUcMsnSuTo6XHvqnCyFLhC1VGXWNmlZiJtqX8'
@@ -281,16 +284,95 @@ ASSETS = {
         'DawzyVFsI6RRdM+ZKr2DQndO4L9dWHXUBvnGloLd1VRt+k7MmPvCxDI83jdvNApq2EwQRh/FAcXgtQRkK4lpFGxW5h9ncb1sKHJkv9'
         'QyVhpAPoXQ27Hr4a6cZoHX6S0cL6BRspYrN28dg7Cur/BxPbuEQ='
     ),
-    "disasm_patch": (
+    'disasm_patch': (
         'eNqFkG9LwzAQxt/nU9zL1i5tN6cd9M3KWtnAP7DMN4qMrklscG0kycQ59LObVB0obF7g4Ll77pdcqOAcMH4UBspIqyoiNyQiRoknFl'
         'GhS92ENawOdZBoKXuF0aCkZ6PTMGRVnw/iIfTj+Hw4RBjjw1QUBMER8ngMOEl6CQRdtlIbtakMWHMxnbVcInBxO7tewHcU04nctCb9'
         '6kwu53m2yJZZns8LQqBhppaUmFI5B8LOs4d5vlU7uGNKXrFGqq1naqF7oMUbk9zb+3w/hXcU/DPrvUhBT/xjiO6JH78YOxAcvGb57A'
         'rat5qyNTMM7h/gp2pH7bFhN+gQ7ia4kKopjc25+z7NmtV66/3dX3JOmPFT9AlK3ZWA'
     ),
+    'cases': (
+        'eNqt0MFKAzEQgOFXKTmbzkWKeIu7FQLNZlnjxVJKzGaX6CYT0tiK4rubFRGvhR6HGf4P5pPEhP2byXRyz+R2QQAUf1o3sBWMNzvY/k'
+        'xtJ+t9m17KzBu1g3bD1L3sBIjHjeJiXXMGwg8nKBHvqUHvMZCrBcE0LrP7sGGZj/To7Mmm85G7TrK6Yg8KKkyW6hih1AyGnHCCv/C8'
+        'mE1TjsyUaO/0GPCQnTmcb1ZSCNlAm3Bwk4U46Txg8jDHocccbIb/QHHfb1b71TWN2rzq0V6Y1NHB71u/vgE7wI18'
+    ),
+    'repodata': (
+        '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'
+    ),
     "disasm_sha256": "b313834a4e66d51f1605df19063c9af90853b3ace360e491d5f850da1cfa8f3c",
 }
 MAIN_EXE = "usr/apps/org.tizen.tv-viewer/bin/tv-viewer"
-SCOPE = re.compile(r"(//[^\s@#*\\]+?)/\.\.\.@([1-9][0-9]*)")
 ERROR = re.compile(r"(?:\bfatal error:|\berror:|^ERROR\b|CMake Error|nothing provides|unresolvable|"
                    r"have choice for|permission denied|not found:|\*\*\*.*\bError [0-9]+)", re.I)
 PROBE = """printf 'LITE_GBS_PROBE phase=PHASE optflags=%%s\\n' '%{?optflags}'
@@ -307,7 +389,7 @@ def need(ok, explanation):
         raise ValueError(explanation)
 
 
-OPERATION_ERRORS = (OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError, tarfile.TarError)
+OPERATION_ERRORS = (OSError, ValueError, KeyError, AttributeError, SyntaxError, subprocess.SubprocessError, tarfile.TarError)
 
 
 class OperationError(ValueError):
@@ -341,26 +423,6 @@ def resource(name):
     return zlib.decompress(base64.b64decode(ASSETS[name], validate=True))
 
 
-def roster(blob):
-    text = blob.decode("utf-8-sig")
-    need(not re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", text, re.I), "unexpected QB XML DTD")
-    try:
-        root = ET.fromstring(text)
-    except ET.ParseError:
-        text = re.sub(r"\A\s*<\?xml\s+[^?]*\?>", "", text, count=1)
-        root = ET.fromstring("<qb>" + text + "</qb>")
-    nodes = [root] if root.tag.rsplit("}", 1)[-1] == "package" else list(root)
-    result = {}
-    for node in nodes:
-        m = SCOPE.fullmatch(node.get("revision", ""))
-        need(node.tag.rsplit("}", 1)[-1] == "package" and m and
-             all(p not in ("", ".", "..", "...") for p in m[1][2:].split("/")), "invalid QB package scope")
-        need(m[1] not in result or result[m[1]] == m[2], "ambiguous CL in QB roster")
-        result[m[1]] = m[2]
-    need(result, "empty QB roster")
-    return result
-
-
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ValueError(f"unexpected repository redirect for {req.full_url}")
@@ -378,27 +440,26 @@ def repository_inputs(work):
     def leaves(root, name):
         return {f"{name}/{arch}": root + f"repos/{name}/{arch}/packages/" for arch in ARCHES}
 
-    def probes(urls):
-        return {key: fetch(url + "repodata/repomd.xml") for key, url in urls.items()}
-
-    base = leaves(BASE, "base")
-    blobs = probes(base)
-    product = leaves(PRODUCT, "product")
-    try:
-        product_blobs = probes(product)
-        chosen = PRODUCT
-    except HTTPError as exc:
-        if exc.code not in (404, 410):
-            raise
-        product = leaves(FALLBACK, "product")
-        product_blobs = probes(product)
-        chosen = FALLBACK
-    urls = base | product
-    blobs.update(product_blobs)
+    urls = leaves(BASE, "base") | leaves(PRODUCT, "product")
+    blobs = {key: fetch(url + "repodata/repomd.xml") for key, url in urls.items()}
     for key, data in blobs.items():
         (work / ("repomd-" + key.replace("/", "-") + ".xml")).write_bytes(data)
-    return chosen, urls, {key: digest(data) for key, data in blobs.items()}
+    return PRODUCT, urls, {key: digest(data) for key, data in blobs.items()}
 
+
+def product_gate(root, repomd):
+    if "repodata" in ASSETS:
+        module = {"__name__": "lite_repodata"}
+        exec(compile(resource("repodata"), "lite-repodata", "exec"), module)
+        repository = module["repository"]
+        covered = module["provider_coverage"]
+    else:
+        from lite.repo_audit.native_coverage import repository, provider_coverage as covered
+    evidence = repository(root, PRODUCT_CAPABILITIES, repomd=repomd)
+    missing = [name for name, row in evidence["requirements"].items()
+               if covered(row["status"], row["providers"], "armv7l", name) is not True]
+    need(not missing, "Product 19641821 armv7l missing required capabilities: " + ", ".join(missing))
+    return evidence
 
 def p4_files(scope, pattern="..."):
     result = subprocess.run(["p4", "-G", "files", "-e", f"{scope}/{pattern}"],
@@ -475,11 +536,6 @@ def print_head(scope, dest):
     return rows
 
 
-def preferred(index, names):
-    by_leaf = {name: [p for p in index if p.rsplit("/", 1)[-1] == name] for name in names}
-    return [by_leaf[name][0] for name in names if len(by_leaf[name]) == 1]
-
-
 def spec_file(root, expected):
     files = sorted((root / "packaging").glob("*.spec"))
     matches = [p for p in files if p.stem in expected]
@@ -543,16 +599,6 @@ def make_git(source, environment):
     for args in (["init", "--quiet"], ["add", "--force", "--", "."], ["commit", "--quiet", "-m", "GBS test input"]):
         subprocess.run(common + args, cwd=source, check=True, stdout=subprocess.DEVNULL, timeout=600, env=environment)
     return subprocess.check_output(common + ["rev-parse", "HEAD"], cwd=source, text=True, env=environment).strip()
-
-
-def choose_sources(arm, x86):
-    library = preferred(arm, ("libmm-common", "libpng", "libffi", "zlib", "libxml2"))
-    viewer = preferred(arm, ("tv-viewer-app", "org.tizen.tv-viewer"))
-    native = preferred(x86, ("gcc-warning-build-env", "pkg-config", "python-accel-x86_64-armv7l",
-                             "clang-accel-x86_64-armv7l"))
-    native += sorted(x86.keys() - set(native))
-    return {"product-lib": library, "org.tizen.tv-viewer": viewer,
-            "coreclr-diagnostics": [DIAGNOSTICS] if DIAGNOSTICS in arm else [], "x86_64-package": native}
 
 
 def stage(work, label, scopes, env):
@@ -843,23 +889,6 @@ def summary_packet(work, report):
         print("GBS_PACKET_RETAINED", work / "summary.zlib-base64.txt")
 
 
-def source_rosters():
-    prefix = "hq_alt_19619485__full_package_tizen_20261211.19619485_"
-    arm_path = INPUT_DIR / (prefix + "armv7l.xml")
-    if not arm_path.is_file():
-        matches = [path for path in INPUT_DIR.glob("hq_alt_19619485__*armv7l.xml")
-                   if path.is_file() and file_sha(path) == ARM_LIST_SHA]
-        need(len(matches) == 1, "expected one hash-matched GCC armv7l full list in the retained QB directory")
-        arm_path = matches[0]
-    x86_path = INPUT_DIR / (prefix + "x86_64.xml")
-    arm, x86 = arm_path.read_bytes(), x86_path.read_bytes()
-    need(digest(arm) == ARM_LIST_SHA, "armv7l QB full list differs from the PM-pinned 19619485 input")
-    need(len(x86) == 5377, "unexpected byte count for the x86_64 QB full list")
-    indexes = roster(arm), roster(x86)
-    return indexes, {arch: {"path": str(path), "sha256": digest(blob), "paths": len(index), "bytes": len(blob)}
-                     for arch, path, blob, index in zip(ARCHES, (arm_path, x86_path), (arm, x86), indexes)}
-
-
 def prepare_patched(work, source, patch_bytes, env):
     fixed = work / "coreclr-patched"
     patch_path = work / "fix-clang22-disasm-nontrivial-memcall.patch"
@@ -902,11 +931,12 @@ def evaluate_matrix(rows):
     return issues
 
 
-def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
+def audit(work, gcc, clang, patch_bytes, cases):
     (work / "GCC.conf").write_bytes(gcc)
     (work / "Clang.conf").write_bytes(clang)
     report = {"base_repo": BASE, "buildconf_sha256": {"GCC": digest(gcc), "Clang": digest(clang)},
-              "patch_sha256": digest(patch_bytes), "qb_rosters": roster_receipt, "lanes": [],
+              "patch_sha256": digest(patch_bytes), "gcc_buildconf_rev": GCC_REV,
+              "case_reference_sha256": CASE_RECEIPT_SHA, "lanes": [],
               "inputs": {}, "concurrent_gbs_jobs": 1}
     env = os.environ.copy()
     for key in ("CC", "CXX", "CFLAGS", "CXXFLAGS", "CPPFLAGS", "LDFLAGS", "MAKEFLAGS"):
@@ -915,18 +945,21 @@ def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
         env[key] = ",".join(part for part in (env.get(key), HOST) if part)
     env.update(LC_ALL="C", CCACHE_DISABLE="1")
     try:
-        selected, urls, repomd = repository_inputs(work)
+        with operation("read Base 20261022.1 and Product 19641821 repomd"):
+            selected, urls, repomd = repository_inputs(work)
         report.update(product_repo=selected, repository_urls=urls, repomd_sha256=repomd)
+        with operation("check Product 19641821 armv7l provider metadata"):
+            report["product_preflight"] = product_gate(
+                urls["product/armv7l"], (work / "repomd-product-armv7l.xml").read_bytes())
         for arch in ARCHES:
             (work / f"gbs-{arch}.conf").write_text(config_text(arch, urls))
-        staging = choose_sources(*indexes)
-        for label, scopes in staging.items():
+        for label, scope in cases.items():
             arch = "x86_64" if label == "x86_64-package" else "armv7l"
             variants = ["coreclr-unpatched", "coreclr-patched"] if label == "coreclr-diagnostics" else [label]
             try:
                 with operation(f"stage P4 sources for {label}"):
-                    source, source_metadata = stage(work, label, scopes, env)
-                    report["inputs"][label] = dict(source_metadata, qb_published_cl=indexes[ARCHES.index(arch)][source_metadata["scope"]])
+                    source, source_metadata = stage(work, label, [scope], env)
+                    report["inputs"][label] = source_metadata
                 jobs = {variants[0]: (source, source_metadata)}
                 if label == "coreclr-diagnostics":
                     try:
@@ -955,8 +988,9 @@ def audit(work, gcc, clang, patch_bytes, indexes, roster_receipt):
         final = {key: digest(fetch(url + "repodata/repomd.xml")) for key, url in urls.items()}
         report["repository_metadata_unchanged"] = final == repomd
         report["final_repomd_sha256"] = final
-    except (OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, KeyError, AttributeError, SyntaxError, subprocess.SubprocessError) as exc:
         report["audit_error"] = str(exc)
+        print(f"GBS_AUDIT_ERROR {exc}", flush=True)
     report["verification_issues"] = evaluate_matrix(report["lanes"])
     summary_packet(work, report)
     if "audit_error" in report or not report.get("repository_metadata_unchanged"):
@@ -991,18 +1025,18 @@ def main():
     need(digest(gcc) == GCC_SHA and digest(clang) == CLANG_SHA, "pinned build.conf SHA-256 mismatch")
     need(b"-D_FILE_OFFSET_BITS=64" not in clang, "candidate violates the PM flag decision")
     need(digest(patch_bytes) == ASSETS["disasm_sha256"], "embedded SOS patch SHA-256 mismatch")
-    indexes, roster_receipt = source_rosters()
+    cases = json.loads(resource("cases"))
     subprocess.run(["p4", "login", "-s"], cwd=WORKSPACE, timeout=30, check=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     work = Path(tempfile.mkdtemp(dir=WORKSPACE, prefix=f"lite-gbs-verify-{timestamp}-"))
     print(f"GBS_WORKDIR {work}", flush=True)
-    return audit(work, gcc, clang, patch_bytes, indexes, roster_receipt)
+    return audit(work, gcc, clang, patch_bytes, cases)
 
 
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (EOFError, OSError, ValueError, KeyError, SyntaxError, subprocess.SubprocessError) as exc:
+    except (EOFError, OSError, ValueError, KeyError, AttributeError, SyntaxError, subprocess.SubprocessError) as exc:
         print(f"LITE_GBS_STOP {exc}", flush=True)
         raise SystemExit(2)
 LITE_GBS_VERIFIED_PYTHON

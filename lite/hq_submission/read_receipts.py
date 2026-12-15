@@ -20,6 +20,7 @@ LITE = HERE.parent
 sys.path.insert(0, str(LITE))
 from gbs_verify import native_gbs as gbs
 from latest_cl import daily_qb
+from repo_audit.native_coverage import provider_coverage
 
 LIMIT = 32 << 20
 FIRST = "20261212T102359.603158Z"
@@ -104,7 +105,9 @@ def gbs_review(report):
     expect = {(package, lane) for package in PACKAGES for lane in LANES}
     if report.get("audit_error"):
         issues.append("Native audit error: " + str(report["audit_error"]))
-    if report.get("base_repo") != gbs.BASE or report.get("product_repo") not in (gbs.PRODUCT, gbs.FALLBACK):
+    bundle = report.get("base_repo"), report.get("product_repo")
+    current = bundle == (gbs.BASE, gbs.PRODUCT)
+    if not current and bundle not in ((gbs.LEGACY_BASE, gbs.LEGACY_PRODUCT), (gbs.LEGACY_BASE, gbs.LEGACY_FALLBACK)):
         issues.append("Base or Product identity is missing or differs from the reviewed inputs.")
     if report.get("buildconf_sha256") != {"GCC": gbs.GCC_SHA, "Clang": gbs.CLANG_SHA}:
         issues.append("GCC or Clang build.conf SHA-256 differs from the reviewed configuration.")
@@ -118,6 +121,18 @@ def gbs_review(report):
             or repositories != report.get("final_repomd_sha256")
             or report.get("repository_metadata_unchanged") is not True):
         issues.append("Start and end repository metadata hashes do not establish a stable repository set.")
+    if current:
+        preflight = report.get("product_preflight", {})
+        capabilities = preflight.get("requirements", {})
+        if (report.get("gcc_buildconf_rev") != gbs.GCC_REV
+                or report.get("case_reference_sha256") != gbs.CASE_RECEIPT_SHA
+                or not isinstance(repositories, dict)
+                or not sha_ok(preflight.get("repomd_sha256"))
+                or preflight["repomd_sha256"] != repositories.get("product/armv7l")
+                or not all(provider_coverage(capabilities.get(name, {}).get("status"),
+                                             capabilities.get(name, {}).get("providers", []), "armv7l", name) is True
+                           for name in gbs.PRODUCT_CAPABILITIES)):
+            issues.append("QB 19641821 Product preflight, GCC revision or case pin is missing or differs.")
     native = report.get("verification_issues", [])
     need(isinstance(native, list) and all(isinstance(item, str) for item in native), "invalid Native issues list")
     issues.extend("Native check: " + item for item in native)

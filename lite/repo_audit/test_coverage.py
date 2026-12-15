@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from lite.repo_audit import native_coverage as audit
+from lite.repo_audit import base_recheck, native_coverage as audit
 from lite.repo_audit import read_coverage as review
 from lite.repo_audit.make_native import DELIMITER, payload, targets
 
@@ -27,7 +27,7 @@ class CoverageTest(unittest.TestCase):
             self.assertTrue({"clang", "llvm-devel", "llvm", "libllvm", "perl", "rpm-build"} <= selected.keys())
             self.assertTrue(any("VMinstall" in label for label in selected["perl"]))
         data = payload()
-        paste = (HERE / "native-repo-coverage-command.txt").read_bytes()
+        paste = (HERE / "native-base-20261022.1-command.txt").read_bytes()
         header, embedded = paste.split(b" <<'" + DELIMITER + b"'\n", 1)
         self.assertEqual(embedded, data + DELIMITER + b"\n")
         self.assertIn(hashlib.sha256(data).hexdigest().encode(), header)
@@ -35,6 +35,21 @@ class CoverageTest(unittest.TestCase):
         env = {"__name__": "workstation_fixture"}
         exec(compile(data, "native-fixture", "exec"), env)
         self.assertEqual(env["TARGETS"]["armv7l"], arm)
+
+    def test_qb_base_reports_each_architecture_and_target_arch_accelerators(self):
+        calls = []
+        def fixture(source, capabilities):
+            calls.append(source)
+            arch = "armv7l" if "armv7l" in source else "x86_64"
+            return {"status": "checked", "repomd_sha256": "fixture", "requirements": {
+                name: {"status": "checked", "providers": [[name, "0.4-1.1", arch, "EQ", "0.4-1.1", True, "p.rpm"]]}
+                for name in capabilities}}
+        inventory = {"sha256": audit.CONF_SHA, "armv7l": {"clang-accel-x86_64-armv7l": ["Preinstall"]},
+                     "x86_64": {"clang": ["Support"]}}
+        result = base_recheck.base_recheck(inventory, fixture)
+        self.assertTrue(result["all_resolve"])
+        self.assertIn("clang-accel-x86_64-armv7l 0.4-1.1 (armv7l)", review.render_base(result, "fixture"))
+        self.assertEqual(calls, [base_recheck.QB_BASE + f"repos/base/{arch}/packages/" for arch in audit.ARCHES])
 
     def test_extract_requirements_from_multiple_solver_lines(self):
         raw = (b"[ 1s] nothing provides shared-mime-info needed by libgio\n"

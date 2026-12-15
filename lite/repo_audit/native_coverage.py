@@ -299,9 +299,9 @@ def mirror_roots():
     return groups
 
 
-def repository(root, wanted, rpm):
+def repository(root, wanted, rpm=None, *, repomd=None):
     checksums = {}
-    index_bytes = read_at(root, "repodata/repomd.xml", 2 << 20)
+    index_bytes = repomd if repomd is not None else read_at(root, "repodata/repomd.xml", 2 << 20)
     need(not re.search(rb"<!\s*(?:DOCTYPE|ENTITY)\b", index_bytes, re.I), "unexpected repomd DTD")
     index = ET.fromstring(index_bytes)
     need(index.tag == RNS + "repomd", "expected repomd XML")
@@ -323,12 +323,24 @@ def repository(root, wanted, rpm):
         name, flag, ver = dep
         matches = []
         for pkg, package_evr, arch, provided_flag, provided_evr, path in sorted(providers[name]):
-            match = rpm.matches(flag, ver, provided_flag, provided_evr)
+            match = rpm.matches(flag, ver, provided_flag, provided_evr) if flag else True
             matches.append([pkg, package_evr, arch, provided_flag, provided_evr, match, path])
         needs[text] = {"status": "filelists_unavailable" if name.startswith("/") and file_error else "checked",
                        "providers": matches}
     return {"status": "checked", "source": str(root), "repomd_sha256": digest(index_bytes),
             "metadata": checksums, "filelists_error": file_error, "requirements": needs}
+
+
+def provider_coverage(status, providers, arch, capability):
+    if status != "checked":
+        return None
+    eligible = {arch, "noarch"}
+    if arch == "armv7l" and capability.startswith(
+            ("clang-accel-x86_64-", "qemu-accel-x86_64-", "qemu-linux-user-x86_64-")):
+        # Tizen publishes packages named for the x86_64 host as armv7l RPMs too.
+        eligible.add("x86_64")
+    matches = [row[5] for row in providers if row[2] in eligible]
+    return True if True in matches else None if None in matches else False
 
 
 def collect():

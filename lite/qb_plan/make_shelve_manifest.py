@@ -10,6 +10,7 @@ import sys
 SCOPE = "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics"
 PATCH_NAME = "fix-clang22-disasm-nontrivial-memcall.patch"
 PATCH_SHA = "b313834a4e66d51f1605df19063c9af90853b3ace360e491d5f850da1cfa8f3c"
+GLIBC_SHELF = "//TIZEN/[MAIN]/[BASE2026_Prj]/[INT]/VD_PKGS/glibc/...@14464283"
 FILES = {f"{SCOPE}/packaging/coreclr-diagnostics.spec": "edit", f"{SCOPE}/packaging/{PATCH_NAME}": "add"}
 
 
@@ -50,13 +51,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shelf_receipt", type=Path, help="receipt JSON or transcript emitted by the TEST-ONLY shelf kit")
     parser.add_argument("--gbs-sha256", help="pin the approved GBS summary SHA-256")
+    parser.add_argument("--qb-19641821", action="store_true", help="prepend the inherited glibc shelf")
     args = parser.parse_args()
     try:
         with args.shelf_receipt.open("rb") as stream:
             raw = stream.read((64 << 10) + 1)
         if len(raw) > 64 << 10:
             raise ValueError("oversized shelf receipt")
-        print(generate(load_receipt(raw), args.gbs_sha256), end="")
+        coreclr = generate(load_receipt(raw), args.gbs_sha256)
+        print((GLIBC_SHELF + "\n" if args.qb_19641821 else "") + coreclr, end="")
     except (OSError, ValueError) as exc:
         print(f"LITE_SHELVE_MANIFEST_ERROR {exc}", file=sys.stderr)
         return 2

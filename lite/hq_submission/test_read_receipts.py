@@ -40,13 +40,26 @@ def gbs_fixture():
             rows.append(row)
     metadata = {f"{kind}/{arch}": "a" * 64 for kind in ("base", "product") for arch in reader.gbs.ARCHES}
     artifact = reader.LITE / "coreclr-diagnostics/fix-clang22-disasm-nontrivial-memcall.patch"
-    return {"base_repo": reader.gbs.BASE, "product_repo": reader.gbs.PRODUCT, "lanes": rows,
+    return {"base_repo": reader.gbs.LEGACY_BASE, "product_repo": reader.gbs.LEGACY_PRODUCT, "lanes": rows,
             "repomd_sha256": metadata, "final_repomd_sha256": metadata, "repository_metadata_unchanged": True,
             "patch_sha256": reader.digest(artifact.read_bytes()), "verification_issues": [],
             "buildconf_sha256": {"GCC": reader.gbs.GCC_SHA, "Clang": reader.gbs.CLANG_SHA}}
 
 
 class ReceiptReaderTest(unittest.TestCase):
+    def test_recheck_receipt_requires_tied_product_provider_evidence(self):
+        gbs = reader.gbs
+        fixture = gbs_fixture()
+        fixture.update(base_repo=gbs.BASE, product_repo=gbs.PRODUCT, gcc_buildconf_rev=gbs.GCC_REV,
+                       case_reference_sha256=gbs.CASE_RECEIPT_SHA)
+        self.assertTrue(any("Product preflight" in issue for issue in reader.gbs_review(fixture)[1]))
+        fixture["product_preflight"] = {
+            "repomd_sha256": fixture["repomd_sha256"]["product/armv7l"],
+            "requirements": {name: {"status": "checked", "providers": [
+                [name, "1", "armv7l", "", "", True, "fixture.rpm"]]} for name in gbs.PRODUCT_CAPABILITIES},
+        }
+        self.assertEqual(reader.gbs_review(fixture)[1], [])
+
     def test_complete_gbs_transcript_and_report(self):
         source = json.dumps(gbs_fixture()).encode()
         packet = terminal_packet(source)

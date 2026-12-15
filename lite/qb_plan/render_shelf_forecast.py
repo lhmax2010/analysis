@@ -2,8 +2,11 @@
 
 import argparse
 from collections import Counter
+import csv
 from html import escape
+import io
 import json
+import re
 from pathlib import Path
 import sys
 from xml.etree.ElementTree import ParseError
@@ -46,7 +49,8 @@ and the regular scope leaf against the Lite scope leaf and any name in the QB re
 The armv7l baseline has path names only. Same-name matches need source review.
 Each class counts shelves, and a Class B shelf can list multiple Lite paths.
 
-The [first QB plan](README.md) stays coreclr-only pending PM's decision.
+The [first QB plan](README.md) uses glibc and coreclr shelves only.
+A [class-A Clang build fallback list](clang-build-fallback.tsv) is available for failure triage.
 A regular shelf at head still needs applicability review. An at-head Class B
 result describes the regular depot path and gives no freshness evidence for the Lite path.
 See the [27 compiler-selection cases](gcc-hardcoded-review.md) and [25 Base changes](base-inheritance.md).
@@ -111,6 +115,30 @@ def md(value):
     return escape(str(value)).replace("|", "&#124;").replace("`", "&#96;").replace("\n", " ")
 
 
+def compiler_selection(entries):
+    gcc = {item["shelf_cl"] for item in entries["gcc_cohort"]}
+    gcc_only = re.compile(r"hard.cod(?:e|ed|ing) gcc|toolchain of the environment instead of|"
+                          r"GCC compatibility of the Clang fixes", re.IGNORECASE)
+    gcc.update(row["cl"] for row in entries["entries"] if gcc_only.search(row["reason"]))
+    return gcc
+
+
+def fallback(catalog, forecast):
+    exact = {row["cl"] for row in forecast["rows"] if row["class"] == "a"}
+    head = forecast["head_status"]
+    gcc = compiler_selection(catalog)
+    entries = [row for row in catalog["entries"]
+               if row["cl"] in exact and row["kind"] == "build fix" and row["cl"] not in gcc]
+    entries.sort(key=lambda row: (head[row["cl"]] not in ("at_head", "at_head_with_adds"), row["package"], row["cl"]))
+    output = io.StringIO()
+    writer = csv.writer(output, delimiter="\t", lineterminator="\n")
+    writer.writerow(("package", "cl", "scope", "status", "reason_class", "reason"))
+    for row in entries:
+        writer.writerow((row["package"], row["cl"], row["scope"] + "/...", head[row["cl"]],
+                         row["category"], row["reason"]))
+    return output.getvalue()
+
+
 def render(catalog, forecast, x86_sha, receipt_sha=None):
     rows = {row["cl"]: row for row in forecast["rows"]}
     counts, arch = forecast["counts"], forecast["architecture_counts"]
@@ -121,13 +149,18 @@ def render(catalog, forecast, x86_sha, receipt_sha=None):
              f"Armv7l snapshot SHA-256 `{FIRST_ARM_SHA}`. x86_64 QB list SHA-256 `{x86_sha}`."]
     if receipt_sha:
         lines.extend(["", f"Native forecast receipt SHA-256 `{receipt_sha}`."])
+    if head:
+        tally = Counter(head.values())
+        lines.extend(["", f"Head status across A and B · {tally['at_head']} at head, "
+                      f"{tally['at_head_with_adds']} at head with adds, "
+                      f"{tally['needs_rebase_or_conflict_review']} require rebase or conflict review."])
     lines.extend(["", f"| Class | Shelves |", "|---|---:|", f"| A · Exact path | {counts['a']} |",
                   f"| B · Same name | {counts['b']} |", f"| C · Absent | {counts['c']} |",
                   "", "## Proposed review order", "", order_text(), "", "## Matched shelves", ""])
     table = ("| Class | Package | Regular CL | Lite scope and architecture | Reason class | Purpose | "
              "Regular-line reason | Regular P4 head |",
              "|---|---|---:|---|---|---|---|---|")
-    gcc = {item["shelf_cl"] for item in catalog["gcc_cohort"]}
+    gcc = compiler_selection(catalog)
     matched = [(priority(entry["kind"], rows[entry["cl"]]["class"], entry["cl"] in gcc), entry, rows[entry["cl"]])
                for entry in catalog["entries"] if rows[entry["cl"]]["class"] in ("a", "b")]
     for stage, (label, _) in enumerate(ORDER):
@@ -159,9 +192,11 @@ def main(argv=None):
     parser.add_argument("--x86", type=Path, help="retained QB 19619485 x86_64 full package list")
     parser.add_argument("--receipt-sha256", help="expected digest for a raw receipt or packet")
     parser.add_argument("--write-plan", action="store_true", help="replace the workstation predicted-shelves.md")
+    parser.add_argument("--fallback", action="store_true", help="render exact-path Clang build fixes as TSV")
     args = parser.parse_args(argv)
     try:
         catalog = load_catalog()
+        require(not args.fallback or args.packet and not args.write_plan, "--fallback requires the Native packet")
         if args.arm:
             require(args.x86 and not args.receipt_sha256, "--arm requires --x86")
             arm, x86 = read_bytes(args.arm), read_bytes(args.x86)
@@ -176,7 +211,8 @@ def main(argv=None):
             require(not args.x86, "--x86 is only used with --arm")
             forecast, receipt_sha = load_json(args.packet, args.receipt_sha256)
             validate_receipt(forecast, catalog["entries"])
-            rendered = render(catalog, forecast, forecast["x86_sha256"], receipt_sha)
+            rendered = (fallback(catalog, forecast) if args.fallback
+                        else render(catalog, forecast, forecast["x86_sha256"], receipt_sha))
     except (OSError, ValueError, KeyError, TypeError, ParseError) as exc:
         parser.exit(2, f"shelf_mapping predict: {exc}\n")
     if args.write_plan:

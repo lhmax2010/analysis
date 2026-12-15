@@ -32,6 +32,14 @@
 
 ## LLVM 10.1 Base（只写方案，不执行）
 
+首个 LLVM Lite QB 采用自己的 10.1 Base，复用 GCC QB 19641821 的
+`tizen-10.1-base-standard_20261022.1`。已审计的 10.1 Base 20261210.3
+已有 Clang 22.1.8-1.2、compiler-rt、libomp 和 clang-accel。先前 GBS
+缺少的 85 项能力均属 Product，两份 Base 均无提供包，常规 Product 留存镜像
+全部提供。须对 QB 的 20261022.1 快照和新 Product 复核。OBS Lite 迁移
+不在首个 QB 的关键路径上，后续仍用下列五步引入常规 LLVM Base 的变更。
+[证据和复核命令](repo_audit/README.md)
+
 1. 确认内部 OBS 源项目、目标 Lite 隔离项目、可读的发布快照和授权。先仅核对项目与 package maintainer、配置和 build/publish 权限。不在 regular LLVM Base 上直接写，也不以旧项目名猜测 10.1 候选项目。用官方角色和流程说明作为参考。[OBS 协作方式](https://openbuildservice.org/help/manuals/obs-user-guide/cha-obs-best-practices-basics)
 2. 固定 GCC `tizen-10.1-base-standard_20261210.3` 与 LLVM `tizen-10.0-base-dev-llvm-standard_20261113.1` 的两份完整 SRPM 源索引、源 RPM 文件及 SHA-256，并保留发布元数据。若只能读取二进制的 SOURCERPM 指针，可用来初筛，不据此宣称完整。包计数独立从权威源索引获得，851/852 的现有观测不能替代源索引。
 3. 以源码包名、epoch、version、release 作全量 outer join；分列 GCC 独有、LLVM 独有、epoch/version 改动、同版 release 改动、同 EVR 内容不同及多版本。工作站工具 `base_srpm_delta.py` 固定双方 `path\tsha256` TSV 源索引，逐文件检查 SHA-256 和真实 SRPM header 后比较。不同 release 即列入同步评估；不假设一律覆盖 LLVM 专属补丁。若同 EVR 但 RPM 文件 SHA 不同，先核对 payload 和签名构建差异，再定位 spec/patch/source service 差异。LLVM 独有包不自动删除。

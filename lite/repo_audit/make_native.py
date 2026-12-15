@@ -13,7 +13,7 @@ sys.path.insert(0, str(LITE))
 from latest_cl.make_command import render
 from repo_audit.native_coverage import ARCHES, CONF_SHA, need
 
-DELIMITER = b"LITE_REPO_COVERAGE_PYTHON"
+DELIMITER = b"LITE_BASE_20261022_COVERAGE_PYTHON"
 ANCHOR = b"TARGETS = {}  # Populated by the workstation renderer."
 KEEP = {"clang", "llvm", "libllvm", "llvm-devel"}
 RUNTIMES = ("compiler-rt", "libomp")
@@ -75,14 +75,18 @@ def payload():
     inputs = {"sha256": CONF_SHA, **{arch: targets(raw.decode(), arch) for arch in ARCHES}}
     lines = (HERE / "native_coverage.py").read_bytes()
     need(lines.count(ANCHOR) == 1, "missing inventory anchor")
-    return lines.replace(ANCHOR, b"TARGETS = " + json.dumps(inputs, indent=4).encode())
+    shared = lines.partition(b'\nif __name__ == "__main__":')[0]
+    runner = (HERE / "base_recheck.py").read_bytes()
+    _, marker, body = runner.partition(b"\nQB_BASE = ")
+    need(marker, "missing Base audit entry point")
+    return shared.replace(ANCHOR, b"TARGETS = " + json.dumps(inputs, indent=4).encode()) + marker + body
 
 
 def main():
     source = payload()
     command = render(source, DELIMITER)
-    (HERE / "native-repo-coverage-command.txt").write_bytes(command)
-    (HERE / "embedded-payload.sha256").write_text(sha256(source).hexdigest() + "\n")
+    (HERE / "native-base-20261022.1-command.txt").write_bytes(command)
+    (HERE / "base-20261022.1-payload.sha256").write_text(sha256(source).hexdigest() + "\n")
     print("whole command SHA-256", sha256(command).hexdigest())
     print("embedded Python SHA-256", sha256(source).hexdigest())
 

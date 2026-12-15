@@ -9,3 +9,8 @@ The [exact-edit recipe](toolchain-recipe.json) ports the donor compiler-selectio
 - [RPM 4.18.2 macro receipt](generated/rpm-eval.json). armv7l and x86_64 resolve Clang by default and GCC on override, with the expected tools and hooks in both modes. armv7l expands exactly one `-mthumb` and x86_64 expands none. The eval uses explicit architecture/host definitions and a prep marker, not an OBS build or a QuickBuild.
 
 For a workstation rerun, verify the originals using `input-SHA256SUMS` from the directory containing the three confs. Invoke `buildconf_candidate.py` with the Lite GCC input, `toolchain-recipe.json`, a fresh output directory under `lite/`, and the recipe SHA-256 `884cbfb89245d0290ed2e8f3f21760d63ca87c2eda94357b499b93a9a0a96c19`. The generator rejects input-hash or exact-anchor drift. HQ alone submits the candidate after PM review.
+
+GCC Lite QB 19641821 identifies the same depot revision `@14404267`. The
+workstation copy matches the reviewed input hash, and replaying the recipe
+produced byte-identical SHA-256 `7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65`.
+The candidate diff is empty. [QB input record](../qb_plan/README.md)

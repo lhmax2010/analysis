@@ -22,34 +22,41 @@ class NativeGBSTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
 
-    def test_package_roster_and_deterministic_candidates(self):
-        arm = gbs.roster(b'<package revision="//TIZEN/libmm-common/...@2"/>\n'
-                         b'<package revision="//TIZEN/tv-viewer-app/...@3"/>')
-        x86 = gbs.roster(b'<packages><package revision="//TIZEN/gcc-warning-build-env/...@19"/>'
-                         b'<package revision="//TIZEN/abc/...@33"/></packages>')
-        result = gbs.choose_sources(arm, x86)
-        self.assertEqual(result["product-lib"], ["//TIZEN/libmm-common"])
-        self.assertEqual(result["org.tizen.tv-viewer"], ["//TIZEN/tv-viewer-app"])
-        self.assertEqual(result["x86_64-package"], ["//TIZEN/gcc-warning-build-env", "//TIZEN/abc"])
-        with self.assertRaisesRegex(ValueError, "ambiguous CL"):
-            gbs.roster(b'<package revision="//TIZEN/libmm-common/...@2"/>\n'
-                       b'<package revision="//TIZEN/libmm-common/...@3"/>')
-
-    def test_qb_fallback_replaces_product_for_both_arches(self):
-        def fetch(url):
-            if url.startswith(gbs.PRODUCT) and "x86_64" in url:
-                raise HTTPError(url, 410, "expired", None, None)
-            return f"<repomd>{url}</repomd>".encode()
-        with patch.object(gbs, "fetch", side_effect=fetch):
+    def test_only_pinned_repositories_are_read(self):
+        with patch.object(gbs, "fetch", return_value=b"<repomd/>") as fetch:
             chosen, urls, hashes = gbs.repository_inputs(self.work)
-        self.assertEqual(chosen, gbs.FALLBACK)
+        self.assertEqual(chosen, gbs.PRODUCT)
         for arch in gbs.ARCHES:
             self.assertTrue(urls[f"base/{arch}"].startswith(gbs.BASE))
-            self.assertTrue(urls[f"product/{arch}"].startswith(gbs.FALLBACK))
+            self.assertTrue(urls[f"product/{arch}"].startswith(gbs.PRODUCT))
             self.assertIn(hashes[f"product/{arch}"], [gbs.file_sha(p) for p in self.work.glob("repomd-*")])
-        with patch.object(gbs, "fetch", side_effect=HTTPError("http://fixture/", 403, "forbidden", None, None)):
+        self.assertEqual(fetch.call_count, 4)
+        with patch.object(gbs, "fetch", side_effect=HTTPError(gbs.PRODUCT, 404, "expired", None, None)) as fetch:
             with self.assertRaises(HTTPError):
                 gbs.repository_inputs(self.work)
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_product_gate_rejects_missing_and_ineligible_providers(self):
+        evidence = {"requirements": {name: {"status": "checked", "providers": [
+            [name, "1.0", "armv7l", "EQ", "1.0", True, "fixture.rpm"]]}
+            for name in gbs.PRODUCT_CAPABILITIES}}
+        with patch("lite.repo_audit.native_coverage.repository", return_value=evidence) as repository:
+            self.assertEqual(gbs.product_gate(gbs.PRODUCT, b"repomd"), evidence)
+            repository.assert_called_once_with(gbs.PRODUCT, gbs.PRODUCT_CAPABILITIES, repomd=b"repomd")
+            evidence["requirements"]["dbus"]["providers"][0][2] = "x86_64"
+            evidence["requirements"]["shared-mime-info"]["providers"].clear()
+            with self.assertRaisesRegex(ValueError, "missing required capabilities: dbus, shared-mime-info"):
+                gbs.product_gate(gbs.PRODUCT, b"repomd")
+
+    def test_failed_product_gate_stops_before_p4_staging(self):
+        repo = {"product/armv7l": gbs.PRODUCT}
+        (self.work / "repomd-product-armv7l.xml").write_bytes(b"pinned")
+        with (patch.object(gbs, "repository_inputs", return_value=(gbs.PRODUCT, repo, {})),
+              patch.object(gbs, "product_gate", side_effect=ValueError("missing required capabilities: dbus")),
+              patch.object(gbs, "stage") as stage, patch.object(gbs, "summary_packet") as packet):
+            self.assertEqual(gbs.audit(self.work, b"a", b"b", b"c", {"product-lib": "//fixture"}), 2)
+        stage.assert_not_called()
+        self.assertIn("missing required capabilities: dbus", packet.call_args.args[1]["audit_error"])
 
     def test_p4_immutable_revision_print(self):
         root = "//TIZEN/[MAIN]/lib"
@@ -130,22 +137,22 @@ class NativeGBSTest(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(unchanged.stat().st_mode), 0o444)
 
     def test_lane_blockers_name_the_operation(self):
-        indexes = ({"//TIZEN/fixture": "1"}, {})
-        feed = {"base/armv7l": "http://fixture/"}
+        feed = {"product/armv7l": "http://fixture/"}
         report = {}
-        scopes = {"product-lib": ["//TIZEN/fixture"]}
+        scopes = {"product-lib": "//TIZEN/fixture"}
         audit = self.work / "audit"
         audit.mkdir()
+        (audit / "repomd-product-armv7l.xml").write_bytes(b"pinned")
         source = self.work / "source"
         source.mkdir()
-        with (patch.object(gbs, "repository_inputs", return_value=(gbs.PRODUCT, feed, {"base/armv7l": gbs.digest(b"r")})),
+        with (patch.object(gbs, "repository_inputs", return_value=(gbs.PRODUCT, feed, {"product/armv7l": gbs.digest(b"r")})),
               patch.object(gbs, "config_text", return_value=""),
-              patch.object(gbs, "choose_sources", return_value=scopes),
+              patch.object(gbs, "product_gate", return_value={}),
               patch.object(gbs, "stage", return_value=(source, {"scope": "//TIZEN/fixture", "spec": "fixture.spec"})),
               patch.object(gbs, "exec_metadata", side_effect=PermissionError("fixture access denied")),
               patch.object(gbs, "fetch", return_value=b"r"),
               patch.object(gbs, "summary_packet", side_effect=lambda _, data: report.update(data))):
-            self.assertEqual(gbs.audit(audit, b"GCC", b"Clang", b"patch", indexes, {}), 3)
+            self.assertEqual(gbs.audit(audit, b"GCC", b"Clang", b"patch", scopes), 3)
         self.assertTrue(report["repository_metadata_unchanged"])
         self.assertEqual([row["status"] for row in report["lanes"]], ["blocked", "blocked"])
         for row in report["lanes"]:
@@ -226,6 +233,7 @@ class NativeGBSTest(unittest.TestCase):
         scope = {"__name__": "fixture"}
         exec(payload, scope)
         self.assertEqual(gbs.digest(scope["resource"]("clang")), gbs.CLANG_SHA)
+        self.assertIn(b"tv-viewer-app", scope["resource"]("cases"))
         self.assertEqual(scope["resource"]("disasm_patch"),
                          (HERE.parent / "coreclr-diagnostics/fix-clang22-disasm-nontrivial-memcall.patch").read_bytes())
         tampered = command.replace(b"Local two-lane Lite GBS", b"Changed Lite GBS", 1)

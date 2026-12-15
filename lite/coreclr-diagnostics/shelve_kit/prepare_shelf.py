@@ -17,6 +17,7 @@ import zlib
 WORKSPACE = Path("/home1/chengkai/vd-tree/workspace/temp")
 CLIENT = "DEV-Toolchain-Tizen_Lite"
 SCOPE = "//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics"
+CLIENT_SOURCE = Path("src", *(part.strip("[]") for part in SCOPE[2:].split("/")))
 SPEC_REL = "packaging/coreclr-diagnostics.spec"
 PATCH_REL = "packaging/fix-clang22-disasm-nontrivial-memcall.patch"
 SPEC = f"{SCOPE}/{SPEC_REL}"
@@ -120,8 +121,10 @@ def p4(args, client=None, data=None, tagged=False, show=True, cwd=None):
 
 
 def client_view():
-    return (f"View:\n\t{SPEC} //{CLIENT}/{SPEC_REL}\n"
-            f"\t{PATCH} //{CLIENT}/{PATCH_REL}\n").encode()
+    return ("View:\n" + "".join(
+        f"\t{SCOPE}/{folder}/... //{CLIENT}/{CLIENT_SOURCE}/{folder}/...\n"
+        for folder in ("packaging", "src")
+    )).encode()
 
 
 def make_client_form(owner, root):
@@ -182,7 +185,7 @@ def shelf(index, patch_bytes, description, work):
     (work / "change.form").write_bytes(change_form)
     print(f"LITE_CORECLR_WORKDIR {work} CLIENT {CLIENT}", flush=True)
     p4(["client", "-i"], CLIENT, client_form)
-    local_spec, local_patch = root / SPEC_REL, root / PATCH_REL
+    local_spec, local_patch = root / CLIENT_SOURCE / SPEC_REL, root / CLIENT_SOURCE / PATCH_REL
     mappings = p4(["where", SPEC, PATCH], CLIENT, tagged=True, cwd=root)
     expected_paths = {SPEC.encode(): bytes(local_spec), PATCH.encode(): bytes(local_patch)}
     need(len(mappings) == 2 and {r.get(b"depotFile"): r.get(b"path") for r in mappings} == expected_paths,

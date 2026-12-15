@@ -9,16 +9,35 @@ The operator can use this kit on Monday 14 December once PM approves the command
 The Native paste block uses the operator's persistent client
 `DEV-Toolchain-Tizen_Lite`. It reads the current user from `p4 -G info`. It creates
 the client if absent, with that user as Owner, a fresh Root under
-`/home1/chengkai/vd-tree/workspace/temp/` and a two-file View. For an existing
+`/home1/chengkai/vd-tree/workspace/temp/` and two folder mappings. For an existing
 client, it verifies the owner and checks that the client has no opened files.
 It updates only Root and View and records the previous form in both
 `previous-client.form` and the shelf receipt.
 
-The kit verifies both file mappings before syncing the exact tested spec revision.
+The server rejected the previous single-file View lines. The revised View follows the accepted folder mapping style and stays within diagnostics. The kit verifies both packaging file mappings before syncing the exact tested spec revision.
 The sync uses `-f` for that file so an earlier sync under the old Root does not
 skip writing the new local copy. The kit prints the exact commands and retains
 the client and change forms. [P4 client](https://help.perforce.com/helix-core/server-apps/cmdref/current/Content/CmdRef/p4_client.html) ·
 [P4 sync](https://help.perforce.com/helix-core/server-apps/cmdref/current/Content/CmdRef/p4_sync.html)
+
+## Client form for PM review
+
+For a new client, this is the exact submitted form with placeholders for the
+fresh Root suffix. Owner comes from `p4 -G info`. An existing clean client
+keeps its other fields and receives these Root and View values.
+[Accepted Native folder View sample](../../hq_submission/evidence/20261215/native-20261215b-client-view.txt)
+
+```text
+Client: DEV-Toolchain-Tizen_Lite
+Owner: hao.lin
+Root: /home1/chengkai/vd-tree/workspace/temp/lite-coreclr-shelf-<UTC>-<suffix>/client
+Description:
+	Isolated Tizen Lite coreclr TEST-ONLY shelf.
+LineEnd: unix
+View:
+	//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/... //DEV-Toolchain-Tizen_Lite/src/TIZEN/MAIN/TIZENPROD_Prj/INT/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/...
+	//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/src/... //DEV-Toolchain-Tizen_Lite/src/TIZEN/MAIN/TIZENPROD_Prj/INT/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/src/...
+```
 
 The paste block supplies forms and resolves the paths, revision and CL in this command sequence.
 
@@ -27,7 +46,7 @@ p4 -c DEV-Toolchain-Tizen_Lite client -i
 p4 -c DEV-Toolchain-Tizen_Lite sync -q -f '//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/coreclr-diagnostics.spec#REV'
 p4 -c DEV-Toolchain-Tizen_Lite change -i
 p4 -c DEV-Toolchain-Tizen_Lite edit -c CL '//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/coreclr-diagnostics.spec'
-p4 -c DEV-Toolchain-Tizen_Lite add -c CL '/WORKDIR/client/packaging/fix-clang22-disasm-nontrivial-memcall.patch'
+p4 -c DEV-Toolchain-Tizen_Lite add -c CL '/WORKDIR/client/src/TIZEN/MAIN/TIZENPROD_Prj/INT/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/fix-clang22-disasm-nontrivial-memcall.patch'
 p4 -c DEV-Toolchain-Tizen_Lite -G opened -c CL
 p4 -c DEV-Toolchain-Tizen_Lite shelve -c CL '//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/coreclr-diagnostics.spec' '//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/dotnet/diagnostics/packaging/fix-clang22-disasm-nontrivial-memcall.patch'
 p4 -c DEV-Toolchain-Tizen_Lite -G describe -S -s CL

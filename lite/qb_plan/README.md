@@ -1,20 +1,50 @@
 # First LLVM Lite QB · operator plan
 
-Start after HQ submits the PM-approved Lite Clang build.conf and the operator confirms its submitted depot identity and availability to QB. The operator has no permission to submit build.conf. Keep the candidate SHA-256 `7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65` with the HQ record. [HQ draft](../hq_submission/README.md)
+Use GCC Lite QB **19641821** as the input template. Start after PM approves the
+GBS recheck and HQ submits the reviewed Lite Clang build.conf. The operator
+records the submitted depot identity and availability to QB.
 
-The 14 December receipt confirms the SOS fix in both lanes. Libmm-common and the viewer stopped during dependency resolution. Base selection and the HQ handoff are on hold for PM's review of the provider audit. [Base decision](../repo_audit/README.md)
+| Input | GCC Lite QB 19641821 value |
+|---|---|
+| Product | `http://repos.vd.sec.samsung.net/priv/168.219.236.28:81/PRV/builds/b821/19641821/artifacts/TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261215.2/` |
+| Base | `http://repos.vd.sec.samsung.net/base/tizen-10.1-base/standard/tizen-10.1-base-standard_20261022.1/` |
+| GCC build.conf | `//SHARED/PLATFORM_LICENSE/REL_BUILD_CONFIG/TV/TIZENPROD_Prj/TV/TIZEN_KantSU2e_build.conf@14404267` |
+| External | 33 pinned scopes. [Exact list](../hq_submission/evidence/20261215/lite-gcc-qb-19641821-inputs.txt#L8-L41) |
+| Shelve | `//TIZEN/[MAIN]/[BASE2026_Prj]/[INT]/VD_PKGS/glibc/...@14464283`. [Exact list](../hq_submission/evidence/20261215/lite-gcc-qb-19641821-inputs.txt#L43-L44) |
+| Delete | Six scopes. [Exact list](../hq_submission/evidence/20261215/lite-gcc-qb-19641821-inputs.txt#L46-L52) |
+| RPM Add & Delete | Three adds and eleven deletes. [Exact list](../hq_submission/evidence/20261215/lite-gcc-qb-19641821-inputs.txt#L54-L68) |
 
-## Inputs and pre-QB checks
+The GCC config from `@14404267` matches SHA-256
+`878e6918fe497e0575479ebca509fad16b5a7949fd45d51f97dc7657dcbe458b`.
+Replaying the reviewed recipe produced a byte-identical candidate with
+SHA-256 `7513de109ccc82f96ccf984c09b0cecdbee192ae1610236a1950b6ae2d5cee65`.
+The diff against the previously reviewed candidate is empty.
+[Candidate provenance](../candidate/README.md) · [Input archive hashes](../hq_submission/evidence/20261215/SHA256SUMS)
 
-1. Take the PM-reviewed latest-CL base snapshot. Each base line is `//depot/path/...`, under the workmate's latest-CL rule. Record its timestamp, SHA-256, union count and armv7l/x86_64/shared counts. Check that the coreclr-diagnostics project is in the base. Retain the resolved revisions returned by QB for later comparison. [Baseline procedure](../latest_cl/README.md)
-2. Confirm the Monday GBS receipt and PM's HQ decision, including both patched coreclr lanes, the unpatched Clang diagnostic and viewer ISA evidence. Record the submitted build.conf revision selected by QB. [GBS reader](../hq_submission/read_receipts.py)
-3. Verify the pending TEST-ONLY shelf description, the spec edit and the SOS patch add. Use the shelf kit's receipt JSON or complete terminal transcript as input to the workstation generator `make_shelve_manifest.py`. The generator emits exactly one `//depot/path/...@CL` line for the verified coreclr shelf. Record the output SHA-256 and use that file as the separate shelf manifest after PM approves. [Shelf kit](../coreclr-diagnostics/shelve_kit/README.md)
-4. Confirm the QB job uses armv7l and x86_64, the approved Lite repositories and the submitted build.conf. Inspect its effective inputs with the operator before launch.
+## LLVM inputs and gates
 
-Use the [regular-line shelf forecast](predicted-shelves.md) to triage likely Clang failures and compiler-selection gaps. The initial shelf manifest stays coreclr-only pending PM's decision.
+1. Use Lite's own **10.1 Base 20261022.1** for armv7l and x86_64. Review the
+   exact snapshot's Clang/LLVM and build.conf capabilities and the two-lane
+   GBS results before opening the QB. [Base audit](../repo_audit/README.md) · [GBS recheck](../gbs_verify/README.md)
+2. Use the PM-reviewed **latest-CL** base manifest with an unpinned
+   `//depot/path/...` per package. Record its timestamp, SHA-256 and architecture
+   counts. Copy the **External** pins at their listed CLs and in order.
+   Copy the Delete list and signed RPM add/delete list verbatim.
+   [Baseline procedure](../latest_cl/README.md)
+3. The **Shelve** list has two entries, the inherited glibc shelf `@14464283`
+   followed by the reviewed coreclr TEST-ONLY shelf. On the workstation,
+   `make_shelve_manifest.py --qb-19641821 --gbs-sha256 APPROVED_SHA SHELF_RECEIPT`
+   verifies the GBS receipt identity and previews the two lines. Record their
+   SHA-256 for PM review. [Shelf kit](../coreclr-diagnostics/shelve_kit/README.md)
+4. Record the HQ-submitted Clang build.conf revision and confirm the effective
+   inputs with the operator. The regular-line forecast shelves are a fallback
+   for actual Clang failures. [Fallback by scope and P4 head status](clang-build-fallback.tsv)
 
 ## Post-QB checks
 
-1. Capture the job ID, selected build.conf revision, full package and resolved-CL lists, and failures per architecture. The corrected GCC Lite QB `19619485` armv7l Build_Report lists one actual failure, `coreclr-diagnostics-8.0.547301-37`. Confirm the LLVM run builds the shelved coreclr package and emits a binary RPM. Review every other LLVM failure against the corrected GCC report and capture the corresponding first error.
-2. Compare the resolved source lists and classify changes driven by the coreclr shelf and any latest-CL movement. Use paired same-day GCC/LLVM lists where available. Record the two snapshot times and differences when the only GCC reference is the older `19619485` job.
-3. Spot-check the installed main `org.tizen.tv-viewer` ELF from its armv7l RPM. Record the precise installed path, build ID, ARM and Thumb mapped bytes, and unmapped bytes. A stripped binary can use symbols from the same build ID. Compare actual mapping against the GBS receipt and the GCC reference when available.
+Capture the job ID, Base and Product identities, effective build.conf revision,
+resolved source CLs and failed packages by architecture. Compare results
+against the GCC job, accounting for the two shelves, External pins and
+latest-CL movement. Check the patched SOS RPM. For the viewer, record the
+installed ELF path, build ID and ARM/Thumb byte counts if a binary is produced.
+Use matching Build ID evidence for a stripped binary.

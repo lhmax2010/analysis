@@ -12,8 +12,9 @@ Workstation RPM 4.18.2 expanded the prep/build/install hooks and compiler macros
 
 Both armv7l product packages stopped during dependency resolution in both lanes.
 The existing LLVM 10.0 Base plus Lite Product leaves requirements unresolved.
-The viewer did not produce an ELF for ARM/Thumb measurement. The next decision
-depends on PM's review of the four-repository provider audit. [Base decision](../repo_audit/README.md)
+The viewer did not produce an ELF for ARM/Thumb measurement. The provider audit traced the gaps to Product. The recheck uses Lite 10.1 Base
+20261022.1 and Product 19641821. HQ handoff remains held for that recheck.
+[Base decision](../repo_audit/README.md)
 
 Coreclr built with Clang 22 in both lanes. Both unpatched runs reproduced the
 same SOS error at `disasm.h:80`, and both patched runs produced binary RPMs.
