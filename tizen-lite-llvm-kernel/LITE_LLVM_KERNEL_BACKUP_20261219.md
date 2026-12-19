@@ -14,8 +14,21 @@ if the Claude session is lost. It contains no product source code (product sourc
   - A = our OBS `tizen-10.0-base-dev-llvm-standard_20261217.2`
   - B = HQ `bbs/tizen-rsa/tizen-10.1-base/standard/tizen-10.1-base-standard_20261216.5`
 - An "LLVM kernel vs GCC kernel" difference is valid only between images on the same base and manifest.
-- **No LLVM-kernel QB** until the user confirms the GCC kernel @14565580 image (RELEASE_20261218.1, b391, crash
-  loops seen) is clean on the board.
+- Userland baseline (from the GCC session, 2026-12-19): the GCC -Os manifest with 91 PACKAGE + 11 SHELVE lines,
+  md5 of `grep "/...@"` = a136f94c58f0f72d5e5f0e7ded02bddb. It adds 4 userland shelves (libtpl-egl 14584779,
+  isf 14523810, system-resource 14584860, nagsam-mw 14584861). Cause of the RELEASE_20261218.1 crash loop (verified
+  by the GCC session, not the kernel): libtpl-egl -Os left `tpl_getenv` (plain C99 inline) undefined, enlightenment
+  exits, /run/.wm_ready never appears, tvs-daemon / settings-service are killed by the watchdog. Kernel @14565580
+  is fine on the board (78 modules loaded, vermagic "14565580, perf SMP preempt mod_unload ARMv7 p2v8").
+- Our LLVM manifests = that baseline with only (a) the Base URL changed to A or B and (b) the vdlinux shelve
+  14582983 added to the SHELVE LIST (+ module shelves later). Generated on the GCC server by
+  `/home1/chengkai/vd_tree/llvmk/r1.py` (fingerprint check + gate: every SHELVE has a PACKAGE line of the same path,
+  PACKAGE CLs submitted, SHELVE CLs pending+shelved with files only under their path).
+- The userland shelves were verified on bbs 20261215.2 only: re-verify on A and B (B: older c-ares/openssl...;
+  vd-net-config @14578444 needs c-ares >= 1.34.0).
+- Note for full-image LLVM later: the plain C99 inline pattern also breaks with clang whenever a call is not inlined.
+- **No LLVM-kernel QB** until the GCC -Os image built with the 2026-12-19 manifest is clean on the board
+  (the user submits that QB).
 
 ## 2. Rules (from the user)
 - No -Wno-error, no -Wno-xxx, no `#pragma clang diagnostic ignored`: every clang warning is fixed in the code.
@@ -102,7 +115,8 @@ Remaining failures after M4.3 (13 packages) and the plan:
 ## 6. Bases A vs B (findings)
 - 441 source packages each, 10 upstream version differences. -O levels: B 373 packages all -Os; A has 38 at -O2.
   The user ran `osc rebuildpac` for 37 of them (all "ok"); waiting for the rebuild/new snapshot, then recheck
-  OPTFLAGS. qemu-linux-user in A is an aggregate from `Tools-qemu9.2.x:20250819` (-O2, cannot be rebuilt here;
+  OPTFLAGS. **Decision (user, 12-19):** when the new snapshot exists, base A moves to it (update the A manifest's
+  Base URL with r1.py and re-run the gate). qemu-linux-user in A is an aggregate from `Tools-qemu9.2.x:20250819` (-O2, cannot be rebuilt here;
   build-time emulator, presence in the image not verified).
 - B 16.5 has older libraries than A and C (15.2): c-ares 1.21.0, krb5, libcap, libgcrypt, libgpg-error, libxcrypt,
   nss 3.109, openssl1.1 1.1.1zh, openssl3 3.0.20 → HQ regression to report.
@@ -111,8 +125,10 @@ Remaining failures after M4.3 (13 packages) and the plan:
   extra files under packaging/ (MLGO model tarballs for 3 arches, verify-mlgo-inputs.py, 3 driver/LTO patches,
   openmp.patch) and 5 cosmetic differences (.git_archival.txt, a logo, 2 docs, packaging/llvm.spec). Whether the
   spec uses the extra files is checked in M4.4.
-- vd-net-config: head @14578444 needs c-ares ≥1.34 API (fails on B); @14400830 uses deprecated API (fails -Werror on
-  A/C). Proposed: HQ restores c-ares 1.34.3 in B (alternative: ARES_VERSION shim). Waiting for the user's decision.
+- vd-net-config: head @14578444 needs c-ares >= 1.34 API (fails on B 16.5 with c-ares 1.21.0); @14400830 uses the
+  deprecated API (fails -Werror on A/C). **Decision (user, 12-19): follow the latest** – keep vd-net-config
+  @14578444; HQ must bring c-ares back to 1.34.3 (or newer) in B, reported with our shelve/CL table. No
+  compatibility shim for the old API.
 - Only in A: clang-contrib; only in B: llvm-mlgo-compiler (interim HQ workaround, not needed).
 
 ## 7. coreclr-diagnostics (product, must be solved)
@@ -128,10 +144,11 @@ Remaining failures after M4.3 (13 packages) and the plan:
 1. Batch 3/4 module fixes until 54/54 build with normal -Werror.
 2. coreclr-diagnostics real fix; replace CL 14568622.
 3. OBS rebuild of 37 packages → recheck -O levels.
-4. vd-net-config decision for B (user).
+4. vd-net-config on B: decided (latest CL; HQ restores c-ares >= 1.34 in B) – add to the HQ report.
 5. B2: kernel + modules local GBS on base B; K8 evidence for HQ.
-6. Create the two LLVM manifests on the GCC server after local builds pass.
-7. LLVM QB waits for the clean GCC @14565580 image (user).
+6. LLVM manifests A/B: drafts created by r1.py; add one TEST-ONLY shelve per module package when 54/54 build;
+   re-run the gate before every QB. Re-verify the userland shelves + vd-net-config on A and B (local GBS).
+7. LLVM QB waits for the clean GCC -Os image built with the 2026-12-19 manifest (user).
 8. English HQ review document (kernel CL reasons, module fixes, real bugs, B regressions, build.conf line).
 9. Disk: M4.4 removes the m42 work dir and all build roots/caches under $ROOT/gbs; the regular (non-Lite)
    KantSU2E line's disk use is being located by the M4.4 inventory and will be removed after the paths are
