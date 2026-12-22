@@ -227,3 +227,8 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   lwipc/smart_deadlock/tztv-micom .ko (probably no .comment) -> unverified; check product RPM .ko (q82).
 - Recommendation to user: option A = (1) keeps the product kernel (needs llvm-mlgo-compiler in base A, e.g. OBS
   aggregate like qemu; OBS write needs approval). Option B (real GCC kernel) would need a spec rewrite: not useful.
+- q82b (LLVM server): all locally cached tztv-kernel-devel RPMs are OUR builds (clang 22.1.8, LLD, MLGO=y in
+  debug/release/perf .config) -> no product RPM cached. Product .ko have no .comment section (compiler not visible
+  that way; need DWARF producer from debuginfo). `osc se --package llvm-mlgo-compiler` on our OBS: no match -> it is
+  only in HQ repos (B 16.5 / 1215.2). Next q83: repodata search of all repo URLs in our gbs confs + product
+  tztv-kernel-devel .config + tztv-micom debuginfo producer.
