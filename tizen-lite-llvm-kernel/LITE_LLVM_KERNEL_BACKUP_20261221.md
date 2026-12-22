@@ -232,3 +232,14 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   that way; need DWARF producer from debuginfo). `osc se --package llvm-mlgo-compiler` on our OBS: no match -> it is
   only in HQ repos (B 16.5 / 1215.2). Next q83: repodata search of all repo URLs in our gbs confs + product
   tztv-kernel-devel .config + tztv-micom debuginfo producer.
+
+## 12. CORRECTION to section 11 (q83, 12-22, verified)
+- PRODUCT O2 1117.2 (repos/product .../RELEASE_20261117.2): tztv-kernel-devel .config (debug/perf/release) =
+  CONFIG_CC_VERSION_TEXT="gcc (Tizen GCC 14.2.0 20240801 1.3) 14.2.0", CC_IS_GCC, AS_IS_GNU, LD_IS_BFD (2.43), LTO_NONE,
+  no MLGO; BPF_SYSCALL=y only in debug. Module tztv-micom.ko DW_AT_producer "GNU C11 14.2.0 ... -O2".
+  -> the shipped product kernel AND modules are GCC 14.2. Section 11's line "every 32-bit product kernel incl. O2
+  1117.2 is clang 20" is WRONG.
+- What is clang 20: only the GCC -Os line's image 20261219.1 (vdlinux @14565580, base 1215.2) has a clang 20.0.0git +
+  GNU ld kernel. llvm-mlgo-compiler 20.0.0-1.1 (noarch) exists in HQ 1216.4/1216.5 base, not in our OBS / base A.
+- Unknown (q84): how vdlinux @14565580 selects clang vs gcc; whether newer product snapshots switched to clang 20;
+  which vdlinux CL 1117.2 used. Baseline decision for (1) reopened.
