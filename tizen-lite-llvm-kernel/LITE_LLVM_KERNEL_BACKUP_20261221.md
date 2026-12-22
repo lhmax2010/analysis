@@ -243,3 +243,13 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   GNU ld kernel. llvm-mlgo-compiler 20.0.0-1.1 (noarch) exists in HQ 1216.4/1216.5 base, not in our OBS / base A.
 - Unknown (q84): how vdlinux @14565580 selects clang vs gcc; whether newer product snapshots switched to clang 20;
   which vdlinux CL 1117.2 used. Baseline decision for (1) reopened.
+- q84 (verified): llvm-mlgo-compiler-20.0.0-1.1.noarch (462 MB) comes from //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/
+  llvm-mlgo-compiler-stack (vbs build 20261215, CL 14142888); provides only itself; no scripts; installs
+  /etc/llvm-mlgo/compiler.env, /etc/profile.d/llvm-mlgo-compiler.sh, /usr/bin/clang-mlgo, clang-l-mlgo,
+  /usr/lib/llvm-mlgo/bin/clang. -> HQ 2027 base toolchain that appeared in the 10.1 bases mid-December; the
+  vdlinux spec itself has no visible compiler switch (q84 p4 grep returned nothing; recheck in q85), so the switch to
+  clang probably comes from the profile.d / compiler.env environment (unverified).
+- Only one product snapshot exists under PRECEDENCE/26_Tizen_Lite/KantSU2e: 20261117.2 (GCC 14.2 kernel + BFD).
+- Leaning: (1) = GCC kernel from the same source @14565580 (like the shipped product), via a TEST-ONLY vdlinux shelve
+  that drops the llvm-mlgo-compiler BuildRequires, if q85 shows the build then falls back to GCC. Also tell the GCC -Os
+  line: their 20261219.1 kernel is clang 20, not the GCC kernel of the shipped product.
