@@ -1,0 +1,35 @@
+### (
+      log=$(mktemp /tmp/irq_storm.XXXXXX 2>/dev/null) || { echo 'not available: could not create the temporary log'; exit 125; }
+      trap 'rm -f "$log"' 0
+      IFS=" " read -r owner rest < /proc/self/stat
+      /usr/bin/irq_storm > "$log" 2>&1 & P=$!
+      still_child() {
+        [ -n "$P" ] && [ -r "/proc/$P/stat" ] || return 1
+        IFS= read -r info < "/proc/$P/stat" || return 1
+        set -- ${info##*) }
+        [ "${2-}" = "$owner" ] && [ "${1-}" != "Z" ]
+      }
+      sleep 5
+      if still_child; then
+        kill "$P" 2>/dev/null
+        sleep 1
+        if still_child; then kill -KILL "$P" 2>/dev/null; fi
+      fi
+      wait "$P" 2>/dev/null
+      echo rc=$?
+      head -80 "$log"
+    )
+rc=1
+libbpf: Failed to bump RLIMIT_MEMLOCK (err = -EPERM), you might need to do it explicitly!
+libbpf: Error in bpf_object__probe_loading(): -38. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+libbpf: failed to load object 'irq_storm_bpf'
+libbpf: failed to load BPF skeleton 'irq_storm_bpf': -38
+Failed to load BPF object: Function not implemented
+IRQ Storm Detector
+  Threshold: 50000 us CPU time AND 1000+ IRQs per 5-second window
+  Timer interrupts are auto-detected from /proc/interrupts.
+  Press Ctrl-C to exit.
+
+### dmesg | grep -iE 'bpf|btf|verifier' | tail -30
+not available
+

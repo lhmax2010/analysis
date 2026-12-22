@@ -1,0 +1,18 @@
+### ls /sys/block/; cat /proc/swaps; cat /proc/devices | grep -iE 'zram|kzram'; ls /sys/module | grep -iE 'zram|kzram|zsmalloc'
+dm-0  loop0   loop2  loop6  mmcblk0	  ram1	 ram13	ram3  ram7  zram0
+dm-1  loop1   loop3  loop7  mmcblk0boot0  ram10  ram14	ram4  ram8
+dm-2  loop10  loop4  loop8  mmcblk0boot1  ram11  ram15	ram5  ram9
+dm-3  loop11  loop5  loop9  ram0	  ram12  ram2	ram6  sda
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524892		267648		-2
+253 zram
+Host RC 0; board command RC 1.
+
+### grep -ciE ' kzram' /proc/kallsyms; grep -iE ' (kzram|zram)_' /proc/kallsyms | head -20
+grep: /proc/kallsyms: No such file or directory
+grep: /proc/kallsyms: No such file or directory
+
+### rpm -qf /usr/bin/kzram.sh /usr/lib/systemd/system/kzram.service
+kzram-perf-1-2.1.armv7l
+kzram-perf-1-2.1.armv7l
+
