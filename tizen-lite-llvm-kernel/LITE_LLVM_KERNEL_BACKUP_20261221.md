@@ -161,3 +161,17 @@ Follow-up 3 (Codex 309e6de), verified:
   19:07 local, 2027 app: T-INFOLINK2027, CSSP.27.deps.json) -> online app update built for 2027 FLUX; exception at 19:22.
   Not caused by our image.
 Next: follow-up 4 (kzram.sh / irq_storm error / early dmesg), and the same checks on the GCC-kernel image.
+
+Follow-up 4 (Codex 88f7fd4), verified:
+- kzram.sh writes /sys/block/kzram0/{reset,comp_algorithm,disksize}, mkswap/swapon /dev/kzram0; on this kernel
+  /sys/block/kzram0 and /dev/kzram0 do not exist and no kzram .ko is shipped -> the kzram block driver is not in this
+  kernel (config or build). Normal zram0 (zstd, 512 MiB swap) works. Need GCC-kernel comparison / config diff.
+- irq_storm (vd_memps 0.3.5) links libbpf.so.1; /sys/kernel/btf absent; a 3.8 MB /usr/lib/modules/linux/kernel/vmlinux
+  is shipped (libbpf looks for /usr/lib/modules/<release>/kernel/vmlinux) -> check whether it has a .BTF section.
+  irq_storm not run (no timeout tool on board).
+- home-mainhub: "sched: RT throttling activated comm: pid:981 tgid:719 ... exec_runtime 8.86 s" at 313 s; in the core,
+  thread LWP 981 is the only one at a non-libc Thumb PC (0xa6224976) -> an RT thread of home-mainhub spinning in user
+  code = the EXCESS_CPU cause. Library/function not yet identified.
+- dmesg in the dumps starts at 7.12 s (earlier lost); no kernel WARNING text found -> W taint source is in the first
+  7 s of boot; needs a serial-console boot log.
+- gdb in follow-up 2 had no symbols because sysroot was set after the core was loaded (-ex order); redo.
