@@ -1,0 +1,77 @@
+### systemctl status kzram.service bpftool.service --no-pager -l
+[0;1;31m●[0m kzram.service - Load KZRAM module
+     Loaded: loaded (]8;;file://localhost/usr/lib/systemd/system/kzram.service/usr/lib/systemd/system/kzram.service]8;;; static; vendor preset: enabled)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Mon 2026-12-21 21:30:25 PST; 1h 32min ago
+   Main PID: 840 (code=exited, status=255/EXCEPTION)
+
+[0;1;31m●[0m bpftool.service - Ebpf based IRQ Storm Detection
+     Loaded: loaded (]8;;file://localhost/usr/lib/systemd/system/bpftool.service/usr/lib/systemd/system/bpftool.service]8;;; disabled; vendor preset: enabled)
+     Active: [0;1;31mfailed[0m (Result: exit-code) since Mon 2026-12-21 21:30:27 PST; 1h 32min ago
+   Main PID: 1230 (code=exited, status=1/FAILURE)
+Host RC 0; board command RC 3.
+
+### journalctl -b -u kzram.service -u bpftool.service --no-pager | tail -80
+[0;1;39mNo journal files were found.[0m
+-- No entries --
+
+### cat /usr/lib/systemd/system/kzram.service /usr/lib/systemd/system/bpftool.service
+#RPAC=A^a~eiwQWGmI[vCepsqChLHII_jUODmWJrkkL_L]HmOcnENkNWHdOwNuHmnsm{MTNDL[jplYiaJ^MTmcK]kqiznUhuNiIkoRJaJvLakkKCNtIFkYOqMJKDoZMIjsMboyLEloOxNdM]nsNqKnJbiTNaJtKPnRM}hBhboEn^JKfKih
+[Unit]
+Description=Load KZRAM module
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/kzram.sh
+#RPAC=YAiQvTLSSeHWH[Alj{vj~pSQRiphniPnmNJLDN{NBIbHRH]JrIaKnNRLQLAKdJ{keH~h]mCmbNwLROSJFOQlthYNaNMojhtOZkOoIiFjWLEnbhQnMkAkBNfmkiBKbJKOlLgnIoElDjKNVJnn]oPnaKchMoCnPMVoIl^L|NajIMLJIlBnrHbHaOrLwLLNYHDoxIblcMchvHlG_A
+[Unit]
+Description=Ebpf based IRQ Storm Detection
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/irq_storm
+
+[Install]
+WantedBy=basic.target
+
+### lsmod | grep -iE 'zram|kzram'
+not available
+Host RC 0; board command RC 1.
+
+### find /usr/lib/modules -iname '*zram*' 2>/dev/null
+not available
+
+### modinfo for matching modules
+not available
+
+### ls -l /sys/kernel/btf/ 2>/dev/null | head; ls /sys/fs/bpf 2>/dev/null | head
+not available
+
+### dump_systemstate_19691231160455.log — zram, BPF and module log matches (10 matches)
+dump_systemstate_19691231160455.log:1046:    83 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- zram_bgrecompd
+dump_systemstate_19691231160455.log:1317: root       83  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [zram_bgrecompd]
+dump_systemstate_19691231160455.log:1705: zram0: 166968 kB OrigDataSize, 38077 kB ComprDataSize, 46116 kB MemUsedTotal
+dump_systemstate_19691231160455.log:1799: 253 zram
+dump_systemstate_19691231160455.log:1832:  253       0 zram0 19069 0 154520 2528 61668 0 493344 12340 0 12324 14868 0 0 0 0 0 0
+dump_systemstate_19691231160455.log:2012:     +       5.220   340          fastinit  /tmp/fb_audio_insmod_done     
+dump_systemstate_19691231160455.log:2017:     +       5.559   340          fastinit  /tmp/fb_drm_insmod_done       
+dump_systemstate_19691231160455.log:2022:     +       5.844   340          fastinit  /tmp/avoc_hdmi_insmod_complete  
+dump_systemstate_19691231160455.log:2255:                       zram0:    45 MB (    46,112 kB) [ OrigDataSize 166712 kB ComprDataSize 38014 kB MemUsedTotal 46112 kB IncompressibleTotal 0 kB  ]
+dump_systemstate_19691231160455.log:3016: [   13.324483] Adding 524892k swap on /dev/zram0.  Priority:-2 extents:1 across:524892k SS
+
+### dump_systemstate_19691231160841.log — zram, BPF and module log matches (13 matches)
+dump_systemstate_19691231160841.log:1152:    83 root      20   0    0.0m   0.0m   0.0   0.0   0:01.64 D  `- zram_bgrecompd
+dump_systemstate_19691231160841.log:1410: root       83  0.3  0.0      0     0 ?        D    16:00   0:01  \_ [zram_bgrecompd]
+dump_systemstate_19691231160841.log:1798: zram0: 236756 kB OrigDataSize, 54236 kB ComprDataSize, 60124 kB MemUsedTotal
+dump_systemstate_19691231160841.log:1892: 253 zram
+dump_systemstate_19691231160841.log:1925:  253       0 zram0 70397 0 565144 12072 133481 0 1067848 38012 1 32860 50084 0 0 0 0 0 0
+dump_systemstate_19691231160841.log:2105:     +       5.220   340          fastinit  /tmp/fb_audio_insmod_done     
+dump_systemstate_19691231160841.log:2110:     +       5.559   340          fastinit  /tmp/fb_drm_insmod_done       
+dump_systemstate_19691231160841.log:2115:     +       5.844   340          fastinit  /tmp/avoc_hdmi_insmod_complete  
+dump_systemstate_19691231160841.log:2356:                       zram0:    58 MB (    60,124 kB) [ OrigDataSize 237216 kB ComprDataSize 54421 kB MemUsedTotal 60124 kB IncompressibleTotal 0 kB  ]
+dump_systemstate_19691231160841.log:3543: [  339.993090] [STACK EARLY EXTENSION] kernel stack for Comm: modprobe PID: 1795 sp: f0141080
+dump_systemstate_19691231160841.log:3549: [  340.149247] [STACK EXTENDED] put page in stack pool, Comm: modprobe PID: 1795 page: ec75d3c0 stack: f0140000
+dump_systemstate_19691231160841.log:4156: [  346.418350] [STACK EARLY EXTENSION] kernel stack for Comm: modprobe PID: 1931 sp: f2aa1300
+dump_systemstate_19691231160841.log:4158: [  346.432874] [STACK EXTENDED] put page in stack pool, Comm: modprobe PID: 1931 page: ec5ba960 stack: f2aa0000
+

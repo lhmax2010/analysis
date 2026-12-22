@@ -1,0 +1,13 @@
+### dump_systemstate_19691231160455.log — 2 kernel warning matches plus first cut-here context
+dump_systemstate_19691231160455.log:9185: [  274.431332] CPU: 1 UID: 5001 PID: 547 Comm: TA_native-home Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160455.log:9186: [  274.431350] Tainted: [P]=PROPRIETARY_MODULE, [W]=WARN, [O]=OOT_MODULE
+First cut-here marker: not available.
+
+### dump_systemstate_19691231160841.log — 2 kernel warning matches plus first cut-here context
+dump_systemstate_19691231160841.log:7787: [  500.418611] CPU: 0 UID: 5001 PID: 719 Comm: home-mainhub Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160841.log:7788: [  500.418628] Tainted: [P]=PROPRIETARY_MODULE, [W]=WARN, [O]=OOT_MODULE
+First cut-here marker: not available.
+
+### cat /proc/sys/kernel/tainted
+4609
+

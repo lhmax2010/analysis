@@ -1,0 +1,777 @@
+### dump_systemstate_19691231160455.log — lines 9075–9095
+dump_systemstate_19691231160455.log:9075: [  274.429248] [SMDL] IO Info
+dump_systemstate_19691231160455.log:9076: [  274.429255] [PSI_INFO] some avg2=0.00 avg6=0.00 avg10=0.00 total=13614900
+dump_systemstate_19691231160455.log:9077: [  274.429265] [PSI_INFO] full avg2=0.00 avg6=0.00 avg10=0.00 total=5676971
+dump_systemstate_19691231160455.log:9078: [  274.429275] 
+dump_systemstate_19691231160455.log:9079:                [smart-deadlock][No debug version. Don't create smart_deadlock_log and ssm_deadlock.log]
+dump_systemstate_19691231160455.log:9080: [  274.429283] 
+dump_systemstate_19691231160455.log:9081:                [dead-lock] TA_native-home[pid:547] [watchdog timeout! WatchdogSec(60 + 0)] [time:       274.429][TA_native-home_547_547][/usr/bin/team-launcher][L(0),S(0),cpu_offline_cnt(1)][274429,214013,60416,50000,60000]
+dump_systemstate_19691231160455.log:9082: [  274.429307] 
+dump_systemstate_19691231160455.log:9083:                [dead-lock] [pid:547] [Userspace PC:0xb5ffe824] [Kernelspace PC:0xc07f7a9c] [State:S (sleeping)] [Exec Start:274.350628105] [Sched Time(last 60416 ms) :329(ms)] [Cpu:3] [CPU Set:0-3] [Sched Policy:SCHED_RR]
+dump_systemstate_19691231160455.log:9084: [  274.429378] 
+dump_systemstate_19691231160455.log:9085:                [dead-lock][Meminfo(kB)][System Total:  807924 Free:   77140 Available:  478076] [High Total:  279632 Free:   43584] [Low Total:  528292 Free:   33556] [Swap Total:  524892 Free:  350320] [CMA Total:  184320 Free:   43364 CMAUsed-DMA:     676 CMAUsed-Fallback:  140280]
+dump_systemstate_19691231160455.log:9086: [  274.429392] 
+dump_systemstate_19691231160455.log:9087:                [Kernel Backtrace]
+dump_systemstate_19691231160455.log:9088: [  274.429408] (null)Function entered at [<c07f7cc8>] from [<c07fd518>]
+dump_systemstate_19691231160455.log:9089: [  274.429421] (null) r10:00000109 r4:ed243f10
+dump_systemstate_19691231160455.log:9090: [  274.429427] (null)Function entered at [<c07fd4e0>] from [<c00b12b4>]
+dump_systemstate_19691231160455.log:9091: [  274.429439] (null) r7:05f5e100 r6:00000000 r5:00000001 r4:c2c63480
+dump_systemstate_19691231160455.log:9092: [  274.429446] (null)Function entered at [<c00b1220>] from [<c00baf98>]
+dump_systemstate_19691231160455.log:9093: [  274.429458] (null) r9:c2c63480 r8:c08019d0 r7:bdaf80c0 r6:bdaf80c8 r5:00000000 r4:00000000
+dump_systemstate_19691231160455.log:9094: [  274.429465] (null)Function entered at [<c00baf98>] from [<c00ba488>]
+dump_systemstate_19691231160455.log:9095: [  274.429474] (null)Function entered at [<c00ba488>] from [<c0008320>]
+
+### dump_systemstate_19691231160455.log — all lwipc matches (584 matches)
+dump_systemstate_19691231160455.log:1975: ==== History trace for lwipc (cat /sys/kernel/debug/lwipc/state)
+dump_systemstate_19691231160455.log:2357: [    7.293186] lwipc: [  582  ad-event-worker] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160455.log:2360: [    7.293807] lwipc: [  286    enlightenment] D '/run/.wm_ready'
+dump_systemstate_19691231160455.log:2361: [    7.293809] lwipc: [  582  ad-event-worker] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2362: [    7.293822] lwipc: [  582  ad-event-worker] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2363: [    7.294105] lwipc: [  582  ad-event-worker] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2364: [    7.294117] lwipc: [  582  ad-event-worker] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2365: [    7.294285] lwipc: [  286    enlightenment] D '/tmp/.wm_ready'
+dump_systemstate_19691231160455.log:2366: [    7.295065] lwipc: [  533  boot_splashscre] wake-up, event=<null>, ret=42196
+dump_systemstate_19691231160455.log:2367: [    7.295179] lwipc: [  533  boot_splashscre] c#0 '/tmp/fastlogo_done', status=1
+dump_systemstate_19691231160455.log:2368: [    7.295190] lwipc: [  533  boot_splashscre] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2369: [    7.295608] lwipc: [  286    enlightenment] wake-up, event=<null>, ret=8264
+dump_systemstate_19691231160455.log:2370: [    7.297177] lwipc: [  591    tvctx-manager] wake-up, event=<null>, ret=3140
+dump_systemstate_19691231160455.log:2371: [    7.300793] lwipc: [  582  ad-event-worker] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2372: [    7.300834] lwipc: [  582  ad-event-worker] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2378: [    7.307086] lwipc: [  286    enlightenment] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2379: [    7.307111] lwipc: [  286    enlightenment] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2382: [    7.319510] lwipc: [  591    tvctx-manager] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2383: [    7.319544] lwipc: [  591    tvctx-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2390: [    7.336532] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=58508
+dump_systemstate_19691231160455.log:2424: [    7.408443] lwipc: [  855    vd-net-config] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2425: [    7.408474] lwipc: [  855    vd-net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2454: [    7.509048] lwipc: [  634       bt-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2455: [    7.509111] lwipc: [  634       bt-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2461: [    7.539432] lwipc: [  590  app-boot-manage] c#0 '/tmp/avoc_ready', status=1
+dump_systemstate_19691231160455.log:2462: [    7.539463] lwipc: [  590  app-boot-manage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2467: [    7.606186] lwipc: [  758         fconfigd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2468: [    7.606223] lwipc: [  758         fconfigd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2498: [    7.657294] lwipc: [  286    enlightenment] D '/run/wm_start'
+dump_systemstate_19691231160455.log:2499: [    7.657727] lwipc: [  286    enlightenment] D '/tmp/wm_start'
+dump_systemstate_19691231160455.log:2500: [    7.661200] lwipc: [  844       net-config] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2501: [    7.661233] lwipc: [  844       net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2512: [    7.720315] lwipc: [  811       volume-app] failed to reset '/tmp/volume-app_ready_done', err=-19
+dump_systemstate_19691231160455.log:2513: [    7.720690] lwipc: [  811       volume-app] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160455.log:2514: [    7.720703] lwipc: [  811       volume-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2528: [    7.756642] lwipc: [  286    enlightenment] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2529: [    7.756666] lwipc: [  286    enlightenment] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2530: [    7.822414] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160455.log:2619: [    8.176005] lwipc: [  286    enlightenment] D '/tmp/einfo_ready'
+dump_systemstate_19691231160455.log:2620: [    8.191959] lwipc: [  547    team-launcher] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2621: [    8.191998] lwipc: [  547    team-launcher] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2623: [    8.523716] lwipc: [  813  launcher-securi] c#0 '/run/ps_agent.pid', status=1
+dump_systemstate_19691231160455.log:2624: [    8.523755] lwipc: [  813  launcher-securi] c#1 '/run/security-manager.ready', status=1
+dump_systemstate_19691231160455.log:2625: [    8.523766] lwipc: [  813  launcher-securi] c#2 '/run/cynara.ready', status=1
+dump_systemstate_19691231160455.log:2626: [    8.523780] lwipc: [  813  launcher-securi] c#3 '/run/securezone.ready', status=1
+dump_systemstate_19691231160455.log:2627: [    8.523789] lwipc: [  813  launcher-securi] c#4 '/run/launcher-security.ready', status=1
+dump_systemstate_19691231160455.log:2628: [    8.523799] lwipc: [  813  launcher-securi] wake-up, event=/run/launcher-security.ready, ret=4
+dump_systemstate_19691231160455.log:2631: [    8.657020] lwipc: [  669  connectivity-co] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2632: [    8.657117] lwipc: [  669  connectivity-co] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2634: [    8.917878] lwipc: [  533  boot_splashscre] c#0 '/tmp/root_app_init_mode_check_done', status=1
+dump_systemstate_19691231160455.log:2635: [    8.917907] lwipc: [  533  boot_splashscre] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2636: [    8.918040] lwipc: [  533  boot_splashscre] c#0 '/tmp/avoc_ready', status=1
+dump_systemstate_19691231160455.log:2637: [    8.918051] lwipc: [  533  boot_splashscre] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2693: [    9.175079] lwipc: [  533  boot_splashscre] D '/tmp/boot_splash_resumed'
+dump_systemstate_19691231160455.log:2694: [    9.175153] lwipc: [  553       app_resume] wake-up, event=<null>, ret=36008
+dump_systemstate_19691231160455.log:2695: [    9.175256] lwipc: [  553       app_resume] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2696: [    9.175267] lwipc: [  553       app_resume] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2697: [    9.176277] lwipc: [  553       app_resume] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2698: [    9.176305] lwipc: [  553       app_resume] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2699: [    9.176750] lwipc: [  553       app_resume] c#0 '/tmp/amd_ready', status=1
+dump_systemstate_19691231160455.log:2700: [    9.176766] lwipc: [  553       app_resume] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2702: [    9.387922] lwipc: [  657  common-daemon-b] c#0 '/tmp/tv-viewer_ready', status=0
+dump_systemstate_19691231160455.log:2703: [    9.387949] lwipc: [  657  common-daemon-b] sleep, timeout=60000
+dump_systemstate_19691231160455.log:2707: [    9.585328] lwipc: [  811       volume-app] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2708: [    9.585365] lwipc: [  811       volume-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2711: [    9.639270] lwipc: [  547   TA_native-home] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2712: [    9.639300] lwipc: [  547   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2714: [    9.754261] lwipc: [  669  connectivity-co] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2715: [    9.754294] lwipc: [  669  connectivity-co] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2716: [    9.785669] lwipc: [  897  DN_loating-menu] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2717: [    9.785701] lwipc: [  897  DN_loating-menu] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2718: [    9.853365] lwipc: [  849             pool] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2719: [    9.853397] lwipc: [  849             pool] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2720: [    9.858157] lwipc: [  849             pool] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2721: [    9.858186] lwipc: [  849             pool] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2722: [    9.858348] lwipc: [  849             pool] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2723: [    9.858360] lwipc: [  849             pool] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2736: [   10.002812] lwipc: [  855    vd-net-config] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2737: [   10.002850] lwipc: [  855    vd-net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2738: [   10.003176] lwipc: [  855    vd-net-config] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2739: [   10.003192] lwipc: [  855    vd-net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2740: [   10.005785] lwipc: [  855    vd-net-config] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2741: [   10.005819] lwipc: [  855    vd-net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2744: [   10.114583] lwipc: [  864   wpa_supplicant] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2745: [   10.114625] lwipc: [  864   wpa_supplicant] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2754: [   10.199413] lwipc: [  494        tv-viewer] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2755: [   10.199445] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2756: [   10.199450] lwipc: [  856       boot-sound] c#0 '/tmp/vconf_ready', status=1
+dump_systemstate_19691231160455.log:2757: [   10.199463] lwipc: [  856       boot-sound] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2770: [   10.295939] lwipc: [  669  connectivity-co] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2771: [   10.295969] lwipc: [  669  connectivity-co] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2775: [   10.382739] lwipc: [  669  connectivity-co] D '/tmp/.bt_connectionmanager_ready'
+dump_systemstate_19691231160455.log:2776: [   10.386463] lwipc: [  669  connectivity-co] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2777: [   10.386498] lwipc: [  669  connectivity-co] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2778: [   10.393568] lwipc: [  669  connectivity-co] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2779: [   10.394683] lwipc: [  669  connectivity-co] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2799: [   10.736496] lwipc: [  853   tizen-watcherd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2800: [   10.736528] lwipc: [  853   tizen-watcherd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2806: [   10.802348] lwipc: [ 1016          ewaiter] c#0 '/tmp/vconf_ready', status=1
+dump_systemstate_19691231160455.log:2807: [   10.802379] lwipc: [ 1016          ewaiter] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2808: [   10.841771] lwipc: [  864   wpa_supplicant] D '/tmp/wpa_supplicant_ready'
+dump_systemstate_19691231160455.log:2810: [   11.002972] lwipc: [  844       net-config] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2811: [   11.003008] lwipc: [  844       net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2812: [   11.003210] lwipc: [  844       net-config] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2813: [   11.003222] lwipc: [  844       net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2814: [   11.005043] lwipc: [  844       net-config] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2815: [   11.005076] lwipc: [  844       net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2816: [   11.006155] lwipc: [  844       net-config] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2817: [   11.006189] lwipc: [  844       net-config] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2819: [   11.040317] lwipc: [ 1059       pulseaudio] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2820: [   11.040350] lwipc: [ 1059       pulseaudio] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2836: [   11.437303] lwipc: [  853   tizen-watcherd] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2837: [   11.437341] lwipc: [  853   tizen-watcherd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2853: [   11.912656] lwipc: [ 1059       pulseaudio] D '/tmp/.pulseaudio_ready'
+dump_systemstate_19691231160455.log:2854: [   11.921201] lwipc: [  740   AVOCD_CALLBACK] wake-up, event=<null>, ret=148
+dump_systemstate_19691231160455.log:2869: [   12.251056] lwipc: [  811       volume-app] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2870: [   12.251097] lwipc: [  811       volume-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2871: [   12.256954] lwipc: [  811       volume-app] D '/tmp/volume-app-host_ready'
+dump_systemstate_19691231160455.log:2872: [   12.258013] lwipc: [  811       volume-app] D '/tmp/volume-app_ready_done'
+dump_systemstate_19691231160455.log:2873: [   12.258571] lwipc: [  811       volume-app] c#0 '/tmp/vconf_ready', status=1
+dump_systemstate_19691231160455.log:2874: [   12.258594] lwipc: [  811       volume-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2875: [   12.309640] lwipc: [ 1129          ewaiter] D '/tmp/sysinit.target.done'
+dump_systemstate_19691231160455.log:2877: [   12.402645] lwipc: [  494        tv-viewer] c#0 '/tmp/vconf_ready', status=1
+dump_systemstate_19691231160455.log:2878: [   12.402677] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2879: [   12.403614] lwipc: [  494        tv-viewer] c#0 '/tmp/cb_show', status=0
+dump_systemstate_19691231160455.log:2880: [   12.403636] lwipc: [  494        tv-viewer] sleep, timeout=0
+dump_systemstate_19691231160455.log:2881: [   12.405327] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160455.log:2882: [   12.405630] lwipc: [  494        tv-viewer] D '/tmp/cb_show'
+dump_systemstate_19691231160455.log:2885: [   12.414398] lwipc: [  494        tv-viewer] D '/tmp/tv-viewer-host_ready'
+dump_systemstate_19691231160455.log:2893: [   12.552058] lwipc: [  494        tv-viewer] D '/tmp/tv-viewer-compositor_ready'
+dump_systemstate_19691231160455.log:2895: [   12.584033] lwipc: [  494        tv-viewer] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2896: [   12.584068] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2898: [   12.776833] lwipc: [ 1133          p2p-asm] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2899: [   12.776871] lwipc: [ 1133          p2p-asm] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2900: [   12.784362] lwipc: [ 1128         storaged] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2901: [   12.784386] lwipc: [ 1128         storaged] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2906: [   12.856320] lwipc: [ 1133          p2p-asm] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2907: [   12.856347] lwipc: [ 1133          p2p-asm] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2939: [   12.940098] lwipc: [ 1128         storaged] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2940: [   12.940123] lwipc: [ 1128         storaged] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2941: [   12.940668] lwipc: [ 1128         storaged] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2942: [   12.940681] lwipc: [ 1128         storaged] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2960: [   12.946989] lwipc: [ 1128         storaged] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:2961: [   12.947003] lwipc: [ 1128         storaged] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2979: [   12.955204] lwipc: [ 1133          p2p-asm] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2980: [   12.955230] lwipc: [ 1133          p2p-asm] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3014: [   13.194181] lwipc: [ 1132      wfd-manager] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3015: [   13.194207] lwipc: [ 1132      wfd-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3017: [   13.463405] lwipc: [  845       TIFSDaemon] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3018: [   13.463432] lwipc: [  845       TIFSDaemon] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3074: [   13.665467] lwipc: [ 1126   custom-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3075: [   13.665498] lwipc: [ 1126   custom-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3078: [   13.851224] lwipc: [ 1125  appbinary-manag] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3079: [   13.851262] lwipc: [ 1125  appbinary-manag] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3089: [   14.369342] lwipc: [ 1267          ewaiter] D '/run/systemd/system/default.target.done'
+dump_systemstate_19691231160455.log:3100: [   14.657147] lwipc: [ 1251  chromium-efl-in] D '/tmp/.chromium_update_or_preload_mount.ready'
+dump_systemstate_19691231160455.log:3112: [   14.867703] lwipc: [  657     data-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3113: [   14.867746] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3123: [   15.002035] lwipc: [ 1132      wfd-manager] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3124: [   15.002093] lwipc: [ 1132      wfd-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3125: [   15.002306] lwipc: [ 1132      wfd-manager] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3126: [   15.002317] lwipc: [ 1132      wfd-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3138: [   15.112386] lwipc: [ 1264      ssc-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3139: [   15.112434] lwipc: [ 1264      ssc-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3142: [   15.264227] lwipc: [ 1257     focus_server] D '/tmp/.sound_server_ready'
+dump_systemstate_19691231160455.log:3143: [   15.283075] lwipc: [ 1301     media-server] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3144: [   15.283116] lwipc: [ 1301     media-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3145: [   15.324659] lwipc: [  657  common-daemon-b] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3146: [   15.324691] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3147: [   15.332009] lwipc: [  657  common-daemon-b] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3148: [   15.332042] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3149: [   15.342624] lwipc: [  657  common-daemon-b] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3150: [   15.342654] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3151: [   15.346391] lwipc: [  657     data-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3152: [   15.346458] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3160: [   15.391301] lwipc: [  657  common-daemon-b] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3161: [   15.391338] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3162: [   15.403261] lwipc: [ 1256           eventd] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3163: [   15.403298] lwipc: [ 1256           eventd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3164: [   15.431509] lwipc: [ 1256           eventd] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3165: [   15.431537] lwipc: [ 1256           eventd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3166: [   15.440567] lwipc: [ 1256           eventd] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3167: [   15.440594] lwipc: [ 1256           eventd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3171: [   15.539889] lwipc: [ 1256           eventd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3172: [   15.539921] lwipc: [ 1256           eventd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3175: [   15.598246] lwipc: [  657  common-daemon-b] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3176: [   15.598276] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3177: [   15.607019] lwipc: [  657  common-daemon-b] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3178: [   15.607081] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3185: [   15.798913] lwipc: [    1          systemd] D '/run/systemd/targets/starter.target'
+dump_systemstate_19691231160455.log:3186: [   15.816402] lwipc: [  841    nagsam-daemon] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3187: [   15.816433] lwipc: [  841    nagsam-daemon] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3189: [   16.024039] lwipc: [ 1393  aisctrlmgr_serv] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3190: [   16.024075] lwipc: [ 1393  aisctrlmgr_serv] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3223: [   16.460897] lwipc: [ 1235              esd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3224: [   16.460930] lwipc: [ 1235              esd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3257: [   16.580751] lwipc: [ 1389       bt-monitor] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3258: [   16.580770] lwipc: [ 1389       bt-monitor] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3269: [   16.642148] lwipc: [ 1389       bt-monitor] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3270: [   16.642177] lwipc: [ 1389       bt-monitor] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3271: [   16.642603] lwipc: [ 1389       bt-monitor] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3272: [   16.642619] lwipc: [ 1389       bt-monitor] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3274: [   16.682463] lwipc: [ 1389       bt-monitor] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3275: [   16.682507] lwipc: [ 1389       bt-monitor] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3276: [   16.685192] lwipc: [ 1389       bt-monitor] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3277: [   16.685220] lwipc: [ 1389       bt-monitor] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3295: [   16.996501] lwipc: [ 1398   source-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3296: [   16.996536] lwipc: [ 1398   source-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3302: [   17.069807] lwipc: [ 1388     allshare-svc] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3303: [   17.069849] lwipc: [ 1388     allshare-svc] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3306: [   17.120734] lwipc: [ 1128         storaged] D 'USBDriveA1_mounted'
+dump_systemstate_19691231160455.log:3341: [   17.514612] lwipc: [ 1390  buds-conn-manag] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3342: [   17.514638] lwipc: [ 1390  buds-conn-manag] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3345: [   17.671704] lwipc: [ 1396  settings-servic] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3346: [   17.671744] lwipc: [ 1396  settings-servic] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3351: [   18.172653] lwipc: [ 1395  register-device] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3352: [   18.172685] lwipc: [ 1395  register-device] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3358: [   18.631156] lwipc: [ 1440  contentservicem] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3359: [   18.631192] lwipc: [ 1440  contentservicem] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3360: [   18.964106] lwipc: [ 1395  register-device] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3361: [   18.964137] lwipc: [ 1395  register-device] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3362: [   18.964335] lwipc: [ 1395  register-device] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3363: [   18.964346] lwipc: [ 1395  register-device] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3374: [   19.229611] lwipc: [ 1400          handler] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3375: [   19.229642] lwipc: [ 1400          handler] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3386: [   19.721502] lwipc: [ 1253  device-policy-m] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3387: [   19.721539] lwipc: [ 1253  device-policy-m] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3390: [   19.959424] lwipc: [ 1394            dseal] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3391: [   19.959454] lwipc: [ 1394            dseal] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3406: [   20.175826] lwipc: [ 1269  vd-cacert-servi] D '/tmp/vdcacert_ta_ready'
+dump_systemstate_19691231160455.log:3407: [   20.199380] lwipc: [ 1269  vd-cacert-servi] D '/tmp/vdcacert_service_ready'
+dump_systemstate_19691231160455.log:3422: [   20.439977] lwipc: [ 1394            dseal] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3423: [   20.440008] lwipc: [ 1394            dseal] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3438: [   20.824279] lwipc: [ 1397  slive-provider-] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3439: [   20.824322] lwipc: [ 1397  slive-provider-] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3451: [   21.229174] lwipc: [ 1398   source-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3452: [   21.229207] lwipc: [ 1398   source-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3453: [   21.236052] lwipc: [ 1398   source-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3454: [   21.236079] lwipc: [ 1398   source-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3455: [   21.288511] lwipc: [ 1397   RFNetChUpdater] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3456: [   21.288538] lwipc: [ 1397   RFNetChUpdater] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3462: [   21.515482] lwipc: [ 1396  settings-servic] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3463: [   21.515533] lwipc: [ 1396  settings-servic] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3464: [   21.686052] lwipc: [  853   tizen-watcherd] c#0 '/tmp/extcon-ready', status=1
+dump_systemstate_19691231160455.log:3465: [   21.686088] lwipc: [  853   tizen-watcherd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3474: [   22.470299] lwipc: [ 1261     scenario_mgr] c#0 '/tmp/vconf_ready', status=1
+dump_systemstate_19691231160455.log:3475: [   22.470340] lwipc: [ 1261     scenario_mgr] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3476: [   22.470740] lwipc: [ 1261     scenario_mgr] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3477: [   22.470753] lwipc: [ 1261     scenario_mgr] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3481: [   22.571069] lwipc: [ 1057         psa-init] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3482: [   22.571105] lwipc: [ 1057         psa-init] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3483: [   22.602154] lwipc: [ 1057         psa-init] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3484: [   22.602189] lwipc: [ 1057         psa-init] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3485: [   22.661053] lwipc: [ 1629     pisa-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3486: [   22.661212] lwipc: [ 1629     pisa-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3487: [   22.686289] lwipc: [ 1057         psa-init] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3488: [   22.686323] lwipc: [ 1057         psa-init] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3493: [   23.232210] lwipc: [ 1392  issue_report_ag] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3494: [   23.232250] lwipc: [ 1392  issue_report_ag] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3495: [   23.336552] lwipc: [ 1392         ira_main] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3496: [   23.336586] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3706: [   24.248729] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3707: [   24.248764] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3708: [   24.261565] lwipc: [ 1392         ira_main] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3709: [   24.261602] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3793: [   25.102308] lwipc: [ 1702    PolicyManager] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:3794: [   25.102351] lwipc: [ 1702    PolicyManager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3856: [   26.621193] lwipc: [  575       tvs-daemon] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160455.log:3880: [   28.002625] lwipc: [  853   tizen-watcherd] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3881: [   28.002663] lwipc: [  853   tizen-watcherd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3901: [   29.467900] lwipc: [  845       TIFSDaemon] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3902: [   29.467933] lwipc: [  845       TIFSDaemon] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3924: [   31.927394] lwipc: [  655   starter.target] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:3925: [   31.927427] lwipc: [  655   starter.target] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3946: [   33.007730] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160455.log:3997: [   36.918045] lwipc: [  575       tvs-daemon] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:3998: [   36.918079] lwipc: [  575       tvs-daemon] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:3999: [   36.926979] lwipc: [  575       tvs-daemon] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4000: [   36.927012] lwipc: [  575       tvs-daemon] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4002: [   37.011451] lwipc: [ 1397  slive-provider-] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4003: [   37.011501] lwipc: [ 1397  slive-provider-] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4004: [   37.034646] lwipc: [  494        tv-viewer] c#0 '/tmp/dbus_launch_user', status=1
+dump_systemstate_19691231160455.log:4005: [   37.034679] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4006: [   37.038344] lwipc: [  494        tv-viewer] c#0 '/tmp/idle_target_start', status=0
+dump_systemstate_19691231160455.log:4007: [   37.038377] lwipc: [  494        tv-viewer] sleep, timeout=120000
+dump_systemstate_19691231160455.log:4022: [   37.124713] lwipc: [  494        tv-viewer] c#0 '/tmp/cb_show', status=1
+dump_systemstate_19691231160455.log:4023: [   37.124738] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4024: [   37.183829] lwipc: [  494        tv-viewer] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4025: [   37.183872] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4034: [   37.466419] lwipc: [ 1398   source-service] D '/tmp/source_service_ready'
+dump_systemstate_19691231160455.log:4037: [   37.476625] lwipc: [ 1398   source-service] D '/run/user/5001/source_service_ready'
+dump_systemstate_19691231160455.log:4039: [   37.556777] lwipc: [  590  app-boot-manage] c#0 '/tmp/wm_start', status=1
+dump_systemstate_19691231160455.log:4040: [   37.556819] lwipc: [  590  app-boot-manage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4041: [   37.567004] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4042: [   37.567038] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4048: [   37.808247] lwipc: [  591    tvctx-manager] c#0 '/tmp/amd_ready', status=1
+dump_systemstate_19691231160455.log:4049: [   37.808283] lwipc: [  591    tvctx-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4063: [   37.843972] lwipc: [  591    tvctx-manager] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4064: [   37.844009] lwipc: [  591    tvctx-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4077: [   37.874930] lwipc: [  591    tvctx-manager] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4078: [   37.874970] lwipc: [  591    tvctx-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4079: [   37.881987] lwipc: [  591    tvctx-manager] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4080: [   37.882021] lwipc: [  591    tvctx-manager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4082: [   37.935936] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4083: [   37.935974] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4121: [   38.208265] lwipc: [  591    tvctx-manager] D '/tmp/context-mgr_ready'
+dump_systemstate_19691231160455.log:4122: [   38.210257] lwipc: [  591    tvctx-manager] D '/run/context-mgr_ready'
+dump_systemstate_19691231160455.log:4134: [   38.394225] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4135: [   38.394285] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4138: [   38.651480] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4139: [   38.651521] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4142: [   38.793617] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4143: [   38.795900] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4144: [   38.811608] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4145: [   38.811683] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4146: [   38.830365] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4147: [   38.838457] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4148: [   38.875877] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4149: [   38.875928] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4151: [   38.934694] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4152: [   38.934739] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4154: [   38.951246] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4155: [   38.951274] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4156: [   38.962366] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4157: [   38.962398] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4159: [   39.037703] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4160: [   39.037754] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4161: [   39.054235] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4162: [   39.054311] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4163: [   39.065496] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4164: [   39.065565] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4166: [   39.081810] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4167: [   39.081894] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4168: [   39.091012] lwipc: [ 1807        voice-app] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4169: [   39.091062] lwipc: [ 1807        voice-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4170: [   39.093643] lwipc: [  657     data-service] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4171: [   39.093696] lwipc: [  657     data-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4176: [   39.221926] lwipc: [ 1806     welcome-mode] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4177: [   39.221967] lwipc: [ 1806     welcome-mode] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4178: [   39.232063] lwipc: [ 1806     welcome-mode] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160455.log:4179: [   39.232102] lwipc: [ 1806     welcome-mode] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4182: [   39.398320] lwipc: [ 1802  ArtifactManager] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4183: [   39.398361] lwipc: [ 1802  ArtifactManager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4184: [   39.437191] lwipc: [ 1806     welcome-mode] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4185: [   39.437228] lwipc: [ 1806     welcome-mode] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4187: [   39.735471] lwipc: [ 1396  settings-servic] D '/tmp/settings-service_ready'
+dump_systemstate_19691231160455.log:4188: [   39.767198] lwipc: [ 1829  multiprofile-se] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4189: [   39.767234] lwipc: [ 1829  multiprofile-se] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4192: [   39.868269] lwipc: [ 1829  multiprofile-se] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4193: [   39.868309] lwipc: [ 1829  multiprofile-se] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4195: [   39.991773] lwipc: [ 1807        voice-app] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4196: [   39.991814] lwipc: [ 1807        voice-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4197: [   39.992057] lwipc: [ 1807        voice-app] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4198: [   39.992074] lwipc: [ 1807        voice-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4208: [   40.601509] lwipc: [  590  app-boot-manage] D '/tmp/app_ready'
+dump_systemstate_19691231160455.log:4209: [   40.612853] lwipc: [    1          systemd] D '/run/systemd/targets/graphical.target'
+dump_systemstate_19691231160455.log:4210: [   40.613589] lwipc: [    1          systemd] D '/run/systemd/targets/multi-user.target'
+dump_systemstate_19691231160455.log:4211: [   40.614217] lwipc: [    1          systemd] D '/run/systemd/targets/getty.target'
+dump_systemstate_19691231160455.log:4212: [   40.747368] lwipc: [ 1864     voice-client] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4213: [   40.747403] lwipc: [ 1864     voice-client] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4214: [   40.754485] lwipc: [    1          systemd] D '/run/systemd/targets/app-starter.target'
+dump_systemstate_19691231160455.log:4216: [   40.911796] lwipc: [  655  common-activato] c#0 '/tmp/extcon-ready', status=1
+dump_systemstate_19691231160455.log:4217: [   40.911859] lwipc: [  655  common-activato] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4232: [   41.198601] lwipc: [ 1870            comss] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4233: [   41.198635] lwipc: [ 1870            comss] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4234: [   41.222524] lwipc: [ 1870            comss] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4235: [   41.222559] lwipc: [ 1870            comss] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4236: [   41.266933] lwipc: [ 1870            comss] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4237: [   41.266979] lwipc: [ 1870            comss] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4266: [   43.122613] lwipc: [ 1895  context-aware-s] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4267: [   43.122662] lwipc: [ 1895  context-aware-s] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4307: [   44.958490] lwipc: [  575       tvs-daemon] D '/tmp/ev_tvs_ready'
+dump_systemstate_19691231160455.log:4310: [   45.118691] lwipc: [ 1895  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4311: [   45.118739] lwipc: [ 1895  Ev-ContextTimer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4312: [   45.128041] lwipc: [ 1895  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4313: [   45.129143] lwipc: [ 1895  Ev-ContextTimer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4314: [   45.132007] lwipc: [ 1895  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:4315: [   45.132047] lwipc: [ 1895  Ev-ContextTimer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4333: [   45.569493] lwipc: [ 1255        dta-agent] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4334: [   45.569531] lwipc: [ 1255        dta-agent] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4356: [   47.415556] lwipc: [ 2058         fconfigd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4357: [   47.415599] lwipc: [ 2058         fconfigd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4362: [   47.694848] lwipc: [ 2054  CISAPIAppManage] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4363: [   47.694901] lwipc: [ 2054  CISAPIAppManage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4364: [   47.695178] lwipc: [ 2054  CISAPIAppManage] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4365: [   47.695190] lwipc: [ 2054  CISAPIAppManage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4366: [   47.930194] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160455.log:4393: [   49.045583] lwipc: [ 2098  DN_.multiscreen] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4394: [   49.045627] lwipc: [ 2098  DN_.multiscreen] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4429: [   49.748864] lwipc: [ 2094             sesd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4430: [   49.748890] lwipc: [ 2094             sesd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4431: [   49.894669] lwipc: [ 2209             sesd] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4432: [   49.895584] lwipc: [ 2209             sesd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4441: [   50.002260] lwipc: [ 2209             sesd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4442: [   50.002334] lwipc: [ 2209             sesd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4446: [   50.224961] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4447: [   50.225004] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4451: [   50.367678] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4452: [   50.367727] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4453: [   50.367794] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4454: [   50.367807] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4457: [   50.559296] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4458: [   50.559438] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4459: [   50.561480] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4460: [   50.561963] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4461: [   50.563296] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4462: [   50.563523] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4463: [   50.653781] lwipc: [ 2267            pushd] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4464: [   50.653818] lwipc: [ 2267            pushd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4471: [   50.796466] lwipc: [ 2269  reminder-servic] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4472: [   50.796511] lwipc: [ 2269  reminder-servic] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4473: [   50.798294] lwipc: [ 2269  reminder-servic] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4474: [   50.798331] lwipc: [ 2269  reminder-servic] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4494: [   50.994757] lwipc: [ 2267            pushd] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4495: [   50.994809] lwipc: [ 2267            pushd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4496: [   51.003214] lwipc: [ 1269  vd-cacert-servi] R '/tmp/vdcacert_service_ready'
+dump_systemstate_19691231160455.log:4497: [   51.029370] lwipc: [ 1269  vd-cacert-servi] failed to reset '/tmp/vdcacert_service_ready', err=-22
+dump_systemstate_19691231160455.log:4511: [   51.394432] lwipc: [ 2284  smartthings-thi] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4512: [   51.394518] lwipc: [ 2284  smartthings-thi] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4535: [   53.084153] lwipc: [  853   tizen-watcherd] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4536: [   53.084192] lwipc: [  853   tizen-watcherd] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4550: [   53.562045] lwipc: [ 2427      sso-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4551: [   53.562087] lwipc: [ 2427      sso-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4552: [   53.728281] lwipc: [ 2427      sso-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4553: [   53.728317] lwipc: [ 2427      sso-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4569: [   54.019993] lwipc: [ 2445  tvcontrol-notif] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4570: [   54.020030] lwipc: [ 2445  tvcontrol-notif] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4579: [   54.344477] lwipc: [ 2516  bixby-context-c] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4580: [   54.344518] lwipc: [ 2516  bixby-context-c] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4590: [   55.002518] lwipc: [ 2532  DN_fication-app] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4591: [   55.002563] lwipc: [ 2532  DN_fication-app] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4599: [   55.127994] lwipc: [ 2527  account-extra-s] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4600: [   55.128034] lwipc: [ 2527  account-extra-s] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4604: [   55.268399] lwipc: [ 2583  usb-launcher-se] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4605: [   55.268439] lwipc: [ 2583  usb-launcher-se] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4606: [   55.268709] lwipc: [ 2583  usb-launcher-se] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4607: [   55.268721] lwipc: [ 2583  usb-launcher-se] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4608: [   55.359167] lwipc: [ 2585    user-presence] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4609: [   55.359206] lwipc: [ 2585    user-presence] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4610: [   55.437434] lwipc: [ 2585    user-presence] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4611: [   55.437472] lwipc: [ 2585    user-presence] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4636: [   56.008899] lwipc: [ 2591      knox-matrix] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4637: [   56.008937] lwipc: [ 2591      knox-matrix] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4681: [   57.152991] lwipc: [ 2660    mde-framework] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4682: [   57.153031] lwipc: [ 2660    mde-framework] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4697: [   57.593375] lwipc: [ 2663  vd-sc-client-se] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4698: [   57.593413] lwipc: [ 2663  vd-sc-client-se] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4699: [   57.701768] lwipc: [ 2211  org.tizen.easys] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4700: [   57.701801] lwipc: [ 2211  org.tizen.easys] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4777: [   59.015556] lwipc: [ 2674  DN_g.tizen.menu] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4778: [   59.015584] lwipc: [ 2674  DN_g.tizen.menu] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4779: [   59.192323] lwipc: [ 2674  DN_g.tizen.menu] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160455.log:4780: [   59.192380] lwipc: [ 2674  DN_g.tizen.menu] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4786: [   59.882712] lwipc: [ 2723  fw-update-watch] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4787: [   59.882782] lwipc: [ 2723  fw-update-watch] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4788: [   59.891893] lwipc: [ 2722  fw-update-servi] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4789: [   59.891931] lwipc: [ 2722  fw-update-servi] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4796: [   60.187140] lwipc: [ 2722  fw-update-servi] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4797: [   60.187190] lwipc: [ 2722  fw-update-servi] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4798: [   60.192929] lwipc: [ 2722  fw-update-servi] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4799: [   60.192967] lwipc: [ 2722  fw-update-servi] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4802: [   60.340425] lwipc: [ 2736  internalstorage] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4803: [   60.340462] lwipc: [ 2736  internalstorage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4816: [   61.317768] lwipc: [ 2722  fw-update-servi] D '/tmp/.fw_download_ready'
+dump_systemstate_19691231160455.log:4817: [   61.326271] lwipc: [ 2722  fw-update-servi] failed to reset '/tmp/.ignore_resume', err=-19
+dump_systemstate_19691231160455.log:4818: [   61.328459] lwipc: [ 2722  fw-update-servi] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4819: [   61.328494] lwipc: [ 2722  fw-update-servi] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4820: [   61.333834] lwipc: [ 2722  fw-update-servi] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4821: [   61.333877] lwipc: [ 2722  fw-update-servi] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4835: [   62.109939] lwipc: [ 2674   .NET TP Worker] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4836: [   62.109972] lwipc: [ 2674   .NET TP Worker] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4906: [   64.480477] lwipc: [ 2768      acm-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4907: [   64.480561] lwipc: [ 2768      acm-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4910: [   64.507975] lwipc: [ 2768      acm-service] c#0 '/run/ps_agent.pid', status=1
+dump_systemstate_19691231160455.log:4911: [   64.508069] lwipc: [ 2768      acm-service] c#1 '/tmp/avoc_ready', status=1
+dump_systemstate_19691231160455.log:4912: [   64.508096] lwipc: [ 2768      acm-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4932: [   64.820718] lwipc: [ 2768      acm-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:4933: [   64.820765] lwipc: [ 2768      acm-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4934: [   64.824214] lwipc: [ 2768      acm-service] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:4935: [   64.824294] lwipc: [ 2768      acm-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4946: [   65.698696] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-predelayed.target'
+dump_systemstate_19691231160455.log:4951: [   65.747994] lwipc: [ 2835          ewaiter] D '/tmp/predelayed_target_start'
+dump_systemstate_19691231160455.log:4957: [   65.939640] lwipc: [ 2834        resourced] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4958: [   65.939674] lwipc: [ 2834        resourced] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:4976: [   66.283108] lwipc: [ 2833      pvr-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:4977: [   66.283144] lwipc: [ 2833      pvr-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5072: [   69.629261] lwipc: [  657  common-daemon-b] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160455.log:5076: [   69.633428] lwipc: [  657  common-daemon-b] D '/tmp/hbbtv_do-not-relaunch'
+dump_systemstate_19691231160455.log:5104: [   70.789728] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-delayed.target'
+dump_systemstate_19691231160455.log:5106: [   70.868096] lwipc: [ 2858          ewaiter] D '/tmp/delayed_target_start'
+dump_systemstate_19691231160455.log:5107: [   71.180859] lwipc: [ 2855        webserver] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:5108: [   71.180913] lwipc: [ 2855        webserver] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5112: [   71.316123] lwipc: [ 2854    webappservice] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:5113: [   71.316159] lwipc: [ 2854    webappservice] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5114: [   71.409472] lwipc: [ 2856    remote-server] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:5115: [   71.409520] lwipc: [ 2856    remote-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5117: [   71.483349] lwipc: [ 2857      ses-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:5118: [   71.483388] lwipc: [ 2857      ses-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5119: [   71.502822] lwipc: [ 2857      ses-service] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5120: [   71.502862] lwipc: [ 2857      ses-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5121: [   71.531951] lwipc: [ 2857      ses-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:5122: [   71.531992] lwipc: [ 2857      ses-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5123: [   71.534977] lwipc: [ 2857      ses-service] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5124: [   71.535017] lwipc: [ 2857      ses-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5131: [   71.686846] lwipc: [ 2856    remote-server] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:5132: [   71.686875] lwipc: [ 2856    remote-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5133: [   71.687085] lwipc: [ 2856    remote-server] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5134: [   71.687096] lwipc: [ 2856    remote-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5139: [   72.128716] lwipc: [ 2854   GDBUSListener2] D '/run/was_ready'
+dump_systemstate_19691231160455.log:5142: [   72.250519] lwipc: [ 2854    webappservice] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:5143: [   72.250558] lwipc: [ 2854    webappservice] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5144: [   72.251013] lwipc: [ 2854    webappservice] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5145: [   72.251031] lwipc: [ 2854    webappservice] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5233: [   79.007699] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160455.log:5305: [   83.039079] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-idle.target'
+dump_systemstate_19691231160455.log:5306: [   83.075032] lwipc: [ 3174          ewaiter] D '/tmp/idle_target_start'
+dump_systemstate_19691231160455.log:5307: [   83.075092] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=73964
+dump_systemstate_19691231160455.log:5496: [   88.466853] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5497: [   88.466866] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5498: [   88.479979] lwipc: [ 1392         ira_main] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160455.log:5499: [   88.480013] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5505: [   88.695855] lwipc: [  533  boot_splashscre] D '/tmp/boot_splash_finished'
+dump_systemstate_19691231160455.log:5509: [   88.894162] lwipc: [  494        tv-viewer] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160455.log:5510: [   88.894204] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5588: [   89.425544] lwipc: [  575  HyperFastAPIThr] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:5589: [   89.425578] lwipc: [  575  HyperFastAPIThr] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5590: [   89.458518] lwipc: [  494    worker-thread] D '/tmp/tv-viewer_ready'
+dump_systemstate_19691231160455.log:5591: [   89.462051] lwipc: [  494    worker-thread] D '/tmp/tv-viewer_show_done'
+dump_systemstate_19691231160455.log:5592: [   89.471231] lwipc: [  494    worker-thread] D 'tv-viewer_ready'
+dump_systemstate_19691231160455.log:5613: [   89.687116] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5614: [   89.687158] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5787: [   90.460310] lwipc: [ 3267      bms-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:5788: [   90.460345] lwipc: [ 3267      bms-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5789: [   90.522408] lwipc: [ 3267      bms-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:5790: [   90.522450] lwipc: [ 3267      bms-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5791: [   90.543115] lwipc: [ 3267      bms-service] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:5792: [   90.543156] lwipc: [ 3267      bms-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5793: [   90.543385] lwipc: [ 3267      bms-service] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5794: [   90.543402] lwipc: [ 3267      bms-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5804: [   90.549964] lwipc: [ 3267      bms-service] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5805: [   90.549988] lwipc: [ 3267      bms-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5874: [   93.561452] lwipc: [  494        tv-viewer] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:5875: [   93.561486] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:5881: [   94.014697] lwipc: [    1          systemd] D '/run/systemd/targets/delayed.target'
+dump_systemstate_19691231160455.log:5950: [   97.254081] lwipc: [ 3324  utterance-recom] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:5951: [   97.254123] lwipc: [ 3324  utterance-recom] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6005: [   99.257325] lwipc: [ 3337  com.samsung.tv.] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:6006: [   99.257359] lwipc: [ 3337  com.samsung.tv.] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6035: [  100.485582] lwipc: [ 3347      handler-sdm] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6036: [  100.485627] lwipc: [ 3347      handler-sdm] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6037: [  100.530414] lwipc: [ 3343       uem-client] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6038: [  100.530468] lwipc: [ 3343       uem-client] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6042: [  100.863324] lwipc: [ 3351       rdm-client] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6043: [  100.863359] lwipc: [ 3351       rdm-client] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6057: [  101.329051] lwipc: [ 3360  voice-interacti] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6058: [  101.329175] lwipc: [ 3360  voice-interacti] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6139: [  104.837711] lwipc: [ 1281     AttDaemonBin] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6140: [  104.837741] lwipc: [ 1281     AttDaemonBin] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6767: [  145.505915] lwipc: [ 3546    PolicyManager] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6768: [  145.505952] lwipc: [ 3546    PolicyManager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:6829: [  150.241603] lwipc: [ 3564  samsung-service] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:6830: [  150.241640] lwipc: [ 3564  samsung-service] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:7140: [  173.550353] lwipc: [ 3677   SWUAutoUpgrade] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:7141: [  173.550388] lwipc: [ 3677   SWUAutoUpgrade] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:7142: [  173.550741] lwipc: [ 3677   SWUAutoUpgrade] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160455.log:7143: [  173.550754] lwipc: [ 3677   SWUAutoUpgrade] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:7612: [  203.585631] lwipc: [ 3677   SWUAutoUpgrade] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:7613: [  203.585865] lwipc: [ 3677   SWUAutoUpgrade] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:7672: [  204.211596] lwipc: [ 3840        SWUCoreTV] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:7673: [  204.211622] lwipc: [ 3840        SWUCoreTV] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:8230: [  228.982446] lwipc: [  494        tv-viewer] c#0 'tv-viewer_key_cb_done', status=0
+dump_systemstate_19691231160455.log:8231: [  228.982479] lwipc: [  494        tv-viewer] sleep, timeout=0
+dump_systemstate_19691231160455.log:8234: [  228.985177] lwipc: [  494        tv-viewer] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160455.log:8235: [  228.994482] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160455.log:8259: [  229.647614] lwipc: [ 3930   alert-syspopup] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:8260: [  229.647656] lwipc: [ 3930   alert-syspopup] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:8261: [  229.999322] lwipc: [ 3930   alert-syspopup] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160455.log:8262: [  229.999364] lwipc: [ 3930   alert-syspopup] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:8264: [  230.060149] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160455.log:8484: [  244.402903] lwipc: [ 4020  internalstorage] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:8485: [  244.402966] lwipc: [ 4020  internalstorage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:9626: [  274.437111] b4986000-b4988000 r-xp 00000000 fc:01 17993205   /usr/lib/liblwipc.so
+dump_systemstate_19691231160455.log:9627: [  274.437126] b4988000-b4989000 r--p 00002000 fc:01 17993205   /usr/lib/liblwipc.so
+dump_systemstate_19691231160455.log:9628: [  274.437138] b4989000-b498a000 rw-p 00003000 fc:01 17993205   /usr/lib/liblwipc.so
+
+### dump_systemstate_19691231160841.log — all lwipc matches (156 matches)
+dump_systemstate_19691231160841.log:2068: ==== History trace for lwipc (cat /sys/kernel/debug/lwipc/state)
+dump_systemstate_19691231160841.log:2595: [  321.296443] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:2596: [  321.296481] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:2666: [  324.045700] lwipc: [ 1322  ArtifactManager] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:2667: [  324.045769] lwipc: [ 1322  ArtifactManager] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3233: [  332.417973] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160841.log:3237: [  332.564474] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3238: [  332.564515] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3239: [  332.571564] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3240: [  332.571602] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3251: [  333.021784] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3252: [  333.021827] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3258: [  333.384156] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3259: [  333.384200] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3261: [  333.580772] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160841.log:3264: [  333.663877] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160841.log:3265: [  333.666646] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3266: [  333.666681] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3270: [  333.792515] lwipc: [  608   TA_native-home] c#0 '/run/mused/muse_server_ready', status=0
+dump_systemstate_19691231160841.log:3271: [  333.792560] lwipc: [  608   TA_native-home] sleep, timeout=20000
+dump_systemstate_19691231160841.log:3280: [  334.407052] lwipc: [ 1525  DN_layer-type-a] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160841.log:3281: [  334.407099] lwipc: [ 1525  DN_layer-type-a] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3347: [  334.832980] lwipc: [ 1525  DN_layer-type-a] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:3348: [  334.833011] lwipc: [ 1525  DN_layer-type-a] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3362: [  335.117719] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3363: [  335.117762] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3370: [  335.350151] lwipc: [ 1539      muse-server] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:3371: [  335.350191] lwipc: [ 1539      muse-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3375: [  335.489650] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3376: [  335.489692] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3402: [  335.927239] lwipc: [ 1539      muse-server] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:3403: [  335.927281] lwipc: [ 1539      muse-server] c#1 '/tmp/avoc_ready', status=1
+dump_systemstate_19691231160841.log:3404: [  335.927293] lwipc: [ 1539      muse-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3405: [  335.927404] lwipc: [ 1539      muse-server] D '/run/mused/muse_server_ready'
+dump_systemstate_19691231160841.log:3406: [  335.927502] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=17864
+dump_systemstate_19691231160841.log:3420: [  336.285208] lwipc: [ 1595  mycontent-video] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:3421: [  336.285264] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3432: [  336.702992] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3433: [  336.703048] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3437: [  337.087469] lwipc: [ 1595  mycontent-video] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160841.log:3438: [  337.087507] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3439: [  337.087708] lwipc: [ 1595  mycontent-video] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3440: [  337.087724] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3442: [  337.090798] lwipc: [ 1595  mycontent-video] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3443: [  337.090813] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3451: [  337.184899] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3452: [  337.184948] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3471: [  337.566529] lwipc: [ 1483  csf-content-eng] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:3472: [  337.589064] lwipc: [ 1483  csf-content-eng] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3516: [  339.330427] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3517: [  339.330471] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3528: [  339.669255] lwipc: [ 1525  DN_layer-type-a] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:3529: [  339.669297] lwipc: [ 1525  DN_layer-type-a] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3547: [  340.115348] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3548: [  340.115403] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3550: [  340.150865] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3551: [  340.150946] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3678: [  341.260608] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3679: [  341.260656] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3684: [  341.296856] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3685: [  341.296874] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3758: [  341.404260] lwipc: [  740            avocd] c#0 '/tmp/avoc_fastvideo_success', status=0
+dump_systemstate_19691231160841.log:3759: [  341.404291] lwipc: [  740            avocd] sleep, timeout=0
+dump_systemstate_19691231160841.log:3760: [  341.405187] lwipc: [  740            avocd] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160841.log:3786: [  341.423908] lwipc: [ 1539  omxaudiodec-omx] c#0 '/tmp/.rsc_policy_activated', status=0
+dump_systemstate_19691231160841.log:3787: [  341.423937] lwipc: [ 1539  omxaudiodec-omx] sleep, timeout=0
+dump_systemstate_19691231160841.log:3788: [  341.425170] lwipc: [ 1539  omxaudiodec-omx] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160841.log:3837: [  341.712695] lwipc: [ 1595  mycontent-video] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:3838: [  341.712733] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3990: [  342.188058] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3991: [  342.188094] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3995: [  342.233665] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3996: [  342.233722] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4043: [  343.386948] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4044: [  343.387000] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4045: [  343.415215] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4046: [  343.415253] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4053: [  343.686776] lwipc: [ 1886     media-server] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:4054: [  343.686837] lwipc: [ 1886     media-server] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4060: [  343.972106] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4061: [  343.972144] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4130: [  345.337298] lwipc: [ 1895  Ev-CProviderHan] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:4131: [  345.337344] lwipc: [ 1895  Ev-CProviderHan] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4169: [  347.225296] lwipc: [ 1595  mycontent-video] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4170: [  347.225343] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4243: [  350.657823] lwipc: [ 1595  mycontent-video] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4244: [  350.657853] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4394: [  359.009220] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160841.log:5366: [  400.417829] lwipc: [ 1895  Ev-CProviderHan] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5367: [  400.417863] lwipc: [ 1895  Ev-CProviderHan] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5551: [  402.095252] lwipc: [  719                 ] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5552: [  402.099215] lwipc: [  719                 ] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5553: [  402.148212] lwipc: [  719                 ] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5554: [  402.148251] lwipc: [  719                 ] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5555: [  402.165469] lwipc: [  719                 ] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5556: [  402.165506] lwipc: [  719                 ] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5676: [  403.168428] lwipc: [ 1539  omxaudiodec-omx] c#0 '/tmp/.rsc_policy_activated', status=0
+dump_systemstate_19691231160841.log:5677: [  403.168460] lwipc: [ 1539  omxaudiodec-omx] sleep, timeout=0
+dump_systemstate_19691231160841.log:5678: [  403.173221] lwipc: [ 1539  omxaudiodec-omx] wake-up, event=<null>, ret=0
+dump_systemstate_19691231160841.log:5789: [  403.682961] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5790: [  403.683008] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5814: [  404.991900] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5815: [  404.991942] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5816: [  405.042241] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5817: [  405.042284] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5831: [  405.786756] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5832: [  405.786799] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5836: [  405.826202] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5837: [  405.826635] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5855: [  406.200831] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5856: [  406.200883] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5857: [  406.218700] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5858: [  406.218747] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6042: [  408.200229] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:6043: [  408.200276] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6175: [  408.982681] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:6176: [  408.982730] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6178: [  409.138718] lwipc: [ 1595  mycontent-video] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:6179: [  409.138760] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6180: [  409.141894] lwipc: [ 1595  mycontent-video] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:6181: [  409.141955] lwipc: [ 1595  mycontent-video] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6279: [  413.618130] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160841.log:6315: [  414.501910] lwipc: [ 2336  DN_ng.tv.epg-cs] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:6316: [  414.501956] lwipc: [ 2336  DN_ng.tv.epg-cs] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6323: [  414.729615] lwipc: [ 2336   .NET TP Worker] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160841.log:6324: [  414.729652] lwipc: [ 2336   .NET TP Worker] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6353: [  415.814888] lwipc: [ 2336  DN_ng.tv.epg-cs] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:6354: [  415.814939] lwipc: [ 2336  DN_ng.tv.epg-cs] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6510: [  425.843854] lwipc: [ 2439  internalstorage] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:6511: [  425.843886] lwipc: [ 2439  internalstorage] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6713: [  439.008138] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160841.log:8610: [  500.429681] b500b000-b500d000 r-xp 00000000 fc:01 17993205   /usr/lib/liblwipc.so
+dump_systemstate_19691231160841.log:8611: [  500.429694] b500d000-b500e000 r--p 00002000 fc:01 17993205   /usr/lib/liblwipc.so
+dump_systemstate_19691231160841.log:8612: [  500.429707] b500e000-b500f000 rw-p 00003000 fc:01 17993205   /usr/lib/liblwipc.so
+dump_systemstate_19691231160841.log:9106: [  505.495901] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160841.log:9119: [  505.904153] lwipc: [ 2919   alert-syspopup] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:9120: [  505.904190] lwipc: [ 2919   alert-syspopup] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9127: [  506.177751] lwipc: [ 2919   alert-syspopup] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:9128: [  506.177792] lwipc: [ 2919   alert-syspopup] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9129: [  506.269505] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160841.log:9221: [  509.626934] lwipc: [  579              amd] D '/tmp/app_running'
+dump_systemstate_19691231160841.log:9242: [  510.005972] lwipc: [ 2956   alert-syspopup] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:9243: [  510.006014] lwipc: [ 2956   alert-syspopup] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9261: [  510.291187] lwipc: [ 2956   alert-syspopup] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:9262: [  510.291221] lwipc: [ 2956   alert-syspopup] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9270: [  510.599641] lwipc: [ 2961          factory] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160841.log:9271: [  510.599694] lwipc: [ 2961          factory] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9405: [  511.121763] lwipc: [ 2961          factory] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160841.log:9406: [  511.121800] lwipc: [ 2961          factory] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9576: [  511.869671] lwipc: [ 2961          factory] c#0 '/run/.wm_ready', status=1
+dump_systemstate_19691231160841.log:9577: [  511.869712] lwipc: [ 2961          factory] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9592: [  511.955713] lwipc: [  579              amd] R '/tmp/app_running'
+dump_systemstate_19691231160841.log:9602: [  512.193260] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:9603: [  512.193321] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:9771: [  512.698303] lwipc: [ 1392         ira_main] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:9772: [  512.698344] lwipc: [ 1392         ira_main] wake-up, event=<null>, ret=4
+
+### dump_systemstate_19691231160455.log — launcher matches at kernel uptime 200–275 s, excluding memory maps (8)
+dump_systemstate_19691231160455.log:9100: [  274.429922] deliver signal SIG : 6, TA_native-home(547), print_deliver_signal
+dump_systemstate_19691231160455.log:9185: [  274.431332] CPU: 1 UID: 5001 PID: 547 Comm: TA_native-home Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160455.log:10152: [  274.443913] [kpi_fault_info] [k] 1 -> p:0xb5ffe820 l:0x00000000 th:TA_native-home pro:TA_native-home ty:SIGABRT pgid:547
+dump_systemstate_19691231160455.log:10155: [  274.443951] [kpi_fault_info] [k] exe d_path : [/usr/bin/team-launcher]
+dump_systemstate_19691231160455.log:10159: [  274.444512] [Extended-Mincore] do_minimal_core called for signal 6 and comm TA_native-home and group_leader_comm TA_native-home
+dump_systemstate_19691231160455.log:10160: [  274.444526] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10209: [  274.649150] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10214: [  274.853190] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+
