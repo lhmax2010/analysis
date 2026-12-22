@@ -203,3 +203,8 @@ is attributable to the LLVM kernel. W-taint source still unknown, same on GCC ke
 QB status 12-22: (1) GCC -Os GCC-kernel A = build FAILED (cause not yet received); (4) recommended = build OK; (3) =
 20261222.3 on board. Decision proposal: HQ ROUND2 report subject = (3) (like-for-like vs (1)); (4) as an extra column
 after a stability check. (1) must be fixed first: it is the only same-base baseline (20261219.1 uses base 1215.2).
+- (1) and (2) both FAILED (QB 12-22 08:45 KST, 2115 ok / 128 unresolvable). Root: `tztv-kernel: nothing provides
+  llvm-mlgo-compiler`; the other 127 are cascades (pkgconfig(tztv-kernel), vd_kernel-headers, libmicom, ...).
+  Base A has no llvm-mlgo-compiler (only HQ B 16.5 has it, 12-19 note). Hypothesis (unverified): in (1)/(2) the
+  vdlinux line is not pinned to @14565580, so the full build takes vdlinux from the product XML, whose spec now
+  BuildRequires llvm-mlgo-compiler (HQ moving the product kernel to clang MLGO). Checking with q80.
