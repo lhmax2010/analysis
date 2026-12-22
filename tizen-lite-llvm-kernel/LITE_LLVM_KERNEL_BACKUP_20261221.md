@@ -208,3 +208,15 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   Base A has no llvm-mlgo-compiler (only HQ B 16.5 has it, 12-19 note). Hypothesis (unverified): in (1)/(2) the
   vdlinux line is not pinned to @14565580, so the full build takes vdlinux from the product XML, whose spec now
   BuildRequires llvm-mlgo-compiler (HQ moving the product kernel to clang MLGO). Checking with q80.
+
+## 11. IMPORTANT (12-22, verified by q80): the product kernel is NOT GCC-built
+- All of (1)/(2)/(3) pin vdlinux @14565580 (line 54); (3) adds SHELVE 14582983 (line 123).
+- tztv-kernel.spec @14565580 = #68 (= head; vdlinux head CL 14579947), line 49 `BuildRequires: llvm-mlgo-compiler`.
+  #68 = change 14536591 (12-07), integrated from [FET]/[COSMOS] spec#104.
+- GCC -Os board 20261219.1: /proc/version = "Linux version 6.12.60 (abuild@A1303DKG) (clang version 20.0.0git
+  (llvm-project 6a84af704f57), GNU ld (GNU Binutils) 2.43) #1 SMP PREEMPT Sat Dec 19 08:58:54 UTC 2026".
+  -> the "GCC" baseline kernel is HQ clang 20 (llvm-mlgo-compiler) + GNU ld, not GCC.
+- (1)/(2) fail on base A because base A has no llvm-mlgo-compiler (1215.2 / HQ B 16.5 do).
+- Consequence: (1) vs (3) = HQ clang-20 + BFD kernel vs our LLVM 22.1.8 + LLD + MLGO kernel, not GCC vs LLVM.
+  Earlier docs that say "GCC kernel" (static check, compatibility report, manifest doc, 12-19 backup) need review once
+  the module compiler in the product is verified. Decision on what (1) should be is pending with the user.
