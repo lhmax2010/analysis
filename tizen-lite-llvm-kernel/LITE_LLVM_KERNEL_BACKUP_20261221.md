@@ -125,3 +125,26 @@ Section 4 there says "the kernel/module boundary needs the same compiler ... ver
 does not name the compiler and CONFIG_MODVERSIONS is off; by symbols and layout a GCC-built module would load into the
 LLVM kernel (verified static checks, section 6). All modules are still rebuilt with clang because the kernel CL in the
 vermagic changes and to keep one toolchain.
+
+## 10. Board test of image (3) 20261222.3 (LLVM kernel A), board 192.168.108.26 — crash triage (12-22)
+Evidence: board/20261222.3/{SUMMARY.md, followup/, followup2/} (Codex pushes bdd7004, 6667358, 13460bb).
+Verified:
+- Kernel "Linux 6.12.60 (clang 22.1.8, LLD 22.1.8)", 78 modules, no vermagic/Unknown symbol/invalid module messages.
+- team-launcher (TA_native-home, pid 547) SIGABRT at 274.4 s = smart-deadlock app watchdog:
+  "[watchdog timeout! WatchdogSec(60 + 0)]", main thread State S in libc clock_nanosleep (PC libc+0xb2820),
+  329 ms CPU in 60 s, SCHED_RR. Not a crash of its own; it slept / waited 60 s without a heartbeat.
+- home-mainhub (pid 719) SIGABRT at 500.4 s: kpi_fault_info "ty:STABILITY_EXCESS_CPU" (lived ~199 s, started 301.6 s);
+  a userspace monitor wrote the fault at 499.5 s, then SIGABRT. Killed for excess CPU, not a hang.
+  Core is TEMP_ (truncated; get_coredump_config returned -1 after 20 s).
+- gdb backtraces from both cores: no symbols / no unwind (all frames ??) — not usable without debuginfo.
+- wizard MissingMethodException: caller is /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll
+  (not owned by any rpm, contains FocusedStateBGResourceFolder); Tizen.TV.FLUX.Component.dll
+  (csapi-tv-flux-component 10.1.0.5) lacks it. App-level version mismatch, unrelated to the compiler/kernel.
+- Load average ~28 = 29 idle VD driver kthreads in D state; PSI io/memory 0.
+- Kernel taint at 500 s: "Tainted: PWO" (W = a kernel WARNING happened earlier; not yet located).
+- systemctl --failed: kzram.service (Load KZRAM module) and bpftool.service (eBPF IRQ storm detection) failed, plus
+  aifw-data-manager, buds-conn-manager, media-analytics, security-emdaemon, ses-usb-installer@sda1, svc_db_backup,
+  vdca-update. kzram and bpftool are kernel-related: must check reasons and compare with a GCC-kernel image.
+Unverified / open: whether any of this also happens on GCC kernel; GCC -Os 20261219.1 differs in base (1215.2), so the
+only clean comparison is image (1) (GCC kernel, same base A). Next: Codex follow-up 3 (WARNING source, kzram/bpftool
+journal, EXCESS_CPU sender, CSSP package info).
