@@ -1,0 +1,43 @@
+Process: team-launcher
+PID: 547
+Crash time in report: 1969-12-31 16:04:54-0800
+Artifact mtime from board ls: 1979-12-31 16:00:00.000000000 -0800
+Signal or managed exception: SIGABRT (6)
+Fault address: not available
+Artifact: /opt/media/USBDriveA1/Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+Local pull: pulled
+
+### Native crash-worker report fields
+Process Name: team-launcher
+PID: 547
+TID: 547
+Signal: 6
+Date: 1969-12-31 16:04:54-0800
+Executable File Path: /usr/bin/team-launcher
+Crash-worker sources: unpacked/usb/Dtvlog.TA_native-home.547_perf.txt/Dtvlog.TA_native-home.547_perf.txt, unpacked/usb/log_dump.TA_native-home.547.tar.gz/TA_native-home_547_19691231160455/TA_native-home_19691231160455.cs, unpacked/usb/log_dump.TA_native-home.547.tar.gz/TA_native-home_547_19691231160455/dump_systemstate_19691231160455.log
+
+### Native backtrace as written in the crash-worker report
+not available
+
+### Fault PC from the core notes (single frame; no stack unwind)
+libc-2.40.so+0xb2820 (PC 0xb5ffe820, mapped file offset from core)
+
+### Crash-worker memory map rows for the top native libraries
+not available
+
+### Core ELF notes (unpacked/usb/Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz/Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf)
+NT_SIGINFO: signal SIGABRT, si_code 128.
+NT_FILE PC map: b5f4c000-b60a9000 file offset 00000000 /usr/lib/libc-2.40.so
+
+### Registers from crash-worker report
+not available
+
+### NT_PRSTATUS registers (TID 547)
+r0=0x00000000 r1=0x00000000 r2=0xbdaf80c0 r3=0xbdaf80c8 r4=0x00000000 r5=0xbdaf80c8 r6=0xbdaf8100 r7=0x00000109 r8=0x00000000 r9=0x00000000 r10=0xbdaf8218 r11=0xbdaf8228 r12=0x00000000 sp=0xbdaf80c0 lr=0x00000000 pc=0xb5ffe820 cpsr=0x800b0010 orig_r0=0x00000000
+
+### Board ELF identity for native frame libraries
+/usr/lib/libc-2.40.so
+  Build ID: 4c4ef104c6ebac0c21849801b61e3f5d2cfcb70d
+  .comment: GCC: (Tizen GCC 14.2.0 20240801 2.6) 14.2.0 / GCC: (Tizen GCC 14.2.0 20240801 2.5) 14.2.0
+  rpm -qf: file /usr/lib/libc-2.40.so is not owned by any package
+  rpm -qf /usr/lib/libc.so.6: glibc-2.40-0.armv7l (alias resolves to this path)

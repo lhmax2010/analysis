@@ -1,0 +1,56 @@
+Process: DN_ng.tv.wizard
+PID: 494
+Crash time in report: not available
+Artifact mtime from board ls: 2026-12-21 19:22:08.000000000 -0800
+Signal or managed exception: System.MissingMethodException
+Fault address: not available
+Artifact: /opt/media/USBDriveA1/Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log
+Local pull: pulled
+Exception report: unpacked/usb/Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log/Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log
+
+### Managed exception and stack lines
+Exception !!! : [com.samsung.tv.wizard] [494] EXCEPTION Exception !!!:System.MissingMethodException: Method not found: 'Void Tizen.TV.FLUX.Component.TextTileBase.set_FocusedStateBGResourceFolder(System.String)'.
+   at CSServiceProvider.SrcView.NListVBridge.OnCreateItemView(String viewType)
+   at Tizen.TV.FLUX.Component.Extension.NListBridge.OnCreateItemComponent(String viewType) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/NList/NListBridge.cs:line 1012
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.GetComponent(String type) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.BindManagement.cs:line 132
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.BindComponent(Int32 uid, Int32 widthVal, Int32 heightVal, Boolean divider, Int32 dividerWidthVal, Int32 dividerHeightVal, Boolean asyncBind, MainEvent& ev) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.BindManagement.cs:line 180
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.ProcessEvent(MainEvent ev) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.EventProcessing.cs:line 252
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.ProcessEvent() in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.EventProcessing.cs:line 455
+   at Tizen.TV.FLUX.Component.Extension.ScrollableLayout.<>c.<RequestProcessMainEvent>b__27_0(ScrollableLayout this) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/Internal/ScrollableLayout/ScrollableLayout.cs:line 119
+   at Tizen.TV.FLUX.Component.Extension.FluxEventManager.<>c__DisplayClass44_0`1.<SendDelayedEvent>b__0() in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/ListCommon/FluxEventManager.cs:line 371
+   at Tizen.TV.FLUX.Component.Extension.FluxEventManager.CheckDelayedEvents(Object o) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/ListCommon/FluxEventManager.cs:line 336
+   at Tizen.TV.FLUX.Component.Extension.FluxEventManager.<>c.<.cctor>b__62_1(Object state) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/ListCommon/FluxEventManager.cs:line 116
+   at Tizen.Applications.TizenSynchronizationContext.<>c__DisplayClass1_0.<Post>b__0() in Tizen.Applications.Common.dll:token 0x6000368+0x0
+   at Tizen.Applications.GSourceContext.ProcessQueue() in Tizen.Applications.Common.dll:token 0x600010e+0x12
+   at Tizen.Applications.GSourceManager.Handler(IntPtr userData) in Tizen.Applications.Common.dll:token 0x600010b+0xf
+   at System.Environment.get_StackTrace() in System.Private.CoreLib.dll:token 0x6000447+0x0
+   at Tizen.TV.Service.CoBA.Common.FSLogger.WriteFile(String name, String name2, LogEvent ev) in Tizen.TV.Service.CoBA.Common.dll:token 0x60000a7+0x193
+   at Tizen.TV.Service.CoBA.Common.FSLogger.Exception(LogEvent ev) in Tizen.TV.Service.CoBA.Common.dll:token 0x60000a9+0x190
+   at Tizen.TV.Service.CoBA.Common.FSLogger.Puts(LogEvent ev) in Tizen.TV.Service.CoBA.Common.dll:token 0x60000ab+0x21e
+   at Tizen.TV.Service.CoBA.Common.FSLogger.Exception(Exception e, String memberName, String sourceFilePath, Int32 sourceLineNumber, Object obj) in Tizen.TV.Service.CoBA.Common.dll:token 0x60000be+0x4e
+   at Tizen.TV.Service.CoBA.Common.GlobalExceptionHandler.Proxy(Object sender, UnhandledExceptionEventArgs args) in Tizen.TV.Service.CoBA.Common.dll:token 0x6000183+0x12e
+   at CSServiceProvider.SrcView.NListVBridge.OnCreateItemView(String viewType)
+   at Tizen.TV.FLUX.Component.Extension.NListBridge.OnCreateItemComponent(String viewType) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/NList/NListBridge.cs:line 1012
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.GetComponent(String type) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.BindManagement.cs:line 132
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.BindComponent(Int32 uid, Int32 widthVal, Int32 heightVal, Boolean divider, Int32 dividerWidthVal, Int32 dividerHeightVal, Boolean asyncBind, MainEvent& ev) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.BindManagement.cs:line 180
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.ProcessEvent(MainEvent ev) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.EventProcessing.cs:line 252
+   at Tizen.TV.FLUX.Component.Extension.ScrollableBase.ProcessEvent() in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/ScrollableBase/ScrollableBase.EventProcessing.cs:line 455
+   at Tizen.TV.FLUX.Component.Extension.ScrollableLayout.<>c.<RequestProcessMainEvent>b__27_0(ScrollableLayout this) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/Pattern/Internal/ScrollableLayout/ScrollableLayout.cs:line 119
+   at Tizen.TV.FLUX.Component.Extension.FluxEventManager.<>c__DisplayClass44_0`1.<SendDelayedEvent>b__0() in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/ListCommon/FluxEventManager.cs:line 371
+   at Tizen.TV.FLUX.Component.Extension.FluxEventManager.CheckDelayedEvents(Object o) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/ListCommon/FluxEventManager.cs:line 336
+   at Tizen.TV.FLUX.Component.Extension.FluxEventManager.<>c.<.cctor>b__62_1(Object state) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-component-extension-10.1.0.4/Tizen.TV.FLUX.Component.Extension/src/ListCommon/FluxEventManager.cs:line 116
+   at Tizen.Applications.TizenSynchronizationContext.<>c__DisplayClass1_0.<Post>b__0() in Tizen.Applications.Common.dll:token 0x6000368+0x0
+   at Tizen.Applications.GSourceContext.ProcessQueue() in Tizen.Applications.Common.dll:token 0x600010e+0x12
+   at Tizen.Applications.GSourceManager.Handler(IntPtr userData) in Tizen.Applications.Common.dll:token 0x600010b+0xf
+   at Tizen.NUI.NDalicPINVOKE.ApplicationMainLoop(HandleRef jarg1)
+   at Tizen.NUI.Application.MainLoop() in Tizen.NUI.dll:token 0x600029d+0x0
+   at Tizen.NUI.NUICoreBackend.Run(String[] args) in Tizen.NUI.dll:token 0x60002f4+0x33d
+   at Tizen.Applications.CoreApplication.Run(String[] args) in Tizen.Applications.Common.dll:token 0x60000d8+0x15c
+   at Tizen.NUI.NUIApplication.Run(String[] args) in Tizen.NUI.dll:token 0x6000caa+0x5b
+   at Tizen.TV.FLUX.FluxApplication.Run(String[] args) in /home/abuild/rpmbuild/BUILD/csapi-tv-flux-1.0.172/Tizen.TV.FLUX/Tizen.TV.FLUX/FluxApplication.cs:line 305
+   at Tizen.TV.App.Wizard.Program.Main(String[] args) in /home/abuild/rpmbuild/BUILD/com.samsung.tv.wizard-1.0.12/WizardApp/src/Program.cs:line 133
+Exception:/home/abuild/rpmbuild/BUILD/csapi-tv-service-coba-1.7.4/Tizen.TV.Service.CoBA.Common/Tizen.TV.Service.CoBA.Common/Util/FSDebug.cs/Proxy(184)
+PID:494, TotalProcessorTime:235632, UserProcessorTime:131540TID:494, State:Running, TotalProcessorTime:46380, UserProcessorTime:29648
+
+### Native maps and registers
+not available

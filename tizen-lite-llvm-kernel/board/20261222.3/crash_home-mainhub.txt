@@ -1,0 +1,45 @@
+Process: home-mainhub
+PID: 719
+Crash time in report: 1969-12-31 16:08:40-0800
+Artifact mtime from board ls: 1979-12-31 16:00:00.000000000 -0800
+Signal or managed exception: SIGABRT (6)
+Fault address: not available
+Artifact: /opt/media/USBDriveA1/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+Local pull: pulled
+Unpacking ended early: Compressed file ended before the end-of-stream marker was reached
+
+### Native crash-worker report fields
+Process Name: home-mainhub
+PID: 719
+TID: 719
+Signal: 6
+Date: 1969-12-31 16:08:40-0800
+Executable File Path: /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub
+Package Name: com.samsung.tv.home.mainhub
+Crash-worker sources: unpacked/usb/log_dump.home-mainhub.719.tar.gz/home-mainhub_719_19691231160841/com.samsung.tv.home.mainhub_19691231160841.cs, unpacked/usb/log_dump.home-mainhub.719.tar.gz/home-mainhub_719_19691231160841/dump_systemstate_19691231160841.log
+
+### Native backtrace as written in the crash-worker report
+not available
+
+### Fault PC from the core notes (single frame; no stack unwind)
+libc-2.40.so+0xe1458 (PC 0xb58f0458, mapped file offset from core)
+
+### Crash-worker memory map rows for the top native libraries
+not available
+
+### Core ELF notes (unpacked/usb/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf)
+NT_SIGINFO: signal SIGABRT, si_code 0.
+NT_FILE PC map: b580f000-b596c000 file offset 00000000 /usr/lib/libc-2.40.so
+
+### Registers from crash-worker report
+not available
+
+### NT_PRSTATUS registers (TID 719)
+r0=0xbe199d48 r1=0x0000000f r2=0x00000064 r3=0x00000000 r4=0x00000064 r5=0x0000000f r6=0xbe199d48 r7=0x000000a8 r8=0x00cfe760 r9=0x00000070 r10=0x0000000f r11=0xbe199d48 r12=0xb24380a0 sp=0xbe199d28 lr=0x00000000 pc=0xb58f0458 cpsr=0x800f0010 orig_r0=0xbe199d48
+
+### Board ELF identity for native frame libraries
+/usr/lib/libc-2.40.so
+  Build ID: 4c4ef104c6ebac0c21849801b61e3f5d2cfcb70d
+  .comment: GCC: (Tizen GCC 14.2.0 20240801 2.6) 14.2.0 / GCC: (Tizen GCC 14.2.0 20240801 2.5) 14.2.0
+  rpm -qf: file /usr/lib/libc-2.40.so is not owned by any package
+  rpm -qf /usr/lib/libc.so.6: glibc-2.40-0.armv7l (alias resolves to this path)

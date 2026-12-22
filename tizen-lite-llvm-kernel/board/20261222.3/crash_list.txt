@@ -1,0 +1,44 @@
+### ls -l --time-style=full-iso /opt/media/USBDriveA1/ 2>&1 (matching crash and report entries)
+-rwxrwxrwx 1 root priv_externalstorage    1903338 1979-12-31 16:00:00.000000000 -0800 Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+-rwxrwxrwx 1 root priv_externalstorage     262144 1979-12-31 16:00:00.000000000 -0800 Dtvlog.TA_native-home.547_perf.txt
+-rwxrwxrwx 1 root priv_externalstorage      27777 2026-12-21 19:22:08.000000000 -0800 Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log
+-rwxrwxrwx 1 root priv_externalstorage    1942795 1979-12-31 16:00:00.000000000 -0800 TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+drwxrwxrwx 2 root priv_externalstorage     131072 2026-12-14 11:01:42.000000000 -0800 crash
+-rwxrwxrwx 1 root priv_externalstorage     225764 1979-12-31 16:00:00.000000000 -0800 log_dump.TA_native-home.547.tar.gz
+-rwxrwxrwx 1 root priv_externalstorage     250365 1979-12-31 16:00:00.000000000 -0800 log_dump.home-mainhub.719.tar.gz
+
+### find /opt/usr/share/crash /var/crash /opt/usr/share/crash/dump -maxdepth 2 -type f -exec ls -l --time-style=full-iso {} \; 2>/dev/null
+
+
+### for d in /opt/usr/share/crash /var/crash /opt/usr/share/crash/dump; do if [ -d "$d" ]; then printf 'existing directory: %s\n' "$d"; else printf 'directory not available: %s\n' "$d"; fi; done
+directory not available: /opt/usr/share/crash
+directory not available: /var/crash
+directory not available: /opt/usr/share/crash/dump
+
+### Pull, file type and unpacked sizes
+/opt/media/USBDriveA1/Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz	1979-12-31 16:00:00.000000000 -0800	1903338 bytes	pulled
+  file: gzip compressed data, was "Coredump.gz", last modified: Thu Jan  1 00:04:54 1970, max compression, from Unix, original size modulo 2^32 104976384
+  104976384 bytes	unpacked/usb/Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz/Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf
+/opt/media/USBDriveA1/Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log	2026-12-21 19:22:08.000000000 -0800	27777 bytes	pulled
+  file: ASCII text, with very long lines (387), with escape sequences
+  27777 bytes	unpacked/usb/Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log/Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log
+/opt/media/USBDriveA1/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz	1979-12-31 16:00:00.000000000 -0800	1942795 bytes	pulled
+  file: gzip compressed data, was "Coredump.gz", last modified: Thu Jan  1 00:08:40 1970, max compression, from Unix, original size modulo 2^32 8397839
+  160956416 bytes	unpacked/usb/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf
+  Unpacking incomplete: Compressed file ended before the end-of-stream marker was reached
+/opt/media/USBDriveA1/Dtvlog.TA_native-home.547_perf.txt	1979-12-31 16:00:00.000000000 -0800	262144 bytes	pulled
+  file: data
+  262144 bytes	unpacked/usb/Dtvlog.TA_native-home.547_perf.txt/Dtvlog.TA_native-home.547_perf.txt
+/opt/media/USBDriveA1/log_dump.TA_native-home.547.tar.gz	1979-12-31 16:00:00.000000000 -0800	225764 bytes	pulled
+  file: gzip compressed data, last modified: Thu Jan  1 00:04:57 1970, from Unix, original size modulo 2^32 1873920
+  1058753 bytes	unpacked/usb/log_dump.TA_native-home.547.tar.gz/TA_native-home_547_19691231160455/TA_native-home_19691231160455.cs
+  1318 bytes	unpacked/usb/log_dump.TA_native-home.547.tar.gz/TA_native-home_547_19691231160455/build_info_list
+  805209 bytes	unpacked/usb/log_dump.TA_native-home.547.tar.gz/TA_native-home_547_19691231160455/dump_systemstate_19691231160455.log
+/opt/media/USBDriveA1/log_dump.home-mainhub.719.tar.gz	1979-12-31 16:00:00.000000000 -0800	250365 bytes	pulled
+  file: gzip compressed data, last modified: Thu Jan  1 00:08:44 1970, from Unix, original size modulo 2^32 2201600
+  1318 bytes	unpacked/usb/log_dump.home-mainhub.719.tar.gz/home-mainhub_719_19691231160841/build_info_list
+  1376354 bytes	unpacked/usb/log_dump.home-mainhub.719.tar.gz/home-mainhub_719_19691231160841/com.samsung.tv.home.mainhub_19691231160841.cs
+  815224 bytes	unpacked/usb/log_dump.home-mainhub.719.tar.gz/home-mainhub_719_19691231160841/dump_systemstate_19691231160841.log
+
+### Temporary-file checks
+Temporary size stable on check 1: /opt/media/USBDriveA1/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz (1942795 bytes twice, 30 s apart)
