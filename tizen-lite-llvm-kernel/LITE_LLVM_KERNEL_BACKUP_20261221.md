@@ -148,3 +148,16 @@ Verified:
 Unverified / open: whether any of this also happens on GCC kernel; GCC -Os 20261219.1 differs in base (1215.2), so the
 only clean comparison is image (1) (GCC kernel, same base A). Next: Codex follow-up 3 (WARNING source, kzram/bpftool
 journal, EXCESS_CPU sender, CSSP package info).
+
+Follow-up 3 (Codex 309e6de), verified:
+- /proc/sys/kernel/tainted = 4609 = P(1)+W(512)+O(4096); W already set at 274 s, but no "cut here"/"WARNING:" line in
+  the dmesg kept in either dump_systemstate (source of W still unknown).
+- kzram.service: /usr/bin/kzram.sh exit 255; no *zram* .ko under /usr/lib/modules; zram0 itself works (swap 524892k,
+  zram_bgrecompd running). bpftool.service: /usr/bin/irq_storm exit 1; /sys/kernel/btf absent. No persistent journal.
+- team-launcher kernel backtrace at timeout: r10=0x109 (clock_nanosleep), r7=0x05f5e100 (=100,000,000 ns): main thread
+  loops on 100 ms sleeps, no lwipc wait for pid 547 between 200-275 s -> app-level polling loop (what it polls: unknown).
+- STABILITY_EXCESS_CPU sender not named in the logs (resourced runs; unverified).
+- wizard: com.samsung.tv.CSSP preload rpm 26.10281, but installed tpk 127.26.12211 (update=1, installed 2026-12-21
+  19:07 local, 2027 app: T-INFOLINK2027, CSSP.27.deps.json) -> online app update built for 2027 FLUX; exception at 19:22.
+  Not caused by our image.
+Next: follow-up 4 (kzram.sh / irq_storm error / early dmesg), and the same checks on the GCC-kernel image.
