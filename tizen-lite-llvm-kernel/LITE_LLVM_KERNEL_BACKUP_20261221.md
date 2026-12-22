@@ -199,3 +199,7 @@ GCC-kernel comparison (12-22), verified:
   "# CONFIG_BPF_SYSCALL is not set" -> irq_storm can only work on debug kernels (product config, not ours).
 Conclusion for image (3): none of the issues found (wizard/CSSP, home-mainhub, team-launcher, kzram, irq_storm, W taint)
 is attributable to the LLVM kernel. W-taint source still unknown, same on GCC kernel.
+
+QB status 12-22: (1) GCC -Os GCC-kernel A = build FAILED (cause not yet received); (4) recommended = build OK; (3) =
+20261222.3 on board. Decision proposal: HQ ROUND2 report subject = (3) (like-for-like vs (1)); (4) as an extra column
+after a stability check. (1) must be fixed first: it is the only same-base baseline (20261219.1 uses base 1215.2).
