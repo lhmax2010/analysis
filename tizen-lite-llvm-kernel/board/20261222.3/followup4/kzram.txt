@@ -1,0 +1,91 @@
+### cat /usr/bin/kzram.sh
+#!/bin/sh
+
+/usr/bin/echo 1 > /sys/block/kzram0/reset
+/usr/bin/echo 'lz4' > /sys/block/kzram0/comp_algorithm
+/usr/bin/echo "20M" > /sys/block/kzram0/disksize
+/sbin/mkswap /dev/kzram0
+/sbin/swapon /dev/kzram0
+
+### ls -l /bin/sh
+lrwxrwxrwx 1 root root 4 Dec 16 23:26 /bin/sh -> bash
+
+### ls -l /usr/bin/echo
+-rwxr-xr-x 1 root root 17944 Dec 21 17:21 /usr/bin/echo
+
+### ls -l /sys/block/kzram0/reset
+ls: cannot access /sys/block/kzram0/reset: No such file or directory
+Host RC 0; board command RC 2.
+
+### ls -l /sys/block/kzram0/comp_algorithm
+ls: cannot access /sys/block/kzram0/comp_algorithm: No such file or directory
+Host RC 0; board command RC 2.
+
+### ls -l /sys/block/kzram0/disksize
+ls: cannot access /sys/block/kzram0/disksize: No such file or directory
+Host RC 0; board command RC 2.
+
+### ls -l /sbin/mkswap
+-rwxr-xr-x 1 root root 34648 Dec 21 17:21 /sbin/mkswap
+
+### ls -l /dev/kzram0
+ls: cannot access /dev/kzram0: No such file or directory
+Host RC 0; board command RC 2.
+
+### ls -l /sbin/swapon
+-rwxr-xr-x 1 root root 34736 Dec 21 17:21 /sbin/swapon
+
+### ls -l /usr/lib/modules/linux/kernel/ | head -120
+total 2964
+drwxr-xr-x  3 root root     110 Dec 21 16:27 acm
+drwxr-xr-x  2 root root     386 Dec 21 16:26 crypto
+drwxr-xr-x 13 root root     201 Dec 21 16:27 drivers
+-rw-r--r--  1 root root   72674 Dec 21 11:30 exfat_core.ko
+-rw-r--r--  1 root root   35250 Dec 21 11:30 exfat_fs.ko
+-rw-r--r--  1 root root   11478 Dec 21 16:27 feature-config-driver.ko
+drwxr-xr-x  8 root root     148 Dec 21 16:27 fs
+-rw-r--r--  1 root root  125354 Dec 21 16:26 kantsu2e_frc.ko
+-rw-r--r--  1 root root  119330 Dec 21 16:26 kantsu2e_tcon.ko
+-rw-r--r--  1 root root   39726 Dec 21 16:26 kfactory_drv.ko
+drwxr-xr-x  3 root root      45 Dec 21 16:26 lib
+-rw-r--r--  1 root root   75898 Dec 21 11:20 logger.ko
+-rw-r--r--  1 root root   14698 Dec 21 11:19 lwipc.ko
+drwxr-xr-x  7 root root     119 Dec 21 16:26 net
+-rw-r--r--  1 root root    6602 Dec 21 16:26 pms-proc-entry.ko
+-rw-r--r--  1 root root   24894 Dec 21 11:34 smart_deadlock.ko
+drwxr-xr-x  2 root root     438 Dec 21 16:26 soc
+drwxr-xr-x  4 root root      58 Dec 21 16:26 sound
+-rw-r--r--  1 root root   42294 Dec 21 16:26 system_drv.ko
+-rw-r--r--  1 root root  108454 Dec 21 11:19 szdrv.ko
+-rw-r--r--  1 root root  290734 Dec 21 11:26 szdrv_core.ko
+-rw-r--r--  1 root root   54918 Dec 21 16:26 temperature_sensor.ko
+-rw-r--r--  1 root root   42662 Dec 21 16:26 tztv-battery.ko
+-rw-r--r--  1 root root    8594 Dec 21 16:26 tztv-bootmode.ko
+-rw-r--r--  1 root root  115914 Dec 21 16:26 tztv-eeprom.ko
+-rw-r--r--  1 root root   17546 Dec 21 16:26 tztv-jackident.ko
+-rw-r--r--  1 root root  149066 Dec 21 16:26 tztv-micom.ko
+-rw-r--r--  1 root root   13998 Dec 21 16:26 tztv-proidiom.ko
+-rw-r--r--  1 root root 2679778 Dec 21 16:26 tztv_audio_amp.ko
+-rw-r--r--  1 root root    8106 Dec 21 16:26 tztv_audio_amp_api.ko
+-rw-r--r--  1 root root  197082 Dec 21 16:26 tztv_frc_tcon.ko
+-rw-r--r--  1 root root  224046 Dec 21 16:26 tztv_frc_tcon_api.ko
+-rw-r--r--  1 root root  153410 Dec 21 16:26 tztv_hdmi_switch.ko
+-rw-r--r--  1 root root  665034 Dec 21 16:26 tztv_hdmi_switch_api.ko
+-rw-r--r--  1 root root  486238 Dec 21 11:43 tztv_tuner.ko
+-rw-r--r--  1 root root  184714 Dec 21 11:43 tztv_tuner_drv.ko
+-rw-r-----  1 root root 3832741 Dec 21 16:26 vmlinux
+
+### cat /proc/modules | wc -l; cat /proc/modules | grep -iE 'zram|kzram|zsmalloc|lz4|zstd'
+78
+Host RC 0; board command RC 1.
+
+### cat /sys/block/zram0/comp_algorithm /sys/block/zram0/disksize 2>/dev/null
+lz4 [zstd] 
+537493504
+
+### dump_systemstate_19691231160455.log — all kzram matches (0)
+not available
+
+### dump_systemstate_19691231160841.log — all kzram matches (0)
+not available
+

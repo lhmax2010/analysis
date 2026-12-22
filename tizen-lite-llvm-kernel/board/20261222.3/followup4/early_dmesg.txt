@@ -1,0 +1,124 @@
+### dump_systemstate_19691231160455.log — first 15 lines after the Kernel messages section title
+dump_systemstate_19691231160455.log:2279: [    7.120083] [V4L2-HDMISW][833:EdidCheckTask][0]RedX[0] RedY[0] GreenX[0] GreenY[0] BlueX[0] BlueY[0] WhiteX[0] WhiteY[0]
+dump_systemstate_19691231160455.log:2280: [    7.120121] [V4L2-HDMISW][833:EdidCheckTask][0]Modification is not required!!!
+dump_systemstate_19691231160455.log:2281: [    7.120282] FMS user model name : SAMSUNG, size : 7
+dump_systemstate_19691231160455.log:2282: [    7.120294] [V4L2-HDMISW][833:EdidCheckTask][0]iSetEdidVer[6], user_port[0]
+dump_systemstate_19691231160455.log:2283: [    7.120360] [V4L2-HDMISW][833:EdidCheckTask][0]Check Extended Block [2]
+dump_systemstate_19691231160455.log:2284: [    7.120373] [V4L2-HDMISW][833:EdidCheckTask][0]VS DB IEEE OUI : 0x00000C03
+dump_systemstate_19691231160455.log:2285: [    7.120386] [V4L2-HDMISW][833:EdidCheckTask][0]Find HDR10+ VSVDB data
+dump_systemstate_19691231160455.log:2286: [    7.120395] [V4L2-HDMISW][833:EdidCheckTask][0]Length(6), Extended tag(0x1), IEEE24bit(0x8b 84 90), Peak luminance(0), application version(1)
+dump_systemstate_19691231160455.log:2287: [    7.120477] [V4L2-HDMISW][833:EdidCheckTask][0]Peak Luminance value [0], Minimum Brightness Index[0] : value[0]
+dump_systemstate_19691231160455.log:2288: [    7.120492] [V4L2-HDMISW][833:EdidCheckTask][0]peak_luminance value [0], min_brightness_index[0]
+dump_systemstate_19691231160455.log:2289: [    7.120508] [D/SOC_KSTBC][ndp_micom_get_EDID] Addr(FC04C400) port(1)
+dump_systemstate_19691231160455.log:2290: [    7.120697] [M/SOC_HDMI]_ndp_hdmi_edid_chksum_check-hdmi port(1) block0 checksum pass-cal[0x96],read[0x96]!
+dump_systemstate_19691231160455.log:2291: [    7.120708] [M/SOC_HDMI]_ndp_hdmi_edid_chksum_check-hdmi port(1) block1 checksum pass-cal[0xb6],read[0xb6]!
+dump_systemstate_19691231160455.log:2292: [    7.120718] [V4L2-HDMISW][833:EdidCheckTask][0][KANTSU2E] Port [1] Read EDID is Success!
+dump_systemstate_19691231160455.log:2293: [    7.120731] [V4L2-HDMISW][833:EdidCheckTask][0]UserPort[1] Physical Address [10 00]
+
+### dump_systemstate_19691231160455.log — WARN and taint matches (first 100 of 20)
+dump_systemstate_19691231160455.log:2388: [    7.325470] [wlan][110]:(INIT WARN) Power on not ready!!!
+dump_systemstate_19691231160455.log:2389: [    7.325588] [wlan][110]:(INIT WARN) UDMA CR[0x80000008] Val[0x00007668]
+dump_systemstate_19691231160455.log:2409: [    7.381913] [wlan][110]:(INIT WARN) Power on not ready!!!
+dump_systemstate_19691231160455.log:2410: [    7.382021] [wlan][110]:(INIT WARN) UDMA CR[0x80000008] Val[0x00007668]
+dump_systemstate_19691231160455.log:2469: [    7.614937] [wlan][110]:(INIT WARN) Send a Dummy CMD as workaround
+dump_systemstate_19691231160455.log:2470: [    7.630191] [wlan][110]:(HAL WARN) usb_bulk_msg(IN=4) Warning. Data is not completed. (receive 136/2356)
+dump_systemstate_19691231160455.log:2480: [    7.632392] [wlan][110]:(INIT WARN) wlanAdapterStart: load manufacture data fail
+dump_systemstate_19691231160455.log:2531: [    7.822447] [wlan][110]:(RLM WARN) County Code is not assigned. Use default WW.
+dump_systemstate_19691231160455.log:2574: [    7.877783] [wlan][374]:(RLM WARN) Found TxPwrLimit for: "AG"
+dump_systemstate_19691231160455.log:3066: [   13.516384] [wlan][864]:(REQ WARN) P2P/AP don't support this function
+dump_systemstate_19691231160455.log:3312: [   17.196833] [BT_MONITOR-1389][isSecured][KWARN]Not support
+dump_systemstate_19691231160455.log:3316: [   17.383183] [BT_MONITOR-1389][isSecured][KWARN]Not support
+dump_systemstate_19691231160455.log:3317: [   17.383628] [BT_MONITOR-1389][isSecured][KWARN]Not support
+dump_systemstate_19691231160455.log:3318: [   17.384024] [BT_MONITOR-1389][isSecured][KWARN]Not support
+dump_systemstate_19691231160455.log:4399: [   49.417949] [wlan][888]:(P2P WARN) p2pDevFsmRunEventChannelAbort: Channel Abort Fail, cookie not found:6
+dump_systemstate_19691231160455.log:4805: [   60.353531] [60.351972][STORAGED] free(78.099014)-current_level(2)-full(0.025689)-critical(0.100000)-warning(5.000000)
+dump_systemstate_19691231160455.log:8487: [  244.410718] [244.409559][STORAGED] free(78.048836)-current_level(2)-full(0.025689)-critical(0.100000)-warning(5.000000)
+dump_systemstate_19691231160455.log:9185: [  274.431332] CPU: 1 UID: 5001 PID: 547 Comm: TA_native-home Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160455.log:9186: [  274.431350] Tainted: [P]=PROPRIETARY_MODULE, [W]=WARN, [O]=OOT_MODULE
+dump_systemstate_19691231160455.log:9187: [  274.431355] Hardware name: Novatek Cortex-A53
+
+### dump_systemstate_19691231160841.log — first 15 lines after the Kernel messages section title
+dump_systemstate_19691231160841.log:2380: [  312.451629] [D/SOC_EMMC] clock_gating: Clock already ON
+dump_systemstate_19691231160841.log:2381: [  312.501446] [PMUMON] Core:[52.1%/65.1%/54.8%/38.6%] IPC:[0.44/0.48/0.53/0.44] Stall:[33%/30%/32%/34%] BW:[  78/  72/ 111/  72]
+dump_systemstate_19691231160841.log:2382: [  312.509161] TMU: temperature = 57 'C
+dump_systemstate_19691231160841.log:2383: [  312.509194] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+dump_systemstate_19691231160841.log:2384: [  312.733299] [V4L2-HDMISW][661:kworker/2:3][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+dump_systemstate_19691231160841.log:2385: [  312.801116] [D/SOC_EMMC] set_clock: clk=0
+dump_systemstate_19691231160841.log:2386: [  312.801143] [D/SOC_EMMC] clock_gating: clock status: OFF
+dump_systemstate_19691231160841.log:2387: [  312.973120] [I/SOC_KVD]
+dump_systemstate_19691231160841.log:2388:                 ***_ttx_GetOddParityLineCnt = 0 ***
+dump_systemstate_19691231160841.log:2389: [  313.017104] sched: RT throttling activated comm: pid:981 tgid:719, exec_start:313017097679, exec_runtime:8863774532
+dump_systemstate_19691231160841.log:2390: [  313.054396] [D/SOC_EMMC] set_clock: clk=180000000
+dump_systemstate_19691231160841.log:2391: [  313.054436] [D/SOC_EMMC] clock_gating: clock status ON
+dump_systemstate_19691231160841.log:2392: [  313.054462] [D/SOC_EMMC] clock_gating: Clock already ON
+dump_systemstate_19691231160841.log:2393: [  313.180520] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1307:AppReadChannel]
+dump_systemstate_19691231160841.log:2394: [  313.213137] [D/SOC_EMMC] set_clock: clk=0
+
+### dump_systemstate_19691231160841.log — WARN and taint matches (first 100 of 4)
+dump_systemstate_19691231160841.log:6513: [  425.850589] [425.849436][STORAGED] free(77.864494)-current_level(2)-full(0.025689)-critical(0.100000)-warning(5.000000)
+dump_systemstate_19691231160841.log:7787: [  500.418611] CPU: 0 UID: 5001 PID: 719 Comm: home-mainhub Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160841.log:7788: [  500.418628] Tainted: [P]=PROPRIETARY_MODULE, [W]=WARN, [O]=OOT_MODULE
+dump_systemstate_19691231160841.log:7789: [  500.418634] Hardware name: Novatek Cortex-A53
+
+### dmesg | head -15
+[ 7526.399747] [SOFTIRQ_MON] ==================================================
+[ 7526.399788] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[ 7526.399795] [SOFTIRQ_MON] ==================================================
+[ 7526.399806] [SOFTIRQ_MON] TASKLET CPU2: total=200130 us, count=430, max=1185 us [kernel]
+[ 7526.399817] [SOFTIRQ_MON]   Action: 
+[ 7526.400569] [IRQMON] CPU0:  337ms(11365/ 7516/ 3637|ffe00000.gpu    _52|)  CPU1:  210ms(12930/   79/   76|trustware_ipi   _55|)  CPU2:  290ms( 6654/ 1947/ 1920|AUD_TOP_DO      _62|)  CPU3:  424ms( 8268/ 1882/  960|AUD_KRU_0       _63|) 
+[ 7526.567781] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 7526.588147] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(N_R0--)(N_R0--)(N_R0--)[N_R0--](   ?--)][xxAxxAxxA][0|0|93|46]
+[ 7526.783871] TMU: temperature = 59 'C
+[ 7526.783926] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 7526.946055] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1123:AppReadChannel]
+[ 7527.134637] [BT_MONITOR-1339][__bt_notify_callback][Version:OneMain-26.10.23-1:add bt-adapter enabled check for dbus delay] notified isDebug=0 Mediatek 7668 BT Combo Chip(26090820)
+[ 7527.135974] [BT_MONITOR-1339][__bt_notify_callback]2026-12-21 23:35:40
+[ 7527.231695] [I/SOC_KVD]
+dmesg: write error
+
+### ls -l /sys/fs/pstore/ 2>&1; ls -l /var/log/ /opt/var/log/ 2>&1 | head -60
+ls: cannot access /sys/fs/pstore/: No such file or directory
+ls: cannot access /opt/var/log/dlog: Permission denied
+ls: cannot access /opt/var/log/private: Permission denied
+ls: cannot access /opt/var/log/smack: Permission denied
+/opt/var/log/:
+total 32
+-rw-r--r-- 1 root          root              194 Dec 21 16:47 alternatives.log
+drwxr-xr-x 1 root          root                3 Dec 21 17:23 appfw
+d????????? ? ?             ?                   ?            ? dlog
+-rw------- 1 root          root            24648 Dec 21 16:34 faillog
+drwxr-sr-x 1 root          systemd-journal     0 Dec 21 17:23 journal
+drwx------ 1 root          root                0 Dec 21 17:23 krb5
+drwxr-xr-x 1 owner         users               0 Dec 31  1969 malort
+drwxr-xr-x 1 multimedia_fw multimedia_fw       1 Dec 31  1969 mused
+d????????? ? ?             ?                   ?            ? private
+-????????? ? ?             ?                   ?            ? smack
+-rw------- 1 root          root                0 Dec 21 16:26 tallylog
+drwx------ 1 owner         users               1 Dec 31  1969 userpresence
+ls: cannot access /var/log/dlog: Permission denied
+ls: cannot access /var/log/private: Permission denied
+ls: cannot access /var/log/smack: Permission denied
+
+/var/log/:
+total 32
+-rw-r--r-- 1 root          root              194 Dec 21 16:47 alternatives.log
+drwxr-xr-x 1 root          root                3 Dec 21 17:23 appfw
+d????????? ? ?             ?                   ?            ? dlog
+-rw------- 1 root          root            24648 Dec 21 16:34 faillog
+drwxr-sr-x 1 root          systemd-journal     0 Dec 21 17:23 journal
+drwx------ 1 root          root                0 Dec 21 17:23 krb5
+drwxr-xr-x 1 owner         users               0 Dec 31  1969 malort
+drwxr-xr-x 1 multimedia_fw multimedia_fw       1 Dec 31  1969 mused
+d????????? ? ?             ?                   ?            ? private
+-????????? ? ?             ?                   ?            ? smack
+-rw------- 1 root          root                0 Dec 21 16:26 tallylog
+drwx------ 1 owner         users               1 Dec 31  1969 userpresence
+
+### grep -rlE 'cut here|WARNING: CPU' /var/log /opt/var/log /opt/usr/data 2>/dev/null | head -20
+not available
+
+### 60-line excerpts from matching board log files
+not available
+

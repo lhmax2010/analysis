@@ -1,0 +1,97 @@
+### command -v timeout
+not available
+
+### rpm -qf /usr/bin/irq_storm; ls -l /usr/bin/irq_storm; ldd /usr/bin/irq_storm 2>&1
+vd_memps-0.3.5-1.armv7l
+-rwxr-xr-x 1 root root 30280 Dec 21 17:21 /usr/bin/irq_storm
+	libbpf.so.1 => /usr/lib/libbpf.so.1 (0xb60b4000)
+	libdlog.so.0 => /usr/lib/libdlog.so.0 (0xb60af000)
+	libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0xb6096000)
+	libc.so.6 => /usr/lib/libc.so.6 (0xb5f31000)
+	/lib/ld-linux.so.3 (0xb6123000)
+	libelf.so.1 => /usr/lib/libelf.so.1 (0xb5f21000)
+	libz.so.1 => /usr/lib/libz.so.1 (0xb5f12000)
+
+### command -v busybox
+not available
+
+### busybox --list 2>/dev/null | grep -Fx timeout
+not available
+
+### ls -l /usr/bin/timeout /bin/timeout /usr/bin/busybox /bin/busybox 2>&1
+ls: cannot access /usr/bin/timeout: No such file or directory
+ls: cannot access /bin/timeout: No such file or directory
+ls: cannot access /usr/bin/busybox: No such file or directory
+ls: cannot access /bin/busybox: No such file or directory
+
+### ls -l /sys/kernel/btf 2>&1; ls /sys/kernel/debug/tracing 2>&1 | head -5; mount | grep -E 'bpf|debugfs|tracefs'
+ls: cannot access /sys/kernel/btf: No such file or directory
+README
+available_events
+available_tracers
+buffer_percent
+buffer_size_kb
+debugfs on /sys/kernel/debug type debugfs (rw,relatime)
+tracefs on /sys/kernel/debug/tracing type tracefs (rw,relatime)
+
+### for p in timeout busybox toybox python3 python perl; do q=$(command -v "$p" 2>/dev/null); [ -z "$q" ] || printf '%s %s\n' "$p" "$q"; done
+toybox /usr/bin/toybox
+
+### ls -l /usr/local/bin/timeout /usr/sbin/timeout /sbin/timeout /usr/bin/toybox /bin/toybox 2>&1
+ls: cannot access /usr/local/bin/timeout: No such file or directory
+ls: cannot access /usr/sbin/timeout: No such file or directory
+ls: cannot access /sbin/timeout: No such file or directory
+-rwxr-xr-x 1 root root 70210 Dec 21 10:26 /bin/toybox
+-rwxr-xr-x 1 root root 70210 Dec 21 10:26 /usr/bin/toybox
+
+### toybox timeout --help
+toybox: Unknown command timeout
+
+### for c in /usr/bin/gtimeout /usr/libexec/coreutils/timeout /usr/lib/coreutils/timeout; do if [ -x "$c" ]; then echo "$c"; fi; done; find /usr -xdev -maxdepth 5 -type f -name timeout 2>/dev/null | head -10
+not available
+
+### 5-second irq_storm run
+not available: no 5-second timeout executable or applet was found. No irq_storm process was started.
+
+### dmesg | tail -40
+[ 8101.595509] [D/SOC_EMMC] set_clock: clk=180000000
+[ 8101.595573] [D/SOC_EMMC] clock_gating: clock status ON
+[ 8101.595603] [D/SOC_EMMC] clock_gating: Clock already ON
+[ 8101.623590] audit: type=1400 audit(1797925514.716:4639): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::AT-HUB::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/AT-HUB/bin" dev="overlay" ino=29622
+[ 8101.623751] audit: type=1400 audit(1797925514.716:4640): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::AT-HUB::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/AT-HUB/bin" dev="overlay" ino=29622
+[ 8101.630757] audit: type=1400 audit(1797925514.724:4641): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::BroadcastingmenuViews::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/BroadcastingmenuViews/res" dev="overlay" ino=29703
+[ 8101.630803] audit: type=1400 audit(1797925514.724:4642): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::BroadcastingmenuViews::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/BroadcastingmenuViews/res" dev="overlay" ino=29703
+[ 8101.631402] audit: type=1400 audit(1797925514.724:4643): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::Com.Samsung.TV.Wizard.Hdmits::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/Com.Samsung.TV.Wizard.Hdmits/bin" dev="overlay" ino=29707
+[ 8101.631447] audit: type=1400 audit(1797925514.724:4644): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::Com.Samsung.TV.Wizard.Hdmits::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/Com.Samsung.TV.Wizard.Hdmits/bin" dev="overlay" ino=29707
+[ 8101.631480] audit: type=1400 audit(1797925514.724:4645): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::Com.Samsung.TV.Wizard.Hdmits::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/Com.Samsung.TV.Wizard.Hdmits/lib" dev="overlay" ino=29708
+[ 8101.631513] audit: type=1400 audit(1797925514.724:4646): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::Com.Samsung.TV.Wizard.Hdmits::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/Com.Samsung.TV.Wizard.Hdmits/lib" dev="overlay" ino=29708
+[ 8101.631558] audit: type=1400 audit(1797925514.724:4647): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::Com.Samsung.TV.Wizard.Hdmits::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/Com.Samsung.TV.Wizard.Hdmits/res" dev="overlay" ino=29709
+[ 8101.631591] audit: type=1400 audit(1797925514.724:4648): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="User::Pkg::Com.Samsung.TV.Wizard.Hdmits::RO" requested=r ppid=3027 ppid_comm="sh" pid=3030 comm="find" path="/usr/apps/Com.Samsung.TV.Wizard.Hdmits/res" dev="overlay" ino=29709
+[ 8101.680309] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 8101.894888] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(N_R0--)(N_R0--)(N_R0--)[N_R0--](   ?--)][xxAxxAxxA][0|0|93|46]
+[ 8101.948026] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1123:AppReadChannel]
+[ 8102.271714] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 8102.341750] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 8102.503782] [PMUMON] Core:[38.8%/38.5%/48.2%/40.5%] IPC:[0.23/0.31/0.29/0.29] Stall:[40%/36%/39%/38%] BW:[ 112/ 109/ 158/ 121]
+[ 8102.945496] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1123:AppReadChannel]
+[ 8102.991702] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 8103.199913] [V4L2-HDMISW][1460:kworker/1:2][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[ 8103.295969] [D/SOC_THERMAL]TMU: NORMAL polling. 60'C
+[ 8103.403716] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 8103.403742] [MC:S][8103.4037][287][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[ 8103.403750] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[ 8103.403759] [D/SOC_KMLBX]Write[2]0x00000000
+[ 8103.403767] [D/SOC_KMLBX]Write[3]0x00000018
+[ 8103.403774] [D/SOC_KMLBX]Write[4]0x00000000
+[ 8103.403781] [D/SOC_KMLBX]Write[5]0x00000000
+[ 8103.403789] [D/SOC_KMLBX]Write[6]0x00000000
+[ 8103.403796] [D/SOC_KMLBX]Write[7]0x00000000
+[ 8103.407689] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 8103.408165] [MC:A][8103.4077] FF FF 29 01 00 00 00 00 2A
+[ 8103.547801] [D/SOC_EMMC] set_clock: clk=0
+[ 8103.547843] [D/SOC_EMMC] clock_gating: clock status: OFF
+[ 8103.603571] [TCON:KANT-SU2e] KantSU2eTcon_MonitorTemperatureSensor[720:tcon-monitor]: [TCON INFO] PANEL[55K6AU0GD]  T[73] H[0] P[1] U[0][TCON INFO END]
+
