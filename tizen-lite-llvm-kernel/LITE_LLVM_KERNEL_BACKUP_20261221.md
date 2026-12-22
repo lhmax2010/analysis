@@ -263,3 +263,9 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   changed by 14361045 (10-16, before product @14400122) -> unchanged between product and @14565580.
   BUILD.hooks.sh#3 (and AGENTS.md#2) changed by 14484126 (> 14400122) -> prime candidate for the clang switch.
   Spec revs after the product: #66 14469726 (11-17), #67 14474024 (11-18), #68 14536591 (12-07). q86 will show.
+- q86: between product @14400122 and @14565580 only 3 vdlinux integrations (14469726 11-17, 14474024 11-18,
+  14536591 12-07, all FET->INT auto-integrations). Build files changed: spec #65->#68, BUILD.hooks.sh #1->#3,
+  linux-6.12/Makefile #10->#12, scripts/Makefile.build/.compiler/.modinst #1->#2, kasan.config, scan_kernel_config.py
+  (+ AGENTS.md, REVIEW.md new). The keyword filter found no compiler hunk (filter may have failed) -> q87 prints the
+  full diffs. Alternative hypothesis (unverified): the switch is outside vdlinux, e.g. the cross gcc wrapper in HQ
+  10.1 bases dispatching to clang-mlgo when present (would explain "clang 20 + GNU ld" with CROSS_COMPILE=...-gcc).
