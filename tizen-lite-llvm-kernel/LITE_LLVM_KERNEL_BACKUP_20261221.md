@@ -259,3 +259,7 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   -> the switch to clang 20 seen on 1219.1 comes from a vdlinux change between 14400122 and 14565580 (HQ moving the
   INT kernel to their clang 20 MLGO toolchain, not yet in any product snapshot). p4 on the LLVM server needed login;
   q86 diffs packaging/ and build files 14400122..14565580.
+- q85 rerun (logged in): spec %build has no compiler switch; it runs top-level ./BUILD.sh. Top-level BUILD.sh#34 last
+  changed by 14361045 (10-16, before product @14400122) -> unchanged between product and @14565580.
+  BUILD.hooks.sh#3 (and AGENTS.md#2) changed by 14484126 (> 14400122) -> prime candidate for the clang switch.
+  Spec revs after the product: #66 14469726 (11-17), #67 14474024 (11-18), #68 14536591 (12-07). q86 will show.
