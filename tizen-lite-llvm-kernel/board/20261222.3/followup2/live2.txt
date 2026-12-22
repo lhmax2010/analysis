@@ -1,0 +1,43 @@
+### cat /proc/smart_deadlock_data 2>/dev/null | grep -E 'watchdog timeout|dead-lock|kpi_fault_info'
+
+not available: host RC 0, shell RC 1
+
+### ps -eo pid,stat,etime,comm | grep -E 'team-launcher|TA_native|mainhub|wizard'
+
+not available: host RC 0, shell RC 1
+
+### ls -l --time-style=full-iso /opt/media/USBDriveA1/ | grep -iE 'coredump|exception'
+-rwxrwxrwx 1 root priv_externalstorage    1903338 1979-12-31 16:00:00.000000000 -0800 Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+-rwxrwxrwx 1 root priv_externalstorage      27777 2026-12-21 19:22:08.000000000 -0800 Exception__com.samsung.tv.wizard__DN_ng.tv.wizard__494__1__6BB3ED.A9E.184Proxy__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101__0.log
+-rwxrwxrwx 1 root priv_externalstorage    1942795 1979-12-31 16:00:00.000000000 -0800 TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+
+### systemctl --failed --no-pager 2>/dev/null; systemctl list-units --state=activating --no-pager 2>/dev/null | head -40
+  UNIT                           LOAD   ACTIVE SUB    DESCRIPTION              
+● aifw-data-manager.service      loaded failed failed Data Manager Daemon      
+● bpftool.service                loaded failed failed Ebpf based IRQ Storm Detection
+● buds-conn-manager.service      loaded failed failed Service file of buds-conn-manager daemon
+● kzram.service                  loaded failed failed Load KZRAM module        
+● media-analytics-service.service loaded failed failed the media analytics service daemon
+● security-emdaemon.service      loaded failed failed Start the TrustZone Engineering Mode daemon
+● ses-usb-installer@sda1.service loaded failed failed Tizen SES usb installer  
+● svc_db_backup.service          loaded failed failed Service db backup service
+● vdca-update.service            loaded failed failed Check emp update of vdca.pem
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+9 loaded units listed.
+UNIT                                         LOAD   ACTIVE     SUB          JOB   DESCRIPTION            
+dev-dm\x2d1.device                           loaded activating tentative          /dev/dm-1              
+dev-dm\x2d3.device                           loaded activating tentative          /dev/dm-3              
+com.samsung.tv.context-aware-service.service loaded activating start        start context-aware-service  
+vdsystem-update-manager.service              loaded activating auto-restart       VDSystem Update Manager
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+JOB    = Pending job for the unit.
+
+4 loaded units listed.
+

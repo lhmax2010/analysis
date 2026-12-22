@@ -1,0 +1,41 @@
+### dump_systemstate_19691231160455.log (26 matches)
+dump_systemstate_19691231160455.log:3069 [Kernel messages (/bin/dmesg)] [   13.539340] [smart-deadlock][version:(1)][profile mode:off][iotmode:off]
+dump_systemstate_19691231160455.log:3377 [Kernel messages (/bin/dmesg)] [   19.314255] [kpi_fault_info] [u] 0 -> write function call
+dump_systemstate_19691231160455.log:3378 [Kernel messages (/bin/dmesg)] [   19.314297] [kpi_fault_info] [u] 0 -> p:0x00000000 l:0x00000000 th:er_18 pro:26_networksts ty:26_networksts pgid:-1
+dump_systemstate_19691231160455.log:8744 [Kernel messages (/bin/dmesg)] [  264.189954] [smart-deadlock][TGID-PID:547-547][Sched_time(last 50176 ms) :317(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:8753 [Kernel messages (/bin/dmesg)] [  265.213206] [smart-deadlock][TGID-PID:547-547][Sched_time(last 51200 ms) :318(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:8811 [Kernel messages (/bin/dmesg)] [  266.244297] [smart-deadlock][TGID-PID:547-547][Sched_time(last 52231 ms) :319(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:8821 [Kernel messages (/bin/dmesg)] [  267.261273] [smart-deadlock][TGID-PID:547-547][Sched_time(last 53248 ms) :321(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:8841 [Kernel messages (/bin/dmesg)] [  268.285475] [smart-deadlock][TGID-PID:547-547][Sched_time(last 54272 ms) :322(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:8849 [Kernel messages (/bin/dmesg)] [  269.309192] [smart-deadlock][TGID-PID:547-547][Sched_time(last 55296 ms) :323(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:8858 [Kernel messages (/bin/dmesg)] [  270.333141] [smart-deadlock][TGID-PID:547-547][Sched_time(last 56320 ms) :324(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:9013 [Kernel messages (/bin/dmesg)] [  271.357307] [smart-deadlock][TGID-PID:547-547][Sched_time(last 57344 ms) :326(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:9051 [Kernel messages (/bin/dmesg)] [  272.381197] [smart-deadlock][TGID-PID:547-547][Sched_time(last 58368 ms) :327(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:9060 [Kernel messages (/bin/dmesg)] [  273.409284] [smart-deadlock][TGID-PID:547-547][Sched_time(last 59396 ms) :328(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+dump_systemstate_19691231160455.log:9079 [Kernel messages (/bin/dmesg)]                [smart-deadlock][No debug version. Don't create smart_deadlock_log and ssm_deadlock.log]
+dump_systemstate_19691231160455.log:9081 [Kernel messages (/bin/dmesg)]                [dead-lock] TA_native-home[pid:547] [watchdog timeout! WatchdogSec(60 + 0)] [time:       274.429][TA_native-home_547_547][/usr/bin/team-launcher][L(0),S(0),cpu_offline_cnt(1)][274429,214013,60416,50000,60000]
+dump_systemstate_19691231160455.log:9083 [Kernel messages (/bin/dmesg)]                [dead-lock] [pid:547] [Userspace PC:0xb5ffe824] [Kernelspace PC:0xc07f7a9c] [State:S (sleeping)] [Exec Start:274.350628105] [Sched Time(last 60416 ms) :329(ms)] [Cpu:3] [CPU Set:0-3] [Sched Policy:SCHED_RR]
+dump_systemstate_19691231160455.log:9085 [Kernel messages (/bin/dmesg)]                [dead-lock][Meminfo(kB)][System Total:  807924 Free:   77140 Available:  478076] [High Total:  279632 Free:   43584] [Low Total:  528292 Free:   33556] [Swap Total:  524892 Free:  350320] [CMA Total:  184320 Free:   43364 CMAUsed-DMA:     676 CMAUsed-Fallback:  140280]
+dump_systemstate_19691231160455.log:9492 [Kernel messages (/bin/dmesg)] [  274.435358] b1e08000-b1e0a000 r-xp 00000000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+dump_systemstate_19691231160455.log:9493 [Kernel messages (/bin/dmesg)] [  274.435370] b1e0a000-b1e0b000 r--p 00002000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+dump_systemstate_19691231160455.log:9494 [Kernel messages (/bin/dmesg)] [  274.435383] b1e0b000-b1e0c000 rw-p 00003000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+dump_systemstate_19691231160455.log:10151 [Kernel messages (/bin/dmesg)] [  274.443900] [kpi_fault_info] [k] 1 -> write function call
+dump_systemstate_19691231160455.log:10152 [Kernel messages (/bin/dmesg)] [  274.443913] [kpi_fault_info] [k] 1 -> p:0xb5ffe820 l:0x00000000 th:TA_native-home pro:TA_native-home ty:SIGABRT pgid:547
+dump_systemstate_19691231160455.log:10153 [Kernel messages (/bin/dmesg)] [  274.443930] [kpi_fault_info] [k] PC Start: 0xb5f4c000 Offset: 0x000b2820
+dump_systemstate_19691231160455.log:10154 [Kernel messages (/bin/dmesg)] [  274.443942] [kpi_fault_info] [k] d_path : [/usr/lib/libc-2.40.so]
+dump_systemstate_19691231160455.log:10155 [Kernel messages (/bin/dmesg)] [  274.443951] [kpi_fault_info] [k] exe d_path : [/usr/bin/team-launcher]
+dump_systemstate_19691231160455.log:10156 [Kernel messages (/bin/dmesg)] [  274.443960] [kpi_fault_info] [K] start time:4496628748, end time:274442844684
+
+### dump_systemstate_19691231160841.log (11 matches)
+dump_systemstate_19691231160841.log:7691 [Kernel messages (/bin/dmesg)] [  499.534784] [kpi_fault_info] [u] 2 -> write function call
+dump_systemstate_19691231160841.log:8437 [Kernel messages (/bin/dmesg)] [  500.427377] b46f4000-b46f6000 r-xp 00000000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+dump_systemstate_19691231160841.log:8438 [Kernel messages (/bin/dmesg)] [  500.427391] b46f6000-b46f7000 r--p 00002000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+dump_systemstate_19691231160841.log:8439 [Kernel messages (/bin/dmesg)] [  500.427403] b46f7000-b46f8000 rw-p 00003000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+dump_systemstate_19691231160841.log:8921 [Kernel messages (/bin/dmesg)] [  500.433972] [kpi_fault_info] [k] 2 -> write function call
+dump_systemstate_19691231160841.log:8922 [Kernel messages (/bin/dmesg)] [  500.433981] [kpi_fault_info] [k] 2 -> p:0xb58f0458 l:0x00000000 th:home-mainhub pro:home-mainhub ty:SIGABRT pgid:719
+dump_systemstate_19691231160841.log:8923 [Kernel messages (/bin/dmesg)] [  500.433999] [kpi_fault_info] [k] PC Start: 0xb580f000 Offset: 0x000e1458
+dump_systemstate_19691231160841.log:8924 [Kernel messages (/bin/dmesg)] [  500.434010] [kpi_fault_info] [k] d_path : [/usr/lib/libc-2.40.so]
+dump_systemstate_19691231160841.log:8925 [Kernel messages (/bin/dmesg)] [  500.434020] [kpi_fault_info] [k] exe d_path : [/opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub]
+dump_systemstate_19691231160841.log:8926 [Kernel messages (/bin/dmesg)] [  500.434030] [kpi_fault_info] [k] ty:STABILITY_EXCESS_CPU
+dump_systemstate_19691231160841.log:8927 [Kernel messages (/bin/dmesg)] [  500.434036] [kpi_fault_info] [K] start time:301617670844, end time:500432912047
+

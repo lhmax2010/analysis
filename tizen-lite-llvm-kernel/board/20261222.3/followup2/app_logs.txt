@@ -1,0 +1,366 @@
+### team-launcher: last 300 matches across both reports (252 available)
+dump_systemstate_19691231160455.log:2620 [Kernel messages (/bin/dmesg)] [    8.191959] lwipc: [  547    team-launcher] c#0 '/tmp/fms_ready', status=1
+dump_systemstate_19691231160455.log:2621 [Kernel messages (/bin/dmesg)] [    8.191998] lwipc: [  547    team-launcher] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:2711 [Kernel messages (/bin/dmesg)] [    9.639270] lwipc: [  547   TA_native-home] c#0 '/tmp/dbus_launch', status=1
+dump_systemstate_19691231160455.log:2712 [Kernel messages (/bin/dmesg)] [    9.639300] lwipc: [  547   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160455.log:9081 [Kernel messages (/bin/dmesg)]                [dead-lock] TA_native-home[pid:547] [watchdog timeout! WatchdogSec(60 + 0)] [time:       274.429][TA_native-home_547_547][/usr/bin/team-launcher][L(0),S(0),cpu_offline_cnt(1)][274429,214013,60416,50000,60000]
+dump_systemstate_19691231160455.log:9100 [Kernel messages (/bin/dmesg)] [  274.429922] deliver signal SIG : 6, TA_native-home(547), print_deliver_signal
+dump_systemstate_19691231160455.log:9185 [Kernel messages (/bin/dmesg)] [  274.431332] CPU: 1 UID: 5001 PID: 547 Comm: TA_native-home Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160455.log:9200 [Kernel messages (/bin/dmesg)] [  274.431456] 004af000-004b0000 r-xp 00000000 fc:01 12576225   /usr/bin/team-launcher
+dump_systemstate_19691231160455.log:9201 [Kernel messages (/bin/dmesg)] [  274.431469] 004b0000-004b1000 r--p 00001000 fc:01 12576225   /usr/bin/team-launcher
+dump_systemstate_19691231160455.log:9202 [Kernel messages (/bin/dmesg)] [  274.431495] 004b1000-004b2000 rw-p 00002000 fc:01 12576225   /usr/bin/team-launcher
+dump_systemstate_19691231160455.log:9204 [Kernel messages (/bin/dmesg)] [  274.431521] a99f0000-a9a61000 r-xp 00000000 fc:01 6210106    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tvs.so
+dump_systemstate_19691231160455.log:9205 [Kernel messages (/bin/dmesg)] [  274.431534] a9a61000-a9a62000 r--p 00071000 fc:01 6210106    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tvs.so
+dump_systemstate_19691231160455.log:9206 [Kernel messages (/bin/dmesg)] [  274.431548] a9a62000-a9a63000 rw-p 00072000 fc:01 6210106    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tvs.so
+dump_systemstate_19691231160455.log:9207 [Kernel messages (/bin/dmesg)] [  274.431563] a9a63000-a9a73000 r-xp 00000000 fc:01 6209744    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_control.so
+dump_systemstate_19691231160455.log:9208 [Kernel messages (/bin/dmesg)] [  274.431577] a9a73000-a9a74000 r--p 00010000 fc:01 6209744    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_control.so
+dump_systemstate_19691231160455.log:9209 [Kernel messages (/bin/dmesg)] [  274.431591] a9a74000-a9a75000 rw-p 00011000 fc:01 6209744    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_control.so
+dump_systemstate_19691231160455.log:9210 [Kernel messages (/bin/dmesg)] [  274.431605] a9a75000-a9a92000 r-xp 00000000 fc:01 6209968    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_rpc_port.so
+dump_systemstate_19691231160455.log:9211 [Kernel messages (/bin/dmesg)] [  274.431619] a9a92000-a9a93000 r--p 0001d000 fc:01 6209968    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_rpc_port.so
+dump_systemstate_19691231160455.log:9212 [Kernel messages (/bin/dmesg)] [  274.431632] a9a93000-a9a94000 rw-p 0001e000 fc:01 6209968    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_rpc_port.so
+dump_systemstate_19691231160455.log:9213 [Kernel messages (/bin/dmesg)] [  274.431647] a9a94000-a9ae7000 r-xp 00000000 fc:01 6071678    /usr/apps/com.samsung.tv.native-home/bin/libvp_ad.so
+dump_systemstate_19691231160455.log:9214 [Kernel messages (/bin/dmesg)] [  274.431660] a9ae7000-a9ae9000 r--p 00053000 fc:01 6071678    /usr/apps/com.samsung.tv.native-home/bin/libvp_ad.so
+dump_systemstate_19691231160455.log:9215 [Kernel messages (/bin/dmesg)] [  274.431674] a9ae9000-a9aea000 rw-p 00055000 fc:01 6071678    /usr/apps/com.samsung.tv.native-home/bin/libvp_ad.so
+dump_systemstate_19691231160455.log:9216 [Kernel messages (/bin/dmesg)] [  274.431687] a9aea000-a9b11000 r-xp 00000000 fc:01 6071150    /usr/apps/com.samsung.tv.native-home/bin/libvp_art.so
+dump_systemstate_19691231160455.log:9217 [Kernel messages (/bin/dmesg)] [  274.431700] a9b11000-a9b12000 r--p 00027000 fc:01 6071150    /usr/apps/com.samsung.tv.native-home/bin/libvp_art.so
+dump_systemstate_19691231160455.log:9218 [Kernel messages (/bin/dmesg)] [  274.431713] a9b12000-a9b13000 rw-p 00028000 fc:01 6071150    /usr/apps/com.samsung.tv.native-home/bin/libvp_art.so
+dump_systemstate_19691231160455.log:9221 [Kernel messages (/bin/dmesg)] [  274.431759] a9d14000-a9d75000 r-xp 00000000 fc:01 6071707    /usr/apps/com.samsung.tv.native-home/bin/libvp_game.so
+dump_systemstate_19691231160455.log:9222 [Kernel messages (/bin/dmesg)] [  274.431773] a9d75000-a9d77000 r--p 00061000 fc:01 6071707    /usr/apps/com.samsung.tv.native-home/bin/libvp_game.so
+dump_systemstate_19691231160455.log:9223 [Kernel messages (/bin/dmesg)] [  274.431786] a9d77000-a9d78000 rw-p 00063000 fc:01 6071707    /usr/apps/com.samsung.tv.native-home/bin/libvp_game.so
+dump_systemstate_19691231160455.log:9228 [Kernel messages (/bin/dmesg)] [  274.431853] aaf7a000-ab17a000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 1006]
+dump_systemstate_19691231160455.log:9242 [Kernel messages (/bin/dmesg)] [  274.432030] ab307000-ab30f000 r-xp 00000000 fc:01 6071165    /usr/apps/com.samsung.tv.native-home/bin/libvp_storageshare.so
+dump_systemstate_19691231160455.log:9243 [Kernel messages (/bin/dmesg)] [  274.432043] ab30f000-ab310000 r--p 00008000 fc:01 6071165    /usr/apps/com.samsung.tv.native-home/bin/libvp_storageshare.so
+dump_systemstate_19691231160455.log:9244 [Kernel messages (/bin/dmesg)] [  274.432056] ab310000-ab311000 rw-p 00009000 fc:01 6071165    /usr/apps/com.samsung.tv.native-home/bin/libvp_storageshare.so
+dump_systemstate_19691231160455.log:9245 [Kernel messages (/bin/dmesg)] [  274.432070] ab311000-ab328000 r-xp 00000000 fc:01 6071412    /usr/apps/com.samsung.tv.native-home/bin/libvp_apps.so
+dump_systemstate_19691231160455.log:9246 [Kernel messages (/bin/dmesg)] [  274.432083] ab328000-ab329000 r--p 00017000 fc:01 6071412    /usr/apps/com.samsung.tv.native-home/bin/libvp_apps.so
+dump_systemstate_19691231160455.log:9247 [Kernel messages (/bin/dmesg)] [  274.432096] ab329000-ab32a000 rw-p 00018000 fc:01 6071412    /usr/apps/com.samsung.tv.native-home/bin/libvp_apps.so
+dump_systemstate_19691231160455.log:9248 [Kernel messages (/bin/dmesg)] [  274.432110] ab32a000-ab348000 r-xp 00000000 fc:01 6210090    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tv_service.so
+dump_systemstate_19691231160455.log:9249 [Kernel messages (/bin/dmesg)] [  274.432123] ab348000-ab349000 r--p 0001e000 fc:01 6210090    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tv_service.so
+dump_systemstate_19691231160455.log:9250 [Kernel messages (/bin/dmesg)] [  274.432136] ab349000-ab34a000 rw-p 0001f000 fc:01 6210090    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tv_service.so
+dump_systemstate_19691231160455.log:9252 [Kernel messages (/bin/dmesg)] [  274.432160] ab34b000-ab54b000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 990]
+dump_systemstate_19691231160455.log:9289 [Kernel messages (/bin/dmesg)] [  274.432629] ab79b000-ab7a3000 r-xp 00000000 fc:01 6210065    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_system_info.so
+dump_systemstate_19691231160455.log:9290 [Kernel messages (/bin/dmesg)] [  274.432647] ab7a3000-ab7a4000 r--p 00008000 fc:01 6210065    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_system_info.so
+dump_systemstate_19691231160455.log:9291 [Kernel messages (/bin/dmesg)] [  274.432662] ab7a4000-ab7a5000 rw-p 00009000 fc:01 6210065    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_system_info.so
+dump_systemstate_19691231160455.log:9292 [Kernel messages (/bin/dmesg)] [  274.432677] ab7a5000-ab7a8000 r-xp 00000000 fc:01 6209741    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_context_extension.so
+dump_systemstate_19691231160455.log:9293 [Kernel messages (/bin/dmesg)] [  274.432691] ab7a8000-ab7a9000 r--p 00003000 fc:01 6209741    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_context_extension.so
+dump_systemstate_19691231160455.log:9294 [Kernel messages (/bin/dmesg)] [  274.432705] ab7a9000-ab7aa000 rw-p 00004000 fc:01 6209741    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_context_extension.so
+dump_systemstate_19691231160455.log:9295 [Kernel messages (/bin/dmesg)] [  274.432720] ab7aa000-ab7b3000 r-xp 00000000 fc:01 6071756    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_boost.so
+dump_systemstate_19691231160455.log:9296 [Kernel messages (/bin/dmesg)] [  274.432733] ab7b3000-ab7b4000 r--p 00009000 fc:01 6071756    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_boost.so
+dump_systemstate_19691231160455.log:9297 [Kernel messages (/bin/dmesg)] [  274.432747] ab7b4000-ab7b5000 rw-p 0000a000 fc:01 6071756    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_boost.so
+dump_systemstate_19691231160455.log:9298 [Kernel messages (/bin/dmesg)] [  274.432760] ab7b5000-ab7b7000 r-xp 00000000 fc:01 6210155    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_unistd.so
+dump_systemstate_19691231160455.log:9299 [Kernel messages (/bin/dmesg)] [  274.432774] ab7b7000-ab7b8000 r--p 00002000 fc:01 6210155    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_unistd.so
+dump_systemstate_19691231160455.log:9300 [Kernel messages (/bin/dmesg)] [  274.432787] ab7b8000-ab7b9000 rw-p 00003000 fc:01 6210155    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_unistd.so
+dump_systemstate_19691231160455.log:9301 [Kernel messages (/bin/dmesg)] [  274.432802] ab7b9000-ab7bf000 r-xp 00000000 fc:01 6210226    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_window_util.so
+dump_systemstate_19691231160455.log:9302 [Kernel messages (/bin/dmesg)] [  274.432815] ab7bf000-ab7c0000 r--p 00006000 fc:01 6210226    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_window_util.so
+dump_systemstate_19691231160455.log:9303 [Kernel messages (/bin/dmesg)] [  274.432830] ab7c0000-ab7c1000 rw-p 00007000 fc:01 6210226    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_window_util.so
+dump_systemstate_19691231160455.log:9304 [Kernel messages (/bin/dmesg)] [  274.432844] ab7c1000-aba00000 r-xp 00000000 fc:01 6071424    /usr/apps/com.samsung.tv.native-home/bin/libma_com.samsung.tv.searchall.so
+dump_systemstate_19691231160455.log:9305 [Kernel messages (/bin/dmesg)] [  274.432858] aba00000-aba03000 r--p 0023f000 fc:01 6071424    /usr/apps/com.samsung.tv.native-home/bin/libma_com.samsung.tv.searchall.so
+dump_systemstate_19691231160455.log:9306 [Kernel messages (/bin/dmesg)] [  274.432873] aba03000-aba05000 rw-p 00242000 fc:01 6071424    /usr/apps/com.samsung.tv.native-home/bin/libma_com.samsung.tv.searchall.so
+dump_systemstate_19691231160455.log:9308 [Kernel messages (/bin/dmesg)] [  274.432900] aba07000-abca9000 r-xp 00000000 fc:01 6071168    /usr/apps/com.samsung.tv.native-home/bin/libma_com.samsung.tv.csfs.so
+dump_systemstate_19691231160455.log:9309 [Kernel messages (/bin/dmesg)] [  274.432919] abca9000-abcb2000 r--p 002a2000 fc:01 6071168    /usr/apps/com.samsung.tv.native-home/bin/libma_com.samsung.tv.csfs.so
+dump_systemstate_19691231160455.log:9310 [Kernel messages (/bin/dmesg)] [  274.432934] abcb2000-abcb5000 rw-p 002ab000 fc:01 6071168    /usr/apps/com.samsung.tv.native-home/bin/libma_com.samsung.tv.csfs.so
+dump_systemstate_19691231160455.log:9314 [Kernel messages (/bin/dmesg)] [  274.432982] abce3000-abee3000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 980]
+dump_systemstate_19691231160455.log:9316 [Kernel messages (/bin/dmesg)] [  274.433006] abee4000-ac0e4000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 979]
+dump_systemstate_19691231160455.log:9318 [Kernel messages (/bin/dmesg)] [  274.433030] ac0e5000-ac2e5000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 978]
+dump_systemstate_19691231160455.log:9320 [Kernel messages (/bin/dmesg)] [  274.433054] ac2e6000-ac4e6000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 977]
+dump_systemstate_19691231160455.log:9322 [Kernel messages (/bin/dmesg)] [  274.433078] ac4e7000-ac6e7000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 976]
+dump_systemstate_19691231160455.log:9324 [Kernel messages (/bin/dmesg)] [  274.433164] ac6e8000-ac8e8000 rw-p 00000000 00:00 0          [tstack: TA_native-home: 975]
+dump_systemstate_19691231160455.log:9371 [Kernel messages (/bin/dmesg)] [  274.433769] acc99000-acca8000 r-xp 00000000 fc:01 6210164    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_vconf.so
+dump_systemstate_19691231160455.log:9372 [Kernel messages (/bin/dmesg)] [  274.433782] acca8000-acca9000 r--p 0000f000 fc:01 6210164    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_vconf.so
+dump_systemstate_19691231160455.log:9373 [Kernel messages (/bin/dmesg)] [  274.433796] acca9000-accaa000 rw-p 00010000 fc:01 6210164    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_vconf.so
+dump_systemstate_19691231160455.log:9374 [Kernel messages (/bin/dmesg)] [  274.433810] accaa000-accb7000 r-xp 00000000 fc:01 6209845    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_file_navigator.so
+dump_systemstate_19691231160455.log:9375 [Kernel messages (/bin/dmesg)] [  274.433824] accb7000-accb8000 r--p 0000d000 fc:01 6209845    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_file_navigator.so
+dump_systemstate_19691231160455.log:9376 [Kernel messages (/bin/dmesg)] [  274.433838] accb8000-accb9000 rw-p 0000e000 fc:01 6209845    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_file_navigator.so
+dump_systemstate_19691231160455.log:9388 [Kernel messages (/bin/dmesg)] [  274.433997] adcfa000-add0f000 r-xp 00000000 fc:01 6209851    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_http_request.so
+dump_systemstate_19691231160455.log:9389 [Kernel messages (/bin/dmesg)] [  274.434011] add0f000-add10000 r--p 00015000 fc:01 6209851    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_http_request.so
+dump_systemstate_19691231160455.log:9390 [Kernel messages (/bin/dmesg)] [  274.434025] add10000-add11000 rw-p 00016000 fc:01 6209851    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_http_request.so
+dump_systemstate_19691231160455.log:9391 [Kernel messages (/bin/dmesg)] [  274.434039] add11000-add16000 r-xp 00000000 fc:01 6210254    /usr/apps/com.samsung.tv.native-home/lib/libnative-api-devgru-os.so.1.0.0
+dump_systemstate_19691231160455.log:9392 [Kernel messages (/bin/dmesg)] [  274.434054] add16000-add17000 r--p 00005000 fc:01 6210254    /usr/apps/com.samsung.tv.native-home/lib/libnative-api-devgru-os.so.1.0.0
+dump_systemstate_19691231160455.log:9393 [Kernel messages (/bin/dmesg)] [  274.434068] add17000-add18000 rw-p 00006000 fc:01 6210254    /usr/apps/com.samsung.tv.native-home/lib/libnative-api-devgru-os.so.1.0.0
+dump_systemstate_19691231160455.log:9394 [Kernel messages (/bin/dmesg)] [  274.434083] add18000-ade10000 r-xp 00000000 fc:01 6209664    /usr/apps/com.samsung.tv.native-home/lib/libcapi-dg-module.so.1.0.0
+dump_systemstate_19691231160455.log:9395 [Kernel messages (/bin/dmesg)] [  274.434096] ade10000-ade19000 r--p 000f8000 fc:01 6209664    /usr/apps/com.samsung.tv.native-home/lib/libcapi-dg-module.so.1.0.0
+dump_systemstate_19691231160455.log:9396 [Kernel messages (/bin/dmesg)] [  274.434111] ade19000-ade1a000 rw-p 00101000 fc:01 6209664    /usr/apps/com.samsung.tv.native-home/lib/libcapi-dg-module.so.1.0.0
+dump_systemstate_19691231160455.log:9397 [Kernel messages (/bin/dmesg)] [  274.434125] ade1a000-ae2d9000 r-xp 00000000 fc:01 6210432    /usr/apps/com.samsung.tv.native-home/lib/libone-ui-tv.so.2.0.0
+dump_systemstate_19691231160455.log:9398 [Kernel messages (/bin/dmesg)] [  274.434138] ae2d9000-ae2ec000 r--p 004bf000 fc:01 6210432    /usr/apps/com.samsung.tv.native-home/lib/libone-ui-tv.so.2.0.0
+dump_systemstate_19691231160455.log:9399 [Kernel messages (/bin/dmesg)] [  274.434152] ae2ec000-ae2f7000 rw-p 004d2000 fc:01 6210432    /usr/apps/com.samsung.tv.native-home/lib/libone-ui-tv.so.2.0.0
+dump_systemstate_19691231160455.log:9401 [Kernel messages (/bin/dmesg)] [  274.434177] ae2fa000-ae3b6000 r-xp 00000000 fc:01 6210265    /usr/apps/com.samsung.tv.native-home/lib/libnative-api-devgru-vivframework.so.2.0.0
+dump_systemstate_19691231160455.log:9402 [Kernel messages (/bin/dmesg)] [  274.434191] ae3b6000-ae3b7000 r--p 000bc000 fc:01 6210265    /usr/apps/com.samsung.tv.native-home/lib/libnative-api-devgru-vivframework.so.2.0.0
+dump_systemstate_19691231160455.log:9403 [Kernel messages (/bin/dmesg)] [  274.434205] ae3b7000-ae3b9000 rw-p 000bd000 fc:01 6210265    /usr/apps/com.samsung.tv.native-home/lib/libnative-api-devgru-vivframework.so.2.0.0
+dump_systemstate_19691231160455.log:9404 [Kernel messages (/bin/dmesg)] [  274.434221] ae3b9000-ae3c9000 r-xp 00000000 fc:01 6071402    /usr/apps/com.samsung.tv.native-home/bin/libnative-ui-app.so
+dump_systemstate_19691231160455.log:9405 [Kernel messages (/bin/dmesg)] [  274.434234] ae3c9000-ae3ca000 r--p 00010000 fc:01 6071402    /usr/apps/com.samsung.tv.native-home/bin/libnative-ui-app.so
+dump_systemstate_19691231160455.log:9406 [Kernel messages (/bin/dmesg)] [  274.434247] ae3ca000-ae3cb000 rw-p 00011000 fc:01 6071402    /usr/apps/com.samsung.tv.native-home/bin/libnative-ui-app.so
+dump_systemstate_19691231160455.log:10152 [Kernel messages (/bin/dmesg)] [  274.443913] [kpi_fault_info] [k] 1 -> p:0xb5ffe820 l:0x00000000 th:TA_native-home pro:TA_native-home ty:SIGABRT pgid:547
+dump_systemstate_19691231160455.log:10155 [Kernel messages (/bin/dmesg)] [  274.443951] [kpi_fault_info] [k] exe d_path : [/usr/bin/team-launcher]
+dump_systemstate_19691231160455.log:10159 [Kernel messages (/bin/dmesg)] [  274.444512] [Extended-Mincore] do_minimal_core called for signal 6 and comm TA_native-home and group_leader_comm TA_native-home
+dump_systemstate_19691231160455.log:10160 [Kernel messages (/bin/dmesg)] [  274.444526] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10209 [Kernel messages (/bin/dmesg)] [  274.649150] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10214 [Kernel messages (/bin/dmesg)] [  274.853190] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10215 [Kernel messages (/bin/dmesg)] [  275.059543] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10219 [Kernel messages (/bin/dmesg)] [  275.265124] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10222 [Kernel messages (/bin/dmesg)] [  275.473153] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10226 [Kernel messages (/bin/dmesg)] [  275.681183] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10227 [Kernel messages (/bin/dmesg)] [  275.885170] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10230 [Kernel messages (/bin/dmesg)] [  276.089161] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10235 [Kernel messages (/bin/dmesg)] [  276.293174] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10246 [Kernel messages (/bin/dmesg)] [  276.501418] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10262 [Kernel messages (/bin/dmesg)] [  276.705164] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10263 [Kernel messages (/bin/dmesg)] [  276.909143] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10266 [Kernel messages (/bin/dmesg)] [  277.113173] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10268 [Kernel messages (/bin/dmesg)] [  277.321164] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10270 [Kernel messages (/bin/dmesg)] [  277.525553] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10274 [Kernel messages (/bin/dmesg)] [  277.729173] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10276 [Kernel messages (/bin/dmesg)] [  277.937161] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10277 [Kernel messages (/bin/dmesg)] [  278.141186] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10281 [Kernel messages (/bin/dmesg)] [  278.345168] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10282 [Kernel messages (/bin/dmesg)] [  278.549419] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10286 [Kernel messages (/bin/dmesg)] [  278.753175] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10287 [Kernel messages (/bin/dmesg)] [  278.957155] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10289 [Kernel messages (/bin/dmesg)] [  279.161132] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10293 [Kernel messages (/bin/dmesg)] [  279.369171] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10294 [Kernel messages (/bin/dmesg)] [  279.573453] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10308 [Kernel messages (/bin/dmesg)] [  279.777161] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10311 [Kernel messages (/bin/dmesg)] [  279.981135] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10313 [Kernel messages (/bin/dmesg)] [  280.185143] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10316 [Kernel messages (/bin/dmesg)] [  280.389152] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10317 [Kernel messages (/bin/dmesg)] [  280.593134] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10330 [Kernel messages (/bin/dmesg)] [  280.797154] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10333 [Kernel messages (/bin/dmesg)] [  281.005183] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10335 [Kernel messages (/bin/dmesg)] [  281.209215] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10337 [Kernel messages (/bin/dmesg)] [  281.413215] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10345 [Kernel messages (/bin/dmesg)] [  281.617194] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10349 [Kernel messages (/bin/dmesg)] [  281.821191] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10350 [Kernel messages (/bin/dmesg)] [  282.025355] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10354 [Kernel messages (/bin/dmesg)] [  282.229444] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10355 [Kernel messages (/bin/dmesg)] [  282.433195] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10359 [Kernel messages (/bin/dmesg)] [  282.637185] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10361 [Kernel messages (/bin/dmesg)] [  282.841199] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10362 [Kernel messages (/bin/dmesg)] [  283.045203] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10366 [Kernel messages (/bin/dmesg)] [  283.249204] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10368 [Kernel messages (/bin/dmesg)] [  283.453202] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10369 [Kernel messages (/bin/dmesg)] [  283.657202] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10373 [Kernel messages (/bin/dmesg)] [  283.861246] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10374 [Kernel messages (/bin/dmesg)] [  284.065192] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10377 [Kernel messages (/bin/dmesg)] [  284.269180] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10381 [Kernel messages (/bin/dmesg)] [  284.473196] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10382 [Kernel messages (/bin/dmesg)] [  284.677444] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10386 [Kernel messages (/bin/dmesg)] [  284.881431] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10398 [Kernel messages (/bin/dmesg)] [  285.085200] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10400 [Kernel messages (/bin/dmesg)] [  285.289224] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10403 [Kernel messages (/bin/dmesg)] [  285.493135] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10404 [Kernel messages (/bin/dmesg)] [  285.697141] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10406 [Kernel messages (/bin/dmesg)] [  285.901129] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10409 [Kernel messages (/bin/dmesg)] [  286.106636] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10411 [Kernel messages (/bin/dmesg)] [  286.309196] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10412 [Kernel messages (/bin/dmesg)] [  286.513150] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10417 [Kernel messages (/bin/dmesg)] [  286.717144] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10427 [Kernel messages (/bin/dmesg)] [  286.921150] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10430 [Kernel messages (/bin/dmesg)] [  287.129149] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10432 [Kernel messages (/bin/dmesg)] [  287.333154] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10434 [Kernel messages (/bin/dmesg)] [  287.537167] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10437 [Kernel messages (/bin/dmesg)] [  287.741153] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10441 [Kernel messages (/bin/dmesg)] [  287.945159] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10442 [Kernel messages (/bin/dmesg)] [  288.149170] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10446 [Kernel messages (/bin/dmesg)] [  288.353132] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10447 [Kernel messages (/bin/dmesg)] [  288.558761] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10448 [Kernel messages (/bin/dmesg)] [  288.761200] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10452 [Kernel messages (/bin/dmesg)] [  288.965188] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10466 [Kernel messages (/bin/dmesg)] [  289.169217] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10469 [Kernel messages (/bin/dmesg)] [  289.373344] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10470 [Kernel messages (/bin/dmesg)] [  289.577206] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10471 [Kernel messages (/bin/dmesg)] [  289.781196] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10475 [Kernel messages (/bin/dmesg)] [  289.985224] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10477 [Kernel messages (/bin/dmesg)] [  290.189216] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10478 [Kernel messages (/bin/dmesg)] [  290.393687] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10481 [Kernel messages (/bin/dmesg)] [  290.597200] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10482 [Kernel messages (/bin/dmesg)] [  290.801209] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10483 [Kernel messages (/bin/dmesg)] [  291.005236] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10491 [Kernel messages (/bin/dmesg)] [  291.209292] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10494 [Kernel messages (/bin/dmesg)] [  291.413209] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10502 [Kernel messages (/bin/dmesg)] [  291.617192] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10506 [Kernel messages (/bin/dmesg)] [  291.821193] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10514 [Kernel messages (/bin/dmesg)] [  292.025359] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10520 [Kernel messages (/bin/dmesg)] [  292.229218] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10521 [Kernel messages (/bin/dmesg)] [  292.433217] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10524 [Kernel messages (/bin/dmesg)] [  292.637194] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10527 [Kernel messages (/bin/dmesg)] [  292.841213] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10528 [Kernel messages (/bin/dmesg)] [  293.045498] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10531 [Kernel messages (/bin/dmesg)] [  293.249185] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10545 [Kernel messages (/bin/dmesg)] [  293.453182] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10547 [Kernel messages (/bin/dmesg)] [  293.657230] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10550 [Kernel messages (/bin/dmesg)] [  293.861207] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10552 [Kernel messages (/bin/dmesg)] [  294.065195] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10556 [Kernel messages (/bin/dmesg)] [  294.269188] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10560 [Kernel messages (/bin/dmesg)] [  294.473349] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10561 [Kernel messages (/bin/dmesg)] [  294.677202] [Extended-Mincore] [TA_native-home | 547] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160455.log:10562 [Kernel messages (/bin/dmesg)] [  294.881211] [Extended-Mincore] [TA_native-home | 547] get_coredump_config returned with core_type = -1
+dump_systemstate_19691231160455.log:10568 [Kernel messages (/bin/dmesg)] [  294.891083] Create pid : 547 coredump file to USB mount dir /opt/media/USBDriveA1/TEMP_Coredump.TA_native-home(team-launcher).547.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+dump_systemstate_19691231160841.log:3237 [Kernel messages (/bin/dmesg)] [  332.564474] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3238 [Kernel messages (/bin/dmesg)] [  332.564515] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3239 [Kernel messages (/bin/dmesg)] [  332.571564] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3240 [Kernel messages (/bin/dmesg)] [  332.571602] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3248 [Kernel messages (/bin/dmesg)] [  332.822547] [bptime] process open : TA_native-home(1480)
+dump_systemstate_19691231160841.log:3251 [Kernel messages (/bin/dmesg)] [  333.021784] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3252 [Kernel messages (/bin/dmesg)] [  333.021827] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3258 [Kernel messages (/bin/dmesg)] [  333.384156] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3259 [Kernel messages (/bin/dmesg)] [  333.384200] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3265 [Kernel messages (/bin/dmesg)] [  333.666646] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3266 [Kernel messages (/bin/dmesg)] [  333.666681] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3270 [Kernel messages (/bin/dmesg)] [  333.792515] lwipc: [  608   TA_native-home] c#0 '/run/mused/muse_server_ready', status=0
+dump_systemstate_19691231160841.log:3271 [Kernel messages (/bin/dmesg)] [  333.792560] lwipc: [  608   TA_native-home] sleep, timeout=20000
+dump_systemstate_19691231160841.log:3362 [Kernel messages (/bin/dmesg)] [  335.117719] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3363 [Kernel messages (/bin/dmesg)] [  335.117762] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3389 [Kernel messages (/bin/dmesg)] [  335.663846] [STACK EARLY EXTENSION] kernel stack for Comm: TA_native-home PID: 1593 sp: f01f9300
+dump_systemstate_19691231160841.log:3406 [Kernel messages (/bin/dmesg)] [  335.927502] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=17864
+dump_systemstate_19691231160841.log:3432 [Kernel messages (/bin/dmesg)] [  336.702992] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3433 [Kernel messages (/bin/dmesg)] [  336.703048] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3451 [Kernel messages (/bin/dmesg)] [  337.184899] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3452 [Kernel messages (/bin/dmesg)] [  337.184948] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3516 [Kernel messages (/bin/dmesg)] [  339.330427] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:3517 [Kernel messages (/bin/dmesg)] [  339.330471] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3547 [Kernel messages (/bin/dmesg)] [  340.115348] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3548 [Kernel messages (/bin/dmesg)] [  340.115403] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3550 [Kernel messages (/bin/dmesg)] [  340.150865] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3551 [Kernel messages (/bin/dmesg)] [  340.150946] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3678 [Kernel messages (/bin/dmesg)] [  341.260608] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3679 [Kernel messages (/bin/dmesg)] [  341.260656] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3684 [Kernel messages (/bin/dmesg)] [  341.296856] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3685 [Kernel messages (/bin/dmesg)] [  341.296874] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3990 [Kernel messages (/bin/dmesg)] [  342.188058] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3991 [Kernel messages (/bin/dmesg)] [  342.188094] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:3995 [Kernel messages (/bin/dmesg)] [  342.233665] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:3996 [Kernel messages (/bin/dmesg)] [  342.233722] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4043 [Kernel messages (/bin/dmesg)] [  343.386948] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4044 [Kernel messages (/bin/dmesg)] [  343.387000] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4045 [Kernel messages (/bin/dmesg)] [  343.415215] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4046 [Kernel messages (/bin/dmesg)] [  343.415253] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:4060 [Kernel messages (/bin/dmesg)] [  343.972106] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:4061 [Kernel messages (/bin/dmesg)] [  343.972144] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5789 [Kernel messages (/bin/dmesg)] [  403.682961] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5790 [Kernel messages (/bin/dmesg)] [  403.683008] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5814 [Kernel messages (/bin/dmesg)] [  404.991900] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5815 [Kernel messages (/bin/dmesg)] [  404.991942] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5816 [Kernel messages (/bin/dmesg)] [  405.042241] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5817 [Kernel messages (/bin/dmesg)] [  405.042284] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5831 [Kernel messages (/bin/dmesg)] [  405.786756] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5832 [Kernel messages (/bin/dmesg)] [  405.786799] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5836 [Kernel messages (/bin/dmesg)] [  405.826202] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:5837 [Kernel messages (/bin/dmesg)] [  405.826635] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5855 [Kernel messages (/bin/dmesg)] [  406.200831] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5856 [Kernel messages (/bin/dmesg)] [  406.200883] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:5857 [Kernel messages (/bin/dmesg)] [  406.218700] lwipc: [  608   TA_native-home] c#0 '/tmp/source_service_ready', status=1
+dump_systemstate_19691231160841.log:5858 [Kernel messages (/bin/dmesg)] [  406.218747] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+dump_systemstate_19691231160841.log:6042 [Kernel messages (/bin/dmesg)] [  408.200229] lwipc: [  608   TA_native-home] c#0 '/tmp/deviced-ready', status=1
+dump_systemstate_19691231160841.log:6043 [Kernel messages (/bin/dmesg)] [  408.200276] lwipc: [  608   TA_native-home] wake-up, event=<null>, ret=4
+
+### home-mainhub: last 300 matches across both reports (110 available)
+dump_systemstate_19691231160841.log:7701 [Kernel messages (/bin/dmesg)] [  500.417004] deliver signal SIG : 6, home-mainhub(719), print_deliver_signal
+dump_systemstate_19691231160841.log:7787 [Kernel messages (/bin/dmesg)] [  500.418611] CPU: 0 UID: 5001 PID: 719 Comm: home-mainhub Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+dump_systemstate_19691231160841.log:7802 [Kernel messages (/bin/dmesg)] [  500.418743] 00418000-00467000 r-xp 00000000 b3:15 7678       /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub
+dump_systemstate_19691231160841.log:7803 [Kernel messages (/bin/dmesg)] [  500.418759] 00467000-00468000 r--p 0004f000 b3:15 7678       /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub
+dump_systemstate_19691231160841.log:7804 [Kernel messages (/bin/dmesg)] [  500.418773] 00468000-00469000 rw-p 00050000 b3:15 7678       /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub
+dump_systemstate_19691231160841.log:8922 [Kernel messages (/bin/dmesg)] [  500.433981] [kpi_fault_info] [k] 2 -> p:0xb58f0458 l:0x00000000 th:home-mainhub pro:home-mainhub ty:SIGABRT pgid:719
+dump_systemstate_19691231160841.log:8925 [Kernel messages (/bin/dmesg)] [  500.434020] [kpi_fault_info] [k] exe d_path : [/opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub]
+dump_systemstate_19691231160841.log:8930 [Kernel messages (/bin/dmesg)] [  500.437613] [Extended-Mincore] do_minimal_core called for signal 6 and comm home-mainhub and group_leader_comm home-mainhub
+dump_systemstate_19691231160841.log:8931 [Kernel messages (/bin/dmesg)] [  500.437632] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:8932 [Kernel messages (/bin/dmesg)] [  500.641129] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:8933 [Kernel messages (/bin/dmesg)] [  500.849369] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:8986 [Kernel messages (/bin/dmesg)] [  501.057183] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:8988 [Kernel messages (/bin/dmesg)] [  501.261148] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:8989 [Kernel messages (/bin/dmesg)] [  501.465130] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:8994 [Kernel messages (/bin/dmesg)] [  501.669176] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9001 [Kernel messages (/bin/dmesg)] [  501.877159] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9005 [Kernel messages (/bin/dmesg)] [  502.077155] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9009 [Kernel messages (/bin/dmesg)] [  502.281186] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9010 [Kernel messages (/bin/dmesg)] [  502.489427] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9014 [Kernel messages (/bin/dmesg)] [  502.693174] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9015 [Kernel messages (/bin/dmesg)] [  502.897174] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9017 [Kernel messages (/bin/dmesg)] [  503.101144] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9021 [Kernel messages (/bin/dmesg)] [  503.305126] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9033 [Kernel messages (/bin/dmesg)] [  503.509353] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9034 [Kernel messages (/bin/dmesg)] [  503.717363] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9037 [Kernel messages (/bin/dmesg)] [  503.925121] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9040 [Kernel messages (/bin/dmesg)] [  504.125178] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9048 [Kernel messages (/bin/dmesg)] [  504.333116] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9052 [Kernel messages (/bin/dmesg)] [  504.537136] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9053 [Kernel messages (/bin/dmesg)] [  504.741359] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9056 [Kernel messages (/bin/dmesg)] [  504.945158] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9059 [Kernel messages (/bin/dmesg)] [  505.149139] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9100 [Kernel messages (/bin/dmesg)] [  505.353169] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9110 [Kernel messages (/bin/dmesg)] [  505.557214] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9115 [Kernel messages (/bin/dmesg)] [  505.761210] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9121 [Kernel messages (/bin/dmesg)] [  505.966040] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9125 [Kernel messages (/bin/dmesg)] [  506.169172] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9130 [Kernel messages (/bin/dmesg)] [  506.373142] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9135 [Kernel messages (/bin/dmesg)] [  506.577146] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9138 [Kernel messages (/bin/dmesg)] [  506.781435] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9144 [Kernel messages (/bin/dmesg)] [  506.989132] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9150 [Kernel messages (/bin/dmesg)] [  507.193133] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9154 [Kernel messages (/bin/dmesg)] [  507.401165] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9158 [Kernel messages (/bin/dmesg)] [  507.605118] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9173 [Kernel messages (/bin/dmesg)] [  507.809138] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9175 [Kernel messages (/bin/dmesg)] [  508.013138] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9181 [Kernel messages (/bin/dmesg)] [  508.217120] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9186 [Kernel messages (/bin/dmesg)] [  508.421119] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9187 [Kernel messages (/bin/dmesg)] [  508.629119] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9190 [Kernel messages (/bin/dmesg)] [  508.837121] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9191 [Kernel messages (/bin/dmesg)] [  509.045133] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9201 [Kernel messages (/bin/dmesg)] [  509.249139] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9213 [Kernel messages (/bin/dmesg)] [  509.457132] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9223 [Kernel messages (/bin/dmesg)] [  509.661280] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9228 [Kernel messages (/bin/dmesg)] [  509.865130] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9246 [Kernel messages (/bin/dmesg)] [  510.071488] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9257 [Kernel messages (/bin/dmesg)] [  510.277199] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9266 [Kernel messages (/bin/dmesg)] [  510.481200] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9272 [Kernel messages (/bin/dmesg)] [  510.685310] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9324 [Kernel messages (/bin/dmesg)] [  510.906555] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9407 [Kernel messages (/bin/dmesg)] [  511.122428] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9410 [Kernel messages (/bin/dmesg)] [  511.330665] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9572 [Kernel messages (/bin/dmesg)] [  511.533179] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9575 [Kernel messages (/bin/dmesg)] [  511.737604] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9591 [Kernel messages (/bin/dmesg)] [  511.941879] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9599 [Kernel messages (/bin/dmesg)] [  512.149195] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9674 [Kernel messages (/bin/dmesg)] [  512.353158] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9718 [Kernel messages (/bin/dmesg)] [  512.561236] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9775 [Kernel messages (/bin/dmesg)] [  512.765276] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9887 [Kernel messages (/bin/dmesg)] [  512.973253] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9917 [Kernel messages (/bin/dmesg)] [  513.181149] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9926 [Kernel messages (/bin/dmesg)] [  513.385440] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9930 [Kernel messages (/bin/dmesg)] [  513.593219] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9934 [Kernel messages (/bin/dmesg)] [  513.801407] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9940 [Kernel messages (/bin/dmesg)] [  514.009205] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9949 [Kernel messages (/bin/dmesg)] [  514.217137] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9960 [Kernel messages (/bin/dmesg)] [  514.421158] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9961 [Kernel messages (/bin/dmesg)] [  514.625148] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9965 [Kernel messages (/bin/dmesg)] [  514.829168] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9973 [Kernel messages (/bin/dmesg)] [  515.033116] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9976 [Kernel messages (/bin/dmesg)] [  515.237123] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9983 [Kernel messages (/bin/dmesg)] [  515.441137] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9988 [Kernel messages (/bin/dmesg)] [  515.649135] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9989 [Kernel messages (/bin/dmesg)] [  515.853129] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:9990 [Kernel messages (/bin/dmesg)] [  516.057133] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10005 [Kernel messages (/bin/dmesg)] [  516.261133] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10014 [Kernel messages (/bin/dmesg)] [  516.465122] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10020 [Kernel messages (/bin/dmesg)] [  516.669130] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10029 [Kernel messages (/bin/dmesg)] [  516.873144] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10033 [Kernel messages (/bin/dmesg)] [  517.077133] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10045 [Kernel messages (/bin/dmesg)] [  517.285303] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10050 [Kernel messages (/bin/dmesg)] [  517.493153] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10052 [Kernel messages (/bin/dmesg)] [  517.697160] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10055 [Kernel messages (/bin/dmesg)] [  517.901294] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10056 [Kernel messages (/bin/dmesg)] [  518.105146] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10062 [Kernel messages (/bin/dmesg)] [  518.309128] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10069 [Kernel messages (/bin/dmesg)] [  518.513122] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10070 [Kernel messages (/bin/dmesg)] [  518.717166] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10076 [Kernel messages (/bin/dmesg)] [  518.921152] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10080 [Kernel messages (/bin/dmesg)] [  519.129234] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10083 [Kernel messages (/bin/dmesg)] [  519.334117] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10088 [Kernel messages (/bin/dmesg)] [  519.537284] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10092 [Kernel messages (/bin/dmesg)] [  519.741259] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10096 [Kernel messages (/bin/dmesg)] [  519.945438] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10100 [Kernel messages (/bin/dmesg)] [  520.149182] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10112 [Kernel messages (/bin/dmesg)] [  520.353181] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10117 [Kernel messages (/bin/dmesg)] [  520.561167] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10118 [Kernel messages (/bin/dmesg)] [  520.765126] [Extended-Mincore] [home-mainhub | 719] Waiting for get_coredump_config to return..
+dump_systemstate_19691231160841.log:10119 [Kernel messages (/bin/dmesg)] [  520.969141] [Extended-Mincore] [home-mainhub | 719] get_coredump_config returned with core_type = -1
+dump_systemstate_19691231160841.log:10122 [Kernel messages (/bin/dmesg)] [  520.983806] Create pid : 719 coredump file to USB mount dir /opt/media/USBDriveA1/TEMP_Coredump.home-mainhub.719.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+

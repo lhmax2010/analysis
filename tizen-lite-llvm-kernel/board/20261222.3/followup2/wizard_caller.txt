@@ -1,0 +1,16 @@
+### grep -rl FocusedStateBGResourceFolder /usr/share/dotnet.tizen /usr/apps /opt/usr/apps /usr/lib 2>/dev/null | head -20
+/opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll
+
+### rpm -qf /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll 2>&1
+file /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll is not owned by any package
+not available: host RC 0, shell RC 1
+
+### stat -Lc '%s bytes' /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll 2>&1
+205824 bytes
+
+### strings -n 6 /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll | grep -iE 'FLUX.Component|10\.1\.0\.' | head -20
+/bin/sh: strings: command not found
+
+### Explicit FLUX assembly version for /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll
+not available
+
