@@ -1,0 +1,163 @@
+### dlogutil -d 2>/dev/null | grep -iE 'team-launcher|native-home|mainhub|SIGABRT|signal 6|ANR|not respond|watchdog|deadlock|kill' | tail -300
+not available
+
+### find / -xdev -maxdepth 5 -iname '*deadlock*' 2>/dev/null | head -20
+/etc/smart-deadlock.conf
+/usr/bin/smart-deadlock-mgr.sh
+/usr/lib/libsmart-deadlock.so
+/usr/lib/libsmart-deadlock_perf.so
+/usr/lib/systemd/system/smart-deadlock.service
+
+### if [ -f /etc/smart-deadlock.conf ] && LC_ALL=C grep -Iq . /etc/smart-deadlock.conf 2>/dev/null; then tail -200 /etc/smart-deadlock.conf; fi
+# smart-deadlock.conf
+
+# Settings for year=2023
+# Timeout added based on PSI values in msec
+psi_additional_timeout_delay=30000
+# Threshold values based on which timeout addition will be decided
+high_cpu_psi_threshold=70
+low_cpu_psi_threshold=40
+# Time after which SMDL starts monitoring of processes
+smdl_skip_time=200
+# Decides whether to disable/enable monitoring of background apps(yes/no)
+background_app_disable=no
+# Decides whther a process is in background or foreground
+oom_score_threshold=270
+
+# Settings for year=2024
+# Timeout added based on PSI values in msec
+psi_additional_timeout_delay=30000
+# Threshold values based on which timeout addition will be decided
+high_cpu_psi_threshold=70
+low_cpu_psi_threshold=40
+# Time after which SMDL starts monitoring of processes
+smdl_skip_time=200
+# Decides whether to disable/enable monitoring of background apps(yes/no)
+background_app_disable=no
+# Decides whther a process is in background or foreground
+oom_score_threshold=270
+
+# Settings for year=2025
+# Timeout added based on PSI values in msec
+psi_additional_timeout_delay=30000
+# Threshold values based on which timeout addition will be decided
+high_cpu_psi_threshold=70
+low_cpu_psi_threshold=40
+# Time after which SMDL starts monitoring of processes
+smdl_skip_time=200
+# Decides whether to disable/enable monitoring of background apps(yes/no)
+background_app_disable=no
+# Decides whther a process is in background or foreground
+oom_score_threshold=270
+
+### if [ -f /usr/bin/smart-deadlock-mgr.sh ] && LC_ALL=C grep -Iq . /usr/bin/smart-deadlock-mgr.sh 2>/dev/null; then tail -200 /usr/bin/smart-deadlock-mgr.sh; fi
+#!/bin/bash
+#title           :smart-deadlock-mgr.sh
+#description     :This script is called from smart-deadlock service file to read conf file and insert smart-deadlock module with parameters read from conf
+#author		 :r1.sharma <Rahul Sharma>
+#date            :20241108
+#version         :0.1
+#usage		 :/usr/bin/smart-deadlock-mgr.sh --init
+
+# Check if the /opt/etc/smart-deadlock.conf file exists
+if [ -f "/opt/etc/smart-deadlock.conf" ]; then
+    smdl_conf_path="/opt/etc/smart-deadlock.conf"
+else
+    smdl_conf_path="/etc/smart-deadlock.conf"
+fi
+module_name="smart_deadlock.ko"
+module_path="/usr/lib/modules/linux/kernel/$module_name"
+
+# Global Variables
+declare -a config_vars
+current_year=0
+min_supported_year=0
+max_supported_year=0
+
+# Function to get the current year, minimum supported year, and maximum supported year
+get_year() {
+    current_year=$(modinfo "$module_path" | grep '^description' | sed 's/.*\([0-9]\{4\}\).*/\1/')
+    min_supported_year=$(awk -F'=' '/year=/ {print $2}' "$smdl_conf_path" | head -n 1)
+    max_supported_year=$(awk -F'=' '/year=/ {print $2}' "$smdl_conf_path" | tail -n 1)
+    if [[ ! "$current_year" =~ ^[0-9]+$ ]] || [[ "$current_year" -lt "$min_supported_year" || "$current_year" -gt "$max_supported_year" ]]; then
+	current_year=$max_supported_year
+    fi
+}
+
+# Function to read configuration variables from the file
+read_config() {
+    local start_line=$(awk -F'=' "/year=${current_year}/ {print NR}" "$smdl_conf_path")
+    local end_line=$(wc -l < "$smdl_conf_path")
+	if [[ "$current_year" != "$max_supported_year" ]]; then
+	        end_line=$(awk -F'=' "/year=$(($current_year + 1))/ {print NR}" "$smdl_conf_path")
+	fi
+        string=`sed -n $[$start_line + 1]','$[$end_line]p $smdl_conf_path`
+        while IFS='=' read -r key value; do
+         if [[ "$key" =~ ^[a-zA-Z0-9_]+$ ]] && [[ -n "$value" ]]; then
+                config_vars+=("$key" "$value")
+        fi  
+        done < <(echo "$string")
+}
+
+# Function to create the insmod command with the relevant variables
+create_command() {
+    local cmd="/sbin/insmod $module_path"
+    local i=0
+
+    while [ $i -lt $((${#config_vars[@]} - 1)) ]; do
+        local key="${config_vars[$i]}"
+        local value="${config_vars[$((i+1))]}"
+        cmd="$cmd $key=$value"
+        i=$((i+2))
+    done
+    echo "$cmd"
+}
+
+# Print usage if no arguments are provided
+if [ $# -eq 0 ]; then
+        echo "usage: `basename $0` [options]"
+        echo "options include:"
+        echo "    --init                                                                : Insert smdl module"
+        echo "    --disable                                                             : Remove smdl module"
+        exit 1
+fi
+
+case $1 in
+        "--init")
+                # Get the current year, minimum supported year, and maximum supported year
+                get_year
+
+                # Read configuration variables from the file
+                read_config
+
+                # Create the insmod command with the relevant variables
+                cmd=$(create_command)
+
+                # Execute the insmod command
+                echo "$cmd"
+                eval "$cmd"
+                ;;
+        "--disable")
+                echo "smart-deadlock disable mode. Module not inserted"
+                ;;
+        *)
+                echo "Unknown option: $1"
+                exit 1
+esac
+
+### if [ -f /usr/lib/libsmart-deadlock.so ] && LC_ALL=C grep -Iq . /usr/lib/libsmart-deadlock.so 2>/dev/null; then tail -200 /usr/lib/libsmart-deadlock.so; fi
+not available
+
+### if [ -f /usr/lib/libsmart-deadlock_perf.so ] && LC_ALL=C grep -Iq . /usr/lib/libsmart-deadlock_perf.so 2>/dev/null; then tail -200 /usr/lib/libsmart-deadlock_perf.so; fi
+not available
+
+### if [ -f /usr/lib/systemd/system/smart-deadlock.service ] && LC_ALL=C grep -Iq . /usr/lib/systemd/system/smart-deadlock.service 2>/dev/null; then tail -200 /usr/lib/systemd/system/smart-deadlock.service; fi
+#RPAC=hXMKReI]ASAao[vEWpRPcLLIkh]kwjFMwNsnKH^L_mMJAoDjInuHejuKVIOnphzhVOflZOSmzMck|hTlco~kQMzoTHWnhIJkPjbowHaoKNakviDnZoRlhIBOfmNk^HDOtIcLjh}NhI]nONVONOCMzJFO_KtjFI|msOan^j}nhkFN}nrHfjPLZLIntJakMhflsJclUhqOmIpJrcRWA
+[Unit]
+Description=Load smart-deadlock module (perf/rel)
+DefaultDependencies=no
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/smart-deadlock-mgr.sh --init
+

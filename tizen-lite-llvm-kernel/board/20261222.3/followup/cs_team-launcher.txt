@@ -1,0 +1,408 @@
+### TA_native-home_19691231160455.cs — requested section content, original order
+Signal: 6
+     Memory Stat:
+                    0:  =================================================================================
+                    1:                   VMSize    Rss  Rss_max  Shared  Private    Pss   Swap Swap_pss
+                    2:     Process Cur:  207928  14820    30976   14024      796   1772   6188   6160 (kB)
+                    3:        Code Cur:       4      0        4       0        0      0      0      0 (kB)
+                    4:     Data_RO Cur:       4      0        4       0        0      0      4      4 (kB)
+                    5:     Data_RW Cur:       4      0        8       0        0      0      4      4 (kB)
+                    6:     LibCode Cur:  100508  13616    23720   13592       24    993      0      0 (kB)
+                    7:  LibData_RO Cur:   50984     72     1844       0       72     72   1772   1764 (kB)
+                    8:  LibData_RW Cur:    1044     80     1124       0       80     80    932    932 (kB)
+                    9:    Heap-BRK Cur:    3780    496     2804       0      496    496   2412   2412 (kB)
+                   10:       Stack Cur:   43320     64       84       4       60     60    272    272 (kB)
+                   11:         Shm Cur:    2524    292        0     292        0      5     20      0 (kB)
+                   12:         Dev Cur:      12      0        0       0        0      0      0      0 (kB)
+                   13:       Other Cur:    5744    200     1524     136       64     66    772    772 (kB)
+                   14:  =================================================================================
+                   15:        Anon Cur:   50324    624     3648      24      600    600   3144   3144 (kB)
+                   16:        File Cur:  157604  14196    27336   14000      196   1172   3044   3016 (kB)
+     Memory Maps:
+                    0: 004af000-004b0000 r-xp 00000000 00:14 12576225   /usr/bin/team-launcher
+                    1: Size:                  4 kB
+                    2: KernelPageSize:        4 kB
+                    3: MMUPageSize:           4 kB
+                    4: Rss:                   0 kB
+                    5: Pss:                   0 kB
+                    6: Pss_Dirty:             0 kB
+                    7: Shared_Clean:          0 kB
+                    8: Shared_Dirty:          0 kB
+                    9: Private_Clean:         0 kB
+                   10: Private_Dirty:         0 kB
+                   11: Referenced:            0 kB
+                   12: Anonymous:             0 kB
+                   13: KSM:                   0 kB
+                   14: LazyFree:              0 kB
+                   15: AnonHugePages:         0 kB
+                   16: ShmemPmdMapped:        0 kB
+                   17: FilePmdMapped:         0 kB
+                   18: Shared_Hugetlb:        0 kB
+                   19: Private_Hugetlb:       0 kB
+                   20: Swap:                  0 kB
+                   21: SwapPss:               0 kB
+                   22: Locked:                0 kB
+                   23: THPeligible:           0
+                   24: VmFlags: rd ex mr mw me 
+                   25: 004b0000-004b1000 r--p 00001000 00:14 12576225   /usr/bin/team-launcher
+                   26: Size:                  4 kB
+                   27: KernelPageSize:        4 kB
+                   28: MMUPageSize:           4 kB
+                   29: Rss:                   0 kB
+                   30: Pss:                   0 kB
+                   31: Pss_Dirty:             0 kB
+                   32: Shared_Clean:          0 kB
+                   33: Shared_Dirty:          0 kB
+                   34: Private_Clean:         0 kB
+                   35: Private_Dirty:         0 kB
+                   36: Referenced:            0 kB
+                   37: Anonymous:             0 kB
+                   38: KSM:                   0 kB
+                   39: LazyFree:              0 kB
+                   40: AnonHugePages:         0 kB
+                   41: ShmemPmdMapped:        0 kB
+                   42: FilePmdMapped:         0 kB
+                   43: Shared_Hugetlb:        0 kB
+                   44: Private_Hugetlb:       0 kB
+                   45: Swap:                  4 kB
+                   46: SwapPss:               4 kB
+                   47: Locked:                0 kB
+                   48: THPeligible:           0
+                   49: VmFlags: rd mr mw me ac 
+                   50: 004b1000-004b2000 rw-p 00002000 00:14 12576225   /usr/bin/team-launcher
+                   51: Size:                  4 kB
+                   52: KernelPageSize:        4 kB
+                   53: MMUPageSize:           4 kB
+                   54: Rss:                   0 kB
+                   55: Pss:                   0 kB
+                   56: Pss_Dirty:             0 kB
+                   57: Shared_Clean:          0 kB
+                   58: Shared_Dirty:          0 kB
+                   59: Private_Clean:         0 kB
+                   60: Private_Dirty:         0 kB
+                   61: Referenced:            0 kB
+                   62: Anonymous:             0 kB
+                   63: KSM:                   0 kB
+                   64: LazyFree:              0 kB
+                   65: AnonHugePages:         0 kB
+                   66: ShmemPmdMapped:        0 kB
+                   67: FilePmdMapped:         0 kB
+                   68: Shared_Hugetlb:        0 kB
+                   69: Private_Hugetlb:       0 kB
+                   70: Swap:                  4 kB
+                   71: SwapPss:               4 kB
+                   72: Locked:                0 kB
+                   73: THPeligible:           0
+                   74: VmFlags: rd wr mr mw me ac 
+                   75: 0102c000-013dd000 rw-p 00000000 00:00 0          [heap]
+                   76: Size:               3780 kB
+                   77: KernelPageSize:        4 kB
+                   78: MMUPageSize:           4 kB
+                   79: Rss:                 496 kB
+                   80: Pss:                 496 kB
+                   81: Pss_Dirty:           492 kB
+                   82: Shared_Clean:          0 kB
+                   83: Shared_Dirty:          0 kB
+                   84: Private_Clean:         4 kB
+                   85: Private_Dirty:       492 kB
+                   86: Referenced:          472 kB
+                   87: Anonymous:           496 kB
+                   88: KSM:                   0 kB
+                   89: LazyFree:              0 kB
+                   90: AnonHugePages:         0 kB
+                   91: ShmemPmdMapped:        0 kB
+                   92: FilePmdMapped:         0 kB
+                   93: Shared_Hugetlb:        0 kB
+                   94: Private_Hugetlb:       0 kB
+                   95: Swap:               2412 kB
+                   96: SwapPss:            2412 kB
+                   97: Locked:                0 kB
+                   98: THPeligible:           0
+                   99: VmFlags: rd wr mr mw me ac 
+                  100: a99f0000-a9a61000 r-xp 00000000 00:14 6210106    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tvs.so
+                  101: Size:                452 kB
+                  102: KernelPageSize:        4 kB
+                  103: MMUPageSize:           4 kB
+                  104: Rss:                   0 kB
+                  105: Pss:                   0 kB
+                  106: Pss_Dirty:             0 kB
+                  107: Shared_Clean:          0 kB
+                  108: Shared_Dirty:          0 kB
+                  109: Private_Clean:         0 kB
+                  110: Private_Dirty:         0 kB
+                  111: Referenced:            0 kB
+                  112: Anonymous:             0 kB
+                  113: KSM:                   0 kB
+                  114: LazyFree:              0 kB
+                  115: AnonHugePages:         0 kB
+                  116: ShmemPmdMapped:        0 kB
+                  117: FilePmdMapped:         0 kB
+                  118: Shared_Hugetlb:        0 kB
+                  119: Private_Hugetlb:       0 kB
+                  120: Swap:                  0 kB
+                  121: SwapPss:               0 kB
+                  122: Locked:                0 kB
+                  123: THPeligible:           0
+                  124: VmFlags: rd ex mr mw me 
+                  125: a9a61000-a9a62000 r--p 00071000 00:14 6210106    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tvs.so
+                  126: Size:                  4 kB
+                  127: KernelPageSize:        4 kB
+                  128: MMUPageSize:           4 kB
+                  129: Rss:                   0 kB
+                  130: Pss:                   0 kB
+                  131: Pss_Dirty:             0 kB
+                  132: Shared_Clean:          0 kB
+                  133: Shared_Dirty:          0 kB
+                  134: Private_Clean:         0 kB
+                  135: Private_Dirty:         0 kB
+                  136: Referenced:            0 kB
+                  137: Anonymous:             0 kB
+                  138: KSM:                   0 kB
+                  139: LazyFree:              0 kB
+                  140: AnonHugePages:         0 kB
+                  141: ShmemPmdMapped:        0 kB
+                  142: FilePmdMapped:         0 kB
+                  143: Shared_Hugetlb:        0 kB
+                  144: Private_Hugetlb:       0 kB
+                  145: Swap:                  4 kB
+                  146: SwapPss:               4 kB
+                  147: Locked:                0 kB
+                  148: THPeligible:           0
+                  149: VmFlags: rd mr mw me ac 
+                  150: a9a62000-a9a63000 rw-p 00072000 00:14 6210106    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_tvs.so
+                  151: Size:                  4 kB
+                  152: KernelPageSize:        4 kB
+                  153: MMUPageSize:           4 kB
+                  154: Rss:                   0 kB
+                  155: Pss:                   0 kB
+                  156: Pss_Dirty:             0 kB
+                  157: Shared_Clean:          0 kB
+                  158: Shared_Dirty:          0 kB
+                  159: Private_Clean:         0 kB
+                  160: Private_Dirty:         0 kB
+                  161: Referenced:            0 kB
+                  162: Anonymous:             0 kB
+                  163: KSM:                   0 kB
+                  164: LazyFree:              0 kB
+                  165: AnonHugePages:         0 kB
+                  166: ShmemPmdMapped:        0 kB
+                  167: FilePmdMapped:         0 kB
+                  168: Shared_Hugetlb:        0 kB
+                  169: Private_Hugetlb:       0 kB
+                  170: Swap:                  4 kB
+                  171: SwapPss:               4 kB
+                  172: Locked:                0 kB
+                  173: THPeligible:           0
+                  174: VmFlags: rd wr mr mw me ac 
+                  175: a9a63000-a9a73000 r-xp 00000000 00:14 6209744    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_control.so
+                  176: Size:                 64 kB
+                  177: KernelPageSize:        4 kB
+                  178: MMUPageSize:           4 kB
+                  179: Rss:                   0 kB
+                  180: Pss:                   0 kB
+                  181: Pss_Dirty:             0 kB
+                  182: Shared_Clean:          0 kB
+                  183: Shared_Dirty:          0 kB
+                  184: Private_Clean:         0 kB
+                  185: Private_Dirty:         0 kB
+                  186: Referenced:            0 kB
+                  187: Anonymous:             0 kB
+                  188: KSM:                   0 kB
+                  189: LazyFree:              0 kB
+                  190: AnonHugePages:         0 kB
+                  191: ShmemPmdMapped:        0 kB
+                  192: FilePmdMapped:         0 kB
+                  193: Shared_Hugetlb:        0 kB
+                  194: Private_Hugetlb:       0 kB
+                  195: Swap:                  0 kB
+                  196: SwapPss:               0 kB
+                  197: Locked:                0 kB
+                  198: THPeligible:           0
+                  199: VmFlags: rd ex mr mw me 
+                  200: a9a73000-a9a74000 r--p 00010000 00:14 6209744    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_control.so
+                  201: Size:                  4 kB
+                  202: KernelPageSize:        4 kB
+                  203: MMUPageSize:           4 kB
+                  204: Rss:                   0 kB
+                  205: Pss:                   0 kB
+                  206: Pss_Dirty:             0 kB
+                  207: Shared_Clean:          0 kB
+                  208: Shared_Dirty:          0 kB
+                  209: Private_Clean:         0 kB
+                  210: Private_Dirty:         0 kB
+                  211: Referenced:            0 kB
+                  212: Anonymous:             0 kB
+                  213: KSM:                   0 kB
+                  214: LazyFree:              0 kB
+                  215: AnonHugePages:         0 kB
+                  216: ShmemPmdMapped:        0 kB
+                  217: FilePmdMapped:         0 kB
+                  218: Shared_Hugetlb:        0 kB
+                  219: Private_Hugetlb:       0 kB
+                  220: Swap:                  4 kB
+                  221: SwapPss:               4 kB
+                  222: Locked:                0 kB
+                  223: THPeligible:           0
+                  224: VmFlags: rd mr mw me ac 
+                  225: a9a74000-a9a75000 rw-p 00011000 00:14 6209744    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_app_control.so
+                  226: Size:                  4 kB
+                  227: KernelPageSize:        4 kB
+                  228: MMUPageSize:           4 kB
+                  229: Rss:                   0 kB
+                  230: Pss:                   0 kB
+                  231: Pss_Dirty:             0 kB
+                  232: Shared_Clean:          0 kB
+                  233: Shared_Dirty:          0 kB
+                  234: Private_Clean:         0 kB
+                  235: Private_Dirty:         0 kB
+                  236: Referenced:            0 kB
+                  237: Anonymous:             0 kB
+                  238: KSM:                   0 kB
+                  239: LazyFree:              0 kB
+                  240: AnonHugePages:         0 kB
+                  241: ShmemPmdMapped:        0 kB
+                  242: FilePmdMapped:         0 kB
+                  243: Shared_Hugetlb:        0 kB
+                  244: Private_Hugetlb:       0 kB
+                  245: Swap:                  4 kB
+                  246: SwapPss:               4 kB
+                  247: Locked:                0 kB
+                  248: THPeligible:           0
+                  249: VmFlags: rd wr mr mw me ac 
+                  250: a9a75000-a9a92000 r-xp 00000000 00:14 6209968    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_rpc_port.so
+                  251: Size:                116 kB
+                  252: KernelPageSize:        4 kB
+                  253: MMUPageSize:           4 kB
+                  254: Rss:                   0 kB
+                  255: Pss:                   0 kB
+                  256: Pss_Dirty:             0 kB
+                  257: Shared_Clean:          0 kB
+                  258: Shared_Dirty:          0 kB
+                  259: Private_Clean:         0 kB
+                  260: Private_Dirty:         0 kB
+                  261: Referenced:            0 kB
+                  262: Anonymous:             0 kB
+                  263: KSM:                   0 kB
+                  264: LazyFree:              0 kB
+                  265: AnonHugePages:         0 kB
+                  266: ShmemPmdMapped:        0 kB
+                  267: FilePmdMapped:         0 kB
+                  268: Shared_Hugetlb:        0 kB
+                  269: Private_Hugetlb:       0 kB
+                  270: Swap:                  0 kB
+                  271: SwapPss:               0 kB
+                  272: Locked:                0 kB
+                  273: THPeligible:           0
+                  274: VmFlags: rd ex mr mw me 
+                  275: a9a92000-a9a93000 r--p 0001d000 00:14 6209968    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_rpc_port.so
+                  276: Size:                  4 kB
+                  277: KernelPageSize:        4 kB
+                  278: MMUPageSize:           4 kB
+                  279: Rss:                   0 kB
+                  280: Pss:                   0 kB
+                  281: Pss_Dirty:             0 kB
+                  282: Shared_Clean:          0 kB
+                  283: Shared_Dirty:          0 kB
+                  284: Private_Clean:         0 kB
+                  285: Private_Dirty:         0 kB
+                  286: Referenced:            0 kB
+                  287: Anonymous:             0 kB
+                  288: KSM:                   0 kB
+                  289: LazyFree:              0 kB
+                  290: AnonHugePages:         0 kB
+                  291: ShmemPmdMapped:        0 kB
+                  292: FilePmdMapped:         0 kB
+                  293: Shared_Hugetlb:        0 kB
+                  294: Private_Hugetlb:       0 kB
+                  295: Swap:                  4 kB
+                  296: SwapPss:               4 kB
+                  297: Locked:                0 kB
+                  298: THPeligible:           0
+                  299: VmFlags: rd mr mw me ac 
+                  300: a9a93000-a9a94000 rw-p 0001e000 00:14 6209968    /usr/apps/com.samsung.tv.native-home/lib/libdgapi_rpc_port.so
+                  301: Size:                  4 kB
+                  302: KernelPageSize:        4 kB
+                  303: MMUPageSize:           4 kB
+                  304: Rss:                   0 kB
+                  305: Pss:                   0 kB
+                  306: Pss_Dirty:             0 kB
+                  307: Shared_Clean:          0 kB
+                  308: Shared_Dirty:          0 kB
+                  309: Private_Clean:         0 kB
+                  310: Private_Dirty:         0 kB
+                  311: Referenced:            0 kB
+                  312: Anonymous:             0 kB
+                  313: KSM:                   0 kB
+                  314: LazyFree:              0 kB
+                  315: AnonHugePages:         0 kB
+                  316: ShmemPmdMapped:        0 kB
+                  317: FilePmdMapped:         0 kB
+                  318: Shared_Hugetlb:        0 kB
+                  319: Private_Hugetlb:       0 kB
+                  320: Swap:                  4 kB
+                  321: SwapPss:               4 kB
+                  322: Locked:                0 kB
+                  323: THPeligible:           0
+                  324: VmFlags: rd wr mr mw me ac 
+                  325: a9a94000-a9ae7000 r-xp 00000000 00:14 6071678    /usr/apps/com.samsung.tv.native-home/bin/libvp_ad.so
+                  326: Size:                332 kB
+                  327: KernelPageSize:        4 kB
+                  328: MMUPageSize:           4 kB
+                  329: Rss:                   0 kB
+                  330: Pss:                   0 kB
+                  331: Pss_Dirty:             0 kB
+                  332: Shared_Clean:          0 kB
+                  333: Shared_Dirty:          0 kB
+                  334: Private_Clean:         0 kB
+                  335: Private_Dirty:         0 kB
+                  336: Referenced:            0 kB
+                  337: Anonymous:             0 kB
+                  338: KSM:                   0 kB
+                  339: LazyFree:              0 kB
+                  340: AnonHugePages:         0 kB
+                  341: ShmemPmdMapped:        0 kB
+                  342: FilePmdMapped:         0 kB
+                  343: Shared_Hugetlb:        0 kB
+                  344: Private_Hugetlb:       0 kB
+                  345: Swap:                  0 kB
+                  346: SwapPss:               0 kB
+                  347: Locked:                0 kB
+                  348: THPeligible:           0
+                  349: VmFlags: rd ex mr mw me 
+                  350: a9ae7000-a9ae9000 r--p 00053000 00:14 6071678    /usr/apps/com.samsung.tv.native-home/bin/libvp_ad.so
+                  351: Size:                  8 kB
+                  352: KernelPageSize:        4 kB
+                  353: MMUPageSize:           4 kB
+                  354: Rss:                   0 kB
+                  355: Pss:                   0 kB
+                  356: Pss_Dirty:             0 kB
+                  357: Shared_Clean:          0 kB
+                  358: Shared_Dirty:          0 kB
+                  359: Private_Clean:         0 kB
+                  360: Private_Dirty:         0 kB
+                  361: Referenced:            0 kB
+                  362: Anonymous:             0 kB
+                  363: KSM:                   0 kB
+                  364: LazyFree:              0 kB
+                  365: AnonHugePages:         0 kB
+                  366: ShmemPmdMapped:        0 kB
+                  367: FilePmdMapped:         0 kB
+                  368: Shared_Hugetlb:        0 kB
+                  369: Private_Hugetlb:       0 kB
+                  370: Swap:                  8 kB
+                  371: SwapPss:               8 kB
+                  372: Locked:                0 kB
+                  373: THPeligible:           0
+                  374: VmFlags: rd mr mw me ac 
+                  375: a9ae9000-a9aea000 rw-p 00055000 00:14 6071678    /usr/apps/com.samsung.tv.native-home/bin/libvp_ad.so
+                  376: Size:                  4 kB
+                  377: KernelPageSize:        4 kB
+                  378: MMUPageSize:           4 kB
+                  379: Rss:                   0 kB
+
+### Selection coverage
+Selected 400 of 791 matching source lines (cap 400).
+Callstack / backtrace: not available
+Registers: not available
+Threads: not available
+

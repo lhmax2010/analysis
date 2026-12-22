@@ -1,0 +1,177 @@
+### uptime; cat /proc/loadavg; for f in /proc/pressure/cpu /proc/pressure/io /proc/pressure/memory; do printf '%s\n' "$f"; cat "$f" 2>/dev/null || echo 'not available'; done
+ 22:02:17 up 32 min,  0 user,  load average: 28.34, 28.31, 25.14
+28.34 28.31 25.14 6/1260 1546
+/proc/pressure/cpu
+some avg2=1.64 avg6=1.39 avg10=1.37 total=104116445
+full avg2=0.00 avg6=0.00 avg10=0.00 total=0
+/proc/pressure/io
+some avg2=0.00 avg6=0.00 avg10=0.00 total=12232435
+full avg2=0.00 avg6=0.00 avg10=0.00 total=2885465
+/proc/pressure/memory
+some avg2=0.00 avg6=0.00 avg10=0.00 total=15491248
+full avg2=0.00 avg6=0.00 avg10=0.00 total=6265825
+
+### ps -eo stat= | cut -c1 | sort | uniq -c
+     29 D
+    104 I
+      3 R
+     91 S
+
+### ps -eo pid,stat,wchan:32,comm | awk '$2 ~ /^D/'
+  47 D    ?                                kiomond
+  81 D    ?                                softirq_mon
+  83 D    ?                                zram_bgrecompd
+  84 D    ?                                memnotify
+  95 D    ?                                mmc_trace_vlog
+  99 D    ?                                kworker/u24:1+dvb_core_wq
+ 198 Dl   ?                                kfactoryd
+ 261 D    ?                                _NerveMTask_
+ 276 D    ?                                DRV_DBG_UART
+ 281 D    ?                                MLBX_TEST_Thread
+ 285 D    ?                                tztv_mc_debug_print
+ 482 D    ?                                tzlogd
+ 486 D    ?                                DRV_VD
+ 509 D    ?                                TSD_TASK
+ 530 D    ?                                ATSC30_CB_TASK
+ 535 D    ?                                KER_CI_timer
+ 542 D    ?                                PQ_MPFW_TASK
+ 544 D    ?                                PQ_SHELL_DBG_TASK
+ 545 D    ?                                DRV_TVADC
+ 550 D    ?                                _VPL_SRC_KADC
+ 552 D    ?                                SRC_ModeTask
+ 554 D    ?                                SRC_MonitorTask
+ 557 D    ?                                VPL_SCLR_CTRL_MONITOR
+ 559 D    ?                                DRV_VBI
+ 567 D    ?                                SCLR_SHL_Bio
+ 573 D    ?                                CHK5V_NDP_HDMI
+ 575 D    ?                                CLK_DET_NDP_HDMI
+ 576 D    ?                                VRR_ST_NDP_HDMI
+ 582 D    ?                                eArcTask
+
+### for p in $(ps -eo pid=,stat= | awk '$2 ~ /^D/{print $1}'); do echo "== $p $(cat /proc/$p/comm)"; cat /proc/$p/stack 2>/dev/null || echo 'not available'; done
+== 47 kiomond
+not available
+== 81 softirq_mon
+not available
+== 83 zram_bgrecompd
+not available
+== 84 memnotify
+not available
+== 95 mmc_trace_vlog
+not available
+== 99 kworker/u24:1+dvb_core_wq
+not available
+== 198 kfactoryd
+not available
+== 261 _NerveMTask_
+not available
+== 276 DRV_DBG_UART
+not available
+== 281 MLBX_TEST_Thread
+not available
+== 285 tztv_mc_debug_print
+not available
+== 482 tzlogd
+not available
+== 486 DRV_VD
+not available
+== 509 TSD_TASK
+not available
+== 530 ATSC30_CB_TASK
+not available
+== 535 KER_CI_timer
+not available
+== 542 PQ_MPFW_TASK
+not available
+== 544 PQ_SHELL_DBG_TASK
+not available
+== 545 DRV_TVADC
+not available
+== 550 _VPL_SRC_KADC
+not available
+== 552 SRC_ModeTask
+not available
+== 554 SRC_MonitorTask
+not available
+== 557 VPL_SCLR_CTRL_MONITOR
+not available
+== 559 DRV_VBI
+not available
+== 567 SCLR_SHL_Bio
+not available
+== 573 CHK5V_NDP_HDMI
+not available
+== 575 CLK_DET_NDP_HDMI
+not available
+== 576 VRR_ST_NDP_HDMI
+not available
+== 582 eArcTask
+not available
+
+### top -b -n 1 | head -40
+top - 22:02:18 up 32 min,  0 user,  load average: 28.34, 28.31, 25.14
+Tasks: 227 total,   3 running, 224 sleeping,   0 stopped,   0 zombie
+%Cpu0  :   2.7/13.5   16[||          ]   %Cpu1  :   6.1/45.5   52[||||||      ] 
+%Cpu2  :   8.6/65.7   74[|||||||||   ]   %Cpu3  :   3.0/45.5   48[|||||       ] 
+GiB Mem : 59.3/0.8      [            ]   GiB Swap: 43.1/0.5      [            ] 
+
+  PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ S COMMAND
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I [kworker/R-kvfre+
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-k+
+    2 root      20   0    0.0m   0.0m   0.0   0.0   0:00.02 S [kthreadd]
+    3 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [pool_workqu+
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-k+
+    5 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-r+
+    6 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-s+
+    7 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-s+
+    8 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-n+
+   10 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/0:0+
+   13 root      20   0    0.0m   0.0m   0.0   0.0   0:00.38 I  `- [kworker/u24+
+   14 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-m+
+   15 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [rcu_tasks_k+
+   17 root      20   0    0.0m   0.0m   2.9   0.0   0:00.20 S  `- [ksoftirqd/0]
+   18 root      20   0    0.0m   0.0m   0.0   0.0   0:01.20 I  `- [rcu_preempt]
+   19 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [rcu_exp_par+
+   20 root      20   0    0.0m   0.0m   0.0   0.0   0:00.10 S  `- [rcu_exp_gp_+
+   21 root      rt   0    0.0m   0.0m   0.0   0.0   0:00.02 S  `- [migration/0]
+   22 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [cpuhp/0]
+   23 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [cpuhp/1]
+   24 root      rt   0    0.0m   0.0m   0.0   0.0   0:00.02 S  `- [migration/1]
+   25 root      20   0    0.0m   0.0m   2.9   0.0   0:00.41 S  `- [ksoftirqd/1]
+   26 root      20   0    0.0m   0.0m   0.0   0.0   0:01.30 I  `- [kworker/1:0+
+   27 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/1:0+
+   29 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [cpuhp/2]
+   30 root      rt   0    0.0m   0.0m   0.0   0.0   0:00.02 S  `- [migration/2]
+   31 root      20   0    0.0m   0.0m   0.0   0.0   0:02.18 S  `- [ksoftirqd/2]
+   33 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/2:0+
+   35 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [cpuhp/3]
+   36 root      rt   0    0.0m   0.0m   0.0   0.0   0:00.02 S  `- [migration/3]
+   37 root      20   0    0.0m   0.0m   0.0   0.0   0:01.05 S  `- [ksoftirqd/3]
+   39 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/3:0+
+   42 root      20   0    0.0m   0.0m   0.0   0.0   0:00.04 I  `- [kworker/u26+
+
+### cat /proc/meminfo | head -20; free
+MemTotal:         807924 kB
+MemFree:           22700 kB
+MemAvailable:     327308 kB
+Buffers:            5308 kB
+Cached:           302224 kB
+SwapCached:         3160 kB
+Active:           204848 kB
+Inactive:         238144 kB
+Active(anon):      85552 kB
+Inactive(anon):    58964 kB
+Active(file):     119296 kB
+Inactive(file):   179180 kB
+Unevictable:        7356 kB
+Mlocked:            7356 kB
+HighTotal:        279632 kB
+HighFree:            548 kB
+LowTotal:         528292 kB
+LowFree:           22152 kB
+SwapTotal:        524892 kB
+SwapFree:         298828 kB
+               total        used        free      shared  buff/cache   available
+Mem:          807924      480652       22464        3252      343532      327272
+Swap:         524892      226064      298828
+

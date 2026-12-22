@@ -1,0 +1,405 @@
+### dump_systemstate_19691231160455.log — requested sections and matches, original order
+top - 16:04:56 up 4 min,  0 user,  load average: 29.63, 20.41, 9.15
+  PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ S COMMAND
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I kworker/R-kvfree_rcu_reclaim
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- kworker/R-kvfree_rcu_reclaim
+    1 root       0 -20   25.2m   5.3m   1.2   0.7   0:05.70 S systemd
+  198 root      20   0    9.9m   1.9m   0.0   0.2   0:00.04 D  `- kfactoryd
+  212 root      20   0    9.9m   1.9m   0.0   0.2   0:00.00 S      `- kfactoryd
+  203 cynara    20   0   20.2m   6.3m   0.0   0.8   0:01.75 S  `- cynara
+  243 cynara    20   0   20.2m   6.3m   0.0   0.8   0:01.04 S      `- cynara
+  216 buxton    20   0   50.0m   6.9m   0.0   0.9   0:01.87 S  `- buxton2d_worker
+  317 buxton    20   0   50.0m   6.9m   0.0   0.9   0:00.88 S      `- async_worker
+ 1506 buxton    20   0   50.0m   6.9m   0.0   0.9   0:00.00 S      `- pool-spawner
+ 1507 buxton    20   0   50.0m   6.9m   0.0   0.9   0:00.00 S      `- gmain
+ 1509 buxton    20   0   50.0m   6.9m   0.0   0.9   0:00.00 S      `- gkdbus
+  218 buxton    20   0   37.1m   3.5m   0.0   0.4   0:00.06 S  `- buxton2d_lite_w
+  371 buxton    20   0   37.1m   3.5m   0.0   0.4   0:00.04 S      `- async_worker
+  456 buxton    20   0   37.1m   3.5m   0.0   0.4   0:00.00 S      `- pool-spawner
+  457 buxton    20   0   37.1m   3.5m   0.0   0.4   0:00.00 S      `- gmain
+  458 buxton    20   0   37.1m   3.5m   0.0   0.4   0:00.00 S      `- gkdbus
+  235 securit+  20   0   21.4m   5.3m   0.0   0.7   0:00.10 S  `- security-manage
+  272 securit+  20   0   21.4m   5.3m   0.0   0.7   0:00.33 S      `- security-manage
+  273 securit+  20   0   21.4m   5.3m   0.0   0.7   0:00.00 S      `- security-manage
+  274 securit+  20   0   21.4m   5.3m   0.0   0.7   0:00.24 S      `- security-manage
+  275 securit+  20   0   21.4m   5.3m   0.0   0.7   0:00.00 S      `- security-manage
+  239 root      20   0   19.3m   2.4m   0.0   0.3   0:00.05 S  `- fconfigd
+  302 root      20   0   19.3m   2.4m   0.0   0.3   0:00.00 S      `- fconfigd
+  286 root      -6   0  167.5m  27.7m  43.8   3.5   0:37.15 S  `- enlightenment
+  378 root      -6   0  167.5m  27.7m   1.2   3.5   0:00.82 S      `- enlightenment
+  379 root      -6   0  167.5m  27.7m   1.2   3.5   0:00.84 S      `- enlightenment
+  380 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.76 S      `- enlightenment
+  381 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- Evas-scale-sam
+  637 root      -6   0  167.5m  27.7m   1.2   3.5   0:01.87 S      `- tdm_thread
+  673 root      -6   0  167.5m  27.7m   1.2   3.5   0:01.22 S      `- enlightenment
+  677 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- tdm_bknd_commit
+  678 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- tdm_bknd_cmd_th
+  686 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- enlightenment
+  776 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- Evas-gl-thread-
+  777 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- Evas-sw-thread-
+  779 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- mali-utility-wo
+  780 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- mali-utility-wo
+  781 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- mali-utility-wo
+  782 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- mali-utility-wo
+  783 root      -6   0  167.5m  27.7m   5.0   3.5   0:02.96 S      `- mali-cmar-backe
+  803 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.21 S      `- mali-compiler
+  815 root      -6   0  167.5m  27.7m   1.2   3.5   0:00.31 S      `- Eanimator-timer
+  817 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- tbm_drm_auth
+  838 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.21 S      `- input-thread
+  861 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- pool-spawner
+  862 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- gmain
+  863 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- gkdbus
+  892 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- tools_launcher
+  896 root      -6   0  167.5m  27.7m   0.0   3.5   0:00.00 S      `- aul+
+  299 root      20   0    5.8m   2.0m   0.0   0.2   0:00.07 S  `- pm_monitor.sh
+  495 root      20   0    2.0m   0.6m   0.0   0.1   0:00.00 S      `- sleep
+  348 root      20   0    5.8m   1.9m   0.0   0.2   0:00.03 S  `- launchpad-proce
+  382 owner     20   0   15.4m   4.4m   0.0   0.6   0:00.26 S      `- launchpad-proce
+  494 owner     20   0  317.4m  33.6m   0.0   4.3   0:02.37 S          `- tv-viewer
+  930 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- tv-viewer
+  931 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- tv-viewer
+  932 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- tv-viewer
+  933 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- Evas-scale-sam
+ 1007 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- gmain
+ 1032 owner     20   0  317.4m  33.6m   1.2   4.3   0:00.09 S              `- aul+
+ 1062 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- Evas-gl-thread-
+ 1063 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- Evas-sw-thread-
+ 1073 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- mali-utility-wo
+ 1074 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- mali-utility-wo
+ 1075 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- mali-utility-wo
+ 1076 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- mali-utility-wo
+ 1077 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- mali-cmar-backe
+ 1079 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.03 S              `- wl_egl_thread
+ 1151 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- pool-spawner
+ 1154 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.12 S              `- worker-thread
+ 1157 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.01 S              `- gkdbus
+ 1167 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.01 S              `- DbusThread
+ 1169 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- SignalsThread
+ 3301 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- cc_taskthread
+ 3302 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- cc_mlthread
+ 3304 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- HostTVSThread
+ 3305 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- HostMLThread
+ 3929 owner     20   0  317.4m  33.6m   0.0   4.3   0:00.00 S              `- tv-viewer
+  547 owner      0 -20  203.1m  32.9m  76.2   4.2   0:02.41 R          `- TA_native-home
+  913 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- gmain
+  938 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- pool-spawner
+  939 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- gkdbus
+  943 owner      0 -20  203.1m  32.9m   0.0   4.2   0:02.36 I              `- RenderThread
+  945 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- mali-utility-wo
+  946 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- mali-utility-wo
+  947 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- mali-utility-wo
+  948 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- mali-utility-wo
+  949 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- mali-cmar-backe
+  950 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- wl_egl_thread
+  954 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.09 I              `- aul+
+  975 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  976 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  977 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  978 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  979 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  980 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  990 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.14 I              `- TA_native-home
+ 1004 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- DbusThread
+ 1005 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- SignalsThread
+ 1006 owner      0 -20  203.1m  32.9m   0.0   4.2   0:00.00 I              `- TA_native-home
+  811 owner     20   0  126.0m  13.3m   0.0   1.7   0:01.59 S          `- volume-app
+  923 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- volume-app
+  924 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- volume-app
+  925 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- volume-app
+  926 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- Evas-scale-sam
+  982 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- gmain
+  987 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.06 S              `- aul+
+ 1060 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- Evas-gl-thread-
+ 1061 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- Evas-sw-thread-
+ 1067 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- mali-utility-wo
+ 1068 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- mali-utility-wo
+ 1069 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- mali-utility-wo
+ 1070 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- mali-utility-wo
+ 1071 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- mali-cmar-backe
+ 1078 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.02 S              `- wl_egl_thread
+ 1080 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.23 S              `- mali-compiler
+ 1142 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- pool-spawner
+ 1144 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- gkdbus
+ 1145 owner     20   0  126.0m  13.3m   0.0   1.7   0:00.00 S              `- volume-app
+  897 owner     20   0  362.1m  24.7m   0.0   3.1   0:03.06 S          `- DN_loating-menu
+  958 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET SynchManag
+  959 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET EventPipe
+  960 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET DebugPipe
+  961 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET Debugger
+  962 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET Finalizer
+  984 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET SigHandler
+  988 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- StdOut Thread
+  989 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- StdErr Thread
+  991 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET Timer
+ 1027 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- .NET TP Gate
+ 1043 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- gmain
+ 1045 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.11 S              `- aul+
+ 1047 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- pool-spawner
+ 1048 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.04 S              `- gkdbus
+ 1049 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.08 S              `- pool
+ 1050 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.17 S              `- RenderThread
+ 1052 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- mali-utility-wo
+ 1053 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- mali-utility-wo
+ 1054 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- mali-utility-wo
+ 1055 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- mali-utility-wo
+ 1056 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- mali-cmar-backe
+ 1058 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.01 S              `- wl_egl_thread
+ 1135 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1136 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1137 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1139 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1140 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1146 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1147 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1148 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.00 S              `- AsyncTaskThread
+ 1170 owner     20   0  362.1m  24.7m   0.0   3.1   0:00.06 S              `- mali-frag-thr
+ 1440 owner     20   0  134.5m  11.6m   0.0   1.5   0:01.06 S          `- contentservicem
+ 1496 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.00 S              `- gmain
+ 1497 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.04 S              `- aul+
+ 1510 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.00 S              `- pool-spawner
+ 1511 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.00 S              `- gkdbus
+ 1516 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.12 S              `- contentservicem
+ 1571 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.01 S              `- TileSyncSchedul
+ 1573 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.00 S              `- contentservicem
+ 1574 owner     20   0  134.5m  11.6m   0.0   1.5   0:00.00 S              `- contentservicem
+ 1806 owner     20   0   58.0m   7.7m   0.0   1.0   0:00.24 S          `- welcome-mode
+ 1833 owner     20   0   58.0m   7.7m   0.0   1.0   0:00.00 S              `- gmain
+ 1835 owner     20   0   58.0m   7.7m   0.0   1.0   0:00.02 S              `- aul+
+ 1836 owner     20   0   58.0m   7.7m   0.0   1.0   0:00.00 S              `- pool-spawner
+ 1837 owner     20   0   58.0m   7.7m   0.0   1.0   0:00.00 S              `- gkdbus
+ 1807 owner     20   0  186.6m  16.0m   0.0   2.0   0:01.33 S          `- voice-app
+ 1824 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- voice-app
+ 1825 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- voice-app
+ 1826 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- voice-app
+ 1827 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- Evas-scale-sam
+ 1830 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- gmain
+ 1832 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.09 S              `- aul+
+ 1838 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- threaded-ml
+ 1839 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- pool-spawner
+ 1840 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- gkdbus
+ 1841 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- threaded-ml
+ 1842 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- threaded-ml
+ 1843 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- threaded-ml
+ 1844 owner     20   0  186.6m  16.0m   0.0   2.0   0:00.00 S              `- threaded-ml
+ 1829 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.32 S          `- multiprofile-se
+ 1847 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.00 S              `- gmain
+ 1850 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.03 S              `- aul+
+ 1851 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.00 S              `- multiprofile-se
+ 1852 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.00 S              `- pool-spawner
+ 1853 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.00 S              `- gkdbus
+ 1857 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.00 S              `- multiprofile-se
+ 1858 owner     20   0   97.4m  10.1m   0.0   1.3   0:00.00 S              `- multiprofile-se
+ 1870 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.20 S          `- comss
+ 1873 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.00 S              `- gmain
+ 1874 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.04 S              `- aul+
+ 1876 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.01 S              `- CoMSSCore
+ 1877 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.00 S              `- SdNotifyTimer
+ 1880 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.00 S              `- CoMSSServer
+ 1881 owner     20   0   93.7m  10.4m   0.0   1.3   0:00.00 S              `- ServerListner
+  639 root      20   0  231.2m  19.3m   0.0   2.4   0:00.02 S      `- WatchdogNotifie
+ 1280 app_fw    20   0  100.8m  11.2m   0.0   1.4   0:00.00 S      `- watchdog
+ 3687 owner     20   0  123.5m  12.5m   0.0   1.6   0:00.00 S      `- WatchdogPingGua
+   47 root      20   0    0.0m   0.0m   0.0   0.0   0:00.01 D  `- kiomond
+   79 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- kworker/R-sim_watchdog
+   81 root      -2   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- softirq_mon
+   83 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- zram_bgrecompd
+   84 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- memnotify
+   92 root      20   0    0.0m   0.0m   0.0   0.0   0:00.24 D  `- mmc_trace_vlog
+   95 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- kworker/u24:1+dvb_core_wq
+  260 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- _NerveMTask_
+  268 root      20   0    0.0m   0.0m   1.2   0.0   0:00.54 D  `- DRV_DBG_UART
+  271 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- MLBX_TEST_Thread
+  349 root      20   0    0.0m   0.0m   0.0   0.0   0:00.01 D  `- tztv_mc_debug_print
+  359 root      20   0    0.0m   0.0m   0.0   0.0   0:00.05 S  `- kthread_watchdog
+  463 root      20   0    0.0m   0.0m   0.0   0.0   0:00.97 D  `- DRV_VD
+  475 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- nsrpcwatchdog
+  480 root      20   0    0.0m   0.0m   0.0   0.0   0:00.02 D  `- tzlogd
+  561 root      20   0    0.0m   0.0m   0.0   0.0   0:00.10 D  `- TSD_TASK
+  576 root      20   0    0.0m   0.0m   0.0   0.0   0:00.27 D  `- ATSC30_CB_TASK
+  577 root      20   0    0.0m   0.0m   0.0   0.0   0:00.04 D  `- KER_CI_timer
+  597 root      20   0    0.0m   0.0m   0.0   0.0   0:00.13 D  `- _VPL_SRC_KADC
+  602 root      20   0    0.0m   0.0m   0.0   0.0   0:00.44 D  `- DRV_VBI
+  624 root      20   0    0.0m   0.0m   0.0   0.0   0:00.37 D  `- VPL_SCLR_CTRL_MONITOR
+  625 root      20   0    0.0m   0.0m   0.0   0.0   0:00.19 D  `- SRC_ModeTask
+  626 root      20   0    0.0m   0.0m   1.2   0.0   0:03.90 D  `- PQ_MPFW_TASK
+  627 root      20   0    0.0m   0.0m   0.0   0.0   0:00.26 D  `- PQ_SHELL_DBG_TASK
+  653 root      20   0    0.0m   0.0m   0.0   0.0   0:00.47 D  `- CHK5V_NDP_HDMI
+  658 root      20   0    0.0m   0.0m   0.0   0.0   0:00.13 D  `- SRC_MonitorTask
+  662 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 D  `- CLK_DET_NDP_HDMI
+  663 root      20   0    0.0m   0.0m   1.2   0.0   0:00.13 D  `- VRR_ST_NDP_HDMI
+  710 root      20   0    0.0m   0.0m   0.0   0.0   0:00.05 D  `- eArcTask
+  712 root      20   0    0.0m   0.0m   0.0   0.0   0:00.26 D  `- SCLR_SHL_Bio
+USER      PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root       47  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [kiomond]
+root       79  0.0  0.0      0     0 ?        I<   16:00   0:00  \_ [kworker/R-sim_watchdog]
+root       81  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [softirq_mon]
+root       83  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [zram_bgrecompd]
+root       84  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [memnotify]
+root       92  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [mmc_trace_vlog]
+root       95  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [kworker/u24:1+dvb_core_wq]
+root      260  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [_NerveMTask_]
+root      268  0.1  0.0      0     0 ?        D    16:00   0:00  \_ [DRV_DBG_UART]
+root      271  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [MLBX_TEST_Thread]
+root      349  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [tztv_mc_debug_print]
+root      359  0.0  0.0      0     0 ?        S    16:00   0:00  \_ [kthread_watchdog]
+root      463  0.3  0.0      0     0 ?        D    16:00   0:00  \_ [DRV_VD]
+root      475  0.0  0.0      0     0 ?        S    16:00   0:00  \_ [nsrpcwatchdog]
+root      480  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [tzlogd]
+root      561  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [TSD_TASK]
+root      576  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [ATSC30_CB_TASK]
+root      577  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [KER_CI_timer]
+root      595  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [DRV_TVADC]
+root      597  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [_VPL_SRC_KADC]
+root      602  0.1  0.0      0     0 ?        D    16:00   0:00  \_ [DRV_VBI]
+root      624  0.1  0.0      0     0 ?        D    16:00   0:00  \_ [VPL_SCLR_CTRL_MONITOR]
+root      625  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [SRC_ModeTask]
+root      626  1.3  0.0      0     0 ?        D    16:00   0:03  \_ [PQ_MPFW_TASK]
+root      627  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [PQ_SHELL_DBG_TASK]
+root      653  0.1  0.0      0     0 ?        D    16:00   0:00  \_ [CHK5V_NDP_HDMI]
+root      658  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [SRC_MonitorTask]
+root      662  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [CLK_DET_NDP_HDMI]
+root      663  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [VRR_ST_NDP_HDMI]
+root      710  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [eArcTask]
+root      712  0.0  0.0      0     0 ?        D    16:00   0:00  \_ [SCLR_SHL_Bio]
+root      198  0.0  0.2  10184  1964 ?        Dl   16:00   0:00 /prd/usr/bin/kfactoryd
+==== System memory usage (cat /proc/meminfo)
+MemTotal:         807924 kB
+MemFree:           63208 kB
+MemAvailable:     430584 kB
+Buffers:            4012 kB
+Cached:           392004 kB
+SwapCached:         1556 kB
+Active:           299036 kB
+Inactive:         207456 kB
+Active(anon):      61936 kB
+Inactive(anon):    80536 kB
+Active(file):     237100 kB
+Inactive(file):   126920 kB
+Unevictable:        7376 kB
+Mlocked:            7376 kB
+HighTotal:        279632 kB
+HighFree:          39352 kB
+LowTotal:         528292 kB
+LowFree:           23856 kB
+SwapTotal:        524892 kB
+SwapFree:         354416 kB
+Dirty:              1044 kB
+Writeback:           100 kB
+AnonPages:        116888 kB
+Mapped:           117488 kB
+Shmem:             25960 kB
+Shmem_swapped:      3316 kB
+KReclaimable:      33024 kB
+Slab:              76800 kB
+SReclaimable:      33024 kB
+SUnreclaim:        43776 kB
+KernelStack:        5716 kB
+==== System deadlocks data (cat /proc/smart_deadlock_data)
+[    7.293807] lwipc: [  286    enlightenment] D '/run/.wm_ready'
+[    7.294285] lwipc: [  286    enlightenment] D '/tmp/.wm_ready'
+[    7.657294] lwipc: [  286    enlightenment] D '/run/wm_start'
+[    7.657727] lwipc: [  286    enlightenment] D '/tmp/wm_start'
+[    7.822414] lwipc: [  579              amd] D '/tmp/app_running'
+[    8.176005] lwipc: [  286    enlightenment] D '/tmp/einfo_ready'
+[    9.175079] lwipc: [  533  boot_splashscre] D '/tmp/boot_splash_resumed'
+[   10.382739] lwipc: [  669  connectivity-co] D '/tmp/.bt_connectionmanager_ready'
+[   10.841771] lwipc: [  864   wpa_supplicant] D '/tmp/wpa_supplicant_ready'
+[   11.912656] lwipc: [ 1059       pulseaudio] D '/tmp/.pulseaudio_ready'
+[   12.256954] lwipc: [  811       volume-app] D '/tmp/volume-app-host_ready'
+[   12.258013] lwipc: [  811       volume-app] D '/tmp/volume-app_ready_done'
+[   12.309640] lwipc: [ 1129          ewaiter] D '/tmp/sysinit.target.done'
+[   12.405630] lwipc: [  494        tv-viewer] D '/tmp/cb_show'
+[   12.414398] lwipc: [  494        tv-viewer] D '/tmp/tv-viewer-host_ready'
+[   12.552058] lwipc: [  494        tv-viewer] D '/tmp/tv-viewer-compositor_ready'
+[   13.536832] init: smart_deadlock
+[   13.539287] calling  0xbe524000+0x6f3080 [smart_deadlock] @ 1223
+[   13.539340] [smart-deadlock][version:(1)][profile mode:off][iotmode:off]
+[   13.565181] initcall 0xbe524000+0x6f3080 [smart_deadlock] returned 0 after 25853 usecs
+[   13.566787] smart_deadlock mod ld(0xbe524000)		0xbe526000 0xbe524000
+[   14.314667] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[   14.369342] lwipc: [ 1267          ewaiter] D '/run/systemd/system/default.target.done'
+[   14.657147] lwipc: [ 1251  chromium-efl-in] D '/tmp/.chromium_update_or_preload_mount.ready'
+[   15.264227] lwipc: [ 1257     focus_server] D '/tmp/.sound_server_ready'
+[   15.798913] lwipc: [    1          systemd] D '/run/systemd/targets/starter.target'
+[   17.120734] lwipc: [ 1128         storaged] D 'USBDriveA1_mounted'
+[   20.175826] lwipc: [ 1269  vd-cacert-servi] D '/tmp/vdcacert_ta_ready'
+[   20.199380] lwipc: [ 1269  vd-cacert-servi] D '/tmp/vdcacert_service_ready'
+[   24.315047] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[   34.317384] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[   37.466419] lwipc: [ 1398   source-service] D '/tmp/source_service_ready'
+[   37.476625] lwipc: [ 1398   source-service] D '/run/user/5001/source_service_ready'
+[   38.208265] lwipc: [  591    tvctx-manager] D '/tmp/context-mgr_ready'
+[   38.210257] lwipc: [  591    tvctx-manager] D '/run/context-mgr_ready'
+[   39.735471] lwipc: [ 1396  settings-servic] D '/tmp/settings-service_ready'
+[   40.601509] lwipc: [  590  app-boot-manage] D '/tmp/app_ready'
+[   40.612853] lwipc: [    1          systemd] D '/run/systemd/targets/graphical.target'
+[   40.613589] lwipc: [    1          systemd] D '/run/systemd/targets/multi-user.target'
+[   40.614217] lwipc: [    1          systemd] D '/run/systemd/targets/getty.target'
+[   40.754485] lwipc: [    1          systemd] D '/run/systemd/targets/app-starter.target'
+[   44.317997] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[   44.958490] lwipc: [  575       tvs-daemon] D '/tmp/ev_tvs_ready'
+[   47.930194] lwipc: [  579              amd] D '/tmp/app_running'
+[   54.325768] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[   61.317768] lwipc: [ 2722  fw-update-servi] D '/tmp/.fw_download_ready'
+[   64.326620] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[   65.698696] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-predelayed.target'
+[   65.747994] lwipc: [ 2835          ewaiter] D '/tmp/predelayed_target_start'
+[   69.633428] lwipc: [  657  common-daemon-b] D '/tmp/hbbtv_do-not-relaunch'
+[   70.789728] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-delayed.target'
+[   70.868096] lwipc: [ 2858          ewaiter] D '/tmp/delayed_target_start'
+[   72.128716] lwipc: [ 2854   GDBUSListener2] D '/run/was_ready'
+[   74.329393] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[   83.039079] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-idle.target'
+[   83.075032] lwipc: [ 3174          ewaiter] D '/tmp/idle_target_start'
+[   84.329716] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+[   88.695855] lwipc: [  533  boot_splashscre] D '/tmp/boot_splash_finished'
+[   89.458518] lwipc: [  494    worker-thread] D '/tmp/tv-viewer_ready'
+[   89.462051] lwipc: [  494    worker-thread] D '/tmp/tv-viewer_show_done'
+[   89.471231] lwipc: [  494    worker-thread] D 'tv-viewer_ready'
+[   90.124724] [Verification correct][/zone/securezone/rootfs/usr/apps/sim/sim_watchdog.conf].Level:3
+[   94.014697] lwipc: [    1          systemd] D '/run/systemd/targets/delayed.target'
+[   94.331787] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[  104.332964] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  114.334960] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+[  124.335192] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  134.335550] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+[  144.335898] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[  154.336315] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  164.336672] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  174.337006] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[  184.337564] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+[  194.338070] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  204.338571] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[  214.339486] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+[  224.339834] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  228.994482] lwipc: [  579              amd] D '/tmp/app_running'
+[  234.343009] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[  244.343435] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  254.343829] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+[  264.189954] [smart-deadlock][TGID-PID:547-547][Sched_time(last 50176 ms) :317(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  264.345236] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+[  265.213206] [smart-deadlock][TGID-PID:547-547][Sched_time(last 51200 ms) :318(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  266.244297] [smart-deadlock][TGID-PID:547-547][Sched_time(last 52231 ms) :319(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  267.261273] [smart-deadlock][TGID-PID:547-547][Sched_time(last 53248 ms) :321(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  268.285475] [smart-deadlock][TGID-PID:547-547][Sched_time(last 54272 ms) :322(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  269.309192] [smart-deadlock][TGID-PID:547-547][Sched_time(last 55296 ms) :323(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  270.333141] [smart-deadlock][TGID-PID:547-547][Sched_time(last 56320 ms) :324(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  271.357307] [smart-deadlock][TGID-PID:547-547][Sched_time(last 57344 ms) :326(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  272.381197] [smart-deadlock][TGID-PID:547-547][Sched_time(last 58368 ms) :327(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  273.409284] [smart-deadlock][TGID-PID:547-547][Sched_time(last 59396 ms) :328(ms)][User PC:0xb5ffe824][Kernel PC:0xc07f7a9c][OOM_score_adj:100][CPU_share:65536][Prio:94]
+[  274.345629] [TZ_DAEMON] [528]: ✅ Notified watchdog, next after 10000000 us
+               [smart-deadlock][No debug version. Don't create smart_deadlock_log and ssm_deadlock.log]
+               [dead-lock] TA_native-home[pid:547] [watchdog timeout! WatchdogSec(60 + 0)] [time:       274.429][TA_native-home_547_547][/usr/bin/team-launcher][L(0),S(0),cpu_offline_cnt(1)][274429,214013,60416,50000,60000]
+[  274.435358] b1e08000-b1e0a000 r-xp 00000000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+[  274.435370] b1e0a000-b1e0b000 r--p 00002000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+[  274.435383] b1e0b000-b1e0c000 rw-p 00003000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+[  274.435522] b1e4e000-b1e4f000 r-xp 00000000 fc:01 17980299   /usr/lib/libapp_watchdog.so.0.0.1
+[  274.435535] b1e4f000-b1e50000 r--p 00001000 fc:01 17980299   /usr/lib/libapp_watchdog.so.0.0.1
+[  274.435547] b1e50000-b1e51000 rw-p 00002000 fc:01 17980299   /usr/lib/libapp_watchdog.so.0.0.1
+[  274.443913] [kpi_fault_info] [k] 1 -> p:0xb5ffe820 l:0x00000000 th:TA_native-home pro:TA_native-home ty:SIGABRT pgid:547
+[  284.346163] [TZ_DAEMON] [529]: ✅ Notified watchdog, next after 10000000 us
+[  294.347228] [TZ_DAEMON] [504]: ✅ Notified watchdog, next after 10000000 us
+
+### Selection coverage
+Selected 400 source lines (cap 400). Process rows detected: 1528. Load/memory/header/keyword/state selections: 206.
+
