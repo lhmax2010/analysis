@@ -175,3 +175,17 @@ Follow-up 4 (Codex 88f7fd4), verified:
 - dmesg in the dumps starts at 7.12 s (earlier lost); no kernel WARNING text found -> W taint source is in the first
   7 s of boot; needs a serial-console boot log.
 - gdb in follow-up 2 had no symbols because sysroot was set after the core was loaded (-ex order); redo.
+
+Follow-up 5 (Codex b1afdd6) + serial console log of a new boot (12-22 ~00:00, 0-307 s), verified:
+- irq_storm: libbpf "bpf_object__probe_loading(): -38 ... Couldn't load trivial BPF program" -> bpf() returns ENOSYS:
+  CONFIG_BPF_SYSCALL is off in this kernel. (.BTF of the shipped vmlinux not checkable: file not readable via sdb.)
+- kzram: no kzram0 in /sys/block or /proc/devices; /usr/bin/kzram.sh + kzram.service come from rpm kzram-perf-1-2.1
+  -> userspace installed, kernel side missing.
+- home-mainhub thread 981 (nice -20, RT): PC in /usr/lib/libsscservice-api.so offset 0x9976 (nearest export
+  SSCServiceAPI::parseAudioEffectMaskElement +0x255); code = hash-bucket loop (udiv/mls by r11=29, next-pointer walk) ->
+  looks like an endless walk of a corrupted hash-node list (inference). RT throttling from 313 s; killed 500 s.
+  App-library issue; no kernel link found.
+- gdb: libc has no symbols, unwinding stops at frame 1 for all threads.
+- Serial log (searched, not read line by line): no kernel WARNING/cut here/Oops/BUG text; no smart-deadlock kill,
+  SIGABRT or RT throttling up to 307 s (previous boot killed team-launcher at 274 s) -> not reproduced in this boot.
+Open: CONFIG_BPF_SYSCALL and kzram driver in GCC kernel vs LLVM kernel config (decides whether these are ours).
