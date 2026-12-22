@@ -220,3 +220,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Consequence: (1) vs (3) = HQ clang-20 + BFD kernel vs our LLVM 22.1.8 + LLD + MLGO kernel, not GCC vs LLVM.
   Earlier docs that say "GCC kernel" (static check, compatibility report, manifest doc, 12-19 backup) need review once
   the module compiler in the product is verified. Decision on what (1) should be is pending with the user.
+- q81 (verified): spec @14565580 lines: `%if ("%{_vd_cfg_system64}" == "y")` BuildRequires cross-aarch64-gcc-x86-arm +
+  cross-aarch64-binutils-x86-arm `%else` BuildRequires llvm-mlgo-compiler `%endif` — added by change 14380736
+  (2026-10-22). So since 10-22 every 32-bit product kernel (KantSU2e, incl. O2 1117.2) is built with HQ clang 20;
+  there is no GCC branch for 32-bit any more. Module compiler on the 1219.1 board: no clang/GCC string found in
+  lwipc/smart_deadlock/tztv-micom .ko (probably no .comment) -> unverified; check product RPM .ko (q82).
+- Recommendation to user: option A = (1) keeps the product kernel (needs llvm-mlgo-compiler in base A, e.g. OBS
+  aggregate like qemu; OBS write needs approval). Option B (real GCC kernel) would need a spec rewrite: not useful.
