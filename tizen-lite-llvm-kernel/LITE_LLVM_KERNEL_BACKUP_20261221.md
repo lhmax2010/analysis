@@ -189,3 +189,13 @@ Follow-up 5 (Codex b1afdd6) + serial console log of a new boot (12-22 ~00:00, 0-
 - Serial log (searched, not read line by line): no kernel WARNING/cut here/Oops/BUG text; no smart-deadlock kill,
   SIGABRT or RT throttling up to 307 s (previous boot killed team-launcher at 274 s) -> not reproduced in this boot.
 Open: CONFIG_BPF_SYSCALL and kzram driver in GCC kernel vs LLVM kernel config (decides whether these are ours).
+
+GCC-kernel comparison (12-22), verified:
+- GCC -Os image 20261219.1 (GCC kernel): kzram.service failed (kzram.sh exit 255), bpftool.service failed (irq_storm
+  exit 1), /proc/sys/kernel/tainted = 4609 (P+W+O) -> exactly the same as LLVM image (3). Not caused by the LLVM kernel.
+- Source (LLVM Native): drivers/block/kzram exists only in vdlinux linux-5.4, not in linux-6.12 -> kzram was not ported
+  to 6.12; kzram-perf userspace still shipped (product issue).
+- Kernel header configs of our k5-llvm build: debug .config CONFIG_BPF_SYSCALL=y; release and perf .config
+  "# CONFIG_BPF_SYSCALL is not set" -> irq_storm can only work on debug kernels (product config, not ours).
+Conclusion for image (3): none of the issues found (wizard/CSSP, home-mainhub, team-launcher, kzram, irq_storm, W taint)
+is attributable to the LLVM kernel. W-taint source still unknown, same on GCC kernel.
