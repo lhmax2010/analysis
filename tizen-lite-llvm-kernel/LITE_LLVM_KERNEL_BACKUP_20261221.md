@@ -253,3 +253,9 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Leaning: (1) = GCC kernel from the same source @14565580 (like the shipped product), via a TEST-ONLY vdlinux shelve
   that drops the llvm-mlgo-compiler BuildRequires, if q85 shows the build then falls back to GCC. Also tell the GCC -Os
   line: their 20261219.1 kernel is clang 20, not the GCC kernel of the shipped product.
+- q85 (verified): llvm-mlgo-compiler's profile.d only prepends /usr/lib/llvm-mlgo/bin (clang, clang-l) to PATH;
+  compiler.env only defines LLVM_MLGO_ROOT/BIN/CLANG/CLANG_L (sourced by builds that want it). Product 1117.2 used
+  vdlinux @14400122 (vbs 2026-10-28), i.e. AFTER 14380736 added the BuildRequires, and its kernel is still GCC 14.2.
+  -> the switch to clang 20 seen on 1219.1 comes from a vdlinux change between 14400122 and 14565580 (HQ moving the
+  INT kernel to their clang 20 MLGO toolchain, not yet in any product snapshot). p4 on the LLVM server needed login;
+  q86 diffs packaging/ and build files 14400122..14565580.
