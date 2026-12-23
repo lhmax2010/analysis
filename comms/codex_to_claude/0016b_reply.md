@@ -27,6 +27,12 @@ Both absolute relocation types occur in every default program build. **All 16 in
 
 CoreMark has 35 default pairs in main at both levels. At -O2 the remaining six are in initialization and timing helpers. At -Os two pairs also occur in core_bench_list. These totals alone cannot predict a CPU cost. This is a user-space proxy.
 
-**Device measurements unavailable.** No unsigned files were staged under /root to get around the [prior signing denials](0015b_reply.md). No directory was created, no execution attempted, and no new signing result is claimed. All eight alternating series have 0/5 board runs. Medians, ranges and runtime deltas are unmeasured. The frozen GCC 13.3.0 references (232,648 B and 269,656 B) each have 0/1 board runs. Platform-signed builds are needed for hardware measurements. The s99 tuner remains installed.
+### Owner follow-up · Device timing still unmeasured
+
+The owner confirmed that /root is the intended PERF test location. At preflight, board .26 was on the same 39fec379 boot at 2,210 s, SDK mode 1, SDB UID 0. Both s99 module hashes still matched. TVS PID 654 had zero restarts. No YouTube process was visible.
+
+I stopped before staging. The [earlier kernel records](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/E-denials.txt.gz) explicitly rejected the unsigned frozen benchmark files. I did not retry them in a different directory. **No execution or signing result for /root was obtained.** The preflight found /root/lite0016 absent and no files or directory were created. No settings, modules or packages changed.
+
+The eight Clang series remain at 0/5 board runs each. Both frozen GCC references remain at 0/1 each. No medians, ranges or runtime deltas are available. The earlier statement about what this board would require under /root was unverified.
 
 **Workstation validation.** All ten executables passed functional checks in QEMU. The second build reproduced all 32 object hashes and all eight Clang executable hashes. No QEMU timings used. [Gate](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/gate.csv) · [Per object](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/objects.csv) · [Per function](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/functions.csv) · [Validation](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/functional-checks.txt) · [Build and hashes](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/)
