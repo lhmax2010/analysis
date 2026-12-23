@@ -587,3 +587,13 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - PROBLEM: s98 TG (meant as GCC build for images 1/2) .o.cmd show clang + MLGO -> TG is not a GCC build; cause q110.
 - s98 compiler check uses .comment, but packaged .ko have NO .comment (q107) -> check would report '?' and fail for
   both G and L; do not edit s98 while it runs; re-check afterwards with the exidx/MOVW fingerprint.
+
+## 30. s98 result + cause (verified 12-23 06:18 PST) -> s99
+- s98: L (clang, s97 tree) GBS OK; G FAILED (Si2151_kernelTunerDriver.c:810 clang -Wself-assign as error).
+- Cause: l58/gbs-B.conf = repos repo.kernel (m52-20261219 krepo = OUR LLVM kernel-devel) + product 1117.2 + base 1216.5;
+  the G build root installed that LLVM tztv-kernel-devel (+ clang 22.1.8-1.1, llvm from 1216.5), not b297's GCC devel
+  (krepoG perf .config = gcc 14.2.0, CC_IS_GCC, LD_IS_BFD). The -R krepo is not preferred over repo.kernel.
+- q110: the 2 non-clang .ko in image (3) tztv-kernel-perf = nls_ucs2_utils.ko (two paths), FUNC symbols 0 (data only)
+  -> nothing to compile -> NOT a missing-MLGO case. All compiled .ko of image (3) are clang via kbuild with MLGO.
+- s99 (sha 4a4fbdaa9c04): fresh gbs.conf per image (product repo of that QB + its base only), check the s98 L rpms first
+  (fingerprint, license, load, vermagic == shipped b946 tztv-tuner-perf) -> L_READY, rebuild G (and L if needed).
