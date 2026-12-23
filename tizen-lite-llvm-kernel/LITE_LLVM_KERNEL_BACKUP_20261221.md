@@ -308,3 +308,18 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Request 0014 (board .26) goes to our Codex. The GCC image 20261219.1 board data (r88..r88h, no cores) is copied to
   `board/ref_gcc_os_20261219.1/` so our Codex can compare.
 - q88 (product 1117.2 kernel image banner) handed to the user 12-22 evening.
+
+## 16. q88 (12-22, verified): shipped product O2 20261117.2 kernel = MIXED toolchain
+- tztv-kernel / -perf / -release rpms (vdlinux @14400122, VCS vbs-vdlinux-20261028): uImage and zImage banner of all
+  three flavours = `clang version 20.0.0git (llvm-project 6a84af704f57), GNU ld (GNU Binutils) 2.43`, built
+  Mon Nov 16 2026 on A1514LMG. seret.bin / seret.bin.golden = `gcc (Tizen GCC 14.2.0 20240801 1.3) 14.2.0, GNU ld 2.43`.
+  Modules: GCC 14.2 (q83, tztv-micom.ko producer). devel .config says GCC because `make modules` (gcc) rewrites it.
+- Same clang commit 6a84af704f57 as the GCC -Os image 20261219.1 -> both = HQ llvm-mlgo-compiler (BUILD.hooks.sh).
+- Conclusion: the product kernel image has been clang 20 MLGO + GNU ld since at least vdlinux @14400122; modules and
+  seret are GCC 14.2. Image (1)/(2) baseline must be built the same way -> plan A (llvm-mlgo-compiler in base A).
+  Plan c (force GCC image) would not match the product. All docs saying "GCC kernel" must say "product kernel:
+  image HQ clang 20 MLGO + GNU ld, modules GCC 14.2". (3) vs (1) = our clang 22 + LLD + MLGO image and clang modules
+  vs HQ clang 20 + BFD image and GCC modules.
+- Next q89 (read-only): P4 llvm-mlgo-compiler-stack source + the 1216.5 rpm (Requires, ELF interpreter/NEEDED) to
+  decide how to put it into base A (OBS package from P4 source; OBS write needs approval), then a local GBS test of
+  tztv-kernel @14565580 on base A + that rpm before the OBS write.
