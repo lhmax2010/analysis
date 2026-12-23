@@ -423,3 +423,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Complication: images (3)/(4) carry our clang-fix shelve 14585305 on tztv-tuner, based on 14379278. Moving to head needs
   a rebased shelve (old shelved files would revert HQ's newer files, possibly the license line). q96 (sha aaf79b273e02)
   checks the shelve's files vs upstream changes and local LLVM kernel-devel rpms for a test build.
+- q96 (verified): shelve 14585305 = 18 files (269 self-assign, 4 stack buffers, 3 parentheses), does not touch any
+  MODULE_LICENSE line. 11 of its files changed upstream after 14379278; Common_EU/_ISDB Silabs_L0_Connection_GPL.c were
+  DELETED upstream (14425620) -> the old shelve on head would re-add them. Local LLVM kernel-devel: gbs/d3-20261218T145242Z/krepo.
+- s97 (sha 6789e677558d, LLVM server, sudo): stage tztv-tuner @14577234, 3-way merge (base @14379278, ours @=14585305, theirs
+  @14577234), drop files deleted upstream, local GBS (base A, build.conf @14518614, LLVM kernel from d3/krepo), load check of
+  every tuner .ko vs kernel Module.symvers, then new TEST-ONLY shelve (TUNER_CL). Afterwards r1v7: tztv-tuner -> @14577234 in
+  all 5 manifests (GCCKernel_B Os/O2: package only; LLVMKernel_A, LLVMKernelRec_A, LLVMKernel_B: package + shelve 14585305 -> TUNER_CL).
