@@ -1,6 +1,5 @@
 """0015b one-boot helpers for the .26 workstation. TEST.md documents undo."""
 import csv
-import gzip
 import re
 from pathlib import Path
 from collect import sh
@@ -35,10 +34,11 @@ def timing(src, dst):
             units[info['Id']] = info
     if not units:
         raise ValueError('empty unit collection')
-    key = 'ActivatingEnterTimestampMonotonic'
-    n = sum(key in row for row in units.values())
-    if n == 0:
-        key = 'InactiveExitTimestampMonotonic'
+    listed = set((src/'D-list.txt').read_text().splitlines())
+    if listed != set(units):
+        raise ValueError('unit collection and list disagree')
+    n = sum('ActivatingEnterTimestampMonotonic' in row for row in units.values())
+    key = 'InactiveExitTimestampMonotonic'
     if not all(key in row and 'ActiveEnterTimestampMonotonic' in row for row in units.values()):
         raise ValueError('incomplete properties')
     ranking = []
@@ -107,8 +107,11 @@ class Isolation:
                 self.insert(IP6,1,DROP6)
             self.b.state()
             self.record('isolated')
-            self.b.capture(label+'-outside',PING)
-            self.record('after-ping')
+            ping = self.b.capture(label+'-outside',PING)
+            after = self.record('after-ping')
+            if 'sendto: Operation not permitted' not in ping or not re.search(
+                    r'(?m)^\s*2\s+[1-9]\d*\s+\d+\s+DROP\s+all.*!192\.168\.108\.0/24',after):
+                raise ValueError('outside block unverified')
             self.b.log(label+' SDB still responds, uptime '+str(self.b.state()[1]))
             self.enabled = True
         except Exception as exc:

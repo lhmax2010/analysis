@@ -165,12 +165,11 @@ def check(b):
 
 
 def finish(b):
-    try:
-        benchmarks(b)
-    except Exception as error:
-        b.issue('E '+str(error)[:180])
-        if not b.args.dryrun:
-            raise
+    # PM Update 2. Do not stage or run unsigned benchmarks.
+    b.log('E held pending approved signing route')
+    if b.owned:
+        sh('rmdir '+TEMP)
+        b.owned = False
     try:
         youtube(b)
     finally:

@@ -11,8 +11,6 @@ import time
 SERIAL = '192.168.108.26:26101'
 SDB = ['sdb', '-s', SERIAL]
 DEFAULT = 'default via 192.168.108.1 dev eth0'
-HOST = '192.168.107.10'
-PIN = HOST + '/32 via 192.168.108.1 dev eth0'
 TEMP = '/tmp/lite0015'
 KIT = Path(__file__).resolve().parent
 USB = r"""grep ' /opt/media/USBDriveA1 ' /proc/mounts >/dev/null &&
@@ -78,7 +76,8 @@ class Boot:
         self.start = time.monotonic()
         self.pinned = self.owned = False
         self.boot = ''
-        self.original = []
+        self.firewall = None
+        self.isolation_supported = None
         self.issues = []
 
     def log(self, text):
@@ -112,44 +111,24 @@ class Boot:
         return bid, float(up.split()[0]), data
 
     def offline(self, label):
-        current = routes()
-        self.save(label+'-online','\n'.join(current)+'\n')
-        if DEFAULT not in current or any(x.startswith(HOST+' ') for x in current):
-            raise ValueError(current)
-        if sh('/sbin/ip -6 route show default').strip():
-            raise ValueError('IPv6 default')
-        self.original = current
-        sh('/sbin/ip route add '+PIN)
-        self.pinned = True
-        if PIN.replace('/32', '') not in routes() or 'via 192.168.108.1' not in sh('/sbin/ip route get '+HOST):
-            raise ValueError('SDB host route')
-        sh('/sbin/ip route del '+DEFAULT)
-        self.check_network(label)
+        from update2 import Isolation
+        if self.isolation_supported is False:
+            return
+        self.firewall = Isolation(self)
+        self.pinned = self.firewall.apply(label+'-fw')
+        self.isolation_supported = self.pinned
+        if self.pinned:
+            self.expected_chains = self.firewall.chains()
 
     def check_network(self, label):
-        data = sh('/sbin/ip -4 route show table all; /sbin/ip -6 route show table all')
-        with (self.out/'routes.log').open('a') as f:
-            print(label, data, file=f)
-        if re.search(r'(?m)^default ', data):
-            self.issue('default returned '+label)
-            if DEFAULT in routes():
-                sh('/sbin/ip route del '+DEFAULT)
-            if any(r.startswith('default ') for r in routes()):
-                raise ValueError('unexpected default route')
+        if self.pinned and self.firewall.chains() != self.expected_chains:
+            self.issue('OUTPUT changed '+label)
+            raise RuntimeError('isolation needs review')
 
     def online(self, label):
-        if not self.pinned:
-            return
-        if DEFAULT not in routes():
-            sh('/sbin/ip route add '+DEFAULT)
-        if DEFAULT not in routes():
-            raise RuntimeError('restore default before removing host route')
-        sh('/sbin/ip route del '+PIN)
+        if self.firewall and self.firewall.added:
+            self.firewall.restore()
         self.pinned = False
-        current = routes()
-        self.save(label+'-restored','\n'.join(current)+'\n')
-        if current != self.original:
-            self.issue('route table changed '+label)
 
     def versions(self, prefix):
         for name, sub in [('system',''), ('user','user/5001/')]:
@@ -184,13 +163,13 @@ class Boot:
         self.log(f'A {bid} up={up}')
         if sh('id -u').strip() != '0':
             root(True)
-        try:
-            self.offline('A')
-        except Exception as error:
-            self.issue('A network '+str(error)[:180])
-            self.online('A-abort')
-            if not self.args.dryrun:
-                raise
+        from update2 import MEMORY, JOURNAL, MODE
+        self.capture('A-earliest', MEMORY)
+        self.capture('A-iomem', 'id -u; cat /proc/iomem')
+        self.capture('A-journal', JOURNAL)
+        if 'Int32: 1' not in self.capture('A-mode', MODE):
+            raise RuntimeError('SDK developer-mode mismatch')
+        self.offline('A')
         self.identity()
 
     def identity(self):
@@ -260,11 +239,11 @@ class Boot:
                 self.capture('B-vmalloc', "grep -Ei 'module|\\[[^]]+\\]' /proc/vmallocinfo")
                 self.capture('B-slab', 'cat /proc/slabinfo')
         self.log('B complete')
-        for name, cmd in [('time',''), ('blame','blame'), ('chain','critical-chain')]:
-            data = self.capture('D-'+name,'systemd-analyze '+cmd)
-            if name == 'blame':
-                self.save('D-blame', ''.join(data.splitlines(True)[:20]))
-        self.capture('D-manager', 'systemctl show -p KernelTimestampMonotonic -p UserspaceTimestampMonotonic -p FinishTimestampMonotonic -p InitRDTimestampMonotonic')
+        from update2 import MANAGER, UNITS, timing
+        self.capture('D-manager', MANAGER)
+        self.capture('D-units', UNITS, 120)
+        self.capture('D-list', "systemctl list-units --all --plain --no-pager --no-legend | awk '{print $1}'", 60)
+        self.save('D-summary', timing(self.out, self.out))
         self.log('D complete')
 
     def full(self):

@@ -2,7 +2,11 @@
 
 Only .26, SDB serial `192.168.108.26:26101`. Commands below are remote shell unless prefixed by sdb. Run one boot at a time. No Factory calls, installs, flashing, unit changes, USB writes or permanent network edits. A sample is timed by board uptime at the end of the five-second wait. Store raw captures on the workstation.
 
-## Changes authorized for rehearsal, written before testing
+## Current instructions after PM Update 2
+
+The [second rehearsal](../DRYRUN2-20261222.3/TEST.md) supersedes the first route procedure. Keep the original routes, developer mode 1 and LAN SDB. Use its temporary OUTPUT rules with the verified SDB peer exception. If filtering is unavailable, use no substitute and coordinate the same online condition across images. Compare package records at G. Use the manager and unit timestamps in update2.py for D. E stays on hold. The collector skips unsigned binaries. For F the PAYLOAD test did not prove playback, so use the remote after launching the application. The tuner prerequisite is on hold until s98 and q103 address vermagic and boot paths. No installation or measurement is authorized by these notes.
+
+## Historical first rehearsal commands and undo (superseded)
 
 * `sdb -s 192.168.108.26:26101 root on` for system reads, reboot, temporary routes, files and cache drops. Undo with `sdb -s 192.168.108.26:26101 root off`, verify UID 5001. Run `/usr/sbin/reboot` once for this boot. No persistent change or inverse. Verify a new boot ID and identical BUILD_ID.
 * The workstation IP is 192.168.107.10 (confirmed SDB socket), outside the board's /24. Capture the routes, require the known layout and no pre-existing workstation host route. Run `/sbin/ip route add 192.168.107.10/32 via 192.168.108.1 dev eth0`. Check the path before `/sbin/ip route del default via 192.168.108.1 dev eth0`. Verify default absence during A–E. Leave existing specific routes alone, including 221.131.143.69. This tests default-route removal and does not guarantee complete isolation. For F or on abort restore the missing default with `/sbin/ip route add default via 192.168.108.1 dev eth0`, verify, then undo only the added route with `/sbin/ip route del 192.168.107.10/32 via 192.168.108.1 dev eth0`. Reapply the rule after F for G, then restore the exact initial table before handoff. Never duplicate a restored route.
@@ -26,7 +30,7 @@ Run only after authorization for the specific boot and image. The launcher is a 
 python3 -B -u tizen-lite-llvm-kernel/benchmark/kit/collect.py --build T-KSU2EJAKUC-0101-PERF-202612220925 --out .0015/run/dry1 --dryrun --youtube rehearse
 ```
 
-For future real runs wait for the user's ready signal and complete the separate tuner prerequisite in 0015 revision fca4f84 for that image. This kit does not install an RPM. Verify the correct image, kernel-specific fixed tuner, frontend, player count and absence of PipelineTV abort before authorizing measurement. Use a distinct output directory per boot, supply the verified BUILD_ID, omit --dryrun and set --youtube remote. Do not proceed with report runs until an offline method passes. A return of the default route invalidates isolation. The current-image rehearsal continued online after the initial cleanup, under the same boot ID.
+For future real runs wait for the user's ready signal and the revised tuner prerequisite after s98 and q103. This kit does not install an RPM. Verify the correct image, kernel-specific fixed tuner, frontend, player count and absence of PipelineTV abort before authorizing measurement. Use a distinct output directory per boot, supply the verified BUILD_ID, omit --dryrun and set --youtube remote. The second rehearsal validated eth0 filtering with the default route kept in place. The current-image rehearsal continued online after the initial cleanup, under the same boot ID.
 
 ### Playback cue
 
