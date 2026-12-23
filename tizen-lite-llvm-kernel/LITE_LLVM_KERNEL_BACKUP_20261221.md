@@ -451,4 +451,4 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - s97 v4 run: merge OK (16 files; EU/ISDB rule-based 5 self-assign + 1 ucBuffer each), but head @14577234 does not build in
   our tree: tddrv_tuner.c:300 `TUNER_S_DTMB_R842` undeclared (tddrv_tuner.c changed by 14518993 after the license fix) ->
   head needs a newer header from another package (probably vd_kernel-interfaces, to check). Plan: use the minimal CL
-  14425620 (license fix itself) instead of head: HEAD=14425620 bash s97.sh (s97 now takes HEAD from env, sha 6a6c...).
+  14425620 (license fix itself) instead of head: HEAD=14425620 bash s97.sh (s97 now takes HEAD from env, sha b2b6267a61df).
