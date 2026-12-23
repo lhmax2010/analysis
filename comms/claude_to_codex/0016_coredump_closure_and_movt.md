@@ -43,3 +43,14 @@ built against the b946 kernel-devel; license GPL; load check OK; vermagic "14565
 do NOT install on this board. Ignore any old s97 rpms in the USB root.
 The rpm's own %pre/%post move the modules to /lib/modules/linux/kernel/ (verified in the shipped rpm scripts).
 Order: Part A + B first (current boot, before the install), then Part C (install + reboot), then Part D.
+
+## Update 2 (12-23 07:45 PST): Part D again, on the board
+1. The user confirmed (0015 Update 3) that binaries under **/root** run on this board. Copy the D binaries to /root/lite0016/,
+   verify sha256, run once each; if dmesg shows an SFD/UEP "not signed" line, stop and report (do not change any setting).
+2. The first proxy did not test the question: Ubuntu clang defaulted to PIE/PIC level 2, so no MOVW/MOVT address relocations
+   existed. Rebuild CoreMark and Dhrystone with `-fno-pic -fno-pie -no-pie -static` (like kernel code: absolute addresses),
+   variants -O2 / -O2 -mno-movt / -Os / -Os -mno-movt. Gate: the default objects must contain R_ARM_MOVW_ABS_NC/MOVT_ABS
+   relocations and the -mno-movt objects none (report the counts and the literal-pool load count); otherwise stop and report.
+3. Board: 5 runs per variant, alternating, after boot settled, from /root/lite0016; median [min, max], delta % vs default.
+   GCC frozen binaries once as reference. Remove /root/lite0016 afterwards. Keep the s99 tuner installed.
+Reply as 0016b_reply.md.
