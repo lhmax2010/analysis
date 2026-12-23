@@ -485,3 +485,6 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Claude's assessment: it affects (abort + crash-worker dump + tvs-daemon restart at ~38 s in the boot window, ATV start
   depends on source state so it may differ between images) -> rebuild (1)(2)(3) with tztv-tuner @14425620 (+ new shelve for
   (3)) after 0014d. Request 0015 written (prep + dry run now, per-image blocks A-G).
+- User 04:41: HQ also compares packages and images -> add. q102 (sha see reply): per-package installed/rpm size from
+  repodata for (1)(2)(3)+prod 1117.2, deltas (1)->(3), (1)->(2), prod->(1); PERF image dir file sizes + members of the
+  PERF tar.gz (streamed). Report sections: package size table, image/partition size table, kernel size (q101), idle memory.
