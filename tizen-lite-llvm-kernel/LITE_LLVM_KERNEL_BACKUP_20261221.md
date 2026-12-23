@@ -269,3 +269,19 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   (+ AGENTS.md, REVIEW.md new). The keyword filter found no compiler hunk (filter may have failed) -> q87 prints the
   full diffs. Alternative hypothesis (unverified): the switch is outside vdlinux, e.g. the cross gcc wrapper in HQ
   10.1 bases dispatching to clang-mlgo when present (would explain "clang 20 + GNU ld" with CROSS_COMPILE=...-gcc).
+
+## 13. q87 (12-22, verified): how the product builds the KantSU2e kernel
+- BUILD.sh sources BUILD.hooks.sh (line 815). BUILD.hooks.sh existed already at the product CL @14400122 (#1); the only
+  change to @14565580 (#3) adds SOLAML/SOLAF(-LICENSING) to the target list. mlgo_enabled(): MODEL_TARGET in
+  {KANTSU2E, X24UL, SOLA*}, not KASAN, linux-6.12 -> hook_image_build takes over the KERNEL IMAGE build only:
+  VBS: `make CC=/usr/bin/clang-mlgo KCFLAGS="-w -mllvm -enable-ml-inliner=release -mllvm -regalloc-enable-advisor=release"
+  olddefconfig` + `<image>`; LOCAL: `CC=clang-l` (whereis clang-l, patchelf). CROSS_COMPILE stays
+  armv7l-tizen-linux-gnueabi- -> GNU ld. `make modules` etc. are NOT in the hook -> they use the default gcc.
+- spec/Makefile diffs 14400122..14565580: licensing (IS_LICENSING), seret.bin.golden, Rust flags, objtool clean,
+  Makefile.build dtb order. No compiler change.
+- Explains everything: 1219.1 /proc/version = clang 20 + GNU ld (image by clang-mlgo); 1117.2 devel .config =
+  GCC 14.2 (rewritten by the later gcc `make modules` step); tztv-micom.ko = GCC 14.2.
+  Strong hypothesis: the shipped product 1117.2 kernel IMAGE is also clang 20 MLGO (same hook at @14400122) and
+  in-tree + external modules are GCC 14.2 = mixed toolchain. Verify with q88 (banner in product tztv-kernel rpms).
+- If confirmed: baseline (1) = plan A after all (add llvm-mlgo-compiler 20.0.0-1.1 to base A, vdlinux @14565580
+  unchanged) = exactly the product build. Plan c (force GCC) would NOT match the product.
