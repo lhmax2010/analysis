@@ -651,3 +651,12 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - r1v8 DONE 12-23 07:11 PST: (4) KantSU2e_Os_LLVMKernelRec_A_Full_QB.txt line 123 vdlinux shelve 14582983 -> 14596850,
   md5 980352033101be4a69d8f47baf997a3c -> ce24cf445eb5a9a9d9599dceb80e794b (backup .bak-r1v8-20261223T231844).
   Final QB manifests: (1) 3890202b..., (2) 9fe2e152..., (3) 7d250405..., (4) ce24cf44.... User submits QB (1)-(4).
+
+## 35. HQ doc updated (12-23 07:30 PST): https://claude.ai/artifact/LXTbySFLV4xkz1iMFmuSRb
+- New sections before "Proposal": "Changes for the QB round of 2026-12-23" (manifest/base table, why (1)/(2) on 1216.5,
+  tuner root cause + builds), "Test results" (toolchain + MLGO verification, kernel image sizes, 294-.ko section table,
+  packages/image, board image 3), "Recommended set (image 4)" (vdlinux 14596850 exidx: -435,024 B loaded / -870,056 B
+  flash vs (3); acm 14585312, ndp_pq 14585313, ndp_preinit 14585314, wifi-MTK 14585315 correctness fixes).
+- Edited: "(4) differs from (3) only in 5 shelves", open point 4 wording. Old "How the manifest is built" table still says
+  (1) base 20261221.2 (true for the first round; new section explains the B files).
+- Rec module shelves have only one-line reasons (from the first doc); fuller reasons need their P4 descriptions.
