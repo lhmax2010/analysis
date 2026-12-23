@@ -1,0 +1,24 @@
+# file: tztv_tuner.ko
+# owner: root
+# group: root
+user::rw-
+group::r--
+other::r--
+
+# file: tztv_tuner_drv.ko
+# owner: root
+# group: root
+user::rw-
+group::r--
+other::r--
+
+tztv_tuner.ko
+tztv_tuner.ko:
+        name=security.SMACK64; value=_
+
+tztv_tuner_drv.ko
+tztv_tuner_drv.ko:
+        name=security.SMACK64; value=_
+
+-rw-r--r-- 1 0 0 _ 486238 Dec 21 11:43 tztv_tuner.ko
+-rw-r--r-- 1 0 0 _ 184714 Dec 21 11:43 tztv_tuner_drv.ko

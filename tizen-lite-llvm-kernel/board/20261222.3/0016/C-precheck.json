@@ -1,0 +1,40 @@
+[
+  "fa38fef9-6743-4505-ae17-ef736a5796d6\n5534.12 19431.17\nTizen10/TV 10.0.0 (arm)\nVERSION = 10.0.0\nCODENAME = TTEN\nBUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925\n[system] db/sdk/develop/mode = Int32: 1\n",
+  "3fa0472d9e8452f07823bd8bdf921eb0  /opt/media/USBDriveA1/L/tztv-tuner-perf-0.0.08-1.armv7l.rpm\ne74962f5b41eaf74ac8798c4b628d57dcc901fe8674ac2cdbabd16de47e400c6  /opt/media/USBDriveA1/L/tztv-tuner-perf-0.0.08-1.armv7l.rpm\n",
+  "board rpm2cpio == host SHA256 7886613d50f925d6d4339571b1f457635b3905f0e814440db29d43dc0d28f118",
+  "tztv-tuner-perf 0.0.08-1 armv7l //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-tuner#14379278 1797899198 0\ntztv-tuner-perf 0.0.08-1 armv7l #f74c10674fe775787d928fbe1ce23d5eac493eff (none) 0\n/lib/modules/linux/kernel/perf/tztv_tuner-atsc.ko\n/lib/modules/linux/kernel/perf/tztv_tuner_drv-atsc.ko\n-rw-r--r-- 1 root root 486238 Dec 21 11:43 /lib/modules/linux/kernel/tztv_tuner.ko\n-rw-r--r-- 1 root root 184714 Dec 21 11:43 /lib/modules/linux/kernel/tztv_tuner_drv.ko\nperf_absent\n",
+  "preinstall scriptlet (using /bin/sh):\nrm -rf $RPM_BUILD_ROOT/lib/modules/linux/kernel/*tuner*.ko\npostinstall scriptlet (using /bin/sh):\nmv -f $RPM_BUILD_ROOT/lib/modules/linux/kernel/perf/tztv_tuner-atsc.ko $RPM_BUILD_ROOT/lib/modules/linux/kernel/tztv_tuner.ko\nmv -f $RPM_BUILD_ROOT/lib/modules/linux/kernel/perf/tztv_tuner_drv-atsc.ko $RPM_BUILD_ROOT/lib/modules/linux/kernel/tztv_tuner_drv.ko\nrm -rf /lib/modules/linux/kernel/perf\nsync\n",
+  {
+    "path": "/lib/modules/linux/kernel/tztv_tuner.ko",
+    "old": "c8b9aad40d9f414d84b54acafb1c8e6a5b8e20117f32cdaabd7e112f2fdb7f5f",
+    "new": "f2acf08cfe32e6be92845521533852c1234b1e2f4d97323943ec4e1952b48f90",
+    "name": "tztv_tuner_atsc",
+    "shipped_vermagic": "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ",
+    "new_vermagic": "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ",
+    "license": "GPL"
+  },
+  {
+    "path": "/lib/modules/linux/kernel/tztv_tuner_drv.ko",
+    "old": "90939d41b6d57c71201ccbb91880acee5cf568949b85d462009ebe71110c25ee",
+    "new": "46b0a5a5b801ffc841a607b05c10517075c899b110ac5f99e359defdd682a452",
+    "name": "tztv_tuner_drv_atsc",
+    "shipped_vermagic": "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ",
+    "new_vermagic": "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ",
+    "license": "GPL"
+  },
+  [
+    "tztv_tuner.ko",
+    0,
+    0,
+    "0o644",
+    []
+  ],
+  [
+    "tztv_tuner_drv.ko",
+    0,
+    0,
+    "0o644",
+    []
+  ],
+  "deployed.tar SHA256 bd3bd6f6c55aeb847fd2c5982b426218d6c1f57b06353b3fe6047abb4bbaa49e"
+]

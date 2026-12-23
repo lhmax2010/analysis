@@ -39,3 +39,23 @@ P identifies the shared product symptom. It does not prove identical internals. 
 [Detailed observations](../../tizen-lite-llvm-kernel/board/20261222.3/0016/B-observations.txt) and [commands and dependencies](../../tizen-lite-llvm-kernel/board/20261222.3/0016/B-units.txt). [GCC service status](../../tizen-lite-llvm-kernel/board/ref_gcc_os_20261219.1/r88/05_failed_units.txt) matches all seven P exit codes, including the post step. Both r88c system-state logs show sshd and context-aware processes without matched restart counters. No journal files. Early dlog had rolled over. No service restarts requested.
 
 The context counter kept rising to 246 at 5013 s. AMD reports a nonresponding PID 573 while its threads remain present. The D-Bus launcher exits 255 after 10 s and systemd retries after 10 s. This counts launch attempts, not hundreds of verified application crashes. app2sd survived its ignored dm-mod pre-step, ran ~20.4 s and signalled itself. Its binary has a 20 s GLib timer and a SIGTERM handler raising 9. The initial signal or timer path is unverified. No OOM witness.
+
+## C · s99 PASS on one boot, kept installed
+
+Only L/tztv-tuner-perf-0.0.08-1.armv7l.rpm installed, once. MD5 `3fa0472d9e8452f07823bd8bdf921eb0`. Both modules matched shipped vermagic `14565580, perf SMP preempt mod_unload ARMv7 p2v8 ` including the terminal space. The RPM version stayed the same. VCS changed from 14379278 to f74c1067 and both deployed SHA-256 values match the payload after reboot. [Backup and rollback](../../tizen-lite-llvm-kernel/board/20261222.3/0016/TEST.md) · [Transaction](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-transaction.txt)
+
+| Check | Before | One reboot, 39fec379 |
+|---|---|---|
+| Driver / consumer | driver only | both loaded. tztv_tuner_drv_atsc init 2.626 s, tztv_tuner_atsc 2.639 s |
+| module/main.c 1247 or 1254 | [earlier warning evidence](../../tizen-lite-llvm-kernel/board/20261222.3/0016/../0014a/B_warning.md) | 0 in overlapping buffers from 0 through 601.940 s |
+| DVB and libtv-player | no frontend, prior allocator count 0 | adapter0/frontend0 at 2.899 s, 212:3. TV_PLAYER tv_player_rm_init(324) tuner_number[1] at 7.046 s |
+| Taint | 4609 | 4097. WARN bit cleared, out-of-tree and proprietary remain |
+| PipelineTV | ABRT on both dry runs | no new USB or internal report. TVS PID 654 active since 8.317 s, 0 restarts |
+| Failed units | 8 late | same seven P units as GCC r88. app2sd absent from failed list at 10 min, previous late failure not ruled out |
+| Positive NRestarts | 4 units | context-aware 28, aifw 5, sshd 1 of 337 services. Context reached 29 during the subsequent status read |
+
+SDB returned at 76.67 s after a workstation SDB server restart. The first kernel buffer retained time zero. Eleven checks, final inventory through 616.09 s. SDK 1 and SDB UID 5001 at handoff. No Factory access, flash, module unload or additional reboot. This verifies the requested interval on one boot. It does not establish longer-term stability.
+
+Post-boot dlog puts sshd exit 255 at 32.151 s just before the conflicting socket closed at 32.156 s. A startup race is plausible, unverified without a bind error. Separately, hid_samsung reported unresolved hid_is_usb at 4.069 s. That is outside the tuner check. No GCC differential established for it.
+
+[Boot excerpts](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-boot.txt) · [Watch](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-watch.csv) · [A.2/A.3 repeat](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-systemd.txt) · [Methods](../../tizen-lite-llvm-kernel/board/20261222.3/0016/METHOD.md)
