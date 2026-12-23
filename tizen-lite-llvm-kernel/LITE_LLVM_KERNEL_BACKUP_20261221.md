@@ -576,3 +576,14 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   !ARM_UNWIND (-fno-unwind-tables -fno-asynchronous-unwind-tables): saves loaded memory, no functional change expected;
   (R-b) -mno-movt (literal pools like GCC): smaller .text/.rel/.symtab, possible perf cost -> benchmark.
 - User question 06:02: do .ko get MLGO? -> q108 (kernel-devel Makefile/auto.conf + real .o.cmd of local module builds).
+
+## 29. q108 + q109 (verified 12-23 06:09 PST): MLGO in kernel modules of image (3)
+- b946 kernel-devel perf/release Makefile lines 1086-1093: MLGO block (-mllvm -enable-ml-inliner=release,
+  -mllvm -regalloc-enable-advisor=release); auto.conf CONFIG_MLGO/MLGO_INLINER/MLGO_REGALLOC=y -> every kbuild module
+  build against it gets the flags. Real commands (s98 TL tztv-tuner): 70/74 .o.cmd with both flags
+  (`clang --target=arm-linux-gnueabi -O2 -mllvm -enable-ml-inliner=release -mllvm -regalloc-enable-advisor=release`).
+- q109: image (3) has 47 installed packages with .ko, 294 .ko; 292 clang (exidx/MOVW fingerprint), 2 non-clang-looking
+  in tztv-kernel-perf, 0 identical to image (1). -> the "no MLGO" list is at most those 2 .ko (q110 names them).
+- PROBLEM: s98 TG (meant as GCC build for images 1/2) .o.cmd show clang + MLGO -> TG is not a GCC build; cause q110.
+- s98 compiler check uses .comment, but packaged .ko have NO .comment (q107) -> check would report '?' and fail for
+  both G and L; do not edit s98 while it runs; re-check afterwards with the exidx/MOVW fingerprint.
