@@ -11,6 +11,6 @@ I also checked the interface that its enabled path requires. The script's `test 
 | `/sbin/ifconfig huart0` without configuration arguments | Exit 1, `huart0: error fetching interface information: Device not found` |
 | Read `/sys/class/net/huart10/operstate` | Exit 0, `down`. Flags `0x1002` lack IFF_UP. RX and TX packet counts both 0. |
 
-The ENOENT applies to the explicit sysfs probes. The operator's exact tool, action and error remain unverified. No configuration writes, unit changes, interface activation or reboot were performed.
+The ENOENT applies to the explicit sysfs probes. The [guide update](05_visual_tmt.md) identifies Visual TMT and the Factory selection. The exact PC error remains unverified. No configuration writes, unit changes, interface activation or reboot were performed.
 
 [Exact readback and statuses](03_checks.txt) · [Script and driver path](01_path.md)

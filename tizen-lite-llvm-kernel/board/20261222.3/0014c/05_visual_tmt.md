@@ -29,3 +29,11 @@ At uptime 20971 s, USB driver `asix` was bound. Only `huart10` was present, down
 The privileged scan of visible process descriptors found no open `/dev/ttyS*` or UART-named device. ttyS0 was the console with TX 57700 and RX 0. ttyS1 had TX and RX 0. PID 278, `DRV_DBG_UART`, still sampled in D. Its prior stack and progress checks bind it to the Novatek debug command loop. The Factory handler writes a USB network selector and updates logging. No evidence shows a physical UART switch or a dependency on the debug command loop for this path.
 
 [Process, descriptor and interface observations](05_observations.txt) · [Debug thread and USB driver](02_driver.md)
+
+## 3 · Read-only result and operator test for review
+
+The exact board-side errors were `huart0: error fetching interface information: Device not found` and `cat: /sys/class/net/huart0/operstate: No such file or directory` (ENOENT, 2). The script's selector read succeeded. The registered interface remained down. The PC-side Visual TMT error is unverified. [Read checks](03_checks.txt)
+
+To distinguish a menu selection that never reached the file from a change made after adapter registration, record the existing screen value and take a simultaneous read-only selector and mode sample first. If the screen already shows 1, preserve the mismatch and review Factory-service logs before considering another change.
+
+**Operator-only TEST proposal, pending approval.** If the recorded original is 0 and a controlled change is approved, the exact action is **Factory → Control → Sub Option → Serial Log On/Off → HyperUART → 1**. The undo for that starting state is **Factory → Control → Sub Option → Serial Log On/Off → HyperUART → 0**. Leave the other Serial Log and SDK settings alone. Capture the displayed value after selection, file bytes and mtime, handler success or error, and interface name. The driver samples at probe, so record a fresh adapter probe only when separately authorized. Record Visual TMT's exact PC message and the board state after undo. No toggle was performed in 0014c.
