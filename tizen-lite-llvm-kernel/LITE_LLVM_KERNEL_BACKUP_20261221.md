@@ -516,3 +516,9 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - (1) == (2): kernel not affected by build.conf (verified identical sizes).
 - Section columns empty: q101 found no System.map (reason unverified). Runtime split -> board /proc/iomem + dmesg Memory: line (block A).
 - uImage ~2x zImage: uImage likely wraps the uncompressed Image (UNVERIFIED).
+
+## 24. q102 package/image size (verified 12-23 05:41 PST)
+- Whole product repo (5915 pkgs, armv7l+noarch incl. devel/tests, NOT the image): installed MB (1) 16922.9, (2) 16979.2, (3) 16947.1, prod 1117.2 17079.0. Repo-level deltas include tools (mic-bootstrap) and devel -> not used in the report as-is.
+- (1)->(3) top deltas are kernel-module packages (wifi-driver-*, tztv-media-*, sim-module +0.4..1.2 MB each) and tztv-kernel-devel +3.7 MB: consistent with q101 .ko file +4.1 MB (non-alloc sections).
+- PERF image (tar.gz MB): (1) 1520.8, (2) 1537.2, (3) 1523.6. platform.img MB: 1099.0 / 1115.0 / 1102.0. do_not_use.img 943.0 / 944.4 / 943.2. uImage 10.9/10.9/10.6, zImage 5.1/5.1/5.0.
+- Next: q104 (image-installed packages only, ko vs other, ELF section breakdown of clang vs GCC .ko).
