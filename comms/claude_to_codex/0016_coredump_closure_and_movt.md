@@ -35,3 +35,11 @@ Question: clang uses movw/movt pairs for addresses, GCC uses literal pools. -mno
 2. On the board from /root/lite0016: 5 runs each, alternating variants, same CPU load (after boot settled, no YouTube).
 3. Report median and min/max per variant, delta % of -mno-movt vs default, and text size delta. Also run the 0015 GCC
    frozen binaries once as a reference line. This is a proxy only (user space), say so in the reply.
+
+## Update 1 (12-23 07:04 PST): Part C rpm is ready
+USB stick folder L/: tztv-tuner-perf-0.0.08-1.armv7l.rpm, md5 3fa0472d9e8452f07823bd8bdf921eb0 (s99, clang 22.1.8 + MLGO,
+built against the b946 kernel-devel; license GPL; load check OK; vermagic "14565580, perf SMP preempt mod_unload ARMv7 p2v8 "
+= shipped). Install ONLY tztv-tuner-perf. Folder G/ = GCC build for images (1)/(2) (md5 a4e61f40cf5d736a39626d4dd79a4aea):
+do NOT install on this board. Ignore any old s97 rpms in the USB root.
+The rpm's own %pre/%post move the modules to /lib/modules/linux/kernel/ (verified in the shipped rpm scripts).
+Order: Part A + B first (current boot, before the install), then Part C (install + reboot), then Part D.
