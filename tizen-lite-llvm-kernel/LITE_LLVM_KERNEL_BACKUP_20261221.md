@@ -671,3 +671,8 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Part D invalid as a test: Ubuntu clang 18 PIE -> no MOVW/MOVT address relocs; board runs not done (Codex did not use /root).
   -> 0016 Update 2 (non-PIC rebuild, run from /root).
 - HQ doc: board table row PipelineTV updated with the Part C result.
+- 0016b (07:52): non-PIC CoreMark/Dhrystone gate PASS (default 41-91 MOVW/MOVT pairs, -mno-movt 0); board timing NOT run
+  (Codex treats /root as a signing bypass) -> user decides. hid_samsung: "Unknown symbol hid_is_usb", loaded 226 ms before
+  usbhid on image (3), stays unloaded; GCC ref dmesg starts at 86 s.
+- q114 (verified 07:55): hid-samsung.ko depends=usbhid and needs hid_is_usb in BOTH b297 (GCC) and b946 (clang); modules.dep
+  identical -> load-order issue of the boot module loading, not compiler-related (P); confirm with full early dmesg on (1).
