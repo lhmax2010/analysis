@@ -1,0 +1,69 @@
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+6498.75 23185.69
+### ls /sys/module | grep -i tuner
+tztv_tuner_drv_atsc
+### cat /proc/modules | grep -i tuner
+tztv_tuner_drv_atsc 139264 0 - Live 0x00000000 (PO)
+### installed file paths, kernel and product trees
+/usr/lib/modules/6.12.60/kernel/tztv_tuner.ko
+/usr/lib/modules/6.12.60/kernel/tztv_tuner_drv.ko
+### RPM metadata
+fastboot-0.2.0-0.armv7l
+/lib/modules/linux/kernel/perf/tztv_tuner-atsc.ko
+/lib/modules/linux/kernel/perf/tztv_tuner_drv-atsc.ko
+ls: cannot access /lib/modules/linux/kernel/perf/tztv_tuner*: No such file or directory
+/usr/lib/modules/6.12.60/kernel/tztv_tuner.ko
+c8b9aad40d9f414d84b54acafb1c8e6a5b8e20117f32cdaabd7e112f2fdb7f5f  /lib/modules/linux/kernel/tztv_tuner.ko
+filename:       /lib/modules/linux/kernel/tztv_tuner.ko
+description:    Samsung Tizen tuner driver
+license:        GPL
+name:           tztv_tuner_atsc
+depends:        tztv_tuner_drv-atsc
+alias:          of:N*T*Csamsung,tztv-tuner
+alias:          of:N*T*Csamsung,tztv-tunerC*
+vermagic:       14565580, perf SMP preempt mod_unload ARMv7 p2v8
+parm:           adapter_nr:DVB adapter numbers (array of short)
+/usr/lib/modules/6.12.60/kernel/tztv_tuner_drv.ko
+90939d41b6d57c71201ccbb91880acee5cf568949b85d462009ebe71110c25ee  /lib/modules/linux/kernel/tztv_tuner_drv.ko
+filename:       /lib/modules/linux/kernel/tztv_tuner_drv.ko
+license:        Proprietary
+name:           tztv_tuner_drv_atsc
+depends:
+vermagic:       14565580, perf SMP preempt mod_unload ARMv7 p2v8
+### module dependencies
+kernel/tztv_tuner_drv.ko:
+kernel/tztv_tuner.ko: kernel/tztv_tuner_drv.ko kernel/soc/ndp_demod.ko kernel/feature-config-driver.ko kernel/system_drv.ko kernel/kfactory_drv.ko kernel/soc/ndp_preinit.ko
+### fastinit launch and insmod lists
+/usr/apps/fastboot/bin/fb.sh:64:[ "$SKIP_FASTINIT" = "" ] && /usr/bin/chrt --fifo 22 /usr/bin/fastinit ${PRODUCT_TYPE} &
+/usr/apps/fastboot/bin/fb_common.sh:64:[ "$SKIP_FASTINIT" = "" ] && /usr/bin/chrt --fifo 22 /usr/bin/fastinit ${PRODUCT_TYPE} &
+ls: cannot access /opt/index.json: No such file or directory
+/prd/usr/bin/lists:
+total 24
+-rw-r--r-- 1 root root 12277 Dec 21 10:24 index.json
+-rw-r--r-- 1 root root  8352 Dec 21 10:24 index_ew.json
+/prd/usr/bin/lists/index.json:241:	"tuner":{
+/prd/usr/bin/lists/index.json-242-		"insmod" : [
+/prd/usr/bin/lists/index.json-243-			"/lib/modules/linux/kernel/tztv_tuner_drv.ko",
+/prd/usr/bin/lists/index.json-244-			"/lib/modules/linux/kernel/tztv_tuner.ko"
+/prd/usr/bin/lists/index.json-245-		]
+/prd/usr/bin/lists/index.json-246-	},
+--
+/prd/usr/bin/lists/index_ew.json:115:	"tuner":{
+/prd/usr/bin/lists/index_ew.json-116-		"insmod" : [
+/prd/usr/bin/lists/index_ew.json-117-			"/lib/modules/linux/kernel/tztv_tuner_drv.ko",
+/prd/usr/bin/lists/index_ew.json-118-			"/lib/modules/linux/kernel/tztv_tuner.ko"
+/prd/usr/bin/lists/index_ew.json-119-		]
+/prd/usr/bin/lists/index_ew.json-120-	},
+f473ab466b725fe4e4bc0c881d3c0a243852d5396cf268335dff8e3d18d0c206  /usr/bin/fastinit
+5b35ebcf46a80f72bd42dbe5716dfed5b100a76fb4ff48506c05f8f48758b980  /prd/usr/bin/lists/index.json
+949856cb07dd9e9c9447d21711f241fa6dbf30d2eea96490ea8dcb1d51a346d0  /prd/usr/bin/lists/index_ew.json
+### panic_on_warn, modules_disabled, taint
+0
+0
+4609
+### USB crash inventory before TEST
+242c8366029487b11a38e5c9fe7989d54b7cd71074c6ef23c9a4a64612e949fe  -
