@@ -1,0 +1,94 @@
+### Before TEST
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+6499.18 23186.75
+/dev/dvb/adapter0:
+total 0
+crw-rw-rw- 1 root video 212, 11 Dec 22 21:12 atsc30dmx0
+crw-rw-rw- 1 root video 212, 12 Dec 22 21:12 atsc30lmt0
+crw-rw-rw- 1 root video 212,  6 Dec 22 21:12 ca0
+crw-rw-rw- 1 root video 212,  4 Dec 22 21:12 demux0
+crw-rw-rw- 1 root video 212, 20 Dec 22 21:12 demux1
+crw-rw-rw- 1 root video 212, 36 Dec 22 21:12 demux2
+crw-rw-rw- 1 root video 212,  5 Dec 22 21:12 dvr0
+crw-rw-rw- 1 root video 212, 21 Dec 22 21:12 dvr1
+crw-rw-rw- 1 root video 212, 37 Dec 22 21:12 dvr2
+crw-rw-rw- 1 root video 212,  9 Dec 22 21:12 dvr_hdr0
+crw-rw-rw- 1 root video 212, 25 Dec 22 21:12 dvr_hdr1
+crw-rw-rw- 1 root video 212, 41 Dec 22 21:12 dvr_hdr2
+crw-rw-rw- 1 root video 212, 13 Dec 22 21:12 temi0
+crw-rw-rw- 1 root video 212, 29 Dec 22 21:12 temi1
+crw-rw-rw- 1 root video 212, 45 Dec 22 21:12 temi2
+crw-rw-rw- 1 root video 212, 61 Dec 22 21:12 temi3
+crw-rw-rw- 1 root video 212, 77 Dec 22 21:12 temi4
+crw-rw-rw- 1 root video 212, 93 Dec 22 21:12 temi5
+
+/sys/class/dvb:
+total 0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.atsc30dmx0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.atsc30dmx0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.atsc30lmt0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.atsc30lmt0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.ca0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.ca0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.demux0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.demux0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.demux1 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.demux1
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.demux2 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.demux2
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.dvr0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.dvr0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.dvr1 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.dvr1
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.dvr2 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.dvr2
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.dvr_hdr0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.dvr_hdr0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.dvr_hdr1 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.dvr_hdr1
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.dvr_hdr2 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.dvr_hdr2
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.temi0 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.temi0
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.temi1 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.temi1
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.temi2 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.temi2
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.temi3 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.temi3
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.temi4 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.temi4
+lrwxrwxrwx 1 root root 0 Dec 22 21:15 dvb0.temi5 -> ../../devices/platform/ndp-dvb.0/dvb/dvb0.temi5
+ls: cannot access /dev/dvb/adapter*/frontend*: No such file or directory
+ls: cannot access /dev/video50: No such file or directory
+ls: cannot access /sys/class/video4linux/video50: No such file or directory
+ls: cannot access /sys/class/dvb/*frontend*: No such file or directory
+ls: cannot access /sys/bus/platform/devices/tztv_tuner/driver: No such file or directory
+lrwxrwxrwx 1 root root 0 Dec 22 22:59 /sys/bus/platform/devices/tztv_tuner -> ../../../devices/platform/tztv_tuner
+OF_NAME=tztv_tuner
+OF_FULLNAME=/tztv_tuner
+OF_COMPATIBLE_0=samsung,tztv-tuner
+OF_COMPATIBLE_N=1
+MODALIAS=of:Ntztv_tunerT(null)Csamsung,tztv-tuner
+ndp-dvb
+ntk-driver-demod
+tztv_tuner_drv_atsc
+tztv_tuner_drv_atsc 139264 0 - Live 0x00000000 (PO)
+ed6b7a1fb54b694250a0ff8f99e32c6605577d90a84647c80b880e6b55d1ebf3  /prd/usr/lib/libtuner-control-impl-sec.so
+
+### After TEST
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+6666.47 23774.67
+ls: cannot access /dev/dvb/adapter0/frontend0: No such file or directory
+ls: cannot access /sys/class/dvb/dvb0.frontend0: No such file or directory
+ls: cannot access /sys/bus/platform/devices/tztv_tuner/driver: No such file or directory
+ls: cannot access /dev/video50: No such file or directory
+dvb0.atsc30dmx0
+dvb0.atsc30lmt0
+dvb0.ca0
+dvb0.demux0
+dvb0.demux1
+dvb0.demux2
+dvb0.dvr0
+dvb0.dvr1
+dvb0.dvr2
+dvb0.dvr_hdr0
+dvb0.dvr_hdr1
+dvb0.dvr_hdr2
+dvb0.temi0
+dvb0.temi1
+dvb0.temi2
+dvb0.temi3
+dvb0.temi4
+dvb0.temi5
+5001
+
+### strings -a -t x, /prd/usr/lib/libtuner-control-impl-sec.so
+   560c /dev/video50
+   561c /dev/dvb/adapter0/frontend
+   5638 %s%d
+   5640 %s: %s(%d) > OPEN failed
+   565c %s: %s(%d) > fname = %s // open fd[%d]!

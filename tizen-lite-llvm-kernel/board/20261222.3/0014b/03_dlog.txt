@@ -1,0 +1,28 @@
+### dlog-main-00-10.raw bd7a519827ca80332d8a7f08b94aba998a7b56c43d50e4b461939c1ea3e095fe
+12-31 16:00:05.980-0800 I/PRD_FA  (P  622, T  749): PrdTuner.cpp: GetTunerType(185) > frontend0 open err, count: 0
+### dlog-main-37-38.raw 349e50d0f2d86cea29b0118da0eac1d43a7e2e720d0fc550773cc155110407ac
+12-31 16:00:37.821-0800 I/PRD_FA  (P  864, T 1713): PrdTuner.cpp: GetTunerType(185) > frontend0 open err, count: 149
+### dlog-system-30-42.raw 9303f55c22078c96d6fb4e85b9c9e6383b1e3bad6f58ff9aeea1b3a2e4841309
+12-31 16:00:31.809-0800 E/PRD_FA  (P  725, T  725): PrdTuner.cpp: GetTunerType(191) > frontend0 open err
+12-31 16:00:33.463-0800 E/PRD_FA  (P  759, T  759): PrdTuner.cpp: GetTunerType(191) > frontend0 open err
+12-31 16:00:37.923-0800 E/PRD_FA  (P  864, T 1713): PrdTuner.cpp: GetTunerType(191) > frontend0 open err
+### dlog-main-38.5-39.raw b2dee38b774fb7dae3d1ecb4804ef61480ff7afa64c5c0060c4cc7452189ac76
+12-31 16:00:38.780-0800 F/TVS_TPMS(P  622, T 1663): TunerStateCheckBase.cpp: t_GetNumberOfActivatedTunersByAntennaMode(210) > 143 1'cb-wayland:18 | [TCTunerStateCheckBase-t_GetNumberOfActivatedTunersByAntennaMode] tunerNumber[1], antennaMode[1], bAntennaConnectedType[0] ==> result of tunerNum[1]
+### dlog-main-38.75-39.raw 3ccb1f6f93def43760adb6b1624822f983e68f06265af6a3243d2e487726d7d2
+12-31 16:00:38.917-0800 E/TV_PLAYER(P  622, T 2051): : tv_player_rm_get_number_of_tuner(473) > get number of tuner = 0
+12-31 16:00:38.917-0800 E/TV_PLAYER(P  622, T 2051): : tv_player_rm_allocate_tuner_resource(639) > [ATV:0x17a9058:M(0)]allocate tuner resource, tuner_id[-1], tuner_num[0]
+12-31 16:00:38.917-0800 F/TV_PLAYER(P  622, T 2051): : tv_player_rm_allocate_tuner_resource(643) > [ATV:0x17a9058:M(0)] Invalid Tuner number[0]
+12-31 16:00:38.994-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_create_handle(101) > Start Init.
+12-31 16:00:38.994-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_get_backend(39) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Called.
+12-31 16:00:38.994-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_get_backend(42) > Loading /prd/usr/lib/libtuner-control-impl-sec.so
+### dlog-main-39-42.raw c3943b492b3fffde7145220170680a8772f410c898020e03f8254e12aef11d98
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_IMPL(P  622, T 1663): tuner-control-sec-impl.c: tunercontrol_inject(94) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Called. Creating TunerControlImpl
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_IMPL(P  622, T 1663): tuner-control-sec-impl.c: tuner_control_backend_data_inject(102) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Called
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_get_backend_data_address(72) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Called.
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_get_backend_data_address(86) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Finished
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_IMPL(P  622, T 1663): tuner-control-sec-impl.c: tuner_control_backend_data_inject(115) > [PPI_RENEWAL_TUNER_CONTROL_TEST] tuner_control_funcs copied
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_IMPL(P  622, T 1663): tuner-control-sec-impl.c: tuner_control_backend_data_inject(119) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Finished
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_IMPL(P  622, T 1663): tuner-control-sec-impl.c: tunercontrol_inject(96) > [PPI_RENEWAL_TUNERCONTROL_TEST] Called. Push Backend Data for ppi-tuner-control Done.
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_get_backend(60) > [PPI_RENEWAL_TUNER_CONTROL_TEST] backend loaded. Current Version:[0x100:major:1, minor:0], Backend Version: [0x100:major:1, minor:0]
+12-31 16:00:39.000-0800 E/TUNER_CONTROL_PPI(P  622, T 1663): ppi-tuner-control.c: ppi_tuner_control_get_backend(65) > [PPI_RENEWAL_TUNER_CONTROL_TEST] Finished
+12-31 16:00:39.000-0800 I/TUNER_CONTROL_IMPL(P  622, T 1663): tuner-control-sec-impl.c: ppi_tuner_control_create_handle_impl(240) > source : 196608 // isSubdevice : 0 , tunerHandle :-1, option:524288
