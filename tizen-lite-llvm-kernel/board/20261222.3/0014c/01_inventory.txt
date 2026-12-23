@@ -1,0 +1,258 @@
+### path0
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20495.80 72393.09
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+### Package inventory, scriptlets and paths
+hyper_uart_scripts-perf 1.0-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/usb/HyperUART#12387865
+vdlinux-usb-modules-perf 2.0-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/usb/vdlinux-usb-modules#vbs-vdlinux-usb-modules-20261014.184128-0-14350434
+vdlinuxmodule 0.1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/VDLINUX/VDLinux_Module/vdlinuxmodule#14143778
+(contains no files)
+postinstall program: /bin/sh
+/opt/etc/HyperUART_IP_Addr_perf
+/prd/bin/usb_gpio_toggle
+/prd/bin/usb_mount.sh
+/prd/bin/usb_start.sh
+/prd/etc/HyperUART/huart0_ipsetting.sh
+/prd/etc/HyperUART/huart_lib.sh
+/prd/etc/HyperUART/sdbd_start.sh
+/prd/usr/lib/systemd/system/org.tizen.tv.usb_modules.service
+/prd/usr/lib/udev/rules.d/50-ax_usb_nic.rules
+/prd/usr/lib/udev/rules.d/61-persistent-usbnet.rules
+/prd/usr/lib/udev/rules.d/62-uvcvideo.rules
+/usr/share/upgrade/vd_scripts/additional_scripts/vdlinux-usb-modules.sh
+vdlinux-usb-modules-perf-2.0-1.armv7l
+vdlinux-usb-modules-perf-2.0-1.armv7l
+vdlinux-usb-modules-perf-2.0-1.armv7l
+file /opt/etc/HyperUART_IP_Addr is not owned by any package
+8841ad87d3678ed723eea38c5197b61b8d0dd77e298cd0fc0519515f26e50cf3  /prd/etc/HyperUART/huart0_ipsetting.sh
+53ee560af4d1892cd4c53caf6c5038a4dbf2b1666a9ee7ff8815669e8d404bc5  /prd/etc/HyperUART/huart_lib.sh
+195359baebd7b9f1a45028e2a987a1f363350b7a8fba3b678a73b1b5f37b7f6c  /prd/etc/HyperUART/sdbd_start.sh
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### path1
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20496.26 72394.29
+### HyperUART script control flow
+/prd/etc/HyperUART/huart0_ipsetting.sh
+/prd/etc/HyperUART/huart_lib.sh
+3:huart_up_time=20
+5:sdbd_up_time=20
+6:HyperUart_NUM=0
+11:function get_huart_num() {
+12:  huart_file=/opt/etc/HyperUART_IP_Addr
+13:  huart_num=`sed 'r' $huart_file`
+14:  HyperUart_NUM=$huart_num
+17:function get_sdb_mode() {
+25:      exit 0
+30:  #sdbd mode 0, 2: HyperUART
+31:  val=$(buxton2ctl get system db/sdk/develop/mode)
+32:  sdb_mode=${val##* }
+33:  #sdb_mode=$(echo $val | awk -F ':' '{print $2}')
+36:function check_huart0_intf() {
+37:  timeout=$huart_up_time
+38:  until [ -d /sys/class/net/huart0 ]
+42:      echo "exit, huart0 is not up"
+43:      exit 0
+49:function huart_ipsetting() {
+50:  if [ $HyperUart_NUM == "1"  -o  $HyperUart_NUM == "6" ]; then
+51:    /sbin/ifconfig huart0 192.168.250.250 netmask 255.255.255.0;
+52:  elif [ $HyperUart_NUM == "2" -o $HyperUart_NUM == "7" ]; then
+53:    /sbin/ifconfig huart0 192.168.250.251 netmask 255.255.255.0;
+54:  elif [ $HyperUart_NUM == "3" -o $HyperUart_NUM == "8" ]; then
+55:    /sbin/ifconfig huart0 192.168.250.252 netmask 255.255.255.0;
+56:  elif [ $HyperUart_NUM == "4" -o $HyperUart_NUM == "9" ]; then
+57:    /sbin/ifconfig huart0 192.168.250.253 netmask 255.255.255.0;
+58:  elif [ $HyperUart_NUM == "5" -o $HyperUart_NUM == "10" ]; then
+59:    /sbin/ifconfig huart0 192.168.250.254 netmask 255.255.255.0;
+60:  elif [ $HyperUart_NUM == "-1" ]; then
+62:      /sbin/ifconfig huart0 `cat $manual_ip_file` netmask 255.255.255.0
+63:      /sbin/route add -net `cat $manual_ip_file | cut -d. -f1,2`.0.0 netmask 255.255.0.0 dev huart0
+66:      /sbin/route add -net `cat $manual_server_file|cut -d. -f1,2`.0.0 netmask 255.255.0.0 gw `cat $manual_ip_file|cut -d. -f1,2,3`.1 dev huart0
+72:  if [ $HyperUart_NUM == "1" ]; then
+74:  elif [ $HyperUart_NUM == "2" ]; then
+76:  elif [ $HyperUart_NUM == "3" ]; then
+78:  elif [ $HyperUart_NUM == "4" ]; then
+80:  elif [ $HyperUart_NUM == "5" ]; then
+82:  elif [ $HyperUart_NUM == "6" -o $HyperUart_NUM == "7" \
+83:      -o $HyperUart_NUM == "8" -o $HyperUart_NUM == "9" \
+84:      -o $HyperUart_NUM == "10" ]; then
+86:  elif [ $HyperUart_NUM == "-1" ]; then
+93:function start_sdbd() {
+94:      systemctl start sdbd
+95:  echo "sdbd started for HyperUART"
+/prd/etc/HyperUART/sdbd_start.sh
+3:sdbd_start_time=20
+4:source /prd/etc/HyperUART/huart_lib.sh
+6:get_huart_num
+7:get_sdb_mode
+8:if [ $sdb_mode == "1" ]; then
+9:	exit 0
+12:if [ $huart_num == "0" ]; then
+13:  if [ $sdb_mode == "0" -o $sdb_mode == "2" ]; then
+15:    buxton2ctl set-int32 system db/sdk/develop/mode 0 get-write-priv
+16:    systemctl stop sdbd
+17:    exit 0
+19:elif [ $huart_num -ge "-1" -a $huart_num -lt "11" ]; then
+20:  check_huart0_intf
+21:  if [ $sdb_mode == "0" -o $sdb_mode == "2" ]; then
+22:    buxton2ctl set-int32 system db/sdk/develop/mode 2 get-write-priv
+23:    huart_ipsetting
+26:  start_sdbd
+27:  exit 0
+28:elif [ $huart_num -lt "-1" -o $huart_num -gt "10" ]; then
+29:  echo "Unsupported HyperUART number $HyperUart_NUM"
+30:  exit 0
+/prd/usr/bin/lists/index.json:74:		"hyperuart":	["wifi","bt"]
+/prd/usr/bin/lists/index.json:107:		"hyperuart":	["wifi","bt"]
+/prd/usr/bin/lists/index.json:136:		"hyperuart":	["wifi","bt"],
+/prd/usr/bin/lists/index.json:192:			"/lib/modules/linux/kernel/drivers/net/usb/usbnet.ko",
+/prd/usr/bin/lists/index.json:194:			"/lib/modules/linux/kernel/drivers/net/usb/asix.ko",
+/prd/usr/bin/lists/index.json:200:			"/prd/etc/HyperUART/sdbd_start.sh&",
+/prd/usr/bin/lists/index.json:216:	"hyperuart" : {
+/prd/usr/bin/lists/index.json:218:			"/lib/modules/linux/kernel/drivers/net/usb/usbnet.ko",
+/prd/usr/bin/lists/index.json:220:			"/lib/modules/linux/kernel/drivers/net/usb/asix.ko",
+/prd/usr/bin/lists/index.json:225:			"/prd/etc/HyperUART/sdbd_start.sh&"
+/prd/usr/bin/lists/index_ew.json:74:			"/lib/modules/linux/kernel/drivers/net/usb/usbnet.ko",
+/prd/usr/bin/lists/index_ew.json:76:			"/lib/modules/linux/kernel/drivers/net/usb/asix.ko",
+/prd/usr/bin/lists/index_ew.json:82:			"/prd/etc/HyperUART/sdbd_start.sh&",
+/prd/usr/bin/lists/index_ew.json:91:			"/lib/modules/linux/kernel/drivers/net/usb/usbnet.ko",
+/prd/usr/bin/lists/index_ew.json:93:			"/lib/modules/linux/kernel/drivers/net/usb/asix.ko",
+/prd/usr/bin/lists/index_ew.json:99:			"/prd/etc/HyperUART/sdbd_start.sh&",
+/prd/usr/lib/udev/rules.d/61-persistent-usbnet.rules:1:KERNEL=="huart0" ACTION=="add" RUN+="/prd/etc/HyperUART/sdbd_start.sh &"
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### path2
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20496.44 72394.75
+### Effective inputs
+0
+[system] db/sdk/develop/mode = Int32: 1
+### Devices and drivers
+eth0  huart10  lo  p2p0  wlan0
+DEVTYPE=usb_interface
+DRIVER=asix
+PRODUCT=b95/772a/1
+TYPE=255/255/0
+INTERFACE=255/255/0
+MODALIAS=usb:v0B95p772Ad0001dcFFdscFFdp00icFFiscFFip00in00
+/sys/module/asix
+down
+0x1002
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### path3
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20496.65 72395.32
+/dev/tty             /dev/tty        5       0 system:/dev/tty
+/dev/console         /dev/console    5       1 system:console
+/dev/ptmx            /dev/ptmx       5       2 system
+/dev/vc/0            /dev/vc/0       4       0 system:vtmaster
+ttynull              /dev/ttynull  250       0 console
+serial               /dev/ttyS       4 64-67 serial
+pty_slave            /dev/pts      136 0-1048575 pty:slave
+pty_master           /dev/ptm      128 0-1048575 pty:master
+unknown              /dev/tty        4 1-63 console
+ttyS0                -W- (EC  p a)    4:64
+ls: cannot access /dev/*uart*: No such file or directory
+crw-rw-rw- 1 root tty       5,  0 Dec 22 21:12 /dev/tty
+crw-rw-rw- 1 root dialout   4, 64 Dec 22 21:12 /dev/ttyS0
+crw-rw-rw- 1 root dialout   4, 65 Dec 22 21:12 /dev/ttyS1
+crw-rw-rw- 1 root dialout   4, 66 Dec 22 21:12 /dev/ttyS2
+crw-rw-rw- 1 root dialout   4, 67 Dec 22 21:12 /dev/ttyS3
+crw------- 1 root root    250,  0 Dec 22 21:12 /dev/ttynull
+total 0
+lrwxrwxrwx 1 root root 0 Dec 23 02:51 ttyS0 -> ../../devices/platform/fd099000.uart/fd099000.uart:0/fd099000.uart:0.0/tty/ttyS0
+lrwxrwxrwx 1 root root 0 Dec 23 02:51 ttyS1 -> ../../devices/platform/fd090000.uart/fd090000.uart:0/fd090000.uart:0.0/tty/ttyS1
+lrwxrwxrwx 1 root root 0 Dec 23 02:51 ttyS2 -> ../../devices/platform/serial8250/serial8250:0/serial8250:0.2/tty/ttyS2
+lrwxrwxrwx 1 root root 0 Dec 23 02:51 ttyS3 -> ../../devices/platform/serial8250/serial8250:0/serial8250:0.3/tty/ttyS3
+lrwxrwxrwx 1 root root 0 Dec 23 02:52 /sys/bus/platform/devices/fd090000.uart/driver -> ../../../bus/platform/drivers/of_serial
+lrwxrwxrwx 1 root root 0 Dec 23 02:52 /sys/bus/platform/devices/fd099000.uart/driver -> ../../../bus/platform/drivers/of_serial
+ax88796b               12288  1
+ax88179_178a           20480  0
+asix                   28672  0
+usbnet                 32768  2 ax88179_178a,asix
+ndp_preinit           770048  20 ndp_hdmi,ndp_gfx,ndp_video,ndp_led,ndp_tcon,ndp_misc,ndp_pq,ndp_tsd,ndp_khdmi,ndp_alsa,tztv_micom,ndp_extin,ndp_codec,ndp_drm,ndp_demod,ndp_sbm
+### USB coredump inventory count and filename hash
+6
+242c8366029487b11a38e5c9fe7989d54b7cd71074c6ef23c9a4a64612e949fe  -
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### units0
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20500.49 72408.41
+### Related units
+sys-devices-platform-fc1a0000.ehci-usb3-3\x2d1-3\x2d1.3-3\x2d1.3:1.0-net-huart10.device                              loaded    active     plugged            AX88_772
+sys-devices-platform-fd090000.uart-fd090000.uart:0-fd090000.uart:0.0-tty-ttyS1.device                                loaded    active     plugged            /sys/devices/platform/fd090000.uart/fd090000.uart:0/fd090000.uart:0.0/tty/ttyS1
+sys-devices-platform-fd099000.uart-fd099000.uart:0-fd099000.uart:0.0-tty-ttyS0.device                                loaded    active     plugged            /sys/devices/platform/fd099000.uart/fd099000.uart:0/fd099000.uart:0.0/tty/ttyS0
+sys-subsystem-net-devices-huart10.device                                                                             loaded    active     plugged            AX88_772
+sdbd.service                                                                                                         loaded    active     running            sdbd
+target_view.socket                                                                                                   loaded    active     listening          TargetView Socket
+### sys-devices-platform-fc1a0000.ehci-usb3-3\x2d1-3\x2d1.3-3\x2d1.3:1.0-net-huart10.device
+● sys-devices-platform-fc1a0000.ehci-usb3-3\x2d1-3\x2d1.3-3\x2d1.3:1.0-net-huart10.device - AX88_772
+     Loaded: loaded
+     Active: active (plugged) since Wed 2026-12-23 02:47:14 PST; 6min ago
+     Device: /sys/devices/platform/fc1a0000.ehci/usb3/3-1/3-1.3/3-1.3:1.0/net/huart10
+No journal files were found.
+-- No entries --
+### sys-devices-platform-fd090000.uart-fd090000.uart:0-fd090000.uart:0.0-tty-ttyS1.device
+● sys-devices-platform-fd090000.uart-fd090000.uart:0-fd090000.uart:0.0-tty-ttyS1.device - /sys/devices/platform/fd090000.uart/fd090000.uart:0/fd090000.uart:0.0/tty/ttyS1
+     Loaded: loaded
+     Active: active (plugged) since Tue 2026-12-22 21:12:06 PST; 5h 41min ago
+     Device: /sys/devices/platform/fd090000.uart/fd090000.uart:0/fd090000.uart:0.0/tty/ttyS1
+No journal files were found.
+-- No entries --
+### sys-devices-platform-fd099000.uart-fd099000.uart:0-fd099000.uart:0.0-tty-ttyS0.device
+● sys-devices-platform-fd099000.uart-fd099000.uart:0-fd099000.uart:0.0-tty-ttyS0.device - /sys/devices/platform/fd099000.uart/fd099000.uart:0/fd099000.uart:0.0/tty/ttyS0
+     Loaded: loaded
+     Active: active (plugged) since Tue 2026-12-22 21:12:06 PST; 5h 41min ago
+     Device: /sys/devices/platform/fd099000.uart/fd099000.uart:0/fd099000.uart:0.0/tty/ttyS0
+No journal files were found.
+-- No entries --
+### sys-subsystem-net-devices-huart10.device
+● sys-subsystem-net-devices-huart10.device - AX88_772
+     Loaded: loaded
+     Active: active (plugged) since Wed 2026-12-23 02:47:14 PST; 6min ago
+     Device: /sys/devices/platform/fc1a0000.ehci/usb3/3-1/3-1.3/3-1.3:1.0/net/huart10
+No journal files were found.
+-- No entries --
+### org.tizen.tv.usb_modules.service
+● org.tizen.tv.usb_modules.service - Kernel Usb Driver Loader
+     Loaded: bad-setting (Reason: Unit org.tizen.tv.usb_modules.service has a bad unit file setting.)
+     Active: inactive (dead)
+No journal files were found.
+-- No entries --
+### sdbd.service
+Warning: The unit file, source configuration file or drop-ins of sdbd.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+● sdbd.service - sdbd
+     Loaded: loaded (/usr/lib/systemd/system/sdbd.service; static; vendor preset: enabled)
+    Drop-In: /usr/lib/systemd/system/sdbd.service.d
+             └─exec.conf, restart-on-fail.conf
+     Active: active (running) since Tue 2026-12-22 21:11:59 PST; 5h 41min ago
+TriggeredBy: ● sdbd_tcp.socket
+   Main PID: 1136 (sdbd)
+     CGroup: /system.slice/sdbd.service
+No journal files were found.
+-- No entries --
+### target_view.socket
+● target_view.socket - TargetView Socket
+     Loaded: loaded (/usr/lib/systemd/system/target_view.socket; disabled; vendor preset: enabled)
+     Active: active (listening) since Tue 2026-12-22 21:11:57 PST; 5h 41min ago
+   Triggers: ● target_view.service
+     Listen: [::]:8888 (Stream)
+    Process: 922 ExecStartPre=/usr/sbin/iptables -A INPUT -i lo -p tcp --dport 8888 -j ACCEPT (code=exited, status=0/SUCCESS)
+    Process: 994 ExecStartPre=/usr/sbin/iptables -A INPUT -i huart0 -p tcp --dport 8888 -j ACCEPT (code=exited, status=0/SUCCESS)
+    Process: 1038 ExecStartPre=/usr/sbin/iptables -A INPUT -p tcp --dport 8888 -j DROP (code=exited, status=0/SUCCESS)
+     CGroup: /system.slice/target_view.socket
+No journal files were found.
+-- No entries --
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### units1
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20501.34 72410.41
+### USB loader and upgrade script
+7:Type=oneshot
+8:RemainAfterExit=yes
+12:       local SRC_PATH=$(get_old_rw_path)/etc/HyperUART_IP_Addr
+13:       local DST_PATH=$(get_rw_path)/etc/HyperUART_IP_Addr
+24:       echo "$(</tmp/opt/etc/HyperUART_IP_Addr)"
+30:          echo "$(</opt/etc/HyperUART_IP_Addr)"
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
