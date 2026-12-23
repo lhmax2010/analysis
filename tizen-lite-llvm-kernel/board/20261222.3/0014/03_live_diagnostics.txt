@@ -1,0 +1,511 @@
+
+---
+
+## 2026-12-23T03:32:30+00:00 SDB account mode on (host exit 0)
+Switched to 'root' account mode
+
+## 2026-12-23T03:32:30+00:00 SDB uid (host exit 0)
+0
+
+## 2026-12-23T03:32:30+00:00 identity (host exit 0)
+430c6d3c-6941-46c7-9288-33011ec5f67a
+785.86 2627.84
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+
+## 2026-12-23T03:32:32+00:00 units (host exit 0)
+### Live identity
+430c6d3c-6941-46c7-9288-33011ec5f67a
+786.02 2628.23
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+
+### Tool availability
+strace unavailable
+gdb unavailable
+/usr/bin/systemd-run
+/usr/bin/systemd-analyze
+readelf unavailable
+strings unavailable
+timeout unavailable
+python3 unavailable
+perl unavailable
+
+### Unit status and owner
+
+== aifw-data-manager.service ==
+Result=exit-code
+NRestarts=5
+ExecMainCode=1
+ExecMainStatus=203
+ExecStart={ path=/usr/bin/aifw-data-managerd ; argv[]=/usr/bin/aifw-data-managerd ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:17:29 PST] ; stop_time=[Tue 2026-12-22 19:17:29 PST] ; pid=1839 ; code=exited ; status=203 }
+Id=aifw-data-manager.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/aifw-data-manager.service
+ConditionResult=yes
+aifw-data-manager-1.0.1-0.armv7l
+No journal files were found.
+-- No entries --
+
+== bpftool.service ==
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart={ path=/usr/bin/irq_storm ; argv[]=/usr/bin/irq_storm ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:17:16 PST] ; stop_time=[Tue 2026-12-22 19:17:17 PST] ; pid=1175 ; code=exited ; status=1 }
+Id=bpftool.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/bpftool.service
+ConditionResult=yes
+vd_memps-0.3.5-1.armv7l
+No journal files were found.
+-- No entries --
+
+== buds-conn-manager.service ==
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart={ path=/usr/apps/buds-conn-manager/bin/buds-conn-manager ; argv[]=/usr/apps/buds-conn-manager/bin/buds-conn-manager ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:17:19 PST] ; stop_time=[Tue 2026-12-22 19:17:22 PST] ; pid=1305 ; code=exited ; status=1 }
+Id=buds-conn-manager.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/buds-conn-manager.service
+ConditionResult=yes
+buds-conn-manager-1.0-0.armv7l
+No journal files were found.
+-- No entries --
+
+== kzram.service ==
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=255
+ExecStart={ path=/usr/bin/kzram.sh ; argv[]=/usr/bin/kzram.sh ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:04 PST] ; stop_time=[Tue 2026-12-22 19:17:15 PST] ; pid=637 ; code=exited ; status=255 }
+Id=kzram.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/kzram.service
+ConditionResult=yes
+kzram-perf-1-2.1.armv7l
+No journal files were found.
+-- No entries --
+
+== security-emdaemon.service ==
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=0
+ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep 100 ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:06 PST] ; stop_time=[Tue 2026-12-22 19:18:51 PST] ; pid=848 ; code=exited ; status=0 }
+Id=security-emdaemon.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/security-emdaemon.service
+ConditionResult=yes
+EngineeringMode-1.0-1.armv7l
+No journal files were found.
+-- No entries --
+
+== ses-usb-installer@sda1.service ==
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=81
+ExecStart={ path=/usr/bin/ses-usb-installer.sh ; argv[]=/usr/bin/ses-usb-installer.sh sda1 ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:17:20 PST] ; stop_time=[Tue 2026-12-22 19:17:27 PST] ; pid=1338 ; code=exited ; status=81 }
+Id=ses-usb-installer@sda1.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/ses-usb-installer@.service
+ConditionResult=yes
+ses-common-4.0.26-1.armv7l
+No journal files were found.
+-- No entries --
+
+== vdca-update.service ==
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart={ path=/usr/apps/ca-manager/update_emp_vdca.sh ; argv[]=/usr/apps/ca-manager/update_emp_vdca.sh ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:17:37 PST] ; stop_time=[Tue 2026-12-22 19:17:37 PST] ; pid=2027 ; code=exited ; status=1 }
+Id=vdca-update.service
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/vdca-update.service
+ConditionResult=yes
+ca-manager-1.0.4-0.armv7l
+No journal files were found.
+-- No entries --
+
+== aaa_tvs_deamon.service ==
+Result=success
+NRestarts=1
+ExecMainCode=0
+ExecMainStatus=0
+ExecStart={ path=/usr/bin/tvs-daemon.sh ; argv[]=/usr/bin/tvs-daemon.sh ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:18:10 PST] ; stop_time=[Tue 2026-12-22 19:18:10 PST] ; pid=2628 ; code=exited ; status=0 }
+Id=aaa_tvs_deamon.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/aaa_tvs_deamon.service
+ConditionResult=yes
+tvs-main-loop-0.1.2-1.armv7l
+No journal files were found.
+-- No entries --
+
+== settings-service.service ==
+Result=success
+NRestarts=0
+ExecMainCode=0
+ExecMainStatus=0
+ExecStart={ path=/usr/bin/settings-service ; argv[]=/usr/bin/settings-service ; ignore_errors=no ; start_time=[Tue 2026-12-22 19:17:19 PST] ; stop_time=[n/a] ; pid=1315 ; code=(null) ; status=0/0 }
+Id=settings-service.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/settings-service.service
+ConditionResult=yes
+settings-service-0.1.1-1.armv7l
+No journal files were found.
+-- No entries --
+
+## 2026-12-23T03:33:03+00:00 capabilities (host exit 124)
+
+### Runtime capabilities and dependencies
+# /usr/lib/systemd/system/kzram.service
+[Unit]
+Description=Load KZRAM module
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/kzram.sh
+
+# /usr/lib/systemd/system/bpftool.service
+[Unit]
+Description=Ebpf based IRQ Storm Detection
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/irq_storm
+--More--
+HOST_TIMEOUT
+
+## 2026-12-23T03:33:03+00:00 board_file_index (host exit 0)
+### Identity
+430c6d3c-6941-46c7-9288-33011ec5f67a
+818.21 2741.10
+
+### Candidate evidence files
+84 /sys/kernel/notes
+3832741 /usr/lib/modules/linux/kernel/vmlinux
+75848 /usr/lib/libsscservice-api.so
+9652 /usr/bin/team-launcher
+298392 /usr/bin/tvs-daemon
+331678 /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub
+181760 /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll
+
+### Optional software and artifact size
+stat: cannot stat `/usr/bin/aifw-data-managerd': No such file or directory
+stat: cannot stat `/usr/sbin/aifw-data-managerd': No such file or directory
+59332 500 /usr/bin/EMdaemon
+207 755 /usr/bin/kzram.sh
+stat: cannot stat `/usr/bin/strace': No such file or directory
+546453 777 /opt/media/USBDriveA1/log_dump.PipelineTV(568).2066.tar.gz
+
+### Process bindings
+ 468 TA_native-home
+1047 pulseaudio
+1355 home-mainhub
+2631 tvs-daemon
+
+## 2026-12-23T03:33:03+00:00 usb (host exit 0)
+430c6d3c-6941-46c7-9288-33011ec5f67a
+818.76 2742.54
+/dev/sda1 /opt/media/USBDriveA1 exfat rw,dirsync,nosuid,noexec,noatime,gid=10001,fmask=0000,dmask=0000,shrink_batch=0,allow_utime=0022,codepage=cp437,iocharset=utf8,namecase=0,errors=remount-ro 0 0
+drwxrwxrwx 20 root priv_externalstorage 262144 Dec 22 19:18 /opt/media/USBDriveA1
+log_dump.PipelineTV(645).1993.tar.gz
+Coredump.tvs-daemon.PipelineTV.1993.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+Coredump.account-extra-s(account-extra-service).2853.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+log_dump.account-extra-s.2853.tar.gz
+log_dump.PipelineTV(669).2012.tar.gz
+Coredump.tvs-daemon.PipelineTV.2063.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+log_dump.PipelineTV(574).2063.tar.gz
+Coredump.tvs-daemon.PipelineTV.2129.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+log_dump.PipelineTV(665).2129.tar.gz
+Coredump.tvs-daemon.PipelineTV.2066.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+log_dump.PipelineTV(568).2066.tar.gz
+
+### Timestamped USB crash entries
+1797848974 228662 /opt/media/USBDriveA1/log_dump.PipelineTV(645).1993.tar.gz
+1797848978 2207163 /opt/media/USBDriveA1/Coredump.tvs-daemon.PipelineTV.1993.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+1797850258 921943 /opt/media/USBDriveA1/Coredump.account-extra-s(account-extra-service).2853.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+1797850256 200773 /opt/media/USBDriveA1/log_dump.account-extra-s.2853.tar.gz
+1797993558 472625 /opt/media/USBDriveA1/log_dump.PipelineTV(669).2012.tar.gz
+1797994424 2252406 /opt/media/USBDriveA1/Coredump.tvs-daemon.PipelineTV.2063.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+1797994422 534793 /opt/media/USBDriveA1/log_dump.PipelineTV(574).2063.tar.gz
+1797995154 2125537 /opt/media/USBDriveA1/Coredump.tvs-daemon.PipelineTV.2129.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+1797995152 541015 /opt/media/USBDriveA1/log_dump.PipelineTV(665).2129.tar.gz
+1797995888 2134316 /opt/media/USBDriveA1/Coredump.tvs-daemon.PipelineTV.2066.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+1797995887 546453 /opt/media/USBDriveA1/log_dump.PipelineTV(568).2066.tar.gz
+
+## 2026-12-23T03:33:04+00:00 pull /sys/kernel/notes (host exit 0)
+pulled                          notes	  0%	      0 B	    0KB/spulled                          notes	100%	     84 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/sys/kernel/notes                0KB/s (84 bytes in 0.310s)
+
+## 2026-12-23T03:33:05+00:00 pull /usr/lib/modules/linux/kernel/vmlinux (host exit 0)
+pulled                        vmlinux	  0%	      0KB	    0KB/spulled                        vmlinux	100%	   3742KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/usr/lib/modules/linux/kernel/vmlinux   5443KB/s (3832741 bytes in 0.687s)
+
+## 2026-12-23T03:33:05+00:00 pull /usr/lib/libsscservice-api.so (host exit 0)
+pulled           libsscservice-api.so	  0%	      0KB	    0KB/spulled           libsscservice-api.so	100%	     74KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/usr/lib/libsscservice-api.so    220KB/s (75848 bytes in 0.335s)
+
+## 2026-12-23T03:33:05+00:00 pull /usr/bin/team-launcher (host exit 0)
+pulled                  team-launcher	  0%	      0 B	    0KB/spulled                  team-launcher	100%	   9652 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/usr/bin/team-launcher           32KB/s (9652 bytes in 0.286s)
+
+## 2026-12-23T03:33:06+00:00 pull /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub (host exit 0)
+pulled                   home-mainhub	  0%	      0KB	    0KB/spulled                   home-mainhub	100%	    323KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub   997KB/s (331678 bytes in 0.324s)
+
+## 2026-12-23T03:33:06+00:00 pull /opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll (host exit 0)
+pulled Com.Samsung.TV.Wizard.CSSP.dll	  0%	      0KB	    0KB/spulled Com.Samsung.TV.Wizard.CSSP.dll	100%	    177KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/opt/usr/apps/com.samsung.tv.CSSP/shared/res/Com.Samsung.TV.Wizard.CSSP.dll   559KB/s (181760 bytes in 0.316s)
+
+## 2026-12-23T03:33:07+00:00 pull /opt/media/USBDriveA1/log_dump.PipelineTV(568).2066.tar.gz (host exit 0)
+pulled log_dump.PipelineTV(568).2066.tar.gz	  0%	      0KB	    0KB/spulled log_dump.PipelineTV(568).2066.tar.gz	100%	    533KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/opt/media/USBDriveA1/log_dump.PipelineTV(568).2066.tar.gz   1479KB/s (546453 bytes in 0.360s)
+
+## 2026-12-23T03:33:07+00:00 SDB account mode off (host exit 0)
+Switched to 'sdk user' account mode
+
+## 2026-12-23T03:33:07+00:00 SDB uid (host exit 0)
+5001
+
+---
+
+## 2026-12-23T03:35:15+00:00 SDB account mode on (host exit 0)
+Switched to 'root' account mode
+
+## 2026-12-23T03:35:15+00:00 SDB uid (host exit 0)
+0
+
+## 2026-12-23T03:35:16+00:00 package evidence (host exit 0)
+430c6d3c-6941-46c7-9288-33011ec5f67a
+951.04 3210.62
+/usr/lib/libsscservice-api.so
+sscservice-api-0.1.2-1.armv7l
+/usr/bin/team-launcher
+team-application-1.3.8-1.armv7l
+/usr/bin/tvs-daemon
+tvs-main-loop-0.1.2-1.armv7l
+/usr/lib/libtv_player.so.0
+libtv-player-9.0.0-1.armv7l
+/usr/lib/libtvs-live.so
+tvs-live-0.4.0-1.armv7l
+/usr/share/dotnet.tizen/framework/Tizen.TV.FLUX.Component.dll
+csapi-tv-flux-component-10.1.0.5-1.armv7l
+/usr/lib/systemd/system/security-emdaemon.service
+EngineeringMode-1.0-1.armv7l
+sscservice-api|0.1.2-1|armv7l|sscservice-api-0.1.2-1.src.rpm
+team-application|1.3.8-1|armv7l|team-application-1.3.8-1.src.rpm
+tvs-main-loop|0.1.2-1|armv7l|tvs-main-loop-0.1.2-1.src.rpm
+libtv-player|9.0.0-1|armv7l|libtv-player-9.0.0-1.src.rpm
+tvs-live|0.4.0-1|armv7l|tvs-live-0.4.0-1.src.rpm
+csapi-tv-flux-component|10.1.0.5-1|armv7l|csapi-tv-flux-component-10.1.0.5-1.src.rpm
+/etc/spolicy/aifw-data-manager.capsign
+/opt/usr/data/aifw
+/usr/bin/aifw-data-managerd
+/usr/data/aifw/AppConfig_1.0.4.json
+/usr/data/aifw/BackendPolicy_1.0.2.json
+/usr/data/aifw/ColorTransferSunset_1.0.0.bin
+/usr/data/aifw/ColorTransferSunset_1.0.0.proto
+/usr/data/aifw/ServedList_0.1.70
+/usr/data/aifw/StyleTransfer_1.0.0_03.bin
+/usr/data/aifw/StyleTransfer_1.0.0_03.param
+/usr/data/aifw/StyleTransfer_1.0.0_gothic.bin
+/usr/data/aifw/StyleTransfer_1.0.0_gothic.param
+/usr/data/aifw/StyleTransfer_1.0.0_line.bin
+/usr/data/aifw/StyleTransfer_1.0.0_line.param
+/usr/data/aifw/StyleTransfer_1.0.0_siesta.bin
+/usr/data/aifw/StyleTransfer_1.0.0_siesta.param
+/usr/data/aifw/StyleTransfer_1.0.0_summer.bin
+/usr/data/aifw/StyleTransfer_1.0.0_summer.param
+/usr/data/aifw/StyleTransfer_1.0.0_woman_with_hat.bin
+/usr/data/aifw/StyleTransfer_1.0.0_woman_with_hat.param
+/usr/lib/libaifw-data-manager-impl.so
+/usr/lib/systemd/system/aifw-data-manager.service
+/usr/lib/systemd/system/multi-user.target.wants/aifw-data-manager.service
+/usr/share/packages/aifw-data-managerd.xml
+● security-emdaemon.service - Start the TrustZone Engineering Mode daemon
+     Loaded: loaded (/usr/lib/systemd/system/security-emdaemon.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Tue 2026-12-22 19:18:52 PST; 14min ago
+   Main PID: 848 (code=exited, status=0/SUCCESS)
+
+## 2026-12-23T03:35:16+00:00 SDB account mode off (host exit 0)
+Switched to 'sdk user' account mode
+
+## 2026-12-23T03:35:16+00:00 SDB uid (host exit 0)
+5001
+
+---
+
+## 2026-12-23T03:34:44+00:00 SDB account mode on (host exit 0)
+Switched to 'root' account mode
+
+## 2026-12-23T03:34:44+00:00 SDB uid (host exit 0)
+0
+
+## 2026-12-23T03:34:45+00:00 target evidence (host exit 0)
+### Identity
+430c6d3c-6941-46c7-9288-33011ec5f67a
+919.96 3100.69
+
+### Kernel facilities
+ls: cannot access /sys/block/kzram0: No such file or directory
+ls: cannot access /dev/kzram0: No such file or directory
+ls: cannot access /sys/kernel/btf: No such file or directory
+ls: cannot access /sys/kernel/btf/vmlinux: No such file or directory
+ls: cannot access /proc/kallsyms: No such file or directory
+lrwxrwxrwx 1 root root 0 Dec 22 19:18 /sys/block/zram0 -> ../devices/virtual/block/zram0
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524892		169852		-2
+
+### Exit commands for security unit
+Result=exit-code
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ExecStartPost={ path=/usr/bin/EMdaemon ; argv[]=/usr/bin/EMdaemon ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+
+### Package ownership query was repeated successfully in the package evidence section.
+### System and app diagnostics
+12-31 16:14:15.545-0800 I/SYSTEMD (P    1, T    1): condition.c: condition_test_list(912) > pm0014-kzram-guard.service: ConditionPathExists=/sys/block/kzram0 failed.
+
+## 2026-12-23T03:34:47+00:00 pull FLUX (host exit 0)
+pulled    Tizen.TV.FLUX.Component.dll	  0%	      0KB	    0KB/spulled    Tizen.TV.FLUX.Component.dll	100%	   1907KB	 2233KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/usr/share/dotnet.tizen/framework/Tizen.TV.FLUX.Component.dll   1671KB/s (1952768 bytes in 1.140s)
+
+## 2026-12-23T03:34:47+00:00 SDB account mode off (host exit 0)
+Switched to 'sdk user' account mode
+
+## 2026-12-23T03:34:47+00:00 SDB uid (host exit 0)
+5001
+
+---
+
+## 2026-12-23T03:33:38+00:00 SDB account mode on (host exit 0)
+Switched to 'root' account mode
+
+## 2026-12-23T03:33:38+00:00 SDB uid (host exit 0)
+0
+
+## 2026-12-23T03:33:42+00:00 kzram guard TEST (host exit 0)
+430c6d3c-6941-46c7-9288-33011ec5f67a
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524892		172412		-2
+Result=exit-code
+ExecMainStatus=255
+ActiveState=failed
+ExecMainStartTimestampMonotonic=0
+LoadState=loaded
+ActiveState=inactive
+ConditionResult=no
+Result=exit-code
+ExecMainStatus=255
+ActiveState=failed
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524892		171644		-2
+LoadState=not-found
+
+## 2026-12-23T03:33:42+00:00 fixture cleanup check (host exit 0)
+fixture absent rc=0
+not-found
+
+## 2026-12-23T03:33:42+00:00 SDB account mode off (host exit 0)
+Switched to 'sdk user' account mode
+
+## 2026-12-23T03:33:42+00:00 SDB uid (host exit 0)
+5001
+
+### Workstation analysis of pulled files
+live-vmlinux raw BTF header (60319, 1, 0, 24, 0, 2289224, 2289224, 1543493), 3832741 bytes
+kernel GNU build ID from /sys/kernel/notes: 210da0e9f889b7d967f6bd006642d9c2b8cf5816
+live-vmlinux 3832741 B SHA-256 d623ff39f3de57a93f557ab7e2b4cc2f55f69abdd1db6405aff1a0525f745b0f
+kernel.notes 84 B SHA-256 eb851b8621e89298fe39aae705d1d442c85bba84fce3d016495667a95e0f6889
+libsscservice-api.so 75848 B SHA-256 e90a90a06663366d65761a1dbceb3db50aa70cd1460185f0947de765108cb48c
+  Build ID: a70ae18fe4216bb9f9c3c49409edd27b8bf6f535
+team-launcher 9652 B SHA-256 3b8632ad5170736e160da40bf7931ade5a4b290b87666a633123569b3c0e47b9
+  Build ID: ee455d68ccc5b33ebe3ead58b31a2377dc42f5e8
+home-mainhub 331678 B SHA-256 6b8ceea5738a157cef2ffc00b86c11d8db836890722f93e13e5247da6dae9a7e
+  Build ID: e67ea163f119f9df1befec41673ce21dd6931e7d
+wizard.cssp.dll 181760 B SHA-256 c6d19a64377505fe681bac7b09fe4031c943377c11ddb95e42b026e705acb930
+  FocusedStateBGResourceFolder: ASCII=0, UTF16LE=0
+flux-component.dll 1952768 B SHA-256 3223037dceff89b72f9336e44fb6c70276e460c8be303d58f49193eb998f3f51
+  FocusedStateBGResourceFolder: ASCII=0, UTF16LE=0
+boot3-PipelineTV.logs.tar.gz 546453 B SHA-256 eec445abf50d51c7c0238343baba3fae8ee5367e27d3db25ade8f95d877fb443
+
+243: 00009721   976 FUNC    GLOBAL DEFAULT   11 _ZN13SSCServiceAPI27parseAudioEffectMaskElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERj
+
+.0014-private/libsscservice-api.so:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+00009720 <_ZN13SSCServiceAPI27parseAudioEffectMaskElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERj>:
+    996a: b180         	cbz	r0, 0x998e <_ZN13SSCServiceAPI27parseAudioEffectMaskElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERj+0x26e> @ imm = #0x20
+    996c: 4602         	mov	r2, r0
+    996e: 6800         	ldr	r0, [r0]
+    9970: 6853         	ldr	r3, [r2, #0x4]
+    9972: fbb3 f1fb    	udiv	r1, r3, r11
+    9976: fb0b 3311    	mls	r3, r11, r1, r3
+    997a: f85a 1023    	ldr.w	r1, [r10, r3, lsl #2]
+    997e: b1b1         	cbz	r1, 0x99ae <_ZN13SSCServiceAPI27parseAudioEffectMaskElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERj+0x28e> @ imm = #0x2c
+    9980: 6809         	ldr	r1, [r1]
+    9982: 6011         	str	r1, [r2]
+    9984: f85a 3023    	ldr.w	r3, [r10, r3, lsl #2]
+    9988: 601a         	str	r2, [r3]
+    998a: 2800         	cmp	r0, #0x0
+    998c: d1ee         	bne	0x996c <_ZN13SSCServiceAPI27parseAudioEffectMaskElementERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERj+0x24c> @ imm = #-0x24
+
+### Boot 3 PipelineTV log excerpt
+PipelineTV_568_20261222191804/PipelineTV_20261222191804.cs 1102118 B
+S/W Version Information
+Model: U8000F
+Tizen version: 10.1
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3
+Build-Date: 2026-12-22 01:19:13
+
+Crash Information
+Process Name: tvs-daemon
+PID: 568
+TID: 2066
+UID: 0
+GID: 0
+Signal: 6
+Date: 2026-12-22 19:18:03-0800
+Executable File Path: /usr/bin/tvs-daemon
+PipelineTV_568_20261222191804/build_info_list 1318 B
+PipelineTV_568_20261222191804/dump_systemstate_20261222191804.log 776285 B
+[   38.388366] [kpi_fault_info] [k] 0 -> p:0xb4a356dc l:0xb4a356d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:543
+log_dump.PipelineTV(568).2066.txt 2113711 B
+GCC assertion anchors in the LLVM log archive: {'tvp_common_stream.cpp': 0, 'TVPTCAssert': 0, 'm_ActiveSeperatePipeline': 0}
