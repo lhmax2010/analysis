@@ -21,3 +21,11 @@ The handler establishes where the selection is applied. There is no captured suc
 During this investigation I called the Factory service's read-only `GetItem` method using two numeric fields from the Factory metadata without verifying the method's item-ID convention. The first result contained empty strings and zeros. The second call ended with `Connection reset by peer`. The daemon (PID 759) received SIGSEGV at uptime 21071.015 s. I stopped the calls. Systemd restarted the service once as PID 1309 and the TV stayed on the same boot. USB received an automatic core, log archive and Dtvlog. The Dtvlog hash and fault lines are in the [incident receipt](05_observations.txt).
 
 The selector file, mtime, SDK mode and interface state were the same before and after the restart. No Factory setting was changed. The original missing interface and selector 0 predate this incident. Exclude the diagnostic crash from the Visual TMT failure history.
+
+## 2 · Visual TMT transport on the current boot
+
+At uptime 20971 s, USB driver `asix` was bound. Only `huart10` was present, down with zero RX and TX packets. `sdbd` was active as PID 1136 on the existing SDB route. The Factory daemon was running. No dedicated process named HyperUART or TMT appeared in the process snapshot. The TargetView socket was listening and its service was inactive. The guide excerpt does not establish which PC-side protocol or port Visual TMT used.
+
+The privileged scan of visible process descriptors found no open `/dev/ttyS*` or UART-named device. ttyS0 was the console with TX 57700 and RX 0. ttyS1 had TX and RX 0. PID 278, `DRV_DBG_UART`, still sampled in D. Its prior stack and progress checks bind it to the Novatek debug command loop. The Factory handler writes a USB network selector and updates logging. No evidence shows a physical UART switch or a dependency on the debug command loop for this path.
+
+[Process, descriptor and interface observations](05_observations.txt) · [Debug thread and USB driver](02_driver.md)

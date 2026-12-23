@@ -12,3 +12,5 @@
 The guide specifies **Control → Sub Option → Serial Log On/Off → HyperUART → 1**. The Factory metadata names `db/factory/FC_STORE_LEVEL_FIXED/HYPERUART`. The `TIFSDaemon` change handler writes the selector file. On .26 that file is still **0**. The displayed menu value remains unverified. [Factory handler and evidence](../../tizen-lite-llvm-kernel/board/20261222.3/0014c/05_visual_tmt.md)
 
 **Collection incident.** My read-only Factory `GetItem` checks used unverified numeric IDs. PID 759 received SIGSEGV during the checks. Systemd recovered it as PID 1309 with one restart. This additional USB crash belongs to the investigation. The selector read 0 before and after it. [Incident receipt](../../tizen-lite-llvm-kernel/board/20261222.3/0014c/05_observations.txt)
+
+The adapter is bound to ASIX but `huart10` is down with zero traffic. The existing SDB service is active. No user process held a serial TTY in the descriptor snapshot. [Transport observations](../../tizen-lite-llvm-kernel/board/20261222.3/0014c/05_visual_tmt.md#2--visual-tmt-transport-on-the-current-boot)
