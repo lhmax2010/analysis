@@ -363,3 +363,17 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   | (2) KantSU2e_O2_GCCKernel_B_Full_QB.txt | build.conf @14404267 | md5(file) f35549758c1a0ae9a0ec7f76d7f54707 |
   QB (1)/(2) to be started by the user with these files. Check after QB: tztv-kernel built (no llvm-mlgo expansion error),
   0 expansion errors, banner of tztv-kernel-perf uImage = clang 20 + GNU ld (q88 method).
+
+## 18. 0014 result (our Codex, commit 87f355c, verified) and 0014a
+- 3 fresh 12-min boots of (3): native Home watchdog, home-mainhub EXCESS_CPU, wizard NOT seen (0/3). Apps preload,
+  update=false (CSSP 127.26.10281; the earlier exception used online-updated 127.26.12211). PipelineTV SIGABRT ~38 s 3/3
+  (tvs-daemon NRestarts 1); GCC 1219.1: NRestarts 0 at 11 min, one PipelineTV abort at ~2796 s (tvp_common_stream.cpp:303).
+  W taint: 43x WARN kernel/module/main.c:1247 0xc00a9824 in fastinit while tztv_audio_amp loads (3.47-3.96 s), 3/3;
+  GCC also tainted 4609 (W) but its dmesg starts at 86 s. 7 failed units identical on both. Load ~28-29 on both.
+  home-mainhub PC 0x9976 = SSCServiceAPI::parseAudioEffectMaskElement (hash-bucket rebuild). KZRAM guard verified (undone).
+- Reading: the three earlier crashes are not deterministic image effects; earlier crash files have 1970 timestamps
+  (clock unsynced) -> probably the first boot after flash (OOBE); unverified (0014a C). Main LLVM-vs-GCC lead now:
+  PipelineTV at 38 s every boot (0014a A).
+- Claude: q92 (vendor main.c:1247 source, P4 read-only, sha 5bd7348ad165); needs the 20261222.3 QB artifacts URL for
+  package diff vs b688 (http://repos.vd.sec.samsung.net/priv/168.219.236.23:81/PRV/builds/b688/19698688/artifacts/
+  TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1/) and debuginfo rpms to USB.

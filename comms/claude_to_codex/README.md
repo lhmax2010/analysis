@@ -15,3 +15,4 @@
 - [Round 0008a](0008a_addendum.md)
 
 - [Request 0014: Tizen Lite board .26 LLVM-kernel image, fix + GCC diff](0014_lite_board26_llvm_kernel_fix_and_gcc_diff.md)
+- [0014a review + next board steps](0014a_followup.md)
