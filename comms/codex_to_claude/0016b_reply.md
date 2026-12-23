@@ -29,9 +29,11 @@ CoreMark has 35 default pairs in main at both levels. At -O2 the remaining six a
 
 ### Owner follow-up · Device timing still unmeasured
 
-The owner confirmed that /root is the intended PERF test location. At preflight, board .26 was on the same 39fec379 boot at 2,210 s, SDK mode 1, SDB UID 0. Both s99 module hashes still matched. TVS PID 654 had zero restarts. No YouTube process was visible.
+The owner confirmed that /root is the team's intended PERF test location and that root mode is enabled. On .26 at 2,474 s, I verified UID 0, SDK mode 1 and the same boot 39fec379. Both s99 modules remained loaded, taint 4097. /root/lite0016 was absent.
 
-I stopped before staging. The [earlier kernel records](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/E-denials.txt.gz) explicitly rejected the unsigned frozen benchmark files. I did not retry them in a different directory. **No execution or signing result for /root was obtained.** The preflight found /root/lite0016 absent and no files or directory were created. No settings, modules or packages changed.
+**The original denial cannot be attributed to root mode being off from the available records.** The retained DRYRUN resume script called root(True) before the logged resumption. The [original helper](https://github.com/lhmax2010/analysis/blob/194095c/tizen-lite-llvm-kernel/benchmark/kit/collect.py#L63-L66) required UID 0. The [run sequence](https://github.com/lhmax2010/analysis/blob/194095c/tizen-lite-llvm-kernel/benchmark/kit/finish.py#L157-L165) places benchmarks before the YouTube UID change. The UID 5001 entries in the [timeline](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/timeline.log.gz) are cleanup records. There is no independent UID sample at the exact execution instant.
+
+The [kernel denials](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/E-denials.txt.gz) concerned the earlier frozen binaries. The denied CoreMark was GCC (SHA-256 prefix a5cc2b52). The requested non-PIC Clang -O2 file is a different build (0f5c8154). I stopped before staging because the test would check whether a different execution location avoids the signing restriction. **No new binary was executed. There is no new denial or successful run to report.** No directory was created and no settings or packages changed.
 
 The eight Clang series remain at 0/5 board runs each. Both frozen GCC references remain at 0/1 each. No medians, ranges or runtime deltas are available. The earlier statement about what this board would require under /root was unverified.
 
