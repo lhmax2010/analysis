@@ -352,3 +352,7 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   (1) and KantSU2e_O2_GCCKernel_B_Full_QB.txt (2) from the r1v5 A files: Base URL -> 1216.5, vd-net-config -> @14400830;
   gates: source md5 bad777..., exactly 1 Base URL + 1 token changed. r1v5 files unchanged. (3)/(4) stay on A.
   Remaining userland difference (1)/(2) vs (3)/(4): vd-net-config 1.1.41 vs 1.1.42 (network daemon, negligible).
+- r1v6 v1 run (12-22 19:30): WRONG output. In the server files the Base URL is on the line after "Base URL:", so v1
+  changed only vd-net-config (1 line replaced) and its Base URL gate counted the header line. The two *_GCCKernel_B
+  files (md5 f4296b0c..., 15620284...) still had base A -> deleted. r1v6 v2 (sha 8827e0a19a12): replaces the first URL
+  inside the Base URL section, gates: old URL = base A, result has 1216.5 and no tizen-10.0-base-dev-llvm.
