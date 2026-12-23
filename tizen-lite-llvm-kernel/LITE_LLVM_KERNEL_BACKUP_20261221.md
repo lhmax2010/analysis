@@ -616,3 +616,18 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   exidx clang modules load ~386 KB LESS than GCC. Flash-only growth: .rel.text +2.6 MB, .strtab +2.37 MB (movw/movt + .L
   symbols), .rel.ARM.exidx +435 KB. GCC-ONLY sections: none (nothing GCC has is missing).
 - kernel-devel ships seret vmlinux + debug/release vmlinux.tgz (not perf) on both sides.
+
+## 32. 12-23 06:48 PST: manifests r1v7 DONE, q113, s99 run 2
+- r1v7 (GCC server, sha 64797bbd73fd) R1V7_DONE: all 4 manifests line 91 tztv-tuner @14379278 -> @14425620; (3)/(4) line 150
+  shelve 14585305 -> 14596646. New md5(file): (1) 3890202b0f3eadc6e24ddf1a30acdee2, (2) 9fe2e152025b2cdcd8551c1a571a5575,
+  (3) 7d25040531293ad37a8ae098b4e1dc6b, (4) 980352033101be4a69d8f47baf997a3c (before r1v8). Backups .bak-r1v7-20261223T225555.
+  User: QB (1)(2)(3) now; (4) after r1v8. Benchmarks NOT tonight.
+- q113 (verified): shelve 14582983 = 25 files (list in q113.log), NOT module.lds.h / arch Makefile. module.c uses
+  .ARM.exidx only #ifdef CONFIG_ARM_UNWIND; arch/arm/kernel/vmlinux.lds.S discards .ARM.exidx/.extab #ifndef CONFIG_ARM_UNWIND;
+  arch/arm/include/asm/module.lds.h #1 has no exidx handling; b946 release vmlinux has no exidx section.
+- s99 run 2: G (b297 product + 1216.5, gcc only in root) and L (b946 product + base A, clang 22.1.8-15.4) both built,
+  vermagic G MATCH. s99's fingerprint wrongly counted MOVW/MOVT as clang (GCC emits them for tztv-tuner) -> s99c
+  (sha 926c84ef1db3, exidx-only fingerprint, read-only re-check, copies to out/G out/L).
+- s100 (sha 8d13a8e0b931): combined TEST-ONLY vdlinux shelve for (4) = 14582983 files + module.lds.h discard block.
+  r1v8 (GCC server, sha 4b4901c7e786): (4) vdlinux shelve 14582983 -> REC CL.
+- 0016 sent to Codex: coredump inventory/root cause on image 3, tuner rpm install (Part C), -mno-movt user-space proxy (Part D).
