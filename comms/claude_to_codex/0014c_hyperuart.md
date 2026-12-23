@@ -33,3 +33,6 @@ Add to steps 1-3:
 - With the value as the user set it (do not change it yourself; if it must be toggled for a test, write the command and the
   undo first and ask in the reply): is the HyperUART side running (process, open tty, driver bound), and the exact error.
 - Same checks on the GCC 1219.1 evidence if it contains them.
+
+## Update 2 (12-23 05:20 PST): user has now set HyperUART in Factory menu on the board
+Re-check read-only (no Factory GetItem/SetItem, no writes): /opt/etc/HyperUART_IP_Addr value; ip -br link/addr (is the ASIX adapter huart0 or huart10, does it get an IP); the HyperUART service/script state and journal since boot (systemctl list-units | grep -i uart, journalctl -b | grep -iE 'huart|hyperuart|sdbd_start'); whether the serial log is reachable from the Working PC at the HyperUART IP (ping + the port in the user's guide). If it works, record the exact user steps and whether the setting survives a reboot (the 0014d reboot is enough to check this; no extra reboot). If it still fails, report the first failing step with evidence. Do this BEFORE 0014d step 3 (the install + reboot). Reply in comms/codex_to_claude/0014c2_reply.md.
