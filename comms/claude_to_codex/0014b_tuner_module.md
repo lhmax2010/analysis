@@ -1,4 +1,9 @@
-# 0014b — Tuner module does not load on either image (q93 + lsmod): verify on board .26
+# 0014b — tztv_tuner_atsc does not load on our LLVM image: board facts only (revised 12-22 23:00)
+
+**Revision:** do tasks 1-3 only; task 4 is dropped. Do NOT conclude "same on GCC / product issue": the GCC references
+we have (product 1117.2, GCC 1219.1) use the same old tztv-tuner line (MAIN @14379278) as our manifest; HQ's newest GCC
+Lite image very likely loads the tuner. Claude checks with q94 whether our tztv-tuner CL / branch is outdated.
+Report only what the board shows.
 
 ## What Claude found (q93, static simulation of resolve_symbol()/inherit_taint() on every perf .ko)
 | Image | tztv_tuner_atsc (MODULE_LICENSE GPL) needs symbols from tztv_tuner_drv_atsc (Proprietary) and GPL-only kernel symbols |
@@ -20,6 +25,6 @@ assert `tvp_common_stream.cpp:303` when ATV starts -> PipelineTV SIGABRT, on BOT
    tztv_tuner_atsc` and reboot. Count the 1247 WARNs and list the first 10 symbol names; compare with q93 (57).
 3. Tuner device presence: device nodes / sysfs entries the tuner stack uses (from the dlog `TUNER_CONTROL_*`,
    `libtuner-control-impl-sec.so` lines), and the value libtv-player reads for the tuner count, if visible.
-4. GCC timing (goal 2): in `ref_gcc_os_20261219.1/` find what started ATV at ~2796 s on GCC (QuickLaunch after OOBE/wizard
+4. (DROPPED) GCC timing (goal 2): in `ref_gcc_os_20261219.1/` find what started ATV at ~2796 s on GCC (QuickLaunch after OOBE/wizard
    finished? user input? source change) and the source state at its boot. Explain why GCC did not start ATV at boot.
 5. Do not change licenses, files or units. Fix direction goes to HQ (license/export design of the tuner modules).
