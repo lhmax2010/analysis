@@ -15,4 +15,6 @@ The guide specifies **Control → Sub Option → Serial Log On/Off → HyperUART
 
 The adapter is bound to ASIX but `huart10` is down with zero traffic. The existing SDB service is active. No user process held a serial TTY in the descriptor snapshot. [Transport observations](../../tizen-lite-llvm-kernel/board/20261222.3/0014c/05_visual_tmt.md#2--visual-tmt-transport-on-the-current-boot)
 
+The GCC 1219.1 snapshots show TIFSDaemon and sdbd. They give no matched selector, TTY descriptor or Visual TMT result. [Reference comparison](../../tizen-lite-llvm-kernel/board/20261222.3/0014c/04_comparison.md)
+
 **Operator confirmation requested.** Did the Factory screen show 1 after selection, and what did Visual TMT display? If it currently shows 0, would the PM and operator approve the [operator-only test and undo](../../tizen-lite-llvm-kernel/board/20261222.3/0014c/05_visual_tmt.md#3--read-only-result-and-operator-test-for-review) to trace persistence? No setting was changed. The board's missing-interface error is ENOENT. The PC-side error remains unverified.
