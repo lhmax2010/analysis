@@ -1,0 +1,23 @@
+Clang -### cc1 options and MOVT lines from benchmark translation units (-S)
+coremark-O2 "-mrelocation-model" "pic", "-pic-level" "2"
+  movt	r0, #65535
+  movt	r3, #52428
+  movt	r3, #52428
+  movt	r12, #65535
+  movt	r12, #65535
+  movt	r1, #17179
+coremark-O2-no-movt "-mrelocation-model" "pic", "-pic-level" "2", "+no-movt"
+  movt	r12, #65535
+  movt	r12, #65535
+coremark-Os "-mrelocation-model" "pic", "-pic-level" "2"
+  movt	r0, #65535
+  movt	r1, #52428
+  movt	r1, #52428
+  movt	r12, #65535
+  movt	r1, #17179
+coremark-Os-no-movt "-mrelocation-model" "pic", "-pic-level" "2", "+no-movt"
+  movt	r12, #65535
+dhry-O2 "-mrelocation-model" "pic", "-pic-level" "2"
+dhry-O2-no-movt "-mrelocation-model" "pic", "-pic-level" "2", "+no-movt"
+dhry-Os "-mrelocation-model" "pic", "-pic-level" "2"
+dhry-Os-no-movt "-mrelocation-model" "pic", "-pic-level" "2", "+no-movt"

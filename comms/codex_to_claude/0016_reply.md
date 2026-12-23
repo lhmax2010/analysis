@@ -59,3 +59,20 @@ SDB returned at 76.67 s after a workstation SDB server restart. The first kernel
 Post-boot dlog puts sshd exit 255 at 32.151 s just before the conflicting socket closed at 32.156 s. A startup race is plausible, unverified without a bind error. Separately, hid_samsung reported unresolved hid_is_usb at 4.069 s. That is outside the tuner check. No GCC differential established for it.
 
 [Boot excerpts](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-boot.txt) · [Watch](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-watch.csv) · [A.2/A.3 repeat](../../tizen-lite-llvm-kernel/board/20261222.3/0016/C-systemd.txt) · [Methods](../../tizen-lite-llvm-kernel/board/20261222.3/0016/METHOD.md)
+
+## D · Workstation sizes complete, device timing unavailable
+
+Ubuntu Clang 18.1.3, ARMv7-A hard-float static, unchanged 0015 sources and benchmark options. Sizes include the linked runtime. This is a user-space proxy. **The runtime cost on .26 remains unknown.**
+
+| Program | Opt | Default .text B | -mno-movt B | Change | App MOVT count | Board median [min, max] / Δ |
+|---|---|---:|---:|---:|---:|---|
+| CoreMark | -O2 | 236,128 | 236,064 | −64 (−0.0271%) | 6 → 2 | unavailable |
+| CoreMark | -Os | 234,080 | 234,080 | 0 (0%) | 5 → 1 | unavailable |
+| Dhrystone 2.1 | -O2 | 270,792 | 270,792 | 0 (0%) | 0 → 0 | unavailable |
+| Dhrystone 2.1 | -Os | 270,600 | 270,600 | 0 (0%) | 0 → 0 | unavailable |
+| Frozen GCC 13.3.0 CoreMark | -O2 | 232,648 | — | — | — | unavailable |
+| Frozen GCC 13.3.0 Dhrystone | -O2 | 269,656 | — | — | — | unavailable |
+
+Clang selected PIC level 2 even with static linking. **None of the benchmark objects had MOVW/MOVT address relocations.** The CoreMark assembly gained four literal-pool loads at each optimization level. The remaining MOVTs load immediate constants. Dhrystone's entire binary was byte-identical within each option pair. These builds do not isolate the kernel module address-relocation change.
+
+[All ten functional checks](../../tizen-lite-llvm-kernel/board/20261222.3/0016/D-checks.txt) passed under workstation QEMU. [Size and hashes](../../tizen-lite-llvm-kernel/board/20261222.3/0016/D-text.csv) · [Code generation](../../tizen-lite-llvm-kernel/board/20261222.3/0016/D-codegen.csv) · [Build record](../../tizen-lite-llvm-kernel/board/20261222.3/0016/D-build.txt). The [prior unsigned-execution denials](0015b_reply.md) remain unresolved. No unsigned binaries staged under /root, no device runs, no signing changes. The alternating five-run pairs and single GCC references require platform-signed binaries for device timing.
