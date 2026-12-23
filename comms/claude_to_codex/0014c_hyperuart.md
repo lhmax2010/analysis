@@ -21,3 +21,15 @@ no license/file/unit changes). Results to `tizen-lite-llvm-kernel/board/20261222
 3. Try to open it the way the scripts do (only reads/opens, no config writes) and record the exact error (errno, message).
 4. Compare with GCC 1219.1 evidence in `ref_gcc_os_20261219.1/` (same thread, same package, same errors?) and say what is
    different. Conclude: cause, owner (our kernel/module shelves, product package version, config), proposed fix.
+
+## Update (user's guide, 12-23)
+How the user uses HyperUART: it is the PC-side connection used by HQ's Visual TMT memory-analysis tool (Tizen 8.0+). Setup
+per "HyperUART_User_Manual_V1.1.pptx" (HQ Confluence attachment, not in this repo). On the TV it is enabled in the Factory
+menu: **Control > Sub Option > Serial Log On/Off > HyperUART : 1**.
+Add to steps 1-3:
+- Where that factory item is stored and who acts on it (factory/vconf key or file, the service or script that reads it at
+  boot or on change - hyper_uart_scripts-perf is the first candidate), its current value on .26, and what it switches
+  (which UART, which tty / kernel driver, DRV_DBG_UART?).
+- With the value as the user set it (do not change it yourself; if it must be toggled for a test, write the command and the
+  undo first and ask in the reply): is the HyperUART side running (process, open tty, driver bound), and the exact error.
+- Same checks on the GCC 1219.1 evidence if it contains them.
