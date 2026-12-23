@@ -494,3 +494,12 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   checks compiler (.comment), license, load simulation, vermagic. Per image in 0015: after OOBE Codex installs the matching
   rpm (save old files), reboots, verifies tztv_tuner_atsc + DVB frontend, then measures. Report limitation: tztv-tuner
   replaced on top of the QB images (same CL 14425620 in all, built locally against each image's kernel).
+
+## 22. s97 DONE (12-23 05:08 PST, HEAD=14425620) -> LLVM tuner fixed, TEST-ONLY shelve CL 14596646
+- Base A (q74 gbs-A2.conf), build.conf @14518614, kernel-devel from local d3 krepo (LLVM kernel). GBS_EXIT 0, 58 min, clang only.
+- 16 files merged on 14425620 (EU: 5 self-assign removed + 1 ucBuffer resized in L0_WriteBytes; ISDB: 5 removed); 2 *_GPL.c dropped (deleted upstream).
+- All 9 license lines GPL; load check vs kernel Module.symvers (10380 exports, 4764 GPL-only): all 7 modules load (1247=0 1254=0 denied=0). LOADCHECK OK.
+- rpms in $ROOT/gbs/s97-20261223T120159Z/out; tztv-tuner-perf md5 fe69286e3323c63ba814ff881818d257, tztv-tuner md5 0a631ce9d9788176ccf254fc2f0c020e.
+- vermagic printed as "`, perf SMP preempt mod_unload ARMv7 p2v8`" (kernel-release part empty with the local d3 kernel-devel) -> UNVERIFIED vs the board; Codex must compare with modinfo of the shipped .ko before insmod.
+- Old shelve 14585305 superseded by 14596646 (both TEST-ONLY, not submitted).
+- Next: s98 (GCC rpm vs b297 kernel for (1)/(2), clang rpm vs b946 kernel for (3)); shortened 0014d on the current (3) board with the s97 rpm.
