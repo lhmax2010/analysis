@@ -356,3 +356,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   changed only vd-net-config (1 line replaced) and its Base URL gate counted the header line. The two *_GCCKernel_B
   files (md5 f4296b0c..., 15620284...) still had base A -> deleted. r1v6 v2 (sha 8827e0a19a12): replaces the first URL
   inside the Base URL section, gates: old URL = base A, result has 1216.5 and no tizen-10.0-base-dev-llvm.
+- r1v6 v2 run (verified 12-22 19:32): both files 2 lines replaced, was base A 20261221.2 -> 1216.5 (HTTP 200), grep shows
+  only the 1216.5 URL (line 5) and vd-net-config/...@14400830 (line 100). 106 tokens as source; md5(grep "/...@")
+  d05c452c5feb9fecd01d87595882161f (both; URL lines not in that grep).
+  | (1) KantSU2e_Os_GCCKernel_B_Full_QB.txt | build.conf @14518614 | md5(file) b0028fd35f6e8503e6bc5dba40c0ea30 |
+  | (2) KantSU2e_O2_GCCKernel_B_Full_QB.txt | build.conf @14404267 | md5(file) f35549758c1a0ae9a0ec7f76d7f54707 |
+  QB (1)/(2) to be started by the user with these files. Check after QB: tztv-kernel built (no llvm-mlgo expansion error),
+  0 expansion errors, banner of tztv-kernel-perf uImage = clang 20 + GNU ld (q88 method).
