@@ -1,0 +1,65 @@
+$ id -u
+5001
+
+$ id -u
+0
+
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release; buxton2ctl get system db/sdk/develop/mode
+39fec379-3e25-439b-bdb4-0eec99fab654
+1683.41 5606.74
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+[system] db/sdk/develop/mode = Int32: 1
+
+$ if test -r /proc/kallsyms; then grep -wE 'hid_is_usb|__ksymtab_hid_is_usb|__kstrtab_hid_is_usb|__crc_hid_is_usb' /proc/kallsyms | cut -d' ' -f2-; else ls -l /proc/kallsyms; fi; true
+ls: cannot access /proc/kallsyms: No such file or directory
+
+$ lsmod | grep -iE '(^Module|^([[:alnum:]_]*hid[[:alnum:]_]*|tztv_tuner[^ ]*)[[:space:]]|hid_samsung)'
+Module                  Size  Used by
+hid_logitech_hidpp     32768  0
+hid_nintendo           28672  0
+hid_generic            12288  0
+hid_nvidia             12288  0
+hid_amazon             12288  0
+hid_playstation        32768  0
+hid_microsoft          20480  0
+hid_sony               20480  0
+usbhid                 20480  2 hid_sony,hid_logitech_hidpp
+tztv_tuner_atsc       536576  5
+tztv_tuner_drv_atsc   409600  1 tztv_tuner_atsc
+
+$ if test -d /sys/module/hid_samsung; then echo hid_samsung_present; else echo hid_samsung_absent; fi; ls -1 /lib/modules/linux/kernel/drivers/hid; true
+hid_samsung_absent
+hid-amazon.ko
+hid-apple.ko
+hid-chicony.ko
+hid-generic-tizen.ko
+hid-generic.ko
+hid-lg-g15.ko
+hid-logitech-hidpp.ko
+hid-logitech.ko
+hid-microsoft.ko
+hid-multitouch.ko
+hid-nintendo.ko
+hid-nvidia.ko
+hid-playstation.ko
+hid-samsung.ko
+hid-sony.ko
+usbhid
+
+$ for k in /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko; do /sbin/modinfo -F name "$k"; /sbin/modinfo -F depends "$k"; done; true
+hid_samsung
+usbhid
+
+$ for f in /lib/modules/linux/modules.symbols /lib/modules/linux/modules.dep; do if test -r "$f"; then grep -iE 'hid.is.usb|hid.samsung' "$f"; else echo "absent $f"; fi; done; true
+alias symbol:hid_is_usb usbhid
+kernel/drivers/hid/hid-samsung.ko: kernel/drivers/hid/usbhid/usbhid.ko kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+
+$ dmesg | grep -iE "hid_is_usb|hid[-_]samsung" | tail -30; cat /proc/uptime /proc/sys/kernel/random/boot_id
+1684.60 5609.92
+39fec379-3e25-439b-bdb4-0eec99fab654
+
+$ id -u
+5001

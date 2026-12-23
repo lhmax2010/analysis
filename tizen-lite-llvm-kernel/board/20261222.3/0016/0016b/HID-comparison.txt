@@ -1,0 +1,27 @@
+GCC 1219.1 reference at 396b195, recursive byte search, case insensitive, all 76 files.
+Unknown symbol hid_is_usb hits 0
+hid_is_usb hits 0
+hid_samsung hits 0
+hid-samsung hits 2
+r88/04_ko_vermagic_all.txt:39: 14565580, perf SMP preempt mod_unload ARMv7 p2v8  | /lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko
+r88/04_ko_vermagic_all.txt:214: 14565580, perf SMP preempt mod_unload ARMv7 p2v8  | /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko
+r88/02_dmesg_full.txt first timestamp 86.341826 s
+r88/04_kernel_modules.txt loaded provider
+usbhid                 20480  2 hid_sony,hid_logitech_hidpp
+
+20261222.3, 39fec379, first kernel buffer of 0016 C
+SHA-256 7216ed0bd3a132dfcbf656b4077b1a1154c0c7bd66c58198bfef3456e9257195
+[    4.068596] init: hid_samsung
+[    4.068810] hid_samsung: Unknown symbol hid_is_usb (err -2)
+[    4.294973] init: usbhid
+[    4.296239] usbcore: registered new interface driver usbhid
+[    4.296252] usbhid: USB HID core driver
+
+SHA-256 verified against the board before workstation readelf -Ws, filtered by hid_is_usb
+40165e22bc9eeb3b2ddb58ef2a7624c13923b91afd19bd4859e6c8e357c250b2  hid-samsung.ko
+    70: 00000000     0 NOTYPE  GLOBAL DEFAULT  UND hid_is_usb
+1019c09d096100ec8fd6b2121cf22b1ad2711b2755a19243a6803a4ac14405ac  usbhid.ko
+   131: 00000001     0 NOTYPE  LOCAL  DEFAULT   29 __kstrtab_hid_is_usb
+   132: 00000000     0 NOTYPE  LOCAL  DEFAULT   29 __kstrtabns_hid_is_usb
+   133: 00000000     0 NOTYPE  LOCAL  DEFAULT    1 __ksymtab_hid_is_usb
+   147: 00000450    36 FUNC    GLOBAL DEFAULT    5 hid_is_usb
