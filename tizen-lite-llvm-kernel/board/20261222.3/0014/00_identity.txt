@@ -1,0 +1,125 @@
+Step 0. Live identity on 192.168.108.26:26101
+
+Access test for read-only evidence. Initial shell UID 5001, User::Shell.
+Command: sdb -s 192.168.108.26:26101 root on
+Undo: sdb -s 192.168.108.26:26101 root off
+Verify each with sdb -s 192.168.108.26:26101 shell id.
+
+Verified lineage: live BUILD_ID T-KSU2EJAKUC-0101-PERF-202612220925 and Linux
+6.12.60 Clang/LLD 22.1.8 match the archived build ID for 20261222.3.
+The Lite backup binds this build to image (3), like-for-like on Base A.
+The board's BRAND release file itself reports Tizen 10.0.0 and this BUILD_ID.
+
+The RPM roster was collected over SDB from the same board. tpk_apps.tsv
+contains package version, preload/update flags and installation epochs read
+from SQLite with -readonly. Live CSSP is preload 127.26.10281 (update=false).
+The earlier exception involved 127.26.12211. The intervening change is unverified.
+
+Memory below is the passive baseline state. It is an observation for crash
+triage. No cache drop or controlled memory benchmark was used.
+USBDriveA1 was mounted and stat returned. Directory enumeration timed out.
+Default SDB owner mode restored and confirmed after this evidence collection.
+
+### id
+uid=0(root) gid=0(root) groups=0(root),29(audio),44(video),201(display),1901(log),6505(pulse-access),6506(pulse-rt),6525(usb_device),10001(priv_externalstorage),10013(priv_tee_client),10014(priv_peripheralio),10212(priv_platform),10501(priv_camera),10502(priv_mediastorage),10503(priv_recorder),10704(priv_internet),10705(priv_network_get),10711(priv_tethering_admin),10901(priv_email),10903(priv_message_read),11103(priv_mapservice),11201(priv_appdebugging) context="User::Shell"
+
+### board-date
+2026-12-23T02:49:27Z
+
+### info.ini
+[Version]
+Model=Tizen10/TV;
+Build=latest;
+Release=latest;
+[Build]
+Type=eng;
+Date=20261222_011007;
+Time=01:10:07;
+Variant=NONE;
+ID=latest;
+
+### tizen-release
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+
+### os-release
+NAME=Tizen
+VERSION="10.0.0 (Tizen10/TV)"
+ID=tizen
+VERSION_ID=10.0.0
+PRETTY_NAME="Tizen 10.0.0 (Tizen10/TV)"
+ANSI_COLOR="0;36"
+CPE_NAME="cpe:/o:tizen:tizen:10.0.0"
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+
+### kernel
+Linux version 6.12.60 (abuild@A1105DJG) (clang version 22.1.8, LLD 22.1.8) #1 SMP PREEMPT Mon Dec 21 18:49:20 UTC 2026
+
+### boot-id
+55b12c1f-004c-468b-98cd-4b4fa900421c
+
+### cmdline
+dtsversion=260727.0_KSU2E_10_kantsu2e-1.5G-Builtin-U8000H console=ttyS0,115200 rs232=0 earlyprintk maxcpus=4 no_console_suspend only_entry_model root=/dev/dm-1       KDUMP=16 SELP_ENABLE=20102011 _nvtca9-16m rootfstype=erofs rw init=/sbin/iniz mem=828496K@48M vmalloc=300M rootwait quiet trace_event=early_event,user bdinfo=00000010 model=4kbtin   blperf=8_3_429           pba_none partition_ab=a dm-mod.waitfor=/dev/mmcblk0p18 dm-mod.create="plt_linear, , 0, ro, 0 2179072 linear /dev/mmcblk0p18 2048;plt_verity, , 1, ro, 0 2144960 verity 1 /dev/dm-0 /dev/dm-0 4096 4096 268120 268120 sha256 46f4b0d1669793dbba4371c6dbd060c0be261412a8b247a2df4fe24f5da3db17 bb7d8f2470f88357bff253745192e5bb0faeb744d8657837114340d56dad9f3e 12 check_at_most_once ignore_zero_blocks panic_on_corruption try_verify_in_tasklet use_fec_from_device /dev/dm-0 fec_roots 2 fec_blocks 270233 fec_start 270233;prd_linear, , 2, ro, 0 73728 linear /dev/mmcblk0p18 2181120;prd_verity, , 3, ro, 0 71600 verity 1 /dev/dm-2 /dev/dm-2 4096 4096 8950 8950 sha256 e97f02e4eb430417920ecc68c307fde5369277cf88a3f3afeb5bf44593b8a8a2 f5dde98d66c75f3d2a9eb23f3831663a658a8f461c88898254ebf8c6c1f84236 12 check_at_most_once ignore_zero_blocks panic_on_corruption try_verify_in_tasklet use_fec_from_device /dev/dm-2 fec_roots 2 fec_blocks 9021 fec_start 9021"
+
+### config
+ls: cannot access /proc/config.gz: No such file or directory
+ls: cannot access /boot/config-6.12.60: No such file or directory
+
+### modules
+78 /proc/modules
+
+### taint
+4609
+
+### uptime
+1336.14 3874.10
+
+### free
+               total        used        free      shared  buff/cache   available
+Mem:          807924      459780       52532        1760      333028      348144
+Swap:         524892      259056      265836
+
+### swap
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524892		259056		-2
+
+### network
+eth0 up
+lo unknown
+p2p0 dormant
+wlan0 down
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT
+eth0	00000000	[router]	0003	0	0	0	00000000	0	0	0
+eth0	006CA8C0	[router]	0001	0	0	0	00FFFFFF	0	0	0
+eth0	016CA8C0	[router]	0005	0	0	0	FFFFFFFF	0	0	0
+eth0	458F83DD	[router]	0007	0	0	0	FFFFFFFF	0	0	0
+
+### failed
+aifw-data-manager.service      loaded failed failed Data Manager Daemon
+bpftool.service                loaded failed failed Ebpf based IRQ Storm Detection
+buds-conn-manager.service      loaded failed failed Service file of buds-conn-manager daemon
+kzram.service                  loaded failed failed Load KZRAM module
+security-emdaemon.service      loaded failed failed Start the TrustZone Engineering Mode daemon
+ses-usb-installer@sda1.service loaded failed failed Tizen SES usb installer
+vdca-update.service            loaded failed failed Check emp update of vdca.pem
+
+### /opt/share/crash/dump
+total 0
+drwxr-xr-x 1 owner users 4 Dec 22 18:28 PipelineTV_669_20261222182812
+drwxr-xr-x 1 owner users 4 Dec 22 17:13 tinymembench_3337_20261223101300
+drwxr-xr-x 1 owner users 4 Dec 22 17:07 PipelineTV_667_20261223100723
+drwxr-xr-x 1 owner users 4 Dec 22 16:46 PipelineTV_547_20261223094648
+drwxr-xr-x 1 owner users 4 Dec 22 16:00 PipelineTV_637_20261223090008
+
+### /opt/share/crash/report
+total 4348
+-rw-r--r-- 1 root root 1103406 Dec 22 18:28 PipelineTV_20261222182812.cs
+-rw-r--r-- 1 root root   27858 Dec 22 17:13 tinymembench_20261223101300.cs
+-rw-r--r-- 1 root root 1102118 Dec 22 17:07 PipelineTV_20261223100723.cs
+-rw-r--r-- 1 root root 1103406 Dec 22 16:46 PipelineTV_20261223094648.cs
+-rw-r--r-- 1 root root 1102118 Dec 22 16:00 PipelineTV_20261223090008.cs
+
+### /opt/share/crash/external
+total 0
