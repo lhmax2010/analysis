@@ -1,0 +1,1921 @@
+[   30.005707] [I/SOC_KVD]
+[   30.271498] [M/SOC_KCHIP]\x016(/proc/sdp_chip_ids_ma) called
+[   30.681137] [I/SOC_KVD]
+[   30.717949] [IRQMON] CPU0:  215ms( 6744/ 3236/  942|ffe00000.gpu    _54|)  CPU1:  207ms( 5231/10433/10363|mmc0            _35|)  CPU2:  287ms( 4955/ 2993/ 1877|AUD_TOP_DO      _67|)  CPU3:  471ms( 7587/ 2066/  954|AUD_KRU_0       _68|)
+[   30.721156] [SOFTIRQ_MON] ==================================================
+[   30.721182] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[   30.721188] [SOFTIRQ_MON] ==================================================
+[   30.721196] [SOFTIRQ_MON] TASKLET CPU2: total=200526 us, count=478, max=883 us [kernel]
+[   30.721207] [SOFTIRQ_MON]   Action:
+[   30.909139] TMU: temperature = 57 'C
+[   30.909173] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   31.349178] [I/SOC_KVD]
+[   31.428866] [TVS_CORE][A5][T1665] tvs-delay (10): TCMainInitTVSHandlerBase::t_LoadBootInfo
+[   31.429409] [TVS_CORE][A5][T1665] tvs-delay (9): TCFactoryProvider::GetOption - option: 14
+[   31.827436] [bptime] process released : nagsam-daemon(725)
+[   31.871866] [V4L2-HDMISW][65:kworker/3:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[   31.916269] init: hid_logitech_hidpp
+[   31.917007] calling  0xbe8ab000+0xffd70080 [hid_logitech_hidpp] @ 1958
+[   31.917303] initcall 0xbe8ab000+0xffd70080 [hid_logitech_hidpp] returned 0 after 266 usecs
+[   31.917408] hid_logitech_hidpp mod ld(0xbe8ab000)		0xbe8b0000 0xbe8ab000
+[   31.933156] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   31.968378] fallocate - comm:stc-manager,filename:info.config.F9SM03,mode:0x00000000,offset:0,len:81
+[   32.013244] [I/SOC_KVD]
+[   32.090579] lwipc: [ 1956  fw-update-watch] c#0 '/tmp/dbus_launch', status=1
+[   32.090579] lwipc: [ 1955  fw-update-servi] c#0 '/tmp/fms_ready', status=1
+[   32.090611] lwipc: [ 1956  fw-update-watch] wake-up, event=<null>, ret=4
+[   32.090649] lwipc: [ 1955  fw-update-servi] wake-up, event=<null>, ret=4
+[   32.209196] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   32.209236] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[   32.209239] [MC:S][32.2091][303][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[   32.209246] [D/SOC_KMLBX]Write[2]0x00000000
+[   32.209253] [D/SOC_KMLBX]Write[3]0x00000018
+[   32.209262] [D/SOC_KMLBX]Write[4]0x00000000
+[   32.209270] [D/SOC_KMLBX]Write[5]0x00000000
+[   32.209278] [D/SOC_KMLBX]Write[6]0x00000000
+[   32.209285] [D/SOC_KMLBX]Write[7]0x00000000
+[   32.216305] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   32.216348] [MC:A][32.2163] FF FF 29 13 00 00 00 00 3C
+[   32.261413] [I/SOC_PQ]can't open twice. (222,0)
+[   32.261807] [I/SOC_AUD][_BTMEM_FOPS_Open]
+[   32.300190] [TCON:KANT-SU2e] KantSU2eTcon_GetEmpId[1955:fw-update-servi]: mode : 1, len =13 , empid_data : emp55K6AU0GD
+[   32.325827] [TCON:KANT-SU2e] KantSU2eTcon_GetEmpId[1955:fw-update-servi]: mode : 2 , len =19, empid_fw : empTconFwKantSU2e5, 21tcon:0
+[   32.343287] lwipc: [ 1955  fw-update-servi] c#0 '/tmp/dbus_launch', status=1
+[   32.343320] lwipc: [ 1955  fw-update-servi] wake-up, event=<null>, ret=4
+[   32.343896] lwipc: [ 1955  fw-update-servi] c#0 '/tmp/deviced-ready', status=1
+[   32.343913] lwipc: [ 1955  fw-update-servi] wake-up, event=<null>, ret=4
+[   32.378633] lwipc: [ 1955  fw-update-servi] D '/tmp/.fw_download_ready'
+[   32.393982] lwipc: [ 1955  fw-update-servi] failed to reset '/tmp/.ignore_resume', err=-19
+[   32.396024] lwipc: [ 1955  fw-update-servi] c#0 '/tmp/deviced-ready', status=1
+[   32.396061] lwipc: [ 1955  fw-update-servi] wake-up, event=<null>, ret=4
+[   32.401810] [I/SOC_AUD][_BTMEM_FOPS_Release]
+[   32.404179] lwipc: [ 1955  fw-update-servi] c#0 '/tmp/deviced-ready', status=1
+[   32.404218] lwipc: [ 1955  fw-update-servi] wake-up, event=<null>, ret=4
+[   32.501784] [PMUMON] Core:[58.9%/50.6%/64.9%/55.5%] IPC:[0.35/0.31/0.36/0.34] Stall:[42%/43%/40%/41%] BW:[ 146/ 121/ 194/ 146]
+[   32.532777] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   32.544250] [Verification correct][/opt/usr/apps/com.samsung.tv.cms-service/bin/cms-daemon].Level:3
+[   32.618428] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(N_R4--)(N_R4--)(N_R4--)[N_R4--](   ?--)][xxAxxAxxA][0|0|93|46]
+[   32.657223] [I/SOC_KVD]
+[   32.812780] logger_ext: [4] allocated slot 3, 4194304 bytes
+[   32.828049] lwipc: [ 2000       cms-daemon] c#0 '/tmp/fms_ready', status=1
+[   32.828083] lwipc: [ 2000       cms-daemon] wake-up, event=<null>, ret=4
+[   32.957152] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   33.349170] [I/SOC_KVD]
+[   33.478445] lwipc: [  759       TIFSDaemon] c#0 '/tmp/dbus_launch', status=1
+[   33.478495] lwipc: [  759       TIFSDaemon] wake-up, event=<null>, ret=4
+[   33.702443] lwipc: [ 1854  org.tizen.easys] c#0 '/tmp/deviced-ready', status=1
+[   33.702477] lwipc: [ 1854  org.tizen.easys] wake-up, event=<null>, ret=4
+[   33.981316] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   34.001285] [I/SOC_KVD]
+[   34.039158] lwipc: [ 2032    user-presence] c#0 '/tmp/dbus_launch', status=1
+[   34.039199] lwipc: [ 2032    user-presence] wake-up, event=<null>, ret=4
+[   34.057713] lwipc: [ 2032    user-presence] c#0 '/tmp/fms_ready', status=1
+[   34.057750] lwipc: [ 2032    user-presence] wake-up, event=<null>, ret=4
+[   34.225020] [bptime] process open : usb-launcher-se(2043)
+[   34.257758] lwipc: [ 2043  usb-launcher-se] c#0 '/tmp/dbus_launch', status=1
+[   34.257791] lwipc: [ 2043  usb-launcher-se] wake-up, event=<null>, ret=4
+[   34.258062] lwipc: [ 2043  usb-launcher-se] c#0 '/tmp/deviced-ready', status=1
+[   34.258076] lwipc: [ 2043  usb-launcher-se] wake-up, event=<null>, ret=4
+[   34.369467] [BT_MONITOR-1225][__bt_notify_callback][Version:OneMain-26.10.23-1:add bt-adapter enabled check for dbus delay] notified isDebug=0 Mediatek 7668 BT Combo Chip(26090820)
+[   34.370044] [BT_MONITOR-1225][__bt_notify_callback]2026-12-22 21:12:22
+[   34.429408] [V4L2-HDMISW][65:kworker/3:1][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[   34.677588] [I/SOC_KVD]
+[   35.005242] [D/SOC_THERMAL]TMU: NORMAL polling. 56'C
+[   35.008646] lwipc: [  621              amd] R '/tmp/app_running'
+[   35.024038] [TZ_DAEMON] [614]: \xe2\x9c\x85 Notified watchdog, next after 10000000 us
+[   35.341161] [I/SOC_KVD]
+[   35.660029] kdbus: timeout(sync), S[P:1139:472(TA_native-home) C:109 @10.66]->D[P:640:620(tvs-lite) C:22 @10.66]
+[   35.671639] BH[E]:RPI is required tvs-lite
+[   35.837131] [SOFTIRQ_MON] ==================================================
+[   35.837166] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[   35.837174] [SOFTIRQ_MON] ==================================================
+[   35.837182] [SOFTIRQ_MON] TASKLET CPU2: total=200602 us, count=482, max=2104 us [kernel]
+[   35.837193] [SOFTIRQ_MON]   Action:
+[   35.992540] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   35.992567] [MC:S][35.9925][769][TCSystemTimeMan] FF FF 60 00 00 00 00 00 60
+[   35.992582] [D/SOC_KMLBX]Write[1]0x0060FFFF
+[   35.992591] [D/SOC_KMLBX]Write[2]0x00000000
+[   35.992598] [D/SOC_KMLBX]Write[3]0x00000060
+[   35.992605] [D/SOC_KMLBX]Write[4]0x00000000
+[   35.992612] [D/SOC_KMLBX]Write[5]0x00000000
+[   35.992619] [D/SOC_KMLBX]Write[6]0x00000000
+[   35.992627] [D/SOC_KMLBX]Write[7]0x00000000
+[   35.996794] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   35.996823] [MC:A][35.9968] FF FF 50 35 97 05 0C 18 45
+[   35.998898] [RTC]Get Current Time[0126:11:23 05:12:24][requester:TCSystemTimeMan]
+[   36.005310] [36.  3529][PWR] 2026-12-22T21:12:23-0800
+[   36.017235] [I/SOC_KVD]
+[   36.029130] TMU: temperature = 56 'C
+[   36.029158] [D/SOC_THERMAL]TMU: NORMAL polling. 56'C
+[   36.417155] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   36.417187] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[   36.417196] [D/SOC_KMLBX]Write[2]0x00000000
+[   36.417203] [D/SOC_KMLBX]Write[3]0x00000018
+[   36.417210] [D/SOC_KMLBX]Write[4]0x00000000
+[   36.417217] [D/SOC_KMLBX]Write[5]0x00000000
+[   36.417224] [D/SOC_KMLBX]Write[6]0x00000000
+[   36.417231] [D/SOC_KMLBX]Write[7]0x00000000
+[   36.417265] [MC:S][36.4171][303][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[   36.421670] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   36.421726] [MC:A][36.4216] FF FF 29 13 00 00 00 00 3C
+[   36.428874] [TVS_CORE][A5][T1665] tvs-delay (15): TCMainInitTVSHandlerBase::t_LoadBootInfo
+[   36.429412] [TVS_CORE][A5][T1665] tvs-delay (14): TCFactoryProvider::GetOption - option: 14
+[   36.623328] [ALSA-CTRL] ad default gain: [Error] get is not implemented yet
+[   36.623370] [ALSA-CTRL] ad default gain: get 0 [1665:tvs-daemon]
+[   36.673618] lwipc: [  622       tvs-daemon] c#0 '/tmp/deviced-ready', status=1
+[   36.673655] lwipc: [  622       tvs-daemon] wake-up, event=<null>, ret=4
+[   36.685227] [I/SOC_KVD]
+[   36.686671] lwipc: [  622       tvs-daemon] c#0 '/tmp/deviced-ready', status=1
+[   36.686755] lwipc: [  622       tvs-daemon] wake-up, event=<null>, ret=4
+[   36.741241] BH[E]:RPI is required tvs-lite
+[   36.743808] [AMPINFO][0(12)][1:1|p1(88df)|m0|r0,p0,t0]
+[   36.755147] lwipc: [  504        tv-viewer] c#0 '/tmp/idle_target_start', status=0
+[   36.755188] lwipc: [  504        tv-viewer] sleep, timeout=120000
+[   36.755579] lwipc: [  504        tv-viewer] c#0 '/tmp/dbus_launch_user', status=1
+[   36.755596] lwipc: [  504        tv-viewer] wake-up, event=<null>, ret=4
+[   36.770267] BH[E]:RPI is required tvs-lite
+[   36.798151] lwipc: [  504        tv-viewer] c#0 '/tmp/cb_show', status=1
+[   36.798193] lwipc: [  504        tv-viewer] wake-up, event=<null>, ret=4
+[   36.820800] lwipc: [  504        tv-viewer] c#0 '/tmp/dbus_launch', status=1
+[   36.821007] lwipc: [  504        tv-viewer] wake-up, event=<null>, ret=4
+[   36.830970] lwipc: [  622  HyperFastAPIThr] c#0 '/tmp/dbus_launch', status=1
+[   36.831026] lwipc: [  622  HyperFastAPIThr] wake-up, event=<null>, ret=4
+[   36.888444] lwipc: [ 1237  slive-provider-] c#0 '/tmp/dbus_launch', status=1
+[   36.888480] lwipc: [ 1237  slive-provider-] wake-up, event=<null>, ret=4
+[   36.965367] lwipc: [ 1547                 ] c#0 '/tmp/dbus_launch', status=1
+[   36.966476] lwipc: [ 1547                 ] wake-up, event=<null>, ret=4
+[   37.015234] [37. 13193][PWR] [COLD] (1:key.remotePower)/Stanby(0)/ColdOff(0)/Reboot(0)
+[   37.053224] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[   37.170213] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   37.176391] [Verification correct][/opt/usr/apps/com.samsung.tv.multiprofile-coba/shared/res/libcompmultiprofile.so].Level:3
+[   37.194436] lwipc: [  643    tvctx-manager] c#0 '/tmp/amd_ready', status=1
+[   37.194484] lwipc: [  643    tvctx-manager] wake-up, event=<null>, ret=4
+[   37.211512] lwipc: [  643    tvctx-manager] c#0 '/tmp/dbus_launch', status=1
+[   37.211565] lwipc: [  643    tvctx-manager] wake-up, event=<null>, ret=4
+[   37.215664] [STACK EARLY EXTENSION] kernel stack for Comm:  PID: 2092 sp: eff97158
+[   37.215693] [STACK EXTENDED] got page from stack pool: ec7e36a0 stack mapped: eff96000, left: 7fff
+[   37.250651] lwipc: [  643    tvctx-manager] c#0 '/tmp/dbus_launch', status=1
+[   37.250688] lwipc: [  643    tvctx-manager] wake-up, event=<null>, ret=4
+[   37.261345] lwipc: [  643    tvctx-manager] c#0 '/tmp/deviced-ready', status=1
+[   37.261492] lwipc: [  643    tvctx-manager] wake-up, event=<null>, ret=4
+[   37.274932] [TZDEV][REE][ERR] Private storage file not found in any path, files checked:
+[   37.276493] [TZDEV][REE][ERR] File /opt/usr/apps/tee/data/.854564814692de166333a3e15c747381f5f4b08c0659d97532f8bdd3587f9fe6.dat
+[   37.276525] [TZDEV][REE][ERR] File /mnt/drm/tee/data/.854564814692de166333a3e15c747381f5f4b08c0659d97532f8bdd3587f9fe6.bak
+[   37.300633] [STACK EARLY EXTENSION] kernel stack for Comm:  PID: 2075 sp: eff7d158
+[   37.300663] [STACK EXTENDED] got page from stack pool: ec7e3680 stack mapped: eff7c000, left: 3fff
+[   37.346516] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   37.356173] [Verification correct][/opt/usr/apps/com.samsung.tv.coba.adagent/shared/res/libcomp-adagent.so].Level:3
+[   37.357176] [I/SOC_KVD]
+[   37.375782] lwipc: [ 1240   source-service] D '/tmp/source_service_ready'
+[   37.376322] lwipc: [ 1240   source-service] D '/run/user/5001/source_service_ready'
+[   37.384410] [STACK EARLY EXTENSION] kernel stack for Comm:  PID: 2096 sp: eff9f158
+[   37.384439] [STACK EXTENDED] got page from stack pool: ec7e3660 stack mapped: eff9e000, left: 1fff
+[   37.396139] lwipc: [ 1547     home-mainhub] c#0 '/tmp/source_service_ready', status=1
+[   37.396180] lwipc: [ 1547     home-mainhub] wake-up, event=<null>, ret=4
+[   37.452820] lwipc: [ 1737  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+[   37.452853] lwipc: [ 1737  Ev-ContextTimer] wake-up, event=<null>, ret=4
+[   37.502592] @tztv_hdmi_switch/open/0/ms[649:secvideo_avoc]
+[   37.502646] [HDMISW] V4L2_CID_DV_S_DEPENDENCE : size(260), dependence_t size(260),
+[   37.502658] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] SetDependence : eControlType(101) [649:secvideo_avoc]
+[   37.502721] [V4L2-HDMISW][649:secvideo_avoc][0]Control type [101] SVC PORT [0], EDID VERION[0], NUM OF HDMI GROUP[3], MAX HDMI PORT[8]
+[   37.502739] [V4L2-HDMISW][649:secvideo_avoc][0]hdmi_type[0] ,port[0], UHD_Color[0]
+[   37.502754] [V4L2-HDMISW][649:secvideo_avoc][0]m_sEdidConfig[0:0:0:0:1:0:0], edidConfig[0:0:0:0:1:0:0]
+[   37.502779] [V4L2-HDMISW][649:secvideo_avoc][0]EdidUtilGetEdidVer g_SupportHighFreqMultiView[0], iPortNum[0], iEdidSvcPort[0], ver[0]
+[   37.502797] [V4L2-HDMISW][649:secvideo_avoc][0]Multiview[0], WideScreen[0], Edidv20[0], VRRType[0]
+[   37.502816] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] GetEdidTable : Source[hdmi1], audioType(1)
+[   37.502831] [V4L2-HDMISW][649:secvideo_avoc][0][hdmi1] Current EDID is keep : EDID version(1.4) !!!
+[   37.502857] @tztv_hdmi_switch/s_ext_ctrls/0/ms[649:secvideo_avoc] - id[V4L2_CID_DV_S_DEPENDENCE]
+[   37.506592] [V4L2-HDMISW][65:kworker/3:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[   37.516798] @tztv_hdmi_switch/open/0/ms[649:secvideo_avoc]
+[   37.516851] [HDMISW] V4L2_CID_DV_S_DEPENDENCE : size(260), dependence_t size(260),
+[   37.516862] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] SetDependence : eControlType(108) [649:secvideo_avoc]
+[   37.516921] [V4L2-HDMISW][649:secvideo_avoc][0]Control type [108] SVC PORT [0], EDID VERION[0], NUM OF HDMI GROUP[3], MAX HDMI PORT[8]
+[   37.516939] [V4L2-HDMISW][649:secvideo_avoc][0]hdmi_type[0] ,port[0], QMS[0]
+[   37.516953] [V4L2-HDMISW][649:secvideo_avoc][0]m_sEdidConfig[0:0:0:0:1:0:0], edidConfig[0:0:0:0:1:0:0]
+[   37.516979] [V4L2-HDMISW][649:secvideo_avoc][0]EdidUtilGetEdidVer g_SupportHighFreqMultiView[0], iPortNum[0], iEdidSvcPort[0], ver[0]
+[   37.516998] [V4L2-HDMISW][649:secvideo_avoc][0]Multiview[0], WideScreen[0], Edidv20[0], VRRType[0]
+[   37.517015] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] GetEdidTable : Source[hdmi1], audioType(1)
+[   37.517030] [V4L2-HDMISW][649:secvideo_avoc][0][hdmi1] Current EDID is keep : EDID version(1.4) !!!
+[   37.517055] @tztv_hdmi_switch/s_ext_ctrls/0/ms[649:secvideo_avoc] - id[V4L2_CID_DV_S_DEPENDENCE]
+[   37.520362] [PMUMON] Core:[30.4%/32.7%/38.1%/38.1%] IPC:[0.28/0.30/0.37/0.34] Stall:[41%/44%/38%/43%] BW:[  86/  92/ 110/ 118]
+[   37.526755] input: Context-manager Device as /devices/virtual/input/input16
+[   37.532484] lwipc: [ 1547     home-mainhub] c#0 '/tmp/source_service_ready', status=1
+[   37.532520] lwipc: [ 1547     home-mainhub] wake-up, event=<null>, ret=4
+[   37.534678] @tztv_hdmi_switch/open/0/ms[649:secvideo_avoc]
+[   37.534714] [HDMISW] V4L2_CID_DV_S_DEPENDENCE : size(260), dependence_t size(260),
+[   37.534724] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] SetDependence : eControlType(101) [649:secvideo_avoc]
+[   37.534782] [V4L2-HDMISW][649:secvideo_avoc][0]Control type [101] SVC PORT [0], EDID VERION[0], NUM OF HDMI GROUP[3], MAX HDMI PORT[8]
+[   37.534802] [V4L2-HDMISW][649:secvideo_avoc][0]hdmi_type[1] ,port[1], UHD_Color[0]
+[   37.534816] [V4L2-HDMISW][649:secvideo_avoc][0]m_sEdidConfig[0:0:0:0:1:0:0], edidConfig[0:0:0:0:1:0:0]
+[   37.534841] [V4L2-HDMISW][649:secvideo_avoc][0]EdidUtilGetEdidVer g_SupportHighFreqMultiView[0], iPortNum[1], iEdidSvcPort[0], ver[0]
+[   37.534859] [V4L2-HDMISW][649:secvideo_avoc][0]Multiview[0], WideScreen[0], Edidv20[0], VRRType[0]
+[   37.534877] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] GetEdidTable : Source[hdmi2], audioType(1)
+[   37.534893] [V4L2-HDMISW][649:secvideo_avoc][0][hdmi2] Current EDID is keep : EDID version(1.4) !!!
+[   37.534916] @tztv_hdmi_switch/s_ext_ctrls/0/ms[649:secvideo_avoc] - id[V4L2_CID_DV_S_DEPENDENCE]
+[   37.540512] @tztv_hdmi_switch/open/0/ms[649:secvideo_avoc]
+[   37.540560] [HDMISW] V4L2_CID_DV_S_DEPENDENCE : size(260), dependence_t size(260),
+[   37.540570] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] SetDependence : eControlType(108) [649:secvideo_avoc]
+[   37.540637] [V4L2-HDMISW][649:secvideo_avoc][0]Control type [108] SVC PORT [0], EDID VERION[0], NUM OF HDMI GROUP[3], MAX HDMI PORT[8]
+[   37.540655] [V4L2-HDMISW][649:secvideo_avoc][0]hdmi_type[1] ,port[1], QMS[0]
+[   37.540670] [V4L2-HDMISW][649:secvideo_avoc][0]m_sEdidConfig[0:0:0:0:1:0:0], edidConfig[0:0:0:0:1:0:0]
+[   37.540697] [V4L2-HDMISW][649:secvideo_avoc][0]EdidUtilGetEdidVer g_SupportHighFreqMultiView[0], iPortNum[1], iEdidSvcPort[0], ver[0]
+[   37.540719] [V4L2-HDMISW][649:secvideo_avoc][0]Multiview[0], WideScreen[0], Edidv20[0], VRRType[0]
+[   37.540738] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] GetEdidTable : Source[hdmi2], audioType(1)
+[   37.540754] [V4L2-HDMISW][649:secvideo_avoc][0][hdmi2] Current EDID is keep : EDID version(1.4) !!!
+[   37.540781] @tztv_hdmi_switch/s_ext_ctrls/0/ms[649:secvideo_avoc] - id[V4L2_CID_DV_S_DEPENDENCE]
+[   37.561486] lwipc: [ 1737  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+[   37.561517] lwipc: [ 1737  Ev-ContextTimer] wake-up, event=<null>, ret=4
+[   37.569565] @tztv_hdmi_switch/open/0/ms[649:secvideo_avoc]
+[   37.569612] [HDMISW] V4L2_CID_DV_S_DEPENDENCE : size(260), dependence_t size(260),
+[   37.569623] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] SetDependence : eControlType(101) [649:secvideo_avoc]
+[   37.569681] [V4L2-HDMISW][649:secvideo_avoc][0]Control type [101] SVC PORT [0], EDID VERION[0], NUM OF HDMI GROUP[3], MAX HDMI PORT[8]
+[   37.569700] [V4L2-HDMISW][649:secvideo_avoc][0]hdmi_type[2] ,port[2], UHD_Color[0]
+[   37.569714] [V4L2-HDMISW][649:secvideo_avoc][0]m_sEdidConfig[0:0:0:0:1:0:0], edidConfig[0:0:0:0:1:0:0]
+[   37.569739] [V4L2-HDMISW][649:secvideo_avoc][0]EdidUtilGetEdidVer g_SupportHighFreqMultiView[0], iPortNum[2], iEdidSvcPort[0], ver[0]
+[   37.569757] [V4L2-HDMISW][649:secvideo_avoc][0]Multiview[0], WideScreen[0], Edidv20[0], VRRType[0]
+[   37.569775] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] GetEdidTable : Source[hdmi3], audioType(1)
+[   37.569791] [V4L2-HDMISW][649:secvideo_avoc][0][hdmi3] Current EDID is keep : EDID version(1.4) !!!
+[   37.569815] @tztv_hdmi_switch/s_ext_ctrls/0/ms[649:secvideo_avoc] - id[V4L2_CID_DV_S_DEPENDENCE]
+[   37.575330] @tztv_hdmi_switch/open/0/ms[649:secvideo_avoc]
+[   37.575378] [HDMISW] V4L2_CID_DV_S_DEPENDENCE : size(260), dependence_t size(260),
+[   37.575389] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] SetDependence : eControlType(108) [649:secvideo_avoc]
+[   37.575446] [V4L2-HDMISW][649:secvideo_avoc][0]Control type [108] SVC PORT [0], EDID VERION[0], NUM OF HDMI GROUP[3], MAX HDMI PORT[8]
+[   37.575465] [V4L2-HDMISW][649:secvideo_avoc][0]hdmi_type[2] ,port[2], QMS[0]
+[   37.575480] [V4L2-HDMISW][649:secvideo_avoc][0]m_sEdidConfig[0:0:0:0:1:0:0], edidConfig[0:0:0:0:1:0:0]
+[   37.575505] [V4L2-HDMISW][649:secvideo_avoc][0]EdidUtilGetEdidVer g_SupportHighFreqMultiView[0], iPortNum[2], iEdidSvcPort[0], ver[0]
+[   37.575523] [V4L2-HDMISW][649:secvideo_avoc][0]Multiview[0], WideScreen[0], Edidv20[0], VRRType[0]
+[   37.575594] [V4L2-HDMISW][649:secvideo_avoc][0][KANTSU2E] GetEdidTable : Source[hdmi3], audioType(1)
+[   37.575612] [V4L2-HDMISW][649:secvideo_avoc][0][hdmi3] Current EDID is keep : EDID version(1.4) !!!
+[   37.575645] @tztv_hdmi_switch/s_ext_ctrls/0/ms[649:secvideo_avoc] - id[V4L2_CID_DV_S_DEPENDENCE]
+[   37.617442] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   37.621099] [D/SOC_AUD].[(p__4--)(s__0--)(   ?--)(n _0--)(n__0--)(N_R7--)(N_R7--)(N_R7--)[N_R7--](   ?--)][xxAxxAxxA][0|0|93|46]
+[   37.625654] [Verification correct][/opt/usr/apps/com.samsung.tv.coba.nativesamsungaccount/shared/res/libcompsidebaraccount.so].Level:3
+[   37.638396] [STACK EARLY EXTENSION] kernel stack for Comm:  PID: 2081 sp: ef089370
+[   37.638450] [STACK EXTENDED] got page from stack pool: ec7e3640 stack mapped: ef088000, left: fff
+[   37.651725] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   37.690512] [Verification correct][/opt/usr/apps/com.samsung.tv.coba.newhome.native/shared/res/libcomphome.so].Level:3
+[   37.693754] lwipc: [ 1737  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+[   37.693790] lwipc: [ 1737  Ev-ContextTimer] wake-up, event=<null>, ret=4
+[   37.700559] lwipc: [ 1737  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+[   37.700594] lwipc: [ 1737  Ev-ContextTimer] wake-up, event=<null>, ret=4
+[   37.795844] [bptime] process released : common-activato(685)
+[   37.841599] [STACK EARLY EXTENSION] kernel stack for Comm:  PID: 2083 sp: eff87158
+[   37.841641] [STACK EXTENDED] got page from stack pool: ec7e3620 stack mapped: eff86000, left: 7ff
+[   37.873827] [TEXTURE-TRACK] ioctl result: ret=0
+[   37.881628] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   37.890097] lwipc: [  504        tv-viewer] c#0 '/run/.wm_ready', status=1
+[   37.890133] lwipc: [  504        tv-viewer] wake-up, event=<null>, ret=4
+[   37.896441] [Verification correct][/opt/usr/apps/com.samsung.tv.home.apps/shared/res/libcompapps.so].Level:3
+[   37.919328] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   37.935737] [Verification correct][/opt/usr/apps/com.samsung.tv.ghservice/shared/res/libcompgamehome.so].Level:3
+[   37.939194] lwipc: [ 1737  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+[   37.939234] lwipc: [ 1737  Ev-ContextTimer] wake-up, event=<null>, ret=4
+[   37.946296] lwipc: [ 1737  Ev-ContextTimer] c#0 '/tmp/source_service_ready', status=1
+[   37.946329] lwipc: [ 1737  Ev-ContextTimer] wake-up, event=<null>, ret=4
+[   37.979384] [STACK EARLY EXTENSION] kernel stack for Comm:  PID: 2095 sp: eff9d298
+[   37.979415] [STACK EXTENDED] got page from stack pool: ec7e3600 stack mapped: eff9c000, left: 3ff
+[   38.020617] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.025907] [I/SOC_KVD]
+[   38.040525] [Verification correct][/opt/usr/apps/org.tizen.voice-app/bin/voice-app].Level:3
+[   38.046706] lwipc: [ 1547     home-mainhub] c#0 '/tmp/source_service_ready', status=1
+[   38.046741] lwipc: [ 1547     home-mainhub] wake-up, event=<null>, ret=4
+[   38.053272] [STACK EXTENDED] put page in stack pool, Comm:  PID: 2092 page: ec7e36a0 stack: eff96000
+[   38.053287] [STACK EXTENDED] put page in stack pool, Comm:  PID: 2096 page: ec7e3660 stack: eff9e000
+[   38.053389] [STACK EXTENDED] put page in stack pool, Comm:  PID: 2075 page: ec7e3680 stack: eff7c000
+[   38.053805] [STACK EXTENDED] put page in stack pool, Comm:  PID: 2081 page: ec7e3640 stack: ef088000
+[   38.053876] [STACK EXTENDED] put page in stack pool, Comm:  PID: 2095 page: ec7e3600 stack: eff9c000
+[   38.053906] [STACK EXTENDED] put page in stack pool, Comm:  PID: 2083 page: ec7e3620 stack: eff86000
+[   38.082874] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[   38.093245] lwipc: [ 1547     home-mainhub] c#0 '/tmp/source_service_ready', status=1
+[   38.093277] lwipc: [ 1547     home-mainhub] wake-up, event=<null>, ret=4
+[   38.098314] lwipc: [ 1547     home-mainhub] c#0 '/tmp/source_service_ready', status=1
+[   38.098348] lwipc: [ 1547     home-mainhub] wake-up, event=<null>, ret=4
+[   38.107694] lwipc: [ 1547     home-mainhub] c#0 '/tmp/source_service_ready', status=1
+[   38.107728] lwipc: [ 1547     home-mainhub] wake-up, event=<null>, ret=4
+[   38.132387] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.141750] lwipc: [  643    tvctx-manager] D '/tmp/context-mgr_ready'
+[   38.145835] lwipc: [  643    tvctx-manager] D '/run/context-mgr_ready'
+[   38.177767] [Verification correct][/opt/usr/apps/org.tizen.voice-app/lib/libbixby.so].Level:3
+[   38.194674] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.220958] [Verification correct][/opt/usr/apps/com.samsung.tv.multiprofile-service/bin/multiprofile-serviceapp].Level:3
+[   38.226060] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.231382] [Verification correct][/opt/usr/apps/com.samsung.tv.multiprofile-service/lib/libbixby.so].Level:3
+[   38.517734] lwipc: [ 2163  multiprofile-se] c#0 '/tmp/fms_ready', status=1
+[   38.517770] lwipc: [ 2163  multiprofile-se] wake-up, event=<null>, ret=4
+[   38.631722] lwipc: [ 2163  multiprofile-se] c#0 '/tmp/dbus_launch', status=1
+[   38.631757] lwipc: [ 2163  multiprofile-se] wake-up, event=<null>, ret=4
+[   38.685188] [I/SOC_KVD]
+[   38.699129] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.732053] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/bin/bms-service].Level:3
+[   38.753649] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.778492] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libslive-api.so].Level:3
+[   38.809747] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.833605] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libplusplayer_tvplus.so].Level:3
+[   38.844728] (P  622, T 2051)[libtv-player]tv_stream_create. type[2],app_id[com.samsung.tv.quicklaunch],bMultiview[0]
+[   38.844869] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.849467] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libsession_info.so].Level:3
+[   38.851765] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.866931] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libdashplusplayer_tvplus.so].Level:3
+[   38.869483] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   38.875418] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libconviva-ccl.so].Level:3
+[   38.916593] [38.911831] [RM] [10000 : 11 (sec_scaler0)/(10000)]
+[   38.917230] [38.914843] [RM] [10001 : 18 (sec_scaler1)/(10001)]
+[   38.917752] [38.915013] [RM] alloc (0) - con(101:com.samsung.tv.quicklaunch)/cat(7)/req(7:7)/devId(11:sec_scaler0)/vId(10000)/rsn(0)
+[   38.920024] [38.918158] [RM] release (0) - con(101:com.samsung.tv.quicklaunch)/devId(10000)/rId(11:sec_scaler0)
+[   38.924128] [STACK EARLY EXTENSION] kernel stack for Comm: voice-app PID: 2111 sp: ef769090
+[   38.924163] [STACK EXTENDED] got page from stack pool: ec7e3620 stack mapped: ef768000, left: 7fff
+[   39.004860] logger_ext: [5] allocated slot 4, 4194304 bytes
+[   39.053014] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.059158] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libplusplayercore_tvplus.so].Level:3
+[   39.063004] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.076619] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libtracksource_tvplus.so].Level:3
+[   39.087111] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.093060] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libslive-jsoncpp.so].Level:3
+[   39.101173] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[   39.113753] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.133762] [Verification correct][/opt/usr/apps/Ddrm/atsc3us-cdm/lib/libatsc3us-cdm.so.0.1.0].Level:3
+[   39.146379] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.151654] [Verification correct][/opt/usr/apps/com.samsung.tv.slive-daemon/lib/libgstsubtitle_tvplus.so].Level:3
+[   39.244360] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.276156] [Verification correct][/opt/usr/apps/Ddrm/atsc3us-cdm/lib/libatsc3us-cdmUtil.so].Level:3
+[   39.284946] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   39.291049] [Verification correct][/opt/usr/apps/Ddrm/atsc3us-cdm/lib/libatsc3us-cdm_net.so].Level:3
+[   39.296490] lwipc: [ 2111        voice-app] c#0 '/tmp/fms_ready', status=1
+[   39.296526] lwipc: [ 2111        voice-app] wake-up, event=<null>, ret=4
+[   39.349277] [I/SOC_KVD]
+[   39.457486] deliver signal SIG : 6, PipelineTV(2051), tvs-daemon(622), print_deliver_signal
+[   39.457549]  KERNEL Version : 14565580, perf
+[   39.457559]  TV, KANTSU2E, perf, MAIN
+[   39.457564]  Linux version 6.12.60 (abuild@A1105DJG) (clang version 22.1.8, LLD 22.1.8) #1 SMP PREEMPT Mon Dec 21 18:49:20 UTC 2026
+[   39.457573]  dtsversion=260727.0_KSU2E_10_kantsu2e-1.5G-Builtin-U8000H console=ttyS0,115200 rs232=0 earlyprintk maxcpus=4 no_console_suspend only_entry_model root=/dev/dm-1       KDUMP=16 SELP_ENABLE=20102011 _nvtca9-16m rootfstype=erofs rw init=/sbin/iniz mem=828496K@48M vmalloc=300M rootwait quiet trace_event=early_event,user bdinfo=00000010 model=4kbtin   blperf=8_2_429           pba_none partition_ab=a dm-mod.waitfor=/dev/mmcblk0p18 dm-mod.create="plt_linear, , 0, ro, 0 2179072 linear /dev/mmcblk0p18 2048;plt_verity, , 1, ro, 0 2144960 verity 1 /dev/dm-0 /dev/dm-0 4096 4096 268120 268120 sha256 46f4b0d1669793dbba4371c6dbd060c0be261412a8b247a2df4fe24f5da3db17 bb7d8f2470f88357bff253745192e5bb0faeb744d8657837114340d56dad9f3e 12 check_at_most_once ignore_zero_blocks panic_on_corruption try_verify_in_tasklet use_fec_from_device /dev/dm-0 fec_roots 2 fec_blocks 270233 fec_start 270233;prd_linear, , 2, ro, 0 73728 linear /dev/mmcblk0p18 2181120;prd_verity, , 3, ro, 0 71600 verity 1 /dev/dm-2 /dev/dm-2 4096 4096 8950 8950
+[   39.457593]  eMMC : 8GTF4R, EOL 0x1, typeA 0x1, typeB 0x1
+[   39.457625] TARGET_VERSION:__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101;
+[   39.457635]
+[   39.457639] --------------------------------------------------------------------------------------
+[   39.457647] PC, LR MEMINFO
+[   39.457653] --------------------------------------------------------------------------------------
+[   39.457660] PC:b4a3a6dc, LR:b4a3a6d0
+[   39.457670] --------------------------------------------------------------------------------------
+[   39.457678] PC meminfo (0xb4a3aad4 to 0xb4a3aadc)
+[   39.457688] aac0:                                              e1941e9f e1510002 1a000002
+[   39.457695] --------------------------------------------------------------------------------------
+[   39.457701] LR meminfo (0xb4a39ed0 to 0xb4a3aad0)
+[   39.457710] 9ec0:                                     e59d6004 e1a0b001 e1a04000 e1a05002
+[   39.457723] 9ee0: e58d3018 e58d101c ea00000d ebff3882 e3500002 1a000007 e5963000 e59d2028
+[   39.457734] 9f00: e59d002c e1520003 8a000001 e1530000 3a000028 e1a0b000 e5993000 e3130010
+[   39.457745] 9f20: 1a000015 e1a02009 e1a0100a e1a00004 ebff37de e1a03008 e3500000 e1a02007
+[   39.457755] 9f40: e59d0020 e1a01005 caffffe7 e59d6008 e3a01002 e59d500c e59d4010 e59db014
+[   39.457768] 9f60: e58d1000 ebfe940d e59d1000 eaffffa4 e1a00006 ebffed89 eaffff6c e59d6008
+[   39.457779] 9f80: e59d500c e59d4010 e59db014 e59d0020 e3a01002 eafffff1 e1a00006 e58d1000
+[   39.457790] 9fa0: ebffed7e e59d1000 eaffffa5 e1a07008 e3a0800c eaffff54 e59d2000 e1a0e00b
+[   39.457801] 9fc0: e59d3018 e2627000 e59dc030 e0038007 e59db014 e0888002 e04c0000 e0800008
+[   39.457811] 9fe0: e048e00e e0000007 e59d101c e150000e e59d6008 21a0000e e59d500c e58b0014
+[   39.457822] a000: e59d4010 e59d0020 e58b8010 eaffffd3 000e0a34 000cec60 000d1bbc 000e08cc
+[   39.457832] a020: 000e0874 000000f0 000001a0 000d1ae4 e59f3004 e79f0003 e12fff1e 000e4558
+[   39.457843] a040: e5903068 e3530000 c1e03003 c3a00000 d3a00003 c1a03183 c3833006 c5813000
+[   39.457853] a060: e12fff1e e92d40f0 e352000f 93a04022 e24dd024 9a00002c ee1d7f70 e2473c05
+[   39.457866] a080: e1500003 0a000033 e1a05001 e59f10f8 e1a04002 e5902068 e08f1001 e1a0000d
+[   39.457877] a0a0: ebff4c1c e3a01000 e1a0000d eb019364 e1a06000 e3700001 1a000004 ea00002c
+[   39.457888] a0c0: e79f3003 e7973003 e3530004 1a000019 e1a02004 e1a01005 e1a00006 eb0193f7
+[   39.457899] a0e0: e59f30a8 e3700001 0afffff4 e3500000 ba000010 e2403001 e7d52003 e352000a
+[   39.457910] a100: 03a02000 07c52003 0a000004 e1500004 03a04022 0a00000a e3a03000 e7c53000
+[   39.457920] a120: e1a00006 e3a04000 eb01924e e1a00004 e28dd024 e8bd80f0 e59f3054 e79f3003
+[   39.457931] a140: e7974003 e1a00006 eb019246 e1a00004 e28dd024 e8bd80f0 e3a00010 eb01ba9f
+[   39.457942] a160: e2504000 159f302c 179f3003 17974003 eaffffed e59f3020 e79f3003 e7974003
+[   39.457952] a180: e1a00004 e28dd024 e8bd80f0 000d190c 000e0608 000e058c 000e0560 000e0550
+[   39.457963] a1a0: e5903068 e92d41f0 e3530000 da00003a e1a04000 e1a07001 e1a06002 e2805e21
+[   39.457973] a1c0: e3a03001 e1952e9f e3520000 1a000002 e1851f93 e3510000 1afffff9 1a000031
+[   39.457984] a1e0: e5943084 e3130020 0a00000f e3130040 0a000018 e5940224 e5870000 e3a07000
+[   39.457995] a200: e5943220 e5863000 e3a02000 e1953f9f e1851e92 e3510000 1afffffb e3530001
+[   39.458006] a220: ca000023 e1a00007 e8bd81f0 e5940068 e2841e22 eb014c11 e5943084 e3500000
+[   39.458016] a240: e2032040 1a00000a e3833020 e3520000 e5843084 1affffe6 e5940068 eb014c0f
+[   39.458027] a260: e3700001 e5840224 1a000014 e3a07001 eaffffe4 e3520000 1afffffb e5940068
+[   39.458038] a280: eb014c06 e3700001 e5840224 15943084 13833040 15843084 eafffff3 e3a07003
+[   39.458048] a2a0: e1a00007 e8bd81f0 e1a00005 ebffec82 eaffffca e1a00005 ebffecb8 eaffffd8
+[   39.458059] a2c0: e5943084 e3833040 e5843084 eaffffc9 e1a02000 e350001f 8a000010 ee1d3f70
+[   39.458069] a2e0: e0833180 e2433e47 e2433008 e5930004 e3500000 0a000007 e59f104c e593c000
+[   39.458080] a300: e08f1001 e7912182 e152000c 012fff1e e3a02000 e5832004 e3a00000 e12fff1e
+[   39.458090] a320: e3500b01 2afffffb e1a012a0 ee1d3f70 e200001f e0833101 e5133378 e3530000
+[   39.458101] a340: 0afffff4 e0833180 eaffffe7 000e2284 e52de004 e3a03000 e3a0c001 e24dd00c
+[   39.458111] a360: e1a02003 e58dc000 eb00000d e28dd00c e49df004 e24dd008 ee1d3f70 e2433c05
+[   39.458121] a380: e28d2004 e58d0004 e1920e9f e1500003 1a000001 e3a01000 e182cf91 e28dd008
+[   39.458131] a3a0: e12fff1e e92d4ff0 e1a05000 e1a07003 e24dd01c e5953068 e5dd0040 e3530000
+[   39.458142] a3c0: ba000046 e5953218 e1530005 0a00003f ee1d3f70 e1a09001 e2431c05 e1a06002
+[   39.458152] a3e0: e1510005 0a000031 e51322e8 e1520005 0a00002b e2852f86 e3a03000 e192ce9f
+[   39.458162] a400: e15c0001 1a000001 e182ef93 e35e0000 0a00002e e1500003 1a00000a e3a04000
+[   39.458172] a420: e595221c e3590000 e3e03000 e1a00005 e5853068 15892000 ebffed4a e1a00004
+[   39.458183] a440: e28dd01c e8bd8ff0 e59f10b8 e28db008 e1a0000b e3a0a080 e08f1001 e2858068
+[   39.458193] a460: ebffeabd ea000005 e58da000 ebffeb96 e1a04000 e350004b 1350006e 0a00001b
+[   39.458204] a480: e1981c9f e1a03007 e1a02006 e1a00008 e3510000 1afffff3 e1a0000b ebffeab4
+[   39.458215] a4a0: eaffffdd e5952080 e312003c 1affffd0 e5133480 e2033039 e3530008 13a04023
+[   39.458225] a4c0: 0affffcb e1a00004 e28dd01c e8bd8ff0 e3a04016 e1a00004 e28dd01c e8bd8ff0
+[   39.458236] a4e0: e3a04003 e1a00004 e28dd01c e8bd8ff0 e3a01000 e1a0000b ebffea9d e3a03000
+[   39.458246] a500: e5853218 eaffffcc ffffff14 e92d40f0 e3a03000 e59fe068 e1a05000 e08fe00e
+[   39.458257] a520: e1a0400e e7942183 e0840183 e292c002 13a0c001 e1dcc002 1a000005 e2833001
+[   39.458267] a540: e28ee008 e3530b01 1afffff5 e3a0000b e8bd80f0 e282c001 e19e6e9f e1560002
+[   39.458278] a560: 1a000002 e18e7f9c e3570000 1afffff9 1afffff1 e5801004 e3a00000 e5853000
+[   39.458288] a580: e8bd80f0 000e2068 e3500b01 2a00000f e59f3040 e08f3003 e7932180 e3120001
+[   39.458299] a5a0: 0a00000a e0833180 e2821001 e1930e9f e1500002 1a000002 e183cf91 e35c0000
+[   39.458310] a5c0: 1afffff9 1a000001 e3a00000 e12fff1e e3a00016 e12fff1e 000e1ff0 e92d47f0
+[   39.458320] a5e0: ee1d3f70 e2433c05 e24dd008 e1a09001 e1500003 0a000030 e59f1104 e1a06000
+[   39.458331] a600: e1a04002 e1a0800d e3a00000 e08f1001 e1a0200d e3a03008 e3a070af ef000000
+[   39.458341] a620: e2865d13 e3a03001 e2855004 e1952e9f e3520000 1a000002 e1851f93 e3510000
+[   39.458352] a640: 1afffff9 1a00002b e5d6a4c1 e35a0000 0a00000f e3a02000 e1953f9f e1851e92
+[   39.458362] a660: e3510000 1afffffb e3530001 ca00001e e3a00002 e1a01008 e3a02000 e3a03008
+[   39.458373] a680: e3a070af ef000000 e1a00004 e28dd008 e8bd87f0 e5964068 e3a07f43 eb00ef17
+[   39.458383] a6a0: e1a02009 e1a01004 ef000000 e3700a01 82604000 91a0400a eaffffe5 e3a070e0
+[   39.458397] a6c0: ef000000 e1a04000 e3a07f43 eb00ef0b e1a01004 e1a02009 ef000000 e3700a01
+[   39.458408] a6e0: 82600000 93a00000 eaffffe7 e1a00005 ebffebaa eaffffdd e1a00005 ebffeb6e
+[   39.458418] a700: eaffffd0 000cad68 e3a02000 eaffffb2 e2413020 e3530001 9a000001 e3a02000
+[   39.458429] a720: eaffffad e3a00016 e12fff1e e12fff1e e92d47f0 ee1d5f70 e1a04000 e24dd010
+[   39.458439] a740: e280600c e5159498 e590300c e59f264c e203307f e2433010 e08f2002 e3530033
+[   39.458450] a760: 8a000098 e7d23003 e08ff103 e320f000 e590300c e2037003 e3130010 0a000093
+[   39.458461] a780: e2806014 e3863001 e505348c e5903000 e3c33103 e1530009 13892102 0a00010b
+[   39.458471] a7a0: e1943e9f e3530000 1a000002 e1841f92 e3510000 1afffff9 e3530000 0a0000b0
+[   39.458482] a7c0: e3a02000 e3a03080 e1a01002 e1a00004 ebffeac6 e3c02020 e3520003 0a0000d9
+[   39.458492] a7e0: e5943000 e3130101 0a0000a5 e1943e9f e3c33101 e1842f93 e3520000 1afffffa
+[   39.458504] a800: e3a02001 e3e03102 e1c420f4 e5153494 e5843014 e1866002 e5056494 e5943010
+[   39.458516] a820: e3a02000 e3a00082 e505248c e2433001 e5843010 ea000057 e590300c e5902008
+[   39.458527] a840: e5907000 e1520009 0a000082 e3a05000 e34f5ff8 e3e0a000 e1a089a7 eb001b5a
+[   39.458539] a860: e1500008 ca000055 e1a01008 e1a0000a eb001a6e e3500000 1a000046 e007c005
+[   39.458550] a880: e38c2002 e1943e9f e153000c 1a000002 e1841f92 e3510000 1afffff9 e15c0003
+[   39.458561] a8a0: 0a00003e e38ce001 ea000007 e1943e9f e153000c 1a000002 e1841f92 e3510000
+[   39.458572] a8c0: 1afffff9 e15c0003 0a000034 e1943e9f e153000e 1a000002 e1841f92 e3510000
+[   39.458604] a8e0: 1afffff9 e0031005 e1a07003 e151000c 1a000030 e15c0003 0affffeb e5961000
+[   39.458616] a900: e1e01001 e1a00004 e2011080 e3a03000 e3a070f0 ef000000 e3700a01 9affffe2
+[   39.458626] a920: e370000b 0affffe0 e3700004 0affffde ea0000cf e280c014 e505c48c e5902000
+[   39.458638] a940: e389e102 e3520000 1a000059 e1942e9f e3520000 1a000002 e1843f9e e3530000
+[   39.458648] a960: 1afffff9 e3520000 1a000051 e5943008 e373010a 0a00008a e3a03001 e5843004
+[   39.458659] a980: e5153494 e5843014 e505c494 e505248c e5849008 e3a00000 e28dd010 e8bd87f0
+[   39.458670] a9a0: e5943008 e3530000 1a0000f2 e3a03001 e5843004 eafffff5 e1a0a008 eaffffa5
+[   39.458680] a9c0: e37a0001 1a00006f e3a00016 eafffff1 e5903000 e3c33103 e1530009 13892102
+[   39.458691] a9e0: 0a000086 e1943e9f e3530000 1a000002 e1841f92 e3510000 1afffff9 e3530000
+[   39.458702] aa00: 0affffe9 e594500c e3a02000 e2055080 e1a01002 e1a03005 e1a00004 ebffea33
+[   39.458713] aa20: e3c02020 e3520003 0a00005a e5943000 e3130101 0affffdc e59f3364 e3a02f73
+[   39.458723] aa40: e59f1360 e59f0360 e08f3003 e08f1001 e08f0000 ebfec9f7 e2033003 e3530002
+[   39.458734] aa60: 0a000088 e3530001 1affff77 e5903004 e3730001 0a000093 e2833001 e5843004
+[   39.458745] aa80: eaffffc3 e5943008 e373010a 0a000067 e3a03001 e5843004 e5153494 e5843014
+[   39.458756] aaa0: e3866001 e5056494 e3a03000 e505348c eaffffb6 e2121101 1a000017 e3c23103
+[   39.458765] aac0: e1530009 0a000085 e3520000 ba000009 e3823102
+[   39.458771] --------------------------------------------------------------------------------------
+[   39.458785] CPU: 2 UID: 0 PID: 2051 Comm: PipelineTV Tainted: PWO 6.12.60 #1 preempt_count : 0x1
+[   39.458800] Tainted: [P]=PROPRIETARY_MODULE, [W]=WARN, [O]=OOT_MODULE
+[   39.458806] Hardware name: Novatek Cortex-A53
+[   39.458812] PC is at 0xb4a3a6dc
+[   39.458820] LR is at 0xb4a3a6d0
+[   39.458825] pc : [<b4a3a6dc>]    lr : [<b4a3a6d0>]    psr: 600b0010
+[   39.458832] sp : ab7abc20  ip : b49df088  fp : b42f8c28
+[   39.458840] r10: b43022c4  r9 : 00000006  r8 : 0151f538
+[   39.458846] r7 : 0000010c  r6 : 0000012f  r5 : b4302334  r4 : 00000803
+[   39.458854] r3 : ab7af440  r2 : 00000006  r1 : 00000803  r0 : 00000000
+[   39.458862] Flags: nZCv  IRQs on  FIQs on  Mode USER_32  ISA ARM  Segment user
+[   39.458871] Control: 10c5383d  Table: 0a04006a  DAC: 00000055
+[   39.458877] -----------------------------------------------------------
+[   39.458883] * dump maps on pid (2051)
+[   39.458888] -----------------------------------------------------------
+[   39.458901] 00010000-00056000 r-xp 00000000 fc:01 12577933   /usr/bin/tvs-daemon
+[   39.458913] 00056000-00058000 r--p 00046000 fc:01 12577933   /usr/bin/tvs-daemon
+[   39.458924] 00058000-00059000 rw-p 00048000 fc:01 12577933   /usr/bin/tvs-daemon
+[   39.458935] 014bc000-01811000 rw-p 00000000 00:00 0          [heap]
+[   39.458959] a91a6000-a91a7000 ---p 00000000 00:00 0
+[   39.458971] a91a7000-a93a7000 rw-p 00000000 00:00 0          [tstack: rm_client: 2198]
+[   39.458983] a93a7000-a93a8000 ---p 00000000 00:00 0
+[   39.458994] a93a8000-a95a8000 rw-p 00000000 00:00 0          [tstack: TCAlarm:Pipelin: 2194]
+[   39.459005] a95a8000-a95a9000 ---p 00000000 00:00 0
+[   39.459017] a95a9000-a97a9000 rw-p 00000000 00:00 0          [tstack: SignalsThread: 2067]
+[   39.459031] a97a9000-a97aa000 ---p 00000000 00:00 0
+[   39.459044] a97aa000-a99aa000 rw-p 00000000 00:00 0          [tstack: DbusThread: 2066]
+[   39.459057] a99aa000-aa9aa000 r--s 00000000 00:01 2138       /kdbus-conn:gdbus-kdbus (deleted)
+[   39.459072] aa9aa000-aa9ab000 ---p 00000000 00:00 0
+[   39.459083] aa9ab000-aabab000 rw-p 00000000 00:00 0
+[   39.459093] aabab000-aabac000 ---p 00000000 00:00 0
+[   39.459105] aabac000-aadac000 rw-p 00000000 00:00 0          [tstack: HyperFastAPIThr: 2057]
+[   39.459119] aadac000-aadad000 ---p 00000000 00:00 0
+[   39.459130] aadad000-aafad000 rw-p 00000000 00:00 0          [tstack: PipelineAPIThre: 2056]
+[   39.459142] aafad000-aafae000 ---p 00000000 00:00 0
+[   39.459153] aafae000-ab1ae000 rw-p 00000000 00:00 0          [tstack: ServiceDbAPIThr: 2055]
+[   39.459165] ab1ae000-ab1af000 ---p 00000000 00:00 0
+[   39.459176] ab1af000-ab3af000 rw-p 00000000 00:00 0          [tstack: TVServiceAPIAPI: 2054]
+[   39.459187] ab3af000-ab3b0000 ---p 00000000 00:00 0
+[   39.459198] ab3b0000-ab5b0000 rw-p 00000000 00:00 0          [tstack: TCTVSKpiManager: 2053]
+[   39.459210] ab5b0000-ab5b1000 ---p 00000000 00:00 0
+[   39.459221] ab5b1000-ab7b1000 rw-p 00000000 00:00 0          [tstack: PipelineTV: 2051]
+[   39.459233] ab7b1000-ab7b2000 ---p 00000000 00:00 0
+[   39.459245] ab7b2000-ab9b2000 rw-p 00000000 00:00 0          [tstack: TCClearScramble: 1671]
+[   39.459257] ab9b2000-ab9b3000 ---p 00000000 00:00 0
+[   39.459269] ab9b3000-abbb3000 rw-p 00000000 00:00 0          [tstack: TCVBIUserDataCE: 1669]
+[   39.459281] abbb3000-abbb4000 ---p 00000000 00:00 0
+[   39.459313] abbb4000-abdb4000 rw-p 00000000 00:00 0          [tstack: TCATSC3UserData: 1668]
+[   39.459326] abdb4000-abdb5000 ---p 00000000 00:00 0
+[   39.459338] abdb5000-abfb5000 rw-p 00000000 00:00 0          [tstack: TCGuideManager: 1664]
+[   39.459363] abfb5000-acfb5000 r--s 00000000 00:01 1143       /kdbus-conn:gdbus-kdbus (deleted)
+[   39.459377] acfb5000-acfb6000 ---p 00000000 00:00 0
+[   39.459388] acfb6000-ad1b6000 rw-p 00000000 00:00 0          [tstack: TCScanManager: 777]
+[   39.459400] ad1b6000-ad1b7000 ---p 00000000 00:00 0
+[   39.459412] ad1b7000-ad3b7000 rw-p 00000000 00:00 0          [tstack: TCAlarm:tvs-dae: 771]
+[   39.459424] ad3b7000-ad43e000 r-xp 00000000 fc:01 17973063   /usr/lib/libasound.so.2.0.0
+[   39.459469] ad43e000-ad441000 r--p 00087000 fc:01 17973063   /usr/lib/libasound.so.2.0.0
+[   39.459482] ad441000-ad442000 rw-p 0008a000 fc:01 17973063   /usr/lib/libasound.so.2.0.0
+[   39.459495] ad442000-ad45c000 r-xp 00000000 fc:03 1039815    /usr/lib/libmicom.so.0.1
+[   39.459507] ad45c000-ad45d000 r--p 0001a000 fc:03 1039815    /usr/lib/libmicom.so.0.1
+[   39.459519] ad45d000-ad45e000 rw-p 0001b000 fc:03 1039815    /usr/lib/libmicom.so.0.1
+[   39.459531] ad483000-ad984000 rw-p 00000000 00:00 0
+[   39.459543] ad984000-ad985000 ---p 00000000 00:00 0
+[   39.459555] ad985000-adb85000 rw-p 00000000 00:00 0          [tstack: MainDBusThread: 766]
+[   39.459567] adb85000-aeb85000 r--s 00000000 00:01 2065       /kdbus-conn:gdbus-kdbus (deleted)
+[   39.459580] aeb85000-aeb8f000 r-xp 00000000 fc:01 18001495   /usr/lib/libnss_securitymanager.so.2.0.0
+[   39.459594] aeb8f000-aeb90000 r--p 0000a000 fc:01 18001495   /usr/lib/libnss_securitymanager.so.2.0.0
+[   39.459608] aeb90000-aeb91000 rw-p 0000b000 fc:01 18001495   /usr/lib/libnss_securitymanager.so.2.0.0
+[   39.459621] aeb94000-aeb96000 r-xp 00000000 fc:01 18003186   /usr/lib/libpvr-control.so
+[   39.459635] aeb96000-aeb97000 r--p 00002000 fc:01 18003186   /usr/lib/libpvr-control.so
+[   39.459647] aeb97000-aeb98000 rw-p 00003000 fc:01 18003186   /usr/lib/libpvr-control.so
+[   39.459659] aeb98000-aeb9d000 r-xp 00000000 fc:01 17979138   /usr/lib/libtuner-control.so.0.1
+[   39.459671] aeb9d000-aeb9e000 r--p 00005000 fc:01 17979138   /usr/lib/libtuner-control.so.0.1
+[   39.459683] aeb9e000-aeb9f000 rw-p 00006000 fc:01 17979138   /usr/lib/libtuner-control.so.0.1
+[   39.459696] aeb9f000-aeba8000 r-xp 00000000 fc:03 1041021    /usr/lib/libsec-audio.so.0.1
+[   39.459708] aeba8000-aeba9000 r--p 00009000 fc:03 1041021    /usr/lib/libsec-audio.so.0.1
+[   39.459720] aeba9000-aebaa000 rw-p 0000a000 fc:03 1041021    /usr/lib/libsec-audio.so.0.1
+[   39.459732] aebaa000-aebab000 rw-p 00000000 00:00 0
+[   39.459744] aebab000-aebb4000 r-xp 00000000 fc:03 1040913    /usr/lib/libpower-control-impl-sec.so.0.1
+[   39.459756] aebb4000-aebb5000 r--p 00009000 fc:03 1040913    /usr/lib/libpower-control-impl-sec.so.0.1
+[   39.459768] aebb5000-aebb6000 rw-p 0000a000 fc:03 1040913    /usr/lib/libpower-control-impl-sec.so.0.1
+[   39.459782] aebb6000-aebd4000 r--p 00000000 fc:01 22980957   /usr/share/dbus-1/system.conf.serialized
+[   39.459795] aebd4000-aebd5000 ---p 00000000 00:00 0
+[   39.459808] aebd5000-aedd5000 rw-p 00000000 00:00 0          [tstack: gkdbus: 765]
+[   39.459820] aedd5000-aedd6000 ---p 00000000 00:00 0
+[   39.459832] aedd6000-aefd6000 rw-p 00000000 00:00 0          [tstack: TCMPEGUserDataH: 1667]
+[   39.459844] aefd6000-aefd7000 ---p 00000000 00:00 0
+[   39.459855] aefd7000-af1d7000 rw-p 00000000 00:00 0          [tstack: gmain: 762]
+[   39.459866] af1d7000-af1d8000 ---p 00000000 00:00 0
+[   39.459878] af1d8000-af3d8000 rw-p 00000000 00:00 0          [tstack: pool-spawner: 761]
+[   39.459889] af3d8000-af3d9000 ---p 00000000 00:00 0
+[   39.459900] af3d9000-af5d9000 rw-p 00000000 00:00 0
+[   39.459911] af5da000-af5dd000 r-xp 00000000 fc:01 17986294   /usr/lib/libdemux-control.so.0.1
+[   39.459922] af5dd000-af5de000 r--p 00003000 fc:01 17986294   /usr/lib/libdemux-control.so.0.1
+[   39.459934] af5de000-af5df000 rw-p 00004000 fc:01 17986294   /usr/lib/libdemux-control.so.0.1
+[   39.459947] af5fa000-af602000 r-xp 00000000 fc:03 1041043    /usr/lib/libtuner-control-impl-sec.so.0.1
+[   39.459959] af602000-af603000 r--p 00008000 fc:03 1041043    /usr/lib/libtuner-control-impl-sec.so.0.1
+[   39.459970] af603000-af604000 rw-p 00009000 fc:03 1041043    /usr/lib/libtuner-control-impl-sec.so.0.1
+[   39.459983] af604000-af634000 r-xp 00000000 fc:01 17991953   /usr/lib/libgst-ext-lib.so.0.1.0
+[   39.459996] af634000-af635000 r--p 00030000 fc:01 17991953   /usr/lib/libgst-ext-lib.so.0.1.0
+[   39.460008] af635000-af636000 rw-p 00031000 fc:01 17991953   /usr/lib/libgst-ext-lib.so.0.1.0
+[   39.460025] af636000-af63e000 r--s 00000000 00:21 26         /dev/shm/shm_rm
+[   39.460038] af63e000-af641000 r-xp 00000000 fc:01 18751499   /usr/lib/gconv/UTF-16.so
+[   39.460049] af641000-af642000 r--p 00003000 fc:01 18751499   /usr/lib/gconv/UTF-16.so
+[   39.460061] af642000-af643000 rw-p 00004000 fc:01 18751499   /usr/lib/gconv/UTF-16.so
+[   39.460076] af643000-af661000 r-xp 00000000 fc:03 1038217    /usr/lib/libaudio-control-impl-sec.so.0.1
+[   39.460088] af661000-af662000 r--p 0001e000 fc:03 1038217    /usr/lib/libaudio-control-impl-sec.so.0.1
+[   39.460100] af662000-af663000 rw-p 0001f000 fc:03 1038217    /usr/lib/libaudio-control-impl-sec.so.0.1
+[   39.460116] af663000-af664000 ---p 00000000 00:00 0
+[   39.460128] af664000-af864000 rw-p 00000000 00:00 0          [tstack: ScopeTraceTVP: 755]
+[   39.460139] af864000-af865000 ---p 00000000 00:00 0
+[   39.460151] af865000-afa65000 rw-p 00000000 00:00 0          [tstack: IssDbFlusher: 758]
+[   39.460165] afa65000-afbaa000 r--s 00000000 00:21 8          /dev/shm/shm_vconf_str_storage
+[   39.460177] afbaa000-afc47000 r--s 00000000 00:21 7          /dev/shm/shm_vconf_key_str_storage
+[   39.460190] afc47000-afc96000 r--s 00000000 00:21 6          /dev/shm/shm_vconf_key_list
+[   39.460202] afc96000-afc97000 ---p 00000000 00:00 0
+[   39.460216] afc97000-afe97000 rw-p 00000000 00:00 0          [tstack: EMSHelper: 752]
+[   39.460229] afe97000-afe98000 ---p 00000000 00:00 0
+[   39.460241] afe98000-b0098000 rw-p 00000000 00:00 0          [tstack: tvs-daemon: 1661]
+[   39.460253] b0098000-b0099000 ---p 00000000 00:00 0
+[   39.461062] b0099000-b0299000 rw-p 00000000 00:00 0          [tstack: TCSystemTimeMan: 769]
+[   39.461129] b0299000-b029a000 ---p 00000000 00:00 0
+[   39.461141] b029a000-b049a000 rw-p 00000000 00:00 0
+[   39.461153] b049a000-b049b000 ---p 00000000 00:00 0
+[   39.461164] b049b000-b069b000 rw-p 00000000 00:00 0          [tstack: TVSWNR: 1663]
+[   39.461178] b069b000-b06a3000 r-xp 00000000 fc:03 1039613    /usr/lib/libbuxton2_lite.so.1.1
+[   39.461190] b06a3000-b06a4000 r--p 00008000 fc:03 1039613    /usr/lib/libbuxton2_lite.so.1.1
+[   39.461201] b06a4000-b06a5000 rw-p 00009000 fc:03 1039613    /usr/lib/libbuxton2_lite.so.1.1
+[   39.461214] b06a5000-b06ac000 r-xp 00000000 fc:03 1041094    /usr/lib/libvconf_lite.so.0.3.1
+[   39.461226] b06ac000-b06ad000 r--p 00007000 fc:03 1041094    /usr/lib/libvconf_lite.so.0.3.1
+[   39.461239] b06ad000-b06ae000 rw-p 00008000 fc:03 1041094    /usr/lib/libvconf_lite.so.0.3.1
+[   39.461252] b06ae000-b06af000 r-xp 00000000 fc:01 17991481   /usr/lib/libwifi-vendor.so
+[   39.461264] b06af000-b06b0000 r--p 00001000 fc:01 17991481   /usr/lib/libwifi-vendor.so
+[   39.461276] b06b0000-b06b1000 rw-p 00002000 fc:01 17991481   /usr/lib/libwifi-vendor.so
+[   39.461288] b06b1000-b06b3000 r-xp 00000000 fc:03 1041087    /usr/lib/libvconf-prd.so.1.0
+[   39.461299] b06b3000-b06b4000 r--p 00002000 fc:03 1041087    /usr/lib/libvconf-prd.so.1.0
+[   39.461311] b06b4000-b06b5000 rw-p 00003000 fc:03 1041087    /usr/lib/libvconf-prd.so.1.0
+[   39.461323] b06b5000-b06d0000 r-xp 00000000 fc:01 17999405   /usr/lib/libprd-factory-interface-ATSC.so
+[   39.461336] b06d0000-b06d1000 r--p 0001b000 fc:01 17999405   /usr/lib/libprd-factory-interface-ATSC.so
+[   39.461349] b06d1000-b06d2000 rw-p 0001c000 fc:01 17999405   /usr/lib/libprd-factory-interface-ATSC.so
+[   39.461363] b06d4000-b06d8000 r--s 00000000 b3:16 569        /factory-data/FactoryIndexFile_Part2.dat
+[   39.461376] b06d8000-b06df000 r--s 00000000 fc:01 18751517   /usr/lib/gconv/gconv-modules.cache
+[   39.461389] b06df000-b06e7000 r--s 00000000 00:21 9          /dev/shm/shm_vconf_dbl_storage
+[   39.461403] b06e7000-b06e9000 r-xp 00000000 fc:03 1040350    /usr/lib/libeeprom-map.so.0.1
+[   39.461416] b06e9000-b06ea000 r--p 00002000 fc:03 1040350    /usr/lib/libeeprom-map.so.0.1
+[   39.461428] b06ea000-b06eb000 rw-p 00003000 fc:03 1040350    /usr/lib/libeeprom-map.so.0.1
+[   39.461442] b06eb000-b06ee000 r-xp 00000000 fc:03 1039855    /usr/lib/libnvram-impl-sec.so.0.1
+[   39.461454] b06ee000-b06ef000 r--p 00003000 fc:03 1039855    /usr/lib/libnvram-impl-sec.so.0.1
+[   39.461466] b06ef000-b06f0000 rw-p 00004000 fc:03 1039855    /usr/lib/libnvram-impl-sec.so.0.1
+[   39.461478] b06f0000-b06f7000 r--s 00000000 b3:16 568        /factory-data/FactoryIndexFile_Part1.dat
+[   39.461491] b06f7000-b0703000 r-xp 00000000 fc:03 1040605    /usr/lib/libsystem-info-external-plugin.so
+[   39.461504] b0703000-b0704000 r--p 0000c000 fc:03 1040605    /usr/lib/libsystem-info-external-plugin.so
+[   39.461516] b0704000-b0706000 rw-p 0000d000 fc:03 1040605    /usr/lib/libsystem-info-external-plugin.so
+[   39.461529] b0706000-b0707000 ---p 00000000 00:00 0
+[   39.461540] b0707000-b0907000 rw-p 00000000 00:00 0          [tstack: TimersScheduler: 732]
+[   39.461552] b0907000-b0908000 ---p 00000000 00:00 0
+[   39.461563] b0908000-b0b08000 rw-p 00000000 00:00 0          [tstack: TvsTraceManager: 731]
+[   39.461574] b0b08000-b0b09000 ---p 00000000 00:00 0
+[   39.461585] b0b09000-b0d09000 rw-p 00000000 00:00 0
+[   39.461595] b0d09000-b0d0a000 ---p 00000000 00:00 0
+[   39.461606] b0d0a000-b0f0a000 rw-p 00000000 00:00 0          [tstack: WatchdogNotifie: 727]
+[   39.461617] b0f0a000-b0f0b000 ---p 00000000 00:00 0
+[   39.461629] b0f0b000-b110b000 rw-p 00000000 00:00 0
+[   39.461640] b110b000-b1137000 r-xp 00000000 fc:01 18004044   /usr/lib/libteec_trustware_common.so
+[   39.461651] b1137000-b1138000 r--p 0002c000 fc:01 18004044   /usr/lib/libteec_trustware_common.so
+[   39.461663] b1138000-b1139000 rw-p 0002d000 fc:01 18004044   /usr/lib/libteec_trustware_common.so
+[   39.461676] b1139000-b113b000 r--s 00000000 00:21 38         /dev/shm/shm_deviced
+[   39.461688] b113b000-b115e000 r--s 00000000 00:21 3          /dev/shm/shm_fms
+[   39.461699] b115e000-b1160000 rw-p 00000000 00:00 0
+[   39.461709] b1160000-b1163000 rw-p 00000000 00:00 0
+[   39.461720] b1163000-b1165000 rw-p 00000000 00:00 0
+[   39.461731] b1165000-b1167000 rw-p 00000000 00:00 0
+[   39.461742] b1167000-b1169000 rw-p 00000000 00:00 0
+[   39.461752] b1169000-b116b000 rw-p 00000000 00:00 0
+[   39.461763] b116b000-b116d000 rw-p 00000000 00:00 0
+[   39.461773] b116d000-b116f000 rw-p 00000000 00:00 0
+[   39.461784] b116f000-b1172000 r-xp 00000000 fc:01 17980595   /usr/lib/libattr.so.1.1.2501
+[   39.461796] b1172000-b1173000 r--p 00003000 fc:01 17980595   /usr/lib/libattr.so.1.1.2501
+[   39.461808] b1173000-b1174000 rw-p 00004000 fc:01 17980595   /usr/lib/libattr.so.1.1.2501
+[   39.461820] b1174000-b118f000 r-xp 00000000 fc:01 17975829   /usr/lib/libcynara-storage.so.0.26.0
+[   39.461832] b118f000-b1190000 r--p 0001b000 fc:01 17975829   /usr/lib/libcynara-storage.so.0.26.0
+[   39.461844] b1190000-b1191000 rw-p 0001c000 fc:01 17975829   /usr/lib/libcynara-storage.so.0.26.0
+[   39.461856] b1191000-b11bd000 r-xp 00000000 fc:01 17975440   /usr/lib/libcrypt.so.1.1.0
+[   39.461868] b11bd000-b11be000 r--p 0002c000 fc:01 17975440   /usr/lib/libcrypt.so.1.1.0
+[   39.461879] b11be000-b11bf000 rw-p 0002d000 fc:01 17975440   /usr/lib/libcrypt.so.1.1.0
+[   39.461891] b11bf000-b11c7000 rw-p 00000000 00:00 0
+[   39.461902] b11c7000-b11c9000 rw-p 00000000 00:00 0
+[   39.461913] b11c9000-b11cd000 r-xp 00000000 fc:01 17972526   /usr/lib/libacl.so.1.1.2302
+[   39.461925] b11cd000-b11ce000 r--p 00004000 fc:01 17972526   /usr/lib/libacl.so.1.1.2302
+[   39.461936] b11ce000-b11cf000 rw-p 00005000 fc:01 17972526   /usr/lib/libacl.so.1.1.2302
+[   39.461949] b11cf000-b11dc000 r-xp 00000000 fc:01 18005119   /usr/lib/libsecurity-privilege-manager.so.1.4.5
+[   39.461961] b11dc000-b11dd000 r--p 0000d000 fc:01 18005119   /usr/lib/libsecurity-privilege-manager.so.1.4.5
+[   39.461973] b11dd000-b11de000 rw-p 0000e000 fc:01 18005119   /usr/lib/libsecurity-privilege-manager.so.1.4.5
+[   39.461987] b11de000-b11f1000 r-xp 00000000 fc:01 17975786   /usr/lib/libcynara-admin.so.0.26.0
+[   39.461999] b11f1000-b11f2000 r--p 00013000 fc:01 17975786   /usr/lib/libcynara-admin.so.0.26.0
+[   39.462011] b11f2000-b11f3000 rw-p 00014000 fc:01 17975786   /usr/lib/libcynara-admin.so.0.26.0
+[   39.462023] b11f3000-b11f9000 r-xp 00000000 fc:01 17973880   /usr/lib/libcap.so.2.78
+[   39.462035] b11f9000-b11fa000 r--p 00006000 fc:01 17973880   /usr/lib/libcap.so.2.78
+[   39.462046] b11fa000-b11fb000 rw-p 00007000 fc:01 17973880   /usr/lib/libcap.so.2.78
+[   39.462060] b11fb000-b12e3000 r-xp 00000000 fc:01 18005039   /usr/lib/libsecurity-manager-commons.so.1.0.2
+[   39.462073] b12e3000-b12e5000 r--p 000e8000 fc:01 18005039   /usr/lib/libsecurity-manager-commons.so.1.0.2
+[   39.462085] b12e5000-b12e7000 rw-p 000ea000 fc:01 18005039   /usr/lib/libsecurity-manager-commons.so.1.0.2
+[   39.462098] b12e7000-b12e9000 r-xp 00000000 fc:01 18003132   /usr/lib/libpthread.so.0
+[   39.462110] b12e9000-b12ea000 r--p 00002000 fc:01 18003132   /usr/lib/libpthread.so.0
+[   39.462121] b12ea000-b12eb000 rw-p 00003000 fc:01 18003132   /usr/lib/libpthread.so.0
+[   39.462133] b12eb000-b314c000 r-xp 00000000 fc:01 17995008   /usr/lib/libicudata.so.76.1
+[   39.462145] b314c000-b314d000 r--p 01e61000 fc:01 17995008   /usr/lib/libicudata.so.76.1
+[   39.462157] b314d000-b314e000 rw-p 01e62000 fc:01 17995008   /usr/lib/libicudata.so.76.1
+[   39.462170] b314e000-b314f000 r-xp 00000000 fc:01 17973152   /usr/lib/libaul-ex.so.0.1.0
+[   39.462181] b314f000-b3150000 r--p 00001000 fc:01 17973152   /usr/lib/libaul-ex.so.0.1.0
+[   39.462193] b3150000-b3151000 rw-p 00002000 fc:01 17973152   /usr/lib/libaul-ex.so.0.1.0
+[   39.462205] b3151000-b3184000 r-xp 00000000 fc:01 18005016   /usr/lib/libsecurity-manager-client.so.3.0.0
+[   39.462218] b3184000-b3185000 r--p 00033000 fc:01 18005016   /usr/lib/libsecurity-manager-client.so.3.0.0
+[   39.462230] b3185000-b3186000 rw-p 00034000 fc:01 18005016   /usr/lib/libsecurity-manager-client.so.3.0.0
+[   39.462243] b3186000-b3188000 rw-p 00000000 00:00 0
+[   39.462254] b3188000-b318a000 rw-p 00000000 00:00 0
+[   39.462265] b318a000-b31a4000 r-xp 00000000 fc:01 17986240   /usr/lib/libdbus-glib-1.so.2.2.2
+[   39.462277] b31a4000-b31a5000 r--p 0001a000 fc:01 17986240   /usr/lib/libdbus-glib-1.so.2.2.2
+[   39.462289] b31a5000-b31a6000 rw-p 0001b000 fc:01 17986240   /usr/lib/libdbus-glib-1.so.2.2.2
+[   39.462302] b31a6000-b31aa000 r-xp 00000000 fc:01 17983070   /usr/lib/libcynara-creds-pid.so.0.26.0
+[   39.462314] b31aa000-b31ab000 r--p 00004000 fc:01 17983070   /usr/lib/libcynara-creds-pid.so.0.26.0
+[   39.462326] b31ab000-b31ac000 rw-p 00005000 fc:01 17983070   /usr/lib/libcynara-creds-pid.so.0.26.0
+[   39.462339] b31ac000-b31f9000 r-xp 00000000 fc:01 17994789   /usr/lib/libpkgmgr_installer.so.0.23.6
+[   39.462352] b31f9000-b31fa000 r--p 0004d000 fc:01 17994789   /usr/lib/libpkgmgr_installer.so.0.23.6
+[   39.462364] b31fa000-b31fb000 rw-p 0004e000 fc:01 17994789   /usr/lib/libpkgmgr_installer.so.0.23.6
+[   39.462377] b31fb000-b31fd000 r-xp 00000000 fc:01 18005006   /usr/lib/libsecurestorage-credential.so.0.1.0
+[   39.462389] b31fd000-b31fe000 r--p 00002000 fc:01 18005006   /usr/lib/libsecurestorage-credential.so.0.1.0
+[   39.462401] b31fe000-b31ff000 rw-p 00003000 fc:01 18005006   /usr/lib/libsecurestorage-credential.so.0.1.0
+[   39.462414] b31ff000-b3236000 r-xp 00000000 fc:01 17975626   /usr/lib/libcryptocore.so.0.1.0
+[   39.462425] b3236000-b3237000 r--p 00037000 fc:01 17975626   /usr/lib/libcryptocore.so.0.1.0
+[   39.462436] b3237000-b3238000 rw-p 00038000 fc:01 17975626   /usr/lib/libcryptocore.so.0.1.0
+[   39.462448] b3238000-b323a000 r-xp 00000000 fc:01 17983092   /usr/lib/libcynara-creds-socket.so.0.26.0
+[   39.462460] b323a000-b323b000 r--p 00002000 fc:01 17983092   /usr/lib/libcynara-creds-socket.so.0.26.0
+[   39.462472] b323b000-b323c000 rw-p 00003000 fc:01 17983092   /usr/lib/libcynara-creds-socket.so.0.26.0
+[   39.462484] b323c000-b3372000 r-xp 00000000 fc:01 17992320   /usr/lib/libicuuc.so.76.1
+[   39.462495] b3372000-b337d000 r--p 00136000 fc:01 17992320   /usr/lib/libicuuc.so.76.1
+[   39.462507] b337d000-b337e000 rw-p 00141000 fc:01 17992320   /usr/lib/libicuuc.so.76.1
+[   39.462518] b337e000-b3382000 rw-p 00000000 00:00 0
+[   39.462530] b3382000-b3384000 r-xp 00000000 fc:01 18004032   /usr/lib/libteec_ppi.so
+[   39.462541] b3384000-b3385000 r--p 00002000 fc:01 18004032   /usr/lib/libteec_ppi.so
+[   39.462553] b3385000-b3386000 rw-p 00003000 fc:01 18004032   /usr/lib/libteec_ppi.so
+[   39.462565] b3386000-b3389000 r-xp 00000000 fc:01 18005756   /usr/lib/libteec.so
+[   39.462577] b3389000-b338a000 r--p 00003000 fc:01 18005756   /usr/lib/libteec.so
+[   39.462588] b338a000-b338b000 rw-p 00004000 fc:01 18005756   /usr/lib/libteec.so
+[   39.462600] b338b000-b338d000 rw-p 00000000 00:00 0
+[   39.462611] b338d000-b33a6000 r-xp 00000000 fc:01 17993659   /usr/lib/libnagsam-api.so
+[   39.462622] b33a6000-b33a8000 r--p 00019000 fc:01 17993659   /usr/lib/libnagsam-api.so
+[   39.462636] b33a8000-b33a9000 rw-p 0001b000 fc:01 17993659   /usr/lib/libnagsam-api.so
+[   39.462649] b33a9000-b3418000 r-xp 00000000 fc:01 17975057   /usr/lib/libci-api.so
+[   39.462661] b3418000-b341a000 r--p 0006f000 fc:01 17975057   /usr/lib/libci-api.so
+[   39.462672] b341a000-b341b000 rw-p 00071000 fc:01 17975057   /usr/lib/libci-api.so
+[   39.462684] b341b000-b341e000 rw-p 00000000 00:00 0
+[   39.462695] b341e000-b3467000 r-xp 00000000 fc:01 18003728   /usr/lib/libssl.so.1.1
+[   39.462707] b3467000-b346c000 r--p 00049000 fc:01 18003728   /usr/lib/libssl.so.1.1
+[   39.462721] b346c000-b3470000 rw-p 0004e000 fc:01 18003728   /usr/lib/libssl.so.1.1
+[   39.462734] b3470000-b348a000 r-xp 00000000 fc:01 17994111   /usr/lib/libnghttp2.so.14.24.1
+[   39.462745] b348a000-b348c000 r--p 0001a000 fc:01 17994111   /usr/lib/libnghttp2.so.14.24.1
+[   39.462757] b348c000-b348d000 rw-p 0001c000 fc:01 17994111   /usr/lib/libnghttp2.so.14.24.1
+[   39.462770] b348d000-b34aa000 r-xp 00000000 fc:01 17975012   /usr/lib/libcares.so.2.19.2
+[   39.462781] b34aa000-b34ab000 r--p 0001d000 fc:01 17975012   /usr/lib/libcares.so.2.19.2
+[   39.462793] b34ab000-b34ac000 rw-p 0001e000 fc:01 17975012   /usr/lib/libcares.so.2.19.2
+[   39.462805] b34ac000-b34b0000 r-xp 00000000 fc:01 17983059   /usr/lib/libcynara-creds-gdbus.so.0.26.0
+[   39.462817] b34b0000-b34b1000 r--p 00004000 fc:01 17983059   /usr/lib/libcynara-creds-gdbus.so.0.26.0
+[   39.462829] b34b1000-b34b2000 rw-p 00005000 fc:01 17983059   /usr/lib/libcynara-creds-gdbus.so.0.26.0
+[   39.462842] b34b2000-b34be000 r-xp 00000000 fc:01 17974043   /usr/lib/libcapi-appfw-package-manager.so.0.15.2
+[   39.462854] b34be000-b34bf000 r--p 0000c000 fc:01 17974043   /usr/lib/libcapi-appfw-package-manager.so.0.15.2
+[   39.462866] b34bf000-b34c0000 rw-p 0000d000 fc:01 17974043   /usr/lib/libcapi-appfw-package-manager.so.0.15.2
+[   39.462880] b34c0000-b34c6000 r-xp 00000000 fc:01 17973976   /usr/lib/libcapi-appfw-app-common.so.0.16.4
+[   39.462892] b34c6000-b34c7000 r--p 00006000 fc:01 17973976   /usr/lib/libcapi-appfw-app-common.so.0.16.4
+[   39.462904] b34c7000-b34c8000 rw-p 00007000 fc:01 17973976   /usr/lib/libcapi-appfw-app-common.so.0.16.4
+[   39.462917] b34c8000-b34ef000 r-xp 00000000 fc:01 18004991   /usr/lib/libsecurestorage-client.so.1.0.0
+[   39.462929] b34ef000-b34f0000 r--p 00027000 fc:01 18004991   /usr/lib/libsecurestorage-client.so.1.0.0
+[   39.462941] b34f0000-b34f1000 rw-p 00028000 fc:01 18004991   /usr/lib/libsecurestorage-client.so.1.0.0
+[   39.462954] b34f1000-b354c000 r-xp 00000000 fc:01 17990044   /usr/lib/libgstbase-1.0.so.0.2411.0
+[   39.462966] b354c000-b354d000 r--p 0005b000 fc:01 17990044   /usr/lib/libgstbase-1.0.so.0.2411.0
+[   39.462978] b354d000-b354e000 rw-p 0005c000 fc:01 17990044   /usr/lib/libgstbase-1.0.so.0.2411.0
+[   39.462991] b354e000-b3550000 rw-p 00000000 00:00 0
+[   39.463002] b3550000-b3566000 r-xp 00000000 fc:01 17979053   /usr/lib/libtizen-core.so.0.2.4
+[   39.463014] b3566000-b3567000 r--p 00016000 fc:01 17979053   /usr/lib/libtizen-core.so.0.2.4
+[   39.463026] b3567000-b3568000 rw-p 00017000 fc:01 17979053   /usr/lib/libtizen-core.so.0.2.4
+[   39.463039] b3568000-b35b2000 r-xp 00000000 fc:01 18003293   /usr/lib/librpc-port.so.1.21.22
+[   39.463050] b35b2000-b35b3000 r--p 0004a000 fc:01 18003293   /usr/lib/librpc-port.so.1.21.22
+[   39.463062] b35b3000-b35b4000 rw-p 0004b000 fc:01 18003293   /usr/lib/librpc-port.so.1.21.22
+[   39.463074] b35b4000-b35b5000 rw-p 00000000 00:00 0
+[   39.463087] b35b5000-b35b8000 r-xp 00000000 fc:01 17994782   /usr/lib/libpkgmgr_common.so.0.23.6
+[   39.463099] b35b8000-b35b9000 r--p 00003000 fc:01 17994782   /usr/lib/libpkgmgr_common.so.0.23.6
+[   39.463111] b35b9000-b35ba000 rw-p 00004000 fc:01 17994782   /usr/lib/libpkgmgr_common.so.0.23.6
+[   39.463124] b35ba000-b35bf000 r-xp 00000000 fc:01 17983045   /usr/lib/libcynara-creds-commons.so.0.26.0
+[   39.463136] b35bf000-b35c0000 r--p 00005000 fc:01 17983045   /usr/lib/libcynara-creds-commons.so.0.26.0
+[   39.463148] b35c0000-b35c1000 rw-p 00006000 fc:01 17983045   /usr/lib/libcynara-creds-commons.so.0.26.0
+[   39.463161] b35c1000-b35c5000 r-xp 00000000 fc:01 17975845   /usr/lib/libcynara-uid-creds.so..26.0
+[   39.463174] b35c5000-b35c6000 r--p 00004000 fc:01 17975845   /usr/lib/libcynara-uid-creds.so..26.0
+[   39.463185] b35c6000-b35c7000 rw-p 00005000 fc:01 17975845   /usr/lib/libcynara-uid-creds.so..26.0
+[   39.463199] b35c7000-b35fb000 r-xp 00000000 fc:01 17983017   /usr/lib/libcynara-commons.so.0.26.0
+[   39.463210] b35fb000-b35fd000 r--p 00034000 fc:01 17983017   /usr/lib/libcynara-commons.so.0.26.0
+[   39.463222] b35fd000-b35fe000 rw-p 00036000 fc:01 17983017   /usr/lib/libcynara-commons.so.0.26.0
+[   39.463234] b35fe000-b3604000 r-xp 00000000 fc:01 17982995   /usr/lib/libcynara-client-commons.so.0.26.0
+[   39.463246] b3604000-b3605000 r--p 00006000 fc:01 17982995   /usr/lib/libcynara-client-commons.so.0.26.0
+[   39.463258] b3605000-b3606000 rw-p 00007000 fc:01 17982995   /usr/lib/libcynara-client-commons.so.0.26.0
+[   39.463271] b3606000-b3800000 r-xp 00000000 fc:01 17997198   /usr/lib/libicui18n.so.76.1
+[   39.463282] b3800000-b3809000 r--p 001fa000 fc:01 17997198   /usr/lib/libicui18n.so.76.1
+[   39.463294] b3809000-b380b000 rw-p 00203000 fc:01 17997198   /usr/lib/libicui18n.so.76.1
+[   39.463306] b380b000-b386c000 r-xp 00000000 fc:01 17978879   /usr/lib/libsystemd.so.0.27.1
+[   39.463317] b386c000-b386e000 r--p 00061000 fc:01 17978879   /usr/lib/libsystemd.so.0.27.1
+[   39.463329] b386e000-b386f000 rw-p 00063000 fc:01 17978879   /usr/lib/libsystemd.so.0.27.1
+[   39.463341] b386f000-b3871000 rw-p 00000000 00:00 0
+[   39.463353] b3871000-b3875000 r-xp 00000000 fc:01 17973986   /usr/lib/libcapi-appfw-app-control-uri.so.0.26.4
+[   39.463369] b3875000-b3876000 r--p 00004000 fc:01 17973986   /usr/lib/libcapi-appfw-app-control-uri.so.0.26.4
+[   39.463381] b3876000-b3877000 rw-p 00005000 fc:01 17973986   /usr/lib/libcapi-appfw-app-control-uri.so.0.26.4
+[   39.463395] b3877000-b3884000 r-xp 00000000 fc:01 17980132   /usr/lib/libapp-core-cpp.so.1.27.20
+[   39.463408] b3884000-b3885000 r--p 0000d000 fc:01 17980132   /usr/lib/libapp-core-cpp.so.1.27.20
+[   39.463419] b3885000-b3886000 rw-p 0000e000 fc:01 17980132   /usr/lib/libapp-core-cpp.so.1.27.20
+[   39.463432] b3886000-b3890000 r-xp 00000000 fc:01 18002048   /usr/lib/libtzfr_utility_nwd.so.0.1.0
+[   39.463444] b3890000-b3891000 r--p 0000a000 fc:01 18002048   /usr/lib/libtzfr_utility_nwd.so.0.1.0
+[   39.463455] b3891000-b3892000 rw-p 0000b000 fc:01 18002048   /usr/lib/libtzfr_utility_nwd.so.0.1.0
+[   39.463469] b3892000-b38ab000 r-xp 00000000 fc:01 17981551   /usr/lib/libca-api.so
+[   39.463480] b38ab000-b38ac000 r--p 00019000 fc:01 17981551   /usr/lib/libca-api.so
+[   39.463492] b38ac000-b38ad000 rw-p 0001a000 fc:01 17981551   /usr/lib/libca-api.so
+[   39.463504] b38ad000-b38b4000 r-xp 00000000 fc:01 17982602   /usr/lib/libcomss-api.so
+[   39.463515] b38b4000-b38b5000 r--p 00007000 fc:01 17982602   /usr/lib/libcomss-api.so
+[   39.463526] b38b5000-b38b6000 rw-p 00008000 fc:01 17982602   /usr/lib/libcomss-api.so
+[   39.463538] b38b6000-b391d000 r-xp 00000000 fc:01 17975727   /usr/lib/libcurl.so.4.8.0
+[   39.463550] b391d000-b391f000 r--p 00067000 fc:01 17975727   /usr/lib/libcurl.so.4.8.0
+[   39.463562] b391f000-b3922000 rw-p 00069000 fc:01 17975727   /usr/lib/libcurl.so.4.8.0
+[   39.463574] b3922000-b395c000 r-xp 00000000 fc:01 18003810   /usr/lib/libsso_api.so
+[   39.463585] b395c000-b395d000 r--p 0003a000 fc:01 18003810   /usr/lib/libsso_api.so
+[   39.463597] b395d000-b395e000 rw-p 0003b000 fc:01 18003810   /usr/lib/libsso_api.so
+[   39.463609] b395e000-b3b6a000 r-xp 00000000 fc:01 17975457   /usr/lib/libcrypto.so.3
+[   39.463621] b3b6a000-b3b95000 r--p 0020c000 fc:01 17975457   /usr/lib/libcrypto.so.3
+[   39.463632] b3b95000-b3b97000 rw-p 00237000 fc:01 17975457   /usr/lib/libcrypto.so.3
+[   39.463645] b3b97000-b3b99000 rw-p 00000000 00:00 0
+[   39.463657] b3b99000-b3bf0000 r-xp 00000000 fc:01 18003756   /usr/lib/libssl.so.3
+[   39.463668] b3bf0000-b3bf5000 r--p 00057000 fc:01 18003756   /usr/lib/libssl.so.3
+[   39.463679] b3bf5000-b3bf9000 rw-p 0005c000 fc:01 18003756   /usr/lib/libssl.so.3
+[   39.463691] b3bf9000-b3c09000 r-xp 00000000 fc:01 18001024   /usr/lib/libkeystone-ppi.so.0.1
+[   39.463703] b3c09000-b3c0a000 r--p 00010000 fc:01 18001024   /usr/lib/libkeystone-ppi.so.0.1
+[   39.463714] b3c0a000-b3c0b000 rw-p 00011000 fc:01 18001024   /usr/lib/libkeystone-ppi.so.0.1
+[   39.463726] b3c0b000-b3c0d000 rw-p 00000000 00:00 0
+[   39.463738] b3c0d000-b3c10000 r-xp 00000000 fc:01 18006859   /usr/lib/libvideo-decoder-control.so.0.1
+[   39.463750] b3c10000-b3c11000 r--p 00003000 fc:01 18006859   /usr/lib/libvideo-decoder-control.so.0.1
+[   39.463762] b3c11000-b3c12000 rw-p 00004000 fc:01 18006859   /usr/lib/libvideo-decoder-control.so.0.1
+[   39.463774] b3c12000-b3c18000 r-xp 00000000 fc:01 17974133   /usr/lib/libcapi-boost-tv.so.0.0.1
+[   39.463786] b3c18000-b3c19000 r--p 00006000 fc:01 17974133   /usr/lib/libcapi-boost-tv.so.0.0.1
+[   39.463798] b3c19000-b3c1a000 rw-p 00007000 fc:01 17974133   /usr/lib/libcapi-boost-tv.so.0.0.1
+[   39.463811] b3c1a000-b3cf2000 r-xp 00000000 fc:01 17992064   /usr/lib/libgstreamer-1.0.so.0.2411.0
+[   39.463823] b3cf2000-b3cf5000 r--p 000d8000 fc:01 17992064   /usr/lib/libgstreamer-1.0.so.0.2411.0
+[   39.463835] b3cf5000-b3cf7000 rw-p 000db000 fc:01 17992064   /usr/lib/libgstreamer-1.0.so.0.2411.0
+[   39.463848] b3cf7000-b3cf8000 rw-p 00000000 00:00 0
+[   39.463860] b3cf8000-b3d65000 r-xp 00000000 fc:01 17977749   /usr/lib/libgstvideo-1.0.so.0.2411.0
+[   39.463872] b3d65000-b3d75000 r--p 0006d000 fc:01 17977749   /usr/lib/libgstvideo-1.0.so.0.2411.0
+[   39.463884] b3d75000-b3d76000 rw-p 0007d000 fc:01 17977749   /usr/lib/libgstvideo-1.0.so.0.2411.0
+[   39.463898] b3d76000-b3d7f000 r-xp 00000000 fc:01 18005159   /usr/lib/libsessiond.so.11.0.0
+[   39.463909] b3d7f000-b3d80000 r--p 00009000 fc:01 18005159   /usr/lib/libsessiond.so.11.0.0
+[   39.463921] b3d80000-b3d81000 rw-p 0000a000 fc:01 18005159   /usr/lib/libsessiond.so.11.0.0
+[   39.463934] b3d81000-b3d82000 r-xp 00000000 fc:01 17975818   /usr/lib/libcynara-session.so.0.26.0
+[   39.463946] b3d82000-b3d83000 r--p 00001000 fc:01 17975818   /usr/lib/libcynara-session.so.0.26.0
+[   39.463958] b3d83000-b3d84000 rw-p 00002000 fc:01 17975818   /usr/lib/libcynara-session.so.0.26.0
+[   39.463970] b3d84000-b3da4000 r-xp 00000000 fc:01 17985536   /usr/lib/libblkid.so.1.1.0
+[   39.463982] b3da4000-b3da7000 r--p 00020000 fc:01 17985536   /usr/lib/libblkid.so.1.1.0
+[   39.463994] b3da7000-b3da8000 rw-p 00023000 fc:01 17985536   /usr/lib/libblkid.so.1.1.0
+[   39.464006] b3da8000-b3dca000 r-xp 00000000 fc:01 17999177   /usr/lib/libpkgmgr-client.so.0.23.6
+[   39.464018] b3dca000-b3dcb000 r--p 00022000 fc:01 17999177   /usr/lib/libpkgmgr-client.so.0.23.6
+[   39.464030] b3dcb000-b3dcc000 rw-p 00023000 fc:01 17999177   /usr/lib/libpkgmgr-client.so.0.23.6
+[   39.464043] b3dcc000-b3dcf000 r-xp 00000000 fc:01 17983081   /usr/lib/libcynara-creds-self.so.0.26.0
+[   39.464054] b3dcf000-b3dd0000 r--p 00003000 fc:01 17983081   /usr/lib/libcynara-creds-self.so.0.26.0
+[   39.464066] b3dd0000-b3dd1000 rw-p 00004000 fc:01 17983081   /usr/lib/libcynara-creds-self.so.0.26.0
+[   39.464078] b3dd1000-b3dd3000 rw-p 00000000 00:00 0
+[   39.464090] b3dd3000-b3ddc000 r-xp 00000000 fc:01 17983006   /usr/lib/libcynara-client.so.0.26.0
+[   39.464101] b3ddc000-b3ddd000 r--p 00009000 fc:01 17983006   /usr/lib/libcynara-client.so.0.26.0
+[   39.464112] b3ddd000-b3dde000 rw-p 0000a000 fc:01 17983006   /usr/lib/libcynara-client.so.0.26.0
+[   39.464125] b3dde000-b3de2000 r-xp 00000000 fc:01 18007792   /usr/lib/libuuid.so.1.3.0
+[   39.464136] b3de2000-b3de3000 r--p 00004000 fc:01 18007792   /usr/lib/libuuid.so.1.3.0
+[   39.464147] b3de3000-b3de4000 rw-p 00005000 fc:01 18007792   /usr/lib/libuuid.so.1.3.0
+[   39.464159] b3de4000-b3e42000 r-xp 00000000 fc:01 17994750   /usr/lib/libpkgmgr-info.so.0.37.5
+[   39.464171] b3e42000-b3e43000 r--p 0005e000 fc:01 17994750   /usr/lib/libpkgmgr-info.so.0.37.5
+[   39.464183] b3e43000-b3e44000 rw-p 0005f000 fc:01 17994750   /usr/lib/libpkgmgr-info.so.0.37.5
+[   39.464196] b3e44000-b3e4a000 r-xp 00000000 fc:01 17998987   /usr/lib/libparcel.so.0.18.15
+[   39.464208] b3e4a000-b3e4b000 r--p 00006000 fc:01 17998987   /usr/lib/libparcel.so.0.18.15
+[   39.464220] b3e4b000-b3e4c000 rw-p 00007000 fc:01 17998987   /usr/lib/libparcel.so.0.18.15
+[   39.464233] b3e4c000-b3e4d000 r-xp 00000000 fc:01 17975860   /usr/lib/libcynara-uid.so.0.26.0
+[   39.464245] b3e4d000-b3e4e000 r--p 00001000 fc:01 17975860   /usr/lib/libcynara-uid.so.0.26.0
+[   39.464257] b3e4e000-b3e4f000 rw-p 00002000 fc:01 17975860   /usr/lib/libcynara-uid.so.0.26.0
+[   39.464270] b3e4f000-b3e5b000 r-xp 00000000 fc:01 17974119   /usr/lib/libcapi-base-common.so.0.4.82
+[   39.464281] b3e5b000-b3e5e000 r--p 0000c000 fc:01 17974119   /usr/lib/libcapi-base-common.so.0.4.82
+[   39.464293] b3e5e000-b3e5f000 rw-p 0000f000 fc:01 17974119   /usr/lib/libcapi-base-common.so.0.4.82
+[   39.464306] b3e5f000-b3e6f000 r-xp 00000000 fc:01 17973767   /usr/lib/libbundle.so.0.18.15
+[   39.464318] b3e6f000-b3e70000 r--p 00010000 fc:01 17973767   /usr/lib/libbundle.so.0.18.15
+[   39.464329] b3e70000-b3e71000 rw-p 00011000 fc:01 17973767   /usr/lib/libbundle.so.0.18.15
+[   39.464341] b3e71000-b3ec2000 r-xp 00000000 fc:01 17973462   /usr/lib/libbase-utils-i18n.so.3.1.5
+[   39.464353] b3ec2000-b3ec3000 r--p 00051000 fc:01 17973462   /usr/lib/libbase-utils-i18n.so.3.1.5
+[   39.464365] b3ec3000-b3ec4000 rw-p 00052000 fc:01 17973462   /usr/lib/libbase-utils-i18n.so.3.1.5
+[   39.464378] b3ec4000-b3edf000 r-xp 00000000 fc:01 18000949   /usr/lib/libjson-glib-1.0.so.0.800.0
+[   39.464389] b3edf000-b3ee0000 r--p 0001b000 fc:01 18000949   /usr/lib/libjson-glib-1.0.so.0.800.0
+[   39.464401] b3ee0000-b3ee1000 rw-p 0001c000 fc:01 18000949   /usr/lib/libjson-glib-1.0.so.0.800.0
+[   39.464415] b3ee1000-b3f8f000 r-xp 00000000 fc:01 18002730   /usr/lib/libxml2.so.2.13.5
+[   39.464426] b3f8f000-b3f94000 r--p 000ae000 fc:01 18002730   /usr/lib/libxml2.so.2.13.5
+[   39.464444] b3f94000-b3f96000 rw-p 000b3000 fc:01 18002730   /usr/lib/libxml2.so.2.13.5
+[   39.464457] b3f96000-b3f98000 rw-p 00000000 00:00 0
+[   39.464468] b3f98000-b3fde000 r-xp 00000000 fc:01 17986212   /usr/lib/libdbus-1.so.3.19.13
+[   39.464480] b3fde000-b3fdf000 r--p 00046000 fc:01 17986212   /usr/lib/libdbus-1.so.3.19.13
+[   39.464492] b3fdf000-b3fe0000 rw-p 00047000 fc:01 17986212   /usr/lib/libdbus-1.so.3.19.13
+[   39.464504] b3fe0000-b3ff6000 r-xp 00000000 fc:01 17973993   /usr/lib/libcapi-appfw-app-control.so.0.26.4
+[   39.464519] b3ff6000-b3ff7000 r--p 00016000 fc:01 17973993   /usr/lib/libcapi-appfw-app-control.so.0.26.4
+[   39.464531] b3ff7000-b3ff8000 rw-p 00017000 fc:01 17973993   /usr/lib/libcapi-appfw-app-control.so.0.26.4
+[   39.464544] b3ff8000-b400e000 r-xp 00000000 fc:01 17976722   /usr/lib/libep-iptv-service-api.so
+[   39.464560] b400e000-b400f000 r--p 00016000 fc:01 17976722   /usr/lib/libep-iptv-service-api.so
+[   39.464571] b400f000-b4010000 rw-p 00017000 fc:01 17976722   /usr/lib/libep-iptv-service-api.so
+[   39.464584] b4010000-b4018000 r-xp 00000000 fc:01 18003258   /usr/lib/libres-lookup.so.0.1
+[   39.464596] b4018000-b4019000 r--p 00008000 fc:01 18003258   /usr/lib/libres-lookup.so.0.1
+[   39.464608] b4019000-b401a000 rw-p 00009000 fc:01 18003258   /usr/lib/libres-lookup.so.0.1
+[   39.464620] b401a000-b401b000 r-xp 00000000 fc:01 17988682   /usr/lib/libug_duck.so
+[   39.464631] b401b000-b401c000 r--p 00001000 fc:01 17988682   /usr/lib/libug_duck.so
+[   39.464643] b401c000-b401d000 rw-p 00002000 fc:01 17988682   /usr/lib/libug_duck.so
+[   39.464655] b401d000-b4023000 r-xp 00000000 fc:01 18003567   /usr/lib/libsecure-clock.so.0.1.0
+[   39.464667] b4023000-b4024000 r--p 00006000 fc:01 18003567   /usr/lib/libsecure-clock.so.0.1.0
+[   39.464679] b4024000-b4025000 rw-p 00007000 fc:01 18003567   /usr/lib/libsecure-clock.so.0.1.0
+[   39.464692] b4025000-b4027000 rw-p 00000000 00:00 0
+[   39.464703] b4027000-b40af000 r-xp 00000000 fc:01 17984512   /usr/lib/libtvs-atsc30-parser.so
+[   39.464716] b40af000-b40b2000 r--p 00088000 fc:01 17984512   /usr/lib/libtvs-atsc30-parser.so
+[   39.464727] b40b2000-b40b3000 rw-p 0008b000 fc:01 17984512   /usr/lib/libtvs-atsc30-parser.so
+[   39.464740] b40b3000-b40b8000 r-xp 00000000 fc:01 18000317   /usr/lib/libsmack.so.1.3.1
+[   39.464752] b40b8000-b40b9000 r--p 00005000 fc:01 18000317   /usr/lib/libsmack.so.1.3.1
+[   39.464764] b40b9000-b40ba000 rw-p 00006000 fc:01 18000317   /usr/lib/libsmack.so.1.3.1
+[   39.464776] b40ba000-b4101000 r-xp 00000000 fc:01 17999744   /usr/lib/libpvr-service-api.so
+[   39.464788] b4101000-b4104000 r--p 00047000 fc:01 17999744   /usr/lib/libpvr-service-api.so
+[   39.464799] b4104000-b4105000 rw-p 0004a000 fc:01 17999744   /usr/lib/libpvr-service-api.so
+[   39.464812] b4105000-b411f000 r-xp 00000000 fc:01 17979847   /usr/lib/libVDCurl.so.0.9
+[   39.464823] b411f000-b4120000 r--p 0001a000 fc:01 17979847   /usr/lib/libVDCurl.so.0.9
+[   39.464835] b4120000-b4121000 rw-p 0001b000 fc:01 17979847   /usr/lib/libVDCurl.so.0.9
+[   39.464847] b4121000-b423c000 r-xp 00000000 fc:01 17973376   /usr/lib/libavoc.so
+[   39.464859] b423c000-b424c000 r--p 0011b000 fc:01 17973376   /usr/lib/libavoc.so
+[   39.464870] b424c000-b424d000 rw-p 0012b000 fc:01 17973376   /usr/lib/libavoc.so
+[   39.464882] b424d000-b432d000 r-xp 00000000 fc:01 17988105   /usr/lib/libtv_player.so.0.0.0
+[   39.464893] b432d000-b432e000 r--p 000e0000 fc:01 17988105   /usr/lib/libtv_player.so.0.0.0
+[   39.464905] b432e000-b432f000 rw-p 000e1000 fc:01 17988105   /usr/lib/libtv_player.so.0.0.0
+[   39.464918] b432f000-b4330000 rw-p 00000000 00:00 0
+[   39.464929] b4330000-b4332000 r-xp 00000000 fc:01 18004417   /usr/lib/libttrace.so.1.1.0
+[   39.464940] b4332000-b4333000 r--p 00002000 fc:01 18004417   /usr/lib/libttrace.so.1.1.0
+[   39.464952] b4333000-b4334000 rw-p 00003000 fc:01 18004417   /usr/lib/libttrace.so.1.1.0
+[   39.464964] b4334000-b433f000 r-xp 00000000 fc:01 17973781   /usr/lib/libbuxton2.so.1.1
+[   39.464976] b433f000-b4340000 r--p 0000b000 fc:01 17973781   /usr/lib/libbuxton2.so.1.1
+[   39.464987] b4340000-b4341000 rw-p 0000c000 fc:01 17973781   /usr/lib/libbuxton2.so.1.1
+[   39.464999] b4341000-b4343000 rw-p 00000000 00:00 0
+[   39.465010] b4343000-b4346000 r-xp 00000000 fc:01 17992438   /usr/lib/libiniparser.so.4.2.4
+[   39.465022] b4346000-b4347000 r--p 00003000 fc:01 17992438   /usr/lib/libiniparser.so.4.2.4
+[   39.465033] b4347000-b4348000 rw-p 00004000 fc:01 17992438   /usr/lib/libiniparser.so.4.2.4
+[   39.465046] b4348000-b434a000 r-xp 00000000 fc:01 17999402   /usr/lib/libppi-system-info.so.0.1
+[   39.465057] b434a000-b434b000 r--p 00002000 fc:01 17999402   /usr/lib/libppi-system-info.so.0.1
+[   39.465069] b434b000-b434c000 rw-p 00003000 fc:01 17999402   /usr/lib/libppi-system-info.so.0.1
+[   39.465108] b434c000-b434d000 r-xp 00000000 fc:01 18008260   /usr/lib/libwtz-foreign-client.so.0.0.0
+[   39.465122] b434d000-b434e000 r--p 00001000 fc:01 18008260   /usr/lib/libwtz-foreign-client.so.0.0.0
+[   39.465134] b434e000-b434f000 rw-p 00002000 fc:01 18008260   /usr/lib/libwtz-foreign-client.so.0.0.0
+[   39.465147] b434f000-b4358000 r-xp 00000000 fc:01 17989694   /usr/lib/libffi.so.8.1.4
+[   39.465159] b4358000-b4359000 r--p 00009000 fc:01 17989694   /usr/lib/libffi.so.8.1.4
+[   39.465171] b4359000-b435a000 rw-p 0000a000 fc:01 17989694   /usr/lib/libffi.so.8.1.4
+[   39.465183] b435a000-b436c000 r-xp 00000000 fc:01 17986256   /usr/lib/libdbuspolicy1.so.1.1.0
+[   39.465194] b436c000-b436d000 r--p 00012000 fc:01 17986256   /usr/lib/libdbuspolicy1.so.1.1.0
+[   39.465206] b436d000-b436e000 rw-p 00013000 fc:01 17986256   /usr/lib/libdbuspolicy1.so.1.1.0
+[   39.465219] b436e000-b439e000 r-xp 00000000 fc:01 17997843   /usr/lib/libmount.so.1.1.0
+[   39.465230] b439e000-b439f000 r--p 00030000 fc:01 17997843   /usr/lib/libmount.so.1.1.0
+[   39.465242] b439f000-b43a0000 rw-p 00031000 fc:01 17997843   /usr/lib/libmount.so.1.1.0
+[   39.465254] b43a0000-b43a2000 rw-p 00000000 00:00 0
+[   39.465265] b43a2000-b43a4000 r-xp 00000000 fc:01 17986891   /usr/lib/libgmodule-2.0.so.0.8000.5
+[   39.465278] b43a4000-b43a5000 r--p 00002000 fc:01 17986891   /usr/lib/libgmodule-2.0.so.0.8000.5
+[   39.465292] b43a5000-b43a6000 rw-p 00003000 fc:01 17986891   /usr/lib/libgmodule-2.0.so.0.8000.5
+[   39.465305] b43a6000-b43d1000 r-xp 00000000 fc:01 17979185   /usr/lib/libtv-resource-information.so.1.24
+[   39.465317] b43d1000-b43d2000 r--p 0002b000 fc:01 17979185   /usr/lib/libtv-resource-information.so.1.24
+[   39.465330] b43d2000-b43d5000 rw-p 0002c000 fc:01 17979185   /usr/lib/libtv-resource-information.so.1.24
+[   39.465347] b43d5000-b43d6000 rw-p 00000000 00:00 0
+[   39.465359] b43d6000-b43f1000 r-xp 00000000 fc:01 17979206   /usr/lib/libtv-resource-manager.so.1.43
+[   39.465371] b43f1000-b43f2000 r--p 0001b000 fc:01 17979206   /usr/lib/libtv-resource-manager.so.1.43
+[   39.465385] b43f2000-b43f3000 rw-p 0001c000 fc:01 17979206   /usr/lib/libtv-resource-manager.so.1.43
+[   39.465399] b43f3000-b43f4000 rw-p 00000000 00:00 0
+[   39.465411] b43f4000-b43f6000 rw-p 00000000 00:00 0
+[   39.465422] b43f6000-b43fa000 r-xp 00000000 fc:01 17981179   /usr/lib/libbattery-control.so.0.1
+[   39.465434] b43fa000-b43fb000 r--p 00004000 fc:01 17981179   /usr/lib/libbattery-control.so.0.1
+[   39.465446] b43fb000-b43fc000 rw-p 00005000 fc:01 17981179   /usr/lib/libbattery-control.so.0.1
+[   39.465458] b43fc000-b4402000 r-xp 00000000 fc:01 17993095   /usr/lib/liblink.so.0.1
+[   39.465470] b4402000-b4403000 r--p 00006000 fc:01 17993095   /usr/lib/liblink.so.0.1
+[   39.465482] b4403000-b4404000 rw-p 00007000 fc:01 17993095   /usr/lib/liblink.so.0.1
+[   39.465494] b4404000-b4414000 r-xp 00000000 fc:01 17978660   /usr/lib/libpower-control.so.0.1
+[   39.465505] b4414000-b4415000 r--p 00010000 fc:01 17978660   /usr/lib/libpower-control.so.0.1
+[   39.465518] b4415000-b4416000 rw-p 00011000 fc:01 17978660   /usr/lib/libpower-control.so.0.1
+[   39.465530] b4416000-b441c000 r-xp 00000000 fc:01 17978674   /usr/lib/libpower-defs.so.0.1.1
+[   39.465542] b441c000-b441d000 r--p 00006000 fc:01 17978674   /usr/lib/libpower-defs.so.0.1.1
+[   39.465554] b441d000-b441e000 rw-p 00007000 fc:01 17978674   /usr/lib/libpower-defs.so.0.1.1
+[   39.465566] b441e000-b4427000 r-xp 00000000 fc:01 17974008   /usr/lib/libcapi-appfw-app-manager.so.0.17.0
+[   39.465580] b4427000-b4428000 r--p 00009000 fc:01 17974008   /usr/lib/libcapi-appfw-app-manager.so.0.17.0
+[   39.465593] b4428000-b4429000 rw-p 0000a000 fc:01 17974008   /usr/lib/libcapi-appfw-app-manager.so.0.17.0
+[   39.465606] b4429000-b4433000 r-xp 00000000 fc:01 18000942   /usr/lib/libjson-c.so.5.4.0
+[   39.465618] b4433000-b4434000 r--p 0000a000 fc:01 18000942   /usr/lib/libjson-c.so.5.4.0
+[   39.465630] b4434000-b4435000 rw-p 0000b000 fc:01 18000942   /usr/lib/libjson-c.so.5.4.0
+[   39.465642] b4435000-b4438000 r-xp 00000000 fc:01 17978699   /usr/lib/libppi-factory-api.so
+[   39.465654] b4438000-b4439000 r--p 00003000 fc:01 17978699   /usr/lib/libppi-factory-api.so
+[   39.465665] b4439000-b443a000 rw-p 00004000 fc:01 17978699   /usr/lib/libppi-factory-api.so
+[   39.465678] b443a000-b4444000 r-xp 00000000 fc:01 17989645   /usr/lib/libfconfig.so
+[   39.465689] b4444000-b4445000 r--p 0000a000 fc:01 17989645   /usr/lib/libfconfig.so
+[   39.465700] b4445000-b4446000 rw-p 0000b000 fc:01 17989645   /usr/lib/libfconfig.so
+[   39.465713] b4446000-b4448000 r-xp 00000000 fc:01 17973674   /usr/lib/libbptime.so
+[   39.465724] b4448000-b4449000 r--p 00002000 fc:01 17973674   /usr/lib/libbptime.so
+[   39.465735] b4449000-b444a000 rw-p 00003000 fc:01 17973674   /usr/lib/libbptime.so
+[   39.465747] b444a000-b445b000 r-xp 00000000 fc:01 17989635   /usr/lib/libfbproxyserver.so.0.2.0
+[   39.465759] b445b000-b445c000 r--p 00011000 fc:01 17989635   /usr/lib/libfbproxyserver.so.0.2.0
+[   39.465770] b445c000-b445d000 rw-p 00012000 fc:01 17989635   /usr/lib/libfbproxyserver.so.0.2.0
+[   39.465783] b445d000-b445e000 rw-p 00000000 00:00 0
+[   39.465794] b445e000-b4460000 rw-p 00000000 00:00 0
+[   39.465806] b4460000-b4474000 r-xp 00000000 fc:01 17984272   /usr/lib/libexpat.so.1.9.2
+[   39.465817] b4474000-b4476000 r--p 00014000 fc:01 17984272   /usr/lib/libexpat.so.1.9.2
+[   39.465828] b4476000-b4477000 rw-p 00016000 fc:01 17984272   /usr/lib/libexpat.so.1.9.2
+[   39.465840] b4477000-b45e5000 r-xp 00000000 fc:01 17982718   /usr/lib/libcrypto.so.1.1
+[   39.465851] b45e5000-b45fb000 r--p 0016e000 fc:01 17982718   /usr/lib/libcrypto.so.1.1
+[   39.465863] b45fb000-b45fd000 rw-p 00184000 fc:01 17982718   /usr/lib/libcrypto.so.1.1
+[   39.465875] b45fd000-b4601000 rw-p 00000000 00:00 0
+[   39.465886] b4601000-b4664000 r-xp 00000000 fc:01 17973180   /usr/lib/libaul.so.0.83.34
+[   39.465898] b4664000-b4665000 r--p 00063000 fc:01 17973180   /usr/lib/libaul.so.0.83.34
+[   39.465910] b4665000-b4666000 rw-p 00064000 fc:01 17973180   /usr/lib/libaul.so.0.83.34
+[   39.465946] b4666000-b4669000 r-xp 00000000 fc:01 17982087   /usr/lib/libcapi-screensaver.so
+[   39.465959] b4669000-b466a000 r--p 00003000 fc:01 17982087   /usr/lib/libcapi-screensaver.so
+[   39.465972] b466a000-b466b000 rw-p 00004000 fc:01 17982087   /usr/lib/libcapi-screensaver.so
+[   39.465988] b466b000-b4684000 r-xp 00000000 fc:01 17981252   /usr/lib/libboost_thread.so.1.83.0
+[   39.466001] b4684000-b4685000 r--p 00019000 fc:01 17981252   /usr/lib/libboost_thread.so.1.83.0
+[   39.466013] b4685000-b4686000 rw-p 0001a000 fc:01 17981252   /usr/lib/libboost_thread.so.1.83.0
+[   39.466025] b4686000-b468c000 r-xp 00000000 fc:01 17997664   /usr/lib/libminizip.so.1.0.0
+[   39.466037] b468c000-b468d000 r--p 00006000 fc:01 17997664   /usr/lib/libminizip.so.1.0.0
+[   39.466049] b468d000-b468e000 rw-p 00007000 fc:01 17997664   /usr/lib/libminizip.so.1.0.0
+[   39.466061] b468e000-b468f000 r-xp 00000000 fc:01 17998363   /usr/lib/libnvram.so.0.1
+[   39.466072] b468f000-b4690000 r--p 00001000 fc:01 17998363   /usr/lib/libnvram.so.0.1
+[   39.466084] b4690000-b4691000 rw-p 00002000 fc:01 17998363   /usr/lib/libnvram.so.0.1
+[   39.466097] b4691000-b46a8000 r-xp 00000000 fc:01 17974816   /usr/lib/libcapi-system-system-settings.so.0.0.6
+[   39.466109] b46a8000-b46a9000 r--p 00017000 fc:01 17974816   /usr/lib/libcapi-system-system-settings.so.0.0.6
+[   39.466121] b46a9000-b46ae000 rw-p 00018000 fc:01 17974816   /usr/lib/libcapi-system-system-settings.so.0.0.6
+[   39.466137] b46ae000-b46b2000 r-xp 00000000 fc:01 17981804   /usr/lib/libcapi-hbbtv-tv.so.0.1
+[   39.466149] b46b2000-b46b3000 r--p 00004000 fc:01 17981804   /usr/lib/libcapi-hbbtv-tv.so.0.1
+[   39.466161] b46b3000-b46b4000 rw-p 00005000 fc:01 17981804   /usr/lib/libcapi-hbbtv-tv.so.0.1
+[   39.466173] b46b4000-b46b5000 rw-p 00000000 00:00 0
+[   39.466185] b46b5000-b46be000 r-xp 00000000 fc:01 17974802   /usr/lib/libcapi-system-runtime-info.so.0.0.200
+[   39.466197] b46be000-b46bf000 r--p 00009000 fc:01 17974802   /usr/lib/libcapi-system-runtime-info.so.0.0.200
+[   39.466209] b46bf000-b46c0000 rw-p 0000a000 fc:01 17974802   /usr/lib/libcapi-system-runtime-info.so.0.0.200
+[   39.466223] b46c0000-b46c2000 rw-p 00000000 00:00 0
+[   39.466234] b46c2000-b46e1000 r-xp 00000000 fc:01 18000961   /usr/lib/libjsoncpp.so.1.9.2
+[   39.466245] b46e1000-b46e2000 r--p 0001f000 fc:01 18000961   /usr/lib/libjsoncpp.so.1.9.2
+[   39.466257] b46e2000-b46e3000 rw-p 00020000 fc:01 18000961   /usr/lib/libjsoncpp.so.1.9.2
+[   39.466269] b46e3000-b46fa000 r-xp 00000000 fc:01 17974831   /usr/lib/libcapi-system-usbdevice.so
+[   39.466281] b46fa000-b46fd000 r--p 00017000 fc:01 17974831   /usr/lib/libcapi-system-usbdevice.so
+[   39.466293] b46fd000-b46fe000 rw-p 0001a000 fc:01 17974831   /usr/lib/libcapi-system-usbdevice.so
+[   39.467262] b46fe000-b4702000 r-xp 00000000 fc:01 17994463   /usr/lib/libopen-debugmenu.so
+[   39.467277] b4702000-b4703000 r--p 00004000 fc:01 17994463   /usr/lib/libopen-debugmenu.so
+[   39.467288] b4703000-b4704000 rw-p 00005000 fc:01 17994463   /usr/lib/libopen-debugmenu.so
+[   39.467301] b4704000-b4751000 r-xp 00000000 fc:01 17990448   /usr/lib/libm.so.6
+[   39.467312] b4751000-b4752000 r--p 0004d000 fc:01 17990448   /usr/lib/libm.so.6
+[   39.467324] b4752000-b4753000 rw-p 0004e000 fc:01 17990448   /usr/lib/libm.so.6
+[   39.467336] b4753000-b4759000 r-xp 00000000 fc:01 17979370   /usr/lib/libCLogger.so
+[   39.467348] b4759000-b475a000 r--p 00006000 fc:01 17979370   /usr/lib/libCLogger.so
+[   39.467359] b475a000-b475b000 rw-p 00007000 fc:01 17979370   /usr/lib/libCLogger.so
+[   39.467372] b475b000-b4763000 r-xp 00000000 fc:01 17987823   /usr/lib/libhdmi-control.so.0.1
+[   39.467383] b4763000-b4764000 r--p 00008000 fc:01 17987823   /usr/lib/libhdmi-control.so.0.1
+[   39.467395] b4764000-b4765000 rw-p 00009000 fc:01 17987823   /usr/lib/libhdmi-control.so.0.1
+[   39.467408] b4765000-b478c000 r-xp 00000000 fc:01 17973950   /usr/lib/libcapi-aov-tv.so
+[   39.467419] b478c000-b478d000 r--p 00027000 fc:01 17973950   /usr/lib/libcapi-aov-tv.so
+[   39.467431] b478d000-b478e000 rw-p 00028000 fc:01 17973950   /usr/lib/libcapi-aov-tv.so
+[   39.467443] b478e000-b47a9000 r-xp 00000000 fc:01 17973557   /usr/lib/libboost_filesystem.so.1.83.0
+[   39.467455] b47a9000-b47aa000 r--p 0001b000 fc:01 17973557   /usr/lib/libboost_filesystem.so.1.83.0
+[   39.467468] b47aa000-b47ab000 rw-p 0001c000 fc:01 17973557   /usr/lib/libboost_filesystem.so.1.83.0
+[   39.467480] b47ab000-b47b8000 r-xp 00000000 fc:01 17988992   /usr/lib/libz.so.1.3.1
+[   39.467493] b47b8000-b47b9000 r--p 0000d000 fc:01 17988992   /usr/lib/libz.so.1.3.1
+[   39.467505] b47b9000-b47ba000 rw-p 0000e000 fc:01 17988992   /usr/lib/libz.so.1.3.1
+[   39.467517] b47ba000-b4869000 r-xp 00000000 fc:01 18003648   /usr/lib/libsqlite3.so.3.50.2
+[   39.467528] b4869000-b486b000 r--p 000af000 fc:01 18003648   /usr/lib/libsqlite3.so.3.50.2
+[   39.467540] b486b000-b486e000 rw-p 000b1000 fc:01 18003648   /usr/lib/libsqlite3.so.3.50.2
+[   39.467555] b486e000-b4870000 rw-p 00000000 00:00 0
+[   39.467566] b4870000-b493a000 r-xp 00000000 fc:01 18001920   /usr/lib/libtvs-parser.so
+[   39.467577] b493a000-b4940000 r--p 000ca000 fc:01 18001920   /usr/lib/libtvs-parser.so
+[   39.467588] b4940000-b4942000 rw-p 000d0000 fc:01 18001920   /usr/lib/libtvs-parser.so
+[   39.467600] b4942000-b49a1000 r-xp 00000000 fc:01 17978368   /usr/lib/libpcre2-8.so.0.14.0
+[   39.467612] b49a1000-b49a2000 r--p 0005f000 fc:01 17978368   /usr/lib/libpcre2-8.so.0.14.0
+[   39.467623] b49a2000-b49a3000 rw-p 00060000 fc:01 17978368   /usr/lib/libpcre2-8.so.0.14.0
+[   39.467635] b49a3000-b49ba000 r-xp 00000000 fc:01 17977271   /usr/lib/libgcc_s.so.1
+[   39.467646] b49ba000-b49bb000 r--p 00017000 fc:01 17977271   /usr/lib/libgcc_s.so.1
+[   39.467658] b49bb000-b49bc000 rw-p 00018000 fc:01 17977271   /usr/lib/libgcc_s.so.1
+[   39.467670] b49bc000-b4b19000 r-xp 00000000 fc:01 17981439   /usr/lib/libc-2.40.so
+[   39.467681] b4b19000-b4b1b000 r--p 0015d000 fc:01 17981439   /usr/lib/libc-2.40.so
+[   39.467693] b4b1b000-b4b1c000 rw-p 0015f000 fc:01 17981439   /usr/lib/libc-2.40.so
+[   39.467706] b4b1c000-b4b21000 rw-p 00000000 00:00 0
+[   39.467717] b4b21000-b4c6c000 r-xp 00000000 fc:01 17978750   /usr/lib/libstdc++.so.6.0.33
+[   39.467729] b4c6c000-b4c71000 r--p 0014b000 fc:01 17978750   /usr/lib/libstdc++.so.6.0.33
+[   39.467741] b4c71000-b4c74000 rw-p 00150000 fc:01 17978750   /usr/lib/libstdc++.so.6.0.33
+[   39.467753] b4c74000-b4c76000 rw-p 00000000 00:00 0
+[   39.467765] b4c76000-b4d98000 r-xp 00000000 fc:01 17990526   /usr/lib/libtvs-api.so
+[   39.467776] b4d98000-b4da0000 r--p 00122000 fc:01 17990526   /usr/lib/libtvs-api.so
+[   39.467788] b4da0000-b4da2000 rw-p 0012a000 fc:01 17990526   /usr/lib/libtvs-api.so
+[   39.467800] b4da2000-b4da9000 rw-p 00000000 00:00 0
+[   39.467811] b4da9000-b4e26000 r-xp 00000000 fc:01 18001790   /usr/lib/libtvs-b2b.so
+[   39.467823] b4e26000-b4e2a000 r--p 0007d000 fc:01 18001790   /usr/lib/libtvs-b2b.so
+[   39.467834] b4e2a000-b4e2b000 rw-p 00081000 fc:01 18001790   /usr/lib/libtvs-b2b.so
+[   39.467846] b4e2b000-b4e2c000 rw-p 00000000 00:00 0
+[   39.467858] b4e2c000-b4e2e000 r-xp 00000000 fc:01 17990645   /usr/lib/libtvs-dtmb-sospec.so
+[   39.467870] b4e2e000-b4e2f000 r--p 00002000 fc:01 17990645   /usr/lib/libtvs-dtmb-sospec.so
+[   39.467882] b4e2f000-b4e30000 rw-p 00003000 fc:01 17990645   /usr/lib/libtvs-dtmb-sospec.so
+[   39.467894] b4e30000-b4e58000 r-xp 00000000 fc:01 17990782   /usr/lib/libtvs-isdb-si.so
+[   39.467906] b4e58000-b4e5a000 r--p 00028000 fc:01 17990782   /usr/lib/libtvs-isdb-si.so
+[   39.467918] b4e5a000-b4e5b000 rw-p 0002a000 fc:01 17990782   /usr/lib/libtvs-isdb-si.so
+[   39.467930] b4e5b000-b4e5e000 r-xp 00000000 fc:01 17988349   /usr/lib/libtvs-isdb-sospec.so
+[   39.467942] b4e5e000-b4e5f000 r--p 00003000 fc:01 17988349   /usr/lib/libtvs-isdb-sospec.so
+[   39.467956] b4e5f000-b4e60000 rw-p 00004000 fc:01 17988349   /usr/lib/libtvs-isdb-sospec.so
+[   39.467969] b4e60000-b4e83000 r-xp 00000000 fc:01 17984867   /usr/lib/libtvs-isdb-scan.so
+[   39.467980] b4e83000-b4e84000 r--p 00023000 fc:01 17984867   /usr/lib/libtvs-isdb-scan.so
+[   39.467992] b4e84000-b4e85000 rw-p 00024000 fc:01 17984867   /usr/lib/libtvs-isdb-scan.so
+[   39.468005] b4e85000-b4e87000 rw-p 00000000 00:00 0
+[   39.468019] b4e87000-b4e95000 r-xp 00000000 fc:01 17988346   /usr/lib/libtvs-dvbbase-live.so
+[   39.468030] b4e95000-b4e96000 r--p 0000e000 fc:01 17988346   /usr/lib/libtvs-dvbbase-live.so
+[   39.468042] b4e96000-b4e97000 rw-p 0000f000 fc:01 17988346   /usr/lib/libtvs-dvbbase-live.so
+[   39.468055] b4e97000-b4ea9000 r-xp 00000000 fc:01 17984368   /usr/lib/libfbclient.so.0.2.0
+[   39.468067] b4ea9000-b4eaa000 r--p 00012000 fc:01 17984368   /usr/lib/libfbclient.so.0.2.0
+[   39.468078] b4eaa000-b4eab000 rw-p 00013000 fc:01 17984368   /usr/lib/libfbclient.so.0.2.0
+[   39.468090] b4eab000-b4eac000 rw-p 00000000 00:00 0
+[   39.468102] b4eac000-b4ebd000 r-xp 00000000 fc:01 17990772   /usr/lib/libtvs-isdb-live.so
+[   39.468113] b4ebd000-b4ebe000 r--p 00011000 fc:01 17990772   /usr/lib/libtvs-isdb-live.so
+[   39.468124] b4ebe000-b4ebf000 rw-p 00012000 fc:01 17990772   /usr/lib/libtvs-isdb-live.so
+[   39.468137] b4ebf000-b4ee1000 r-xp 00000000 fc:01 17990701   /usr/lib/libtvs-ewbs.so
+[   39.468148] b4ee1000-b4ee2000 r--p 00022000 fc:01 17990701   /usr/lib/libtvs-ewbs.so
+[   39.468159] b4ee2000-b4ee3000 rw-p 00023000 fc:01 17990701   /usr/lib/libtvs-ewbs.so
+[   39.468171] b4ee3000-b4fb5000 r-xp 00000000 fc:01 17984639   /usr/lib/libtvs-dvb-si.so
+[   39.468183] b4fb5000-b4fba000 r--p 000d2000 fc:01 17984639   /usr/lib/libtvs-dvb-si.so
+[   39.468195] b4fba000-b4fbc000 rw-p 000d7000 fc:01 17984639   /usr/lib/libtvs-dvb-si.so
+[   39.468208] b4fbc000-b4fe5000 r-xp 00000000 fc:01 17984623   /usr/lib/libtvs-dvb-chms.so
+[   39.468220] b4fe5000-b4fe6000 r--p 00029000 fc:01 17984623   /usr/lib/libtvs-dvb-chms.so
+[   39.468231] b4fe6000-b4fe7000 rw-p 0002a000 fc:01 17984623   /usr/lib/libtvs-dvb-chms.so
+[   39.468244] b4fe7000-b4feb000 r-xp 00000000 fc:01 17990651   /usr/lib/libtvs-dvb-sospec.so
+[   39.468256] b4feb000-b4fec000 r--p 00004000 fc:01 17990651   /usr/lib/libtvs-dvb-sospec.so
+[   39.468268] b4fec000-b4fed000 rw-p 00005000 fc:01 17990651   /usr/lib/libtvs-dvb-sospec.so
+[   39.468281] b4fed000-b507f000 r-xp 00000000 fc:01 17990654   /usr/lib/libtvs-dvbbase-si.so
+[   39.468293] b507f000-b5081000 r--p 00092000 fc:01 17990654   /usr/lib/libtvs-dvbbase-si.so
+[   39.468304] b5081000-b5082000 rw-p 00094000 fc:01 17990654   /usr/lib/libtvs-dvbbase-si.so
+[   39.468317] b5082000-b509b000 r-xp 00000000 fc:01 18001894   /usr/lib/libtvs-dvbbase-chms.so
+[   39.468329] b509b000-b509c000 r--p 00019000 fc:01 18001894   /usr/lib/libtvs-dvbbase-chms.so
+[   39.468341] b509c000-b509d000 rw-p 0001a000 fc:01 18001894   /usr/lib/libtvs-dvbbase-chms.so
+[   39.468354] b509d000-b50b4000 r-xp 00000000 fc:01 18001906   /usr/lib/libtvs-dvbbase-udm.so
+[   39.468365] b50b4000-b50b5000 r--p 00017000 fc:01 18001906   /usr/lib/libtvs-dvbbase-udm.so
+[   39.468377] b50b5000-b50b6000 rw-p 00018000 fc:01 18001906   /usr/lib/libtvs-dvbbase-udm.so
+[   39.468390] b50b6000-b50ff000 r-xp 00000000 fc:01 17988305   /usr/lib/libtvs-dvbbase-guide.so
+[   39.468401] b50ff000-b5101000 r--p 00049000 fc:01 17988305   /usr/lib/libtvs-dvbbase-guide.so
+[   39.468413] b5101000-b5102000 rw-p 0004b000 fc:01 17988305   /usr/lib/libtvs-dvbbase-guide.so
+[   39.468426] b5102000-b5104000 rw-p 00000000 00:00 0
+[   39.468437] b5104000-b51a6000 r-xp 00000000 fc:01 17984705   /usr/lib/libtvs-dvbbase-scan.so
+[   39.468449] b51a6000-b51aa000 r--p 000a2000 fc:01 17984705   /usr/lib/libtvs-dvbbase-scan.so
+[   39.468461] b51aa000-b51ac000 rw-p 000a6000 fc:01 17984705   /usr/lib/libtvs-dvbbase-scan.so
+[   39.468473] b51ac000-b51ad000 rw-p 00000000 00:00 0
+[   39.468484] b51ad000-b51d2000 r-xp 00000000 fc:01 17988331   /usr/lib/libtvs-dvbbase-ics.so
+[   39.468496] b51d2000-b51d4000 r--p 00025000 fc:01 17988331   /usr/lib/libtvs-dvbbase-ics.so
+[   39.468507] b51d4000-b51d5000 rw-p 00027000 fc:01 17988331   /usr/lib/libtvs-dvbbase-ics.so
+[   39.468519] b51d5000-b5228000 r-xp 00000000 fc:01 17984556   /usr/lib/libtvs-atsc30-si.so
+[   39.468530] b5228000-b5229000 r--p 00053000 fc:01 17984556   /usr/lib/libtvs-atsc30-si.so
+[   39.468542] b5229000-b522a000 rw-p 00054000 fc:01 17984556   /usr/lib/libtvs-atsc30-si.so
+[   39.468555] b522a000-b5233000 r-xp 00000000 fc:01 17984509   /usr/lib/libtvs-atsc30-guide.so
+[   39.468567] b5233000-b5234000 r--p 00009000 fc:01 17984509   /usr/lib/libtvs-atsc30-guide.so
+[   39.468578] b5234000-b5235000 rw-p 0000a000 fc:01 17984509   /usr/lib/libtvs-atsc30-guide.so
+[   39.468591] b5235000-b5246000 r-xp 00000000 fc:01 17988208   /usr/lib/libtvs-atsc30-scan.so
+[   39.468603] b5246000-b5247000 r--p 00011000 fc:01 17988208   /usr/lib/libtvs-atsc30-scan.so
+[   39.468614] b5247000-b5248000 rw-p 00012000 fc:01 17988208   /usr/lib/libtvs-atsc30-scan.so
+[   39.468628] b5248000-b5255000 r-xp 00000000 fc:01 17988218   /usr/lib/libtvs-atsc30-udm.so
+[   39.468640] b5255000-b5256000 r--p 0000d000 fc:01 17988218   /usr/lib/libtvs-atsc30-udm.so
+[   39.468651] b5256000-b5257000 rw-p 0000e000 fc:01 17988218   /usr/lib/libtvs-atsc30-udm.so
+[   39.468664] b5257000-b529d000 r-xp 00000000 fc:01 17990614   /usr/lib/libtvs-atsc30-live.so
+[   39.468675] b529d000-b529f000 r--p 00046000 fc:01 17990614   /usr/lib/libtvs-atsc30-live.so
+[   39.468687] b529f000-b52a0000 rw-p 00048000 fc:01 17990614   /usr/lib/libtvs-atsc30-live.so
+[   39.468704] b52a0000-b52c4000 r-xp 00000000 fc:01 17984881   /usr/lib/libtvs-nrt.so
+[   39.468715] b52c4000-b52c5000 r--p 00024000 fc:01 17984881   /usr/lib/libtvs-nrt.so
+[   39.468726] b52c5000-b52c6000 rw-p 00025000 fc:01 17984881   /usr/lib/libtvs-nrt.so
+[   39.468741] b52c6000-b52e3000 r-xp 00000000 fc:01 17990370   /usr/lib/liblibtv-plpmanager.so
+[   39.468753] b52e3000-b52e4000 r--p 0001d000 fc:01 17990370   /usr/lib/liblibtv-plpmanager.so
+[   39.468765] b52e4000-b52e5000 rw-p 0001e000 fc:01 17990370   /usr/lib/liblibtv-plpmanager.so
+[   39.468778] b52e5000-b5336000 r-xp 00000000 fc:01 17984896   /usr/lib/libtvs-tpms-base.so
+[   39.468789] b5336000-b5337000 r--p 00051000 fc:01 17984896   /usr/lib/libtvs-tpms-base.so
+[   39.468801] b5337000-b5338000 rw-p 00052000 fc:01 17984896   /usr/lib/libtvs-tpms-base.so
+[   39.468814] b5338000-b53ee000 r-xp 00000000 fc:01 17990715   /usr/lib/libtvs-ext.so
+[   39.468826] b53ee000-b53f1000 r--p 000b6000 fc:01 17990715   /usr/lib/libtvs-ext.so
+[   39.468837] b53f1000-b53f2000 rw-p 000b9000 fc:01 17990715   /usr/lib/libtvs-ext.so
+[   39.468850] b53f2000-b53f3000 rw-p 00000000 00:00 0
+[   39.468862] b53f3000-b53f5000 rw-p 00000000 00:00 0
+[   39.468873] b53f5000-b54fa000 r-xp 00000000 fc:01 17988224   /usr/lib/libtvs-dsm.so
+[   39.468884] b54fa000-b54fd000 r--p 00105000 fc:01 17988224   /usr/lib/libtvs-dsm.so
+[   39.468896] b54fd000-b54ff000 rw-p 00108000 fc:01 17988224   /usr/lib/libtvs-dsm.so
+[   39.468908] b54ff000-b5510000 rw-p 00000000 00:00 0
+[   39.468919] b5510000-b5546000 r-xp 00000000 fc:01 17984991   /usr/lib/libtvs-udm.so
+[   39.468930] b5546000-b5547000 r--p 00036000 fc:01 17984991   /usr/lib/libtvs-udm.so
+[   39.468942] b5547000-b5548000 rw-p 00037000 fc:01 17984991   /usr/lib/libtvs-udm.so
+[   39.468954] b5548000-b5554000 r-xp 00000000 fc:01 17988476   /usr/lib/libtvs-sospec.so
+[   39.468966] b5554000-b5555000 r--p 0000c000 fc:01 17988476   /usr/lib/libtvs-sospec.so
+[   39.468977] b5555000-b5556000 rw-p 0000d000 fc:01 17988476   /usr/lib/libtvs-sospec.so
+[   39.468989] b5556000-b55c9000 r-xp 00000000 fc:01 17990860   /usr/lib/libtvs-scan.so
+[   39.469003] b55c9000-b55cc000 r--p 00073000 fc:01 17990860   /usr/lib/libtvs-scan.so
+[   39.469017] b55cc000-b55cd000 rw-p 00076000 fc:01 17990860   /usr/lib/libtvs-scan.so
+[   39.469030] b55cd000-b55d9000 rw-p 00000000 00:00 0
+[   39.469042] b55d9000-b5664000 r-xp 00000000 fc:01 18001984   /usr/lib/libtvs-si.so
+[   39.469053] b5664000-b5666000 r--p 0008b000 fc:01 18001984   /usr/lib/libtvs-si.so
+[   39.469065] b5666000-b5667000 rw-p 0008d000 fc:01 18001984   /usr/lib/libtvs-si.so
+[   39.469132] b5667000-b56ad000 r-xp 00000000 fc:01 17984768   /usr/lib/libtvs-guide.so
+[   39.469145] b56ad000-b56ae000 r--p 00046000 fc:01 17984768   /usr/lib/libtvs-guide.so
+[   39.469158] b56ae000-b56af000 rw-p 00047000 fc:01 17984768   /usr/lib/libtvs-guide.so
+[   39.469170] b56af000-b56ec000 r-xp 00000000 fc:01 17984585   /usr/lib/libtvs-av.so
+[   39.469181] b56ec000-b56ed000 r--p 0003d000 fc:01 17984585   /usr/lib/libtvs-av.so
+[   39.469193] b56ed000-b56ee000 rw-p 0003e000 fc:01 17984585   /usr/lib/libtvs-av.so
+[   39.469205] b56ee000-b5819000 r-xp 00000000 fc:01 17988352   /usr/lib/libtvs-live.so
+[   39.469216] b5819000-b581d000 r--p 0012b000 fc:01 17988352   /usr/lib/libtvs-live.so
+[   39.469228] b581d000-b581f000 rw-p 0012f000 fc:01 17988352   /usr/lib/libtvs-live.so
+[   39.469240] b581f000-b583b000 r-xp 00000000 fc:01 17980617   /usr/lib/libaudio-control.so.0.1
+[   39.469252] b583b000-b583c000 r--p 0001c000 fc:01 17980617   /usr/lib/libaudio-control.so.0.1
+[   39.469263] b583c000-b583d000 rw-p 0001d000 fc:01 17980617   /usr/lib/libaudio-control.so.0.1
+[   39.469276] b583d000-b585f000 r-xp 00000000 fc:01 17984977   /usr/lib/libtvs-tvplus.so
+[   39.469288] b585f000-b5860000 r--p 00022000 fc:01 17984977   /usr/lib/libtvs-tvplus.so
+[   39.469299] b5860000-b5861000 rw-p 00023000 fc:01 17984977   /usr/lib/libtvs-tvplus.so
+[   39.469312] b5861000-b586e000 r-xp 00000000 fc:01 17988856   /usr/lib/libvconf.so.0.3.1
+[   39.469323] b586e000-b586f000 r--p 0000d000 fc:01 17988856   /usr/lib/libvconf.so.0.3.1
+[   39.469335] b586f000-b5870000 rw-p 0000e000 fc:01 17988856   /usr/lib/libvconf.so.0.3.1
+[   39.469349] b5870000-b5872000 rw-p 00000000 00:00 0
+[   39.469360] b5872000-b5874000 r-xp 00000000 fc:01 17993205   /usr/lib/liblwipc.so
+[   39.469371] b5874000-b5875000 r--p 00002000 fc:01 17993205   /usr/lib/liblwipc.so
+[   39.469382] b5875000-b5876000 rw-p 00003000 fc:01 17993205   /usr/lib/liblwipc.so
+[   39.469394] b5876000-b5879000 r-xp 00000000 fc:01 17986310   /usr/lib/libdlog.so.0.0.0
+[   39.469405] b5879000-b587a000 r--p 00003000 fc:01 17986310   /usr/lib/libdlog.so.0.0.0
+[   39.469417] b587a000-b587b000 rw-p 00004000 fc:01 17986310   /usr/lib/libdlog.so.0.0.0
+[   39.469429] b587b000-b5884000 r-xp 00000000 fc:01 17982188   /usr/lib/libcapi-system-info.so.0.2.1
+[   39.469441] b5884000-b5885000 r--p 00009000 fc:01 17982188   /usr/lib/libcapi-system-info.so.0.2.1
+[   39.469453] b5885000-b5887000 rw-p 0000a000 fc:01 17982188   /usr/lib/libcapi-system-info.so.0.2.1
+[   39.469465] b5887000-b5890000 r-xp 00000000 fc:01 18007179   /usr/lib/libwayland-client.so.0.23.1
+[   39.469477] b5890000-b5891000 r--p 00009000 fc:01 18007179   /usr/lib/libwayland-client.so.0.23.1
+[   39.469490] b5891000-b5892000 rw-p 0000a000 fc:01 18007179   /usr/lib/libwayland-client.so.0.23.1
+[   39.469503] b5892000-b5897000 r-xp 00000000 fc:01 17979103   /usr/lib/libtizen-extension-tv-client.so.0.0.0
+[   39.469515] b5897000-b5899000 r--p 00005000 fc:01 17979103   /usr/lib/libtizen-extension-tv-client.so.0.0.0
+[   39.469527] b5899000-b589a000 rw-p 00007000 fc:01 17979103   /usr/lib/libtizen-extension-tv-client.so.0.0.0
+[   39.469540] b589a000-b589e000 r-xp 00000000 fc:01 17979085   /usr/lib/libtizen-extension-client.so.0.0.0
+[   39.469552] b589e000-b589f000 r--p 00004000 fc:01 17979085   /usr/lib/libtizen-extension-client.so.0.0.0
+[   39.469565] b589f000-b58a0000 rw-p 00005000 fc:01 17979085   /usr/lib/libtizen-extension-client.so.0.0.0
+[   39.469578] b58a0000-b58a5000 r-xp 00000000 fc:01 18002083   /usr/lib/libtzplatform-config-2.0.so.2.0.0
+[   39.469590] b58a5000-b58a6000 r--p 00005000 fc:01 18002083   /usr/lib/libtzplatform-config-2.0.so.2.0.0
+[   39.469602] b58a6000-b58a7000 rw-p 00006000 fc:01 18002083   /usr/lib/libtzplatform-config-2.0.so.2.0.0
+[   39.469614] b58a7000-b58ac000 rw-p 00000000 00:00 0
+[   39.469625] b58ac000-b58e4000 r-xp 00000000 fc:01 17986898   /usr/lib/libgobject-2.0.so.0.8000.5
+[   39.469638] b58e4000-b58e5000 r--p 00038000 fc:01 17986898   /usr/lib/libgobject-2.0.so.0.8000.5
+[   39.469650] b58e5000-b58e6000 rw-p 00039000 fc:01 17986898   /usr/lib/libgobject-2.0.so.0.8000.5
+[   39.469662] b58e6000-b5a01000 r-xp 00000000 fc:01 17977344   /usr/lib/libgio-2.0.so.0.8000.5
+[   39.469674] b5a01000-b5a04000 r--p 0011b000 fc:01 17977344   /usr/lib/libgio-2.0.so.0.8000.5
+[   39.469686] b5a04000-b5a06000 rw-p 0011e000 fc:01 17977344   /usr/lib/libgio-2.0.so.0.8000.5
+[   39.469700] b5a06000-b5a07000 rw-p 00000000 00:00 0
+[   39.469714] b5a07000-b5a1a000 r-xp 00000000 fc:01 18003268   /usr/lib/libresource-center-api.so.0.9
+[   39.469727] b5a1a000-b5a1b000 r--p 00013000 fc:01 18003268   /usr/lib/libresource-center-api.so.0.9
+[   39.469739] b5a1b000-b5a1c000 rw-p 00014000 fc:01 18003268   /usr/lib/libresource-center-api.so.0.9
+[   39.469754] b5a1c000-b5a23000 r-xp 00000000 fc:01 17971958   /usr/lib/libAppBinaryMgrServiceAPI.so
+[   39.469767] b5a23000-b5a24000 r--p 00007000 fc:01 17971958   /usr/lib/libAppBinaryMgrServiceAPI.so
+[   39.469779] b5a24000-b5a25000 rw-p 00008000 fc:01 17971958   /usr/lib/libAppBinaryMgrServiceAPI.so
+[   39.469791] b5a25000-b5a27000 rw-p 00000000 00:00 0
+[   39.469802] b5a27000-b5a5a000 r-xp 00000000 fc:01 17984382   /usr/lib/libtvs-api-lite.so
+[   39.469814] b5a5a000-b5a5b000 r--p 00033000 fc:01 17984382   /usr/lib/libtvs-api-lite.so
+[   39.469826] b5a5b000-b5a5c000 rw-p 00034000 fc:01 17984382   /usr/lib/libtvs-api-lite.so
+[   39.469838] b5a5c000-b5a6d000 r-xp 00000000 fc:01 17988198   /usr/lib/libtvs-api-ipc.so
+[   39.469850] b5a6d000-b5a6e000 r--p 00011000 fc:01 17988198   /usr/lib/libtvs-api-ipc.so
+[   39.469862] b5a6e000-b5a6f000 rw-p 00012000 fc:01 17988198   /usr/lib/libtvs-api-ipc.so
+[   39.469874] b5a6f000-b5a71000 r-xp 00000000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+[   39.469885] b5a71000-b5a72000 r--p 00002000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+[   39.469897] b5a72000-b5a73000 rw-p 00003000 fc:01 18000320   /usr/lib/libsmart-deadlock.so
+[   39.469909] b5a73000-b5a75000 r-xp 00000000 fc:01 17974795   /usr/lib/libcapi-system-resource.so.1.0.0
+[   39.469921] b5a75000-b5a76000 r--p 00002000 fc:01 17974795   /usr/lib/libcapi-system-resource.so.1.0.0
+[   39.469934] b5a76000-b5a77000 rw-p 00003000 fc:01 17974795   /usr/lib/libcapi-system-resource.so.1.0.0
+[   39.469947] b5a77000-b5ab4000 r-xp 00000000 fc:01 17983927   /usr/lib/libdeviced.so.1.0.3
+[   39.469960] b5ab4000-b5ab5000 r--p 0003d000 fc:01 17983927   /usr/lib/libdeviced.so.1.0.3
+[   39.469975] b5ab5000-b5ab6000 rw-p 0003e000 fc:01 17983927   /usr/lib/libdeviced.so.1.0.3
+[   39.469987] b5ab6000-b5ac2000 r-xp 00000000 fc:01 17980385   /usr/lib/libapputil.so.0.1.0
+[   39.469999] b5ac2000-b5ac3000 r--p 0000c000 fc:01 17980385   /usr/lib/libapputil.so.0.1.0
+[   39.470011] b5ac3000-b5ac4000 rw-p 0000d000 fc:01 17980385   /usr/lib/libapputil.so.0.1.0
+[   39.470025] b5ac4000-b5aca000 r-xp 00000000 fc:01 17974828   /usr/lib/libcapi-system-tvtimer.so
+[   39.470038] b5aca000-b5acb000 r--p 00006000 fc:01 17974828   /usr/lib/libcapi-system-tvtimer.so
+[   39.470050] b5acb000-b5acc000 rw-p 00007000 fc:01 17974828   /usr/lib/libcapi-system-tvtimer.so
+[   39.470063] b5acc000-b5b1c000 r-xp 00000000 fc:01 17984283   /usr/lib/libfactory-interface-ATSC.so
+[   39.470075] b5b1c000-b5b1f000 r--p 00050000 fc:01 17984283   /usr/lib/libfactory-interface-ATSC.so
+[   39.470087] b5b1f000-b5b21000 rw-p 00053000 fc:01 17984283   /usr/lib/libfactory-interface-ATSC.so
+[   39.470099] b5b21000-b5b28000 r-xp 00000000 fc:01 18001917   /usr/lib/libtvs-objectfactory.so
+[   39.470111] b5b28000-b5b29000 r--p 00007000 fc:01 18001917   /usr/lib/libtvs-objectfactory.so
+[   39.470123] b5b29000-b5b2a000 rw-p 00008000 fc:01 18001917   /usr/lib/libtvs-objectfactory.so
+[   39.470135] b5b2a000-b5b38000 r-xp 00000000 fc:01 17990898   /usr/lib/libtvs-time.so
+[   39.470147] b5b38000-b5b39000 r--p 0000e000 fc:01 17990898   /usr/lib/libtvs-time.so
+[   39.470159] b5b39000-b5b3a000 rw-p 0000f000 fc:01 17990898   /usr/lib/libtvs-time.so
+[   39.470170] b5b3a000-b5b94000 r-xp 00000000 fc:01 17984836   /usr/lib/libtvs-ics.so
+[   39.470181] b5b94000-b5b96000 r--p 0005a000 fc:01 17984836   /usr/lib/libtvs-ics.so
+[   39.470193] b5b96000-b5b97000 rw-p 0005c000 fc:01 17984836   /usr/lib/libtvs-ics.so
+[   39.470206] b5b97000-b5b99000 rw-p 00000000 00:00 0
+[   39.470217] b5b99000-b5ba0000 r-xp 00000000 fc:01 17988221   /usr/lib/libtvs-config.so
+[   39.470229] b5ba0000-b5ba1000 r--p 00007000 fc:01 17988221   /usr/lib/libtvs-config.so
+[   39.470240] b5ba1000-b5ba2000 rw-p 00008000 fc:01 17988221   /usr/lib/libtvs-config.so
+[   39.470252] b5ba2000-b5c6a000 r-xp 00000000 fc:01 17990798   /usr/lib/libtvs-iss.so
+[   39.470263] b5c6a000-b5c6f000 r--p 000c8000 fc:01 17990798   /usr/lib/libtvs-iss.so
+[   39.470274] b5c6f000-b5c70000 rw-p 000cd000 fc:01 17990798   /usr/lib/libtvs-iss.so
+[   39.470286] b5c70000-b5c71000 rw-p 00000000 00:00 0
+[   39.470298] b5c71000-b5d31000 r-xp 00000000 fc:01 17988479   /usr/lib/libtvs-util.so
+[   39.470309] b5d31000-b5d34000 r--p 000c0000 fc:01 17988479   /usr/lib/libtvs-util.so
+[   39.470321] b5d34000-b5d36000 rw-p 000c3000 fc:01 17988479   /usr/lib/libtvs-util.so
+[   39.470333] b5d36000-b5d37000 rw-p 00000000 00:00 0
+[   39.470344] b5d37000-b5d49000 r-xp 00000000 fc:01 17984758   /usr/lib/libtvs-ems.so
+[   39.470356] b5d49000-b5d4a000 r--p 00012000 fc:01 17984758   /usr/lib/libtvs-ems.so
+[   39.470367] b5d4a000-b5d4b000 rw-p 00013000 fc:01 17984758   /usr/lib/libtvs-ems.so
+[   39.470379] b5d4b000-b5d77000 r-xp 00000000 fc:01 17986266   /usr/lib/libdebug_rcv.so
+[   39.470391] b5d77000-b5d78000 r--p 0002c000 fc:01 17986266   /usr/lib/libdebug_rcv.so
+[   39.470403] b5d78000-b5d79000 rw-p 0002d000 fc:01 17986266   /usr/lib/libdebug_rcv.so
+[   39.470415] b5d79000-b5da1000 r-xp 00000000 fc:01 17984607   /usr/lib/libtvs-core.so.0.1
+[   39.470427] b5da1000-b5da2000 r--p 00028000 fc:01 17984607   /usr/lib/libtvs-core.so.0.1
+[   39.470438] b5da2000-b5da3000 rw-p 00029000 fc:01 17984607   /usr/lib/libtvs-core.so.0.1
+[   39.470450] b5da3000-b5e48000 r-xp 00000000 fc:01 17984924   /usr/lib/libtvs-tpms.so
+[   39.470462] b5e48000-b5e4a000 r--p 000a5000 fc:01 17984924   /usr/lib/libtvs-tpms.so
+[   39.470473] b5e4a000-b5e4b000 rw-p 000a7000 fc:01 17984924   /usr/lib/libtvs-tpms.so
+[   39.470485] b5e4b000-b5e4c000 rw-p 00000000 00:00 0
+[   39.470497] b5e4c000-b5e89000 r-xp 00000000 fc:01 18001872   /usr/lib/libtvs-dbms.so
+[   39.470508] b5e89000-b5e8a000 r--p 0003d000 fc:01 18001872   /usr/lib/libtvs-dbms.so
+[   39.470519] b5e8a000-b5e8b000 rw-p 0003e000 fc:01 18001872   /usr/lib/libtvs-dbms.so
+[   39.470531] b5e8b000-b5f0a000 r-xp 00000000 fc:01 18001831   /usr/lib/libtvs-chms.so
+[   39.470543] b5f0a000-b5f0c000 r--p 0007f000 fc:01 18001831   /usr/lib/libtvs-chms.so
+[   39.470554] b5f0c000-b5f0d000 rw-p 00081000 fc:01 18001831   /usr/lib/libtvs-chms.so
+[   39.470567] b5f0d000-b5f0e000 rw-p 00000000 00:00 0
+[   39.470579] b5f0e000-b607c000 r-xp 00000000 fc:01 17984401   /usr/lib/libtvs-api-native.so
+[   39.470590] b607c000-b6080000 r--p 0016e000 fc:01 17984401   /usr/lib/libtvs-api-native.so
+[   39.470602] b6080000-b6082000 rw-p 00172000 fc:01 17984401   /usr/lib/libtvs-api-native.so
+[   39.470614] b6082000-b6083000 rw-p 00000000 00:00 0
+[   39.470626] b6083000-b6167000 r-xp 00000000 fc:01 17986814   /usr/lib/libglib-2.0.so.0.8000.5
+[   39.470637] b6167000-b6168000 r--p 000e4000 fc:01 17986814   /usr/lib/libglib-2.0.so.0.8000.5
+[   39.470649] b6168000-b6169000 rw-p 000e5000 fc:01 17986814   /usr/lib/libglib-2.0.so.0.8000.5
+[   39.470661] b6169000-b616b000 rw-p 00000000 00:00 0
+[   39.470673] b616c000-b616d000 r--s 00000000 00:1d 2          /tmp/ttrace_tag
+[   39.470686] b616d000-b616f000 r-xp 00000000 fc:03 1040616    /usr/lib/libsystem-info-impl-sec.so.0.1
+[   39.470698] b616f000-b6170000 r--p 00002000 fc:03 1040616    /usr/lib/libsystem-info-impl-sec.so.0.1
+[   39.470710] b6170000-b6171000 rw-p 00003000 fc:03 1040616    /usr/lib/libsystem-info-impl-sec.so.0.1
+[   39.470724] b6171000-b6176000 r--s 00000000 00:21 2          /dev/shm/shm_buxton
+[   39.470735] b6176000-b617d000 r-xp 00000000 fc:01 17994363   /usr/lib/libnss_compat.so.2
+[   39.470747] b617d000-b617e000 r--p 00007000 fc:01 17994363   /usr/lib/libnss_compat.so.2
+[   39.470759] b617e000-b617f000 rw-p 00008000 fc:01 17994363   /usr/lib/libnss_compat.so.2
+[   39.470771] b617f000-b6180000 r--p 00000000 00:00 0
+[   39.470783] b6180000-b6181000 rw-s 00000000 00:21 36         /dev/shm/TVS
+[   39.470796] b6181000-b6182000 r--s 00000000 00:21 4          /dev/shm/shm_fms_hdr
+[   39.470808] b6182000-b6189000 r-xp 00000000 fc:01 18004038   /usr/lib/libteec_trustware.so
+[   39.470820] b6189000-b618a000 r--p 00007000 fc:01 18004038   /usr/lib/libteec_trustware.so
+[   39.470832] b618a000-b618b000 rw-p 00008000 fc:01 18004038   /usr/lib/libteec_trustware.so
+[   39.470844] b618b000-b618e000 r-xp 00000000 fc:01 17982205   /usr/lib/libcapi-system-resource-plugin.so.0.0.1
+[   39.470857] b618e000-b618f000 r--p 00003000 fc:01 17982205   /usr/lib/libcapi-system-resource-plugin.so.0.0.1
+[   39.470869] b618f000-b6190000 rw-p 00004000 fc:01 17982205   /usr/lib/libcapi-system-resource-plugin.so.0.0.1
+[   39.470882] b6190000-b61b9000 r-xp 00000000 fc:01 17971941   /usr/lib/ld-linux.so.3
+[   39.470894] b61b9000-b61bb000 r--p 00029000 fc:01 17971941   /usr/lib/ld-linux.so.3
+[   39.470906] b61bb000-b61bc000 rw-p 0002b000 fc:01 17971941   /usr/lib/ld-linux.so.3
+[   39.470917] bdcf7000-bdd18000 rw-p 00000000 00:00 0          [stack]
+[   39.471716] bde08000-bde09000 r-xp 00000000 00:00 0
+[   39.471733] -----------------------------------------------------------
+[   39.471745] task stack info : pid(2051) stack area (0xab5b1000 ~ 0xab7b1000)
+[   39.471753] -----------------------------------------------------------
+[   39.471759] * dump user stack
+[   39.471763] -----------------------------------------------------------
+[   39.471770] pid(2051) stack vma (0xab5b1000 ~ 0xab7b1000)
+[   39.471777] User Stack: (0xab7abc20 to 0xab7aef40)
+[   39.471789] bc20: ab7af940 b4266a50 00000006 b4302334 0000012f 000000af 0151f538 00000000
+[   39.471800] bc40: b43022c4 b49f3af0 ab7af440 b49df174 00000020 00000000 00000000 00000000
+[   39.471810] bc60: 00000001 b4a6e808 00000027 b4341698 00000a90 b432e554 ab7af940 b4266be8
+[   39.471820] bc80: 00000000 00000000 00000001 b619fbdc b1167c50 00000001 00000005 00000000
+[   39.471830] bca0: b49d144c b49df088 00000001 017aba78 b4302334 0000012f b42fc238 0151f538
+[   39.471840] bcc0: 00000000 b43022c4 b42f8c28 b61a21cc 00000000 00000002 ab7af940 00000bb8
+[   39.471850] bce0: b42fc238 b42775b5 0000012f 00000000 ab7abd20 b428eaa7 b42fc238 b43022c4
+[   39.471860] bd00: 0000012f 0151f538 00000002 017a2780 00000000 00000000 00000000 00000000
+[   39.471870] bd20: 00000005 62696c5b 702d7674 6579616c 76745d72 7274735f 5f6d6165 61657263
+[   39.471881] bd40: 202e6574 65707974 2c5d325b 5f707061 635b6469 732e6d6f 75736d61 742e676e
+[   39.471891] bd60: 75712e76 6c6b6369 636e7561 622c5d68 746c754d 65697669 5d305b77 00000000
+[   39.471900] bd80: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.471910] bda0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.471920] bdc0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.471930] bde0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.471940] be00: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.471950] be20: 00000000 5bf3ce00 0151f538 01615e40 ab7abf58 ab7abea8 ab7abed0 b581d000
+[   39.471960] be40: 0151f538 ab7ac3f0 00000002 b573addf 00000000 00000000 b57e5444 ffffffff
+[   39.471970] be60: 00000005 00000011 00000014 0000002b 00000311 b57e5508 00000311 00000000
+[   39.471981] be80: ab7abfd8 006000c0 00000000 0157b254 ab7abed8 017a2780 00000000 00000000
+[   39.471991] bea0: ab7ac398 b57ffc41 0000001d ab7af994 00010000 00000000 b57ffc59 ab7ac398
+[   39.472001] bec0: b57ffc59 ffffffff 0000000a b4a0fbcc 017a2780 0000001a 0000001e b5878317
+[   39.472012] bee0: 00000002 ab7ac308 b5d8dfe5 00000007 ab7ac3e8 00000000 00000001 0000004d
+[   39.472022] bf00: ab7ac3f8 b57ffd9d b57e1284 ab7af978 0000004d b4a08d44 b57ffd50 ab7ac3f8
+[   39.472032] bf20: b57ffd9d b57ffd04 b57e1284 b4a0f984 00000000 00000002 b4b03f20 b4a0fa18
+[   39.472043] bf40: 00000000 3831343c b57ffc41 b57e1284 00000000 00000004 4745425b 505d4e49
+[   39.472053] bf60: 545f5245 545f5356 43545f56 65706950 656e696c 3a565441 415f6d3a 76697463
+[   39.472064] bf80: 70655365 74617265 70695065 6e696c65 76742d65 7274735f 5f6d6165 61657263
+[   39.472074] bfa0: 00006574 38313450 b57ffd9d b57e1284 00000000 00000000 ffffffff 00000001
+[   39.472085] bfc0: 00000000 00000000 00000000 00000020 00000000 00000000 b5da1510 50435401
+[   39.472095] bfe0: 6c657069 41656e69 3a3a5654 63415f6d 65766974 65706553 65746172 65706950
+[   39.472105] c000: 656e696c 38313400 b57f2f65 b57e1284 00000000 00000004 00000001 00000000
+[   39.472116] c020: ab7ac0e8 00000004 b5d9cff8 b4a2d1d0 ab7ac0e8 ab7ac14e ab7ac4d4 ab7ac034
+[   39.472127] c040: 00000000 00000000 00000002 ab7ac088 00000092 5bf3ce00 6c796177 b587a138
+[   39.472137] c060: b5877451 b5877385 ab7ac088 b57e1284 00000003 b4aa75c4 ab7ac0e8 00000004
+[   39.472147] c080: 00000004 00000001 00000000 b58774a1 7461636f 00000004 203a7070 ab7ac094
+[   39.472159] c0a0: 00000001 b57e1284 00000009 ab7ac0e8 00000067 5bf3ce00 27322031 b587a138
+[   39.472171] c0c0: b5877451 b5877385 ab7ac0e8 b57e1284 00000000 b5878317 00000002 ab7ac500
+[   39.472181] c0e0: 61685374 ab7ac500 65706950 656e696c 632e5654 203a7070 65535f74 70695074
+[   39.472192] c100: 6e696c65 31352865 20293138 3134203e 27322033 772d6263 616c7961 313a646e
+[   39.472202] c120: 207c2038 303a315b 545b205d 52454e55 4c4c4120 5441434f 41205d45 636f6c6c
+[   39.472213] c140: 20657461 656c6469 6e755420 00007265 ab7ac180 0000003f 00000000 ab7b036c
+[   39.472226] c160: 00000012 ab7af978 b5b81cb0 b5e83fc0 613731f8 30646138 b5d8df12 00000003
+[   39.472236] c180: 00000000 0000001e b5e84038 b5e80ce0 b5da2000 ffffffff b5e8405c b4a2d1d0
+[   39.472246] c1a0: ab7af978 ab7af991 ab7afcc4 b4b0379c 00000000 00000000 00000002 65727275
+[   39.472257] c1c0: 6553746e 63697672 666e4965 ab7ac794 00000007 b4a08d44 b4d72cc3 ab7ac6b8
+[   39.472267] c1e0: b4d72cc3 fffffff9 0000000a b4a0fbcc 00000000 b5da119c 00000008 b5d8deb9
+[   39.472277] c200: 014cec00 ab7ac2a0 01689b38 00000065 01689b38 b47d976b 016bc9b8 5bf3ce00
+[   39.472288] c220: b5e83fc0 00000000 00000005 ab7b036c b5e80ce0 00000000 ffffffff ab7ac280
+[   39.472299] c240: b5d8dfe5 b5d9cff8 b5e83fc0 00000005 ab7ac280 0000005e 00000000 ab7b036c
+[   39.472311] c260: 00000012 ab7af978 ab7afcc4 b5e83fc0 b5d9cff8 00000012 00000012 ab7b036c
+[   39.472321] c280: 736f6c43 00000065 00000001 ab7ac298 0172e190 00000003 006000c0 00000000
+[   39.472331] c2a0: 017bbc48 5bf3ce00 015632f8 b47c5f6d 00000000 b47ce8ef 017bc6ac ffffffff
+[   39.472342] c2c0: ffffffff 017bbcc0 00000064 b4829fe3 00000000 ab7ac368 00000000 5bf3ce00
+[   39.472353] c2e0: b580268d 00000000 00000019 ab7b036c b57e1284 00000197 00000000 ab7ac340
+[   39.472363] c300: b5d8dfe5 b5d9cff8 b580268d 00000019 ab7ac340 00000238 00000197 ab7b036c
+[   39.472373] c320: 00000012 ab7af978 0161acb8 b580268d b5d9cff8 00000012 017a2912 ab7b036c
+[   39.472387] c340: 72505f6d 7365636f 56494373 75747269 68436c61 656e6e61 017a006c 5bf3ce00
+[   39.472399] c360: 01790dd8 017a2960 017a2970 30363800 017a8d48 00000004 00000000 00000029
+[   39.472409] c380: b57ffc68 b57e1284 b5da2000 00000000 b57ffc3c b4a2d1d0 ab7af978 ab7af995
+[   39.472419] c3a0: ab7afcc4 017bc940 00000000 00000000 00000002 00000000 015632f8 307c5f6d
+[   39.472430] c3c0: 00000000 00000004 00000000 0000001b b5803bfc 00000004 00000000 00000030
+[   39.472440] c3e0: 00000005 00000000 00000803 00000000 b5da1510 50435401 6c657069 41656e69
+[   39.472451] c400: 3a3a5654 69746341 65746176 5f76743a 65727473 635f6d61 74616572 00000065
+[   39.472461] c420: 0000000b ab7b036c b57e1284 3000019a 00000000 00000004 00000000 00000027
+[   39.472471] c440: b57f280c b57e1284 b5da2000 00000000 b57f2f64 b4a2d1d0 ab7af978 ab7af9a2
+[   39.472481] c460: ab7afcc4 b57ff0c4 00000000 00000000 00000002 5bf3ce00 b57ff0c4 00000000
+[   39.472491] c480: 00000012 ab7b036c b57e1284 0000019b 00000000 ab7ac4d8 b5d8dfe5 b5d9cff8
+[   39.472502] c4a0: b57ff0c4 00000012 ab7ac4d8 000001cb 0000019b ab7b036c 00000012 ab7af978
+[   39.472512] c4c0: 00000012 b57ff0c4 b5d9cff8 00000012 00000012 5bf3ce00 b57eb6d4 00000000
+[   39.472522] c4e0: 0000000d ab7b036c b57e1284 0000019d 00000000 ab7ac538 b5d8dfe5 b5d9cff8
+[   39.472533] c500: b57eb6d4 0000000d ab7ac538 0000143d 0000019d ab7b036c 00000012 ab7af978
+[   39.472542] c520: 00000000 b57eb6d4 b5d9cff8 00000012 00000012 ab7b036c 65535f74 70695074
+[   39.472552] c540: 6e696c65 00000065 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.472562] c560: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.472571] c580: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.472581] c5a0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.472591] c5c0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.472600] c5e0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.472610] c600: 00000000 00000000 017a0428 b4a468dc b4b1b610 00000031 00000030 b4b1b620
+[   39.472620] c620: 00000000 ab7ac8e8 ab7ac8e8 b4b1b5ec 0000bb90 b4b1b5ec b4b1a64c 01799018
+[   39.472630] c640: 01799054 0000001a 0000001e b4a47998 00000020 b4a47cc4 0001bec0 00010330
+[   39.472641] c660: 017b4140 b4b1b5ec 0000bb90 00010330 017bfcd0 017b4140 00000230 b4a467e8
+[   39.472652] c680: 00000005 5bf3ce00 00000230 b5d8deb9 00000001 ab7ac700 b5870870 b56f13f8
+[   39.472662] c6a0: ab7ac704 b6198acc 00000001 b56f64d8 0000050e b56fa5b8 b5870870 ab7ac704
+[   39.472673] c6c0: ab7ac700 00000017 0000001a 00000000 000000c9 b56ff659 b56f64d8 b56f64d8
+[   39.472683] c6e0: 00000000 ab7ac788 b11c7db8 00000000 00000000 00000000 b5e84038 b5e84030
+[   39.472693] c700: 00000000 00000000 00000017 00000000 00000005 ab7ac7f0 b5870a3c 00000000
+[   39.472703] c720: ab7ac790 b56ff659 b5870870 b61995fc ab7ac790 b61bbbd4 00000025 00000000
+[   39.472713] c740: 00000005 00000000 00000001 b5870870 ab7ac834 00000000 b5870870 b5870a3c
+[   39.472724] c760: b61bb008 00000000 b61ba278 017a11c0 00000000 b5e6255b 017a2970 b4d64ec3
+[   39.472734] c780: 017a2960 ab7af940 ffffffff ab7af940 b56f64d8 b5870870 00000000 ab7ac858
+[   39.472745] c7a0: ab7ac834 00000000 00000029 b4a4a86c 0178a7e8 00000000 0178a7e8 b5870870
+[   39.472755] c7c0: 00000e30 b581d724 ab7af940 b571e488 ab7aca50 00000000 00000001 b619fbdc
+[   39.472765] c7e0: 00000000 00000001 00000005 00000000 b56f64d8 b573abb5 00000005 00000000
+[   39.472775] c800: 00000803 b581d000 014cebf8 5bf3ce00 ab7aca50 01615e40 00000000 b581d000
+[   39.472786] c820: 014cebf8 b581d000 ab7aca50 ab7ad3d8 ab7aca98 b573bc2b 00000000 b5d8c6dd
+[   39.472796] c840: b4d9af8c 00000000 00010000 00000001 ab7ac994 ab7ac974 ab7ac97c ab7ac868
+[   39.472806] c860: 00000000 b574fc13 31303030 33303230 35303430 37303630 39303830 31313031
+[   39.472817] c880: 33313231 35313431 37313631 39313831 31323032 33323232 35323432 37323632
+[   39.472827] c8a0: 39323832 31333033 33333233 35333433 37333633 39333833 31343034 33343234
+[   39.472838] c8c0: 35343434 37343634 39343834 31353035 33353235 35353435 37353635 39353835
+[   39.472848] c8e0: 31363036 33363236 35363436 37363636 39363836 31373037 33373237 35373437
+[   39.472858] c900: 37373637 39373837 31383038 33383238 35383438 37383638 39383838 31393039
+[   39.472869] c920: 33393239 35393439 ab7ac95c ab7ac95c ab7ac95c ab7ac964 0000000d 5bf3ce00
+[   39.472879] c940: ab7ac97c b5d8deb9 ab7ac9f8 b5da119c 00000004 b5d8deb9 014cec00 ab7ac9f8
+[   39.472889] c960: 00000004 b5d8e777 b57eb6d4 b57f280c b57f27bc ffffffff 0000000d 00000018
+[   39.472900] c980: 0000001b 00000027 0000143d 5bf3ce00 ab7ac9f8 006000c0 00000000 00000000
+[   39.472910] c9a0: 00000000 00000000 00000000 ab7ad3d0 01716d30 01716d64 014cebf8 ab7aca40
+[   39.472920] c9c0: ab7aca50 ab7ad3d8 ab7aca98 b577c307 00000000 00000000 b57f27bc ffffffff
+[   39.472931] c9e0: 0000000d 00000018 0000001b 00000027 0000143d b57f2f64 ab7ad3d8 00000000
+[   39.472941] ca00: 00000001 00000002 006000c0 00000000 ab7af940 ab7ad97c 00000000 01716f60
+[   39.472951] ca20: ab7acba0 00000000 00000000 ab7acfb8 b581e1f0 ab7aca58 00000000 ab7acab0
+[   39.472961] ca40: 00000000 b5d9d015 006000c0 00000000 00000001 b47e0000 00000001 b57f4f73
+[   39.472971] ca60: 00000005 00000007 00000000 00000000 0000000a ab7ad05e 00000013 b4a08d44
+[   39.472982] ca80: b5a54c05 ab7acf60 00000001 00000000 006000c0 00000000 00000000 00000000
+[   39.472992] caa0: 00000000 00003502 00000000 00000000 00000001 b4a00000 ffffffff ffffffff
+[   39.473002] cac0: 00000000 00000000 ab7acad0 00000000 00000000 00000020 00000000 00000000
+[   39.473012] cae0: 00000000 00000000 00000000 ab7acf35 ab7af940 00000000 00000000 00000002
+[   39.473022] cb00: b4b03f20 b4a0fa18 00000000 00000007 ab7ad008 b5a54c03 0000000a ab7ad106
+[   39.473033] cb20: 00000013 b4a08d44 b5a54c05 ab7ad008 b5a54c18 01556060 00000001 b4a0fbcc
+[   39.473043] cb40: 00000000 b5a518e4 b5a518e4 b47e37f7 00000000 ab7ad144 00000004 b4a08d44
+[   39.473054] cb60: b5a5190b 00000000 ffffffff 00000006 00000000 00000000 00000000 00000020
+[   39.473064] cb80: 00000000 00000000 00000000 00000003 00000000 ab7acfdd ab7af940 00000000
+[   39.473139] cba0: b5da1510 50435401 6c657069 54656e69 743a3a56 7465535f 65706950 656e696c
+[   39.473152] cbc0: 00000000 ffffffff 00000000 b5a54c18 ab7ad4d8 00000000 00000000 00000002
+[   39.473162] cbe0: b4b03f20 b4a0fa18 00000000 b5a518e4 b5a518e4 00000000 00000000 ffffffff
+[   39.473173] cc00: 00000000 b5a5190f ab7ad510 00000000 00000000 00000002 b4b03f20 b4a0fa18
+[   39.473182] cc20: 00000000 3831312a b5c42d36 b5c401a0 00000000 00000002 00000001 00000000
+[   39.473193] cc40: ab7acd08 00000002 b5d9cff8 b4a2d1d0 ab7acd08 00000008 ab7ad150 b5551a4d
+[   39.473204] cc60: 0000000a ab7af989 00000008 00000026 ab7ad168 b57ff16e b57e1284 ab7af978
+[   39.473214] cc80: 00000026 b4a08d44 b57ff148 00000000 00000008 b4b0379c b4b0379c ab7af978
+[   39.473225] cca0: 006000c0 0000000c ab7ad1a0 b57ff4b4 b57e1284 ab7af9b8 00000001 b4a08d44
+[   39.473235] ccc0: b57ff4e8 ab7ad1a0 b57ff4e9 ffffffff 0000000a b4a0fbcc 00000000 ab7af978
+[   39.473245] cce0: 0000002d b4a08d44 b57ff224 ab7ad1c8 b57ff251 b57ff1ac b57e1284 00000000
+[   39.473255] cd00: 00000001 00000004 00000000 00000000 00000000 00000020 00000000 00000000
+[   39.473265] cd20: 00000000 00000001 00000000 ab7af983 00000001 b4a08d44 b57f390f ab7ad218
+[   39.473275] cd40: b57f3910 ffffffff 0000000a b4a0fbcc b57ff4b4 b57e1284 00000000 00000004
+[   39.473285] cd60: 00000001 00000000 ab7ace30 00000004 b5d9cff8 00000000 00000001 00000002
+[   39.473295] cd80: 00000000 00000000 00000000 00000020 00000000 00000000 00000000 00000001
+[   39.473305] cda0: 00000000 ab7ad1ef 00000035 ab7ad2a8 b57ee568 00000001 00000000 ab7af9b1
+[   39.473315] cdc0: 00000001 b4a08d44 b57ee56a ab7ad2a8 b57ee56a ffffffff 0000000a b4a0fbcc
+[   39.473325] cde0: ab7acea8 00000004 b5d9cff8 b4a2d1d0 ab7acea8 ab7acefc ab7ad294 5bf3ce00
+[   39.473335] ce00: 00000000 00000000 00000001 00000002 00000000 00000000 00000000 00000020
+[   39.473344] ce20: 00000000 00000000 00000000 00000001 00000000 ab7ad27f ab7af940 00000000
+[   39.473354] ce40: 00000000 00000002 b4b03f20 b4a0fa18 00000000 38313231 b57ee531 b57e1284
+[   39.473364] ce60: 00000000 00000004 00000001 00000000 ab7acf38 00000004 b5d9cff8 b4a2d1d0
+[   39.473374] ce80: ab7acf38 ab7acfad ab7ad324 b57e1284 00000000 00000000 00000002 ab7ad2c0
+[   39.473384] cea0: 656e7574 ab7ad2c0 65706950 656e696c 632e5654 203a7070 68435f74 506b6365
+[   39.473394] cec0: 00000003 b4aa75c4 ab7acf38 00000004 00000004 00000001 00000000 b58774a1
+[   39.473404] cee0: 772d6263 00000004 313a646e ab7acee4 00000001 b57e1284 00000009 ab7acf38
+[   39.473416] cf00: 00000076 5bf3ce00 203e005d b587a138 b5877451 b5877385 ab7acf38 b57e1284
+[   39.473426] cf20: 00000000 b5878317 00000002 ab7ad350 00000803 ab7ad350 65706950 656e696c
+[   39.473436] cf40: 632e5654 203a7070 65535f74 72655374 65636976 35343128 3e202930 39323220
+[   39.473447] cf60: 63273220 61772d62 6e616c79 38313a64 5b207c20 5d303a31 70697020 6e696c65
+[   39.473457] cf80: 56452065 5f544e45 56524553 5f454349 4e414843 2d204547 70203e2d 6c657069
+[   39.473467] cfa0: 43656e69 676e6168 00000005 00000000 00000803 00000001 b5da1510 50435401
+[   39.473478] cfc0: 6c657069 54656e69 743a3a56 7465535f 65706950 656e696c 53202d20 74726174
+[   39.473487] cfe0: 74636120 74617669 00000065 00000003 00000001 00000000 ab7ad0c0 00000003
+[   39.473498] d000: b5a54be8 b4a2d1d0 ab7ad0c0 ab7ad119 ab7ad4ac 31353130 00000000 00000000
+[   39.473508] d020: 00000002 00000004 00000001 00000000 ab7ad0f8 00000004 b5a518e4 b4a2d1d0
+[   39.473518] d040: ab7ad0f8 ab7ad148 00000003 b4aa75c4 ab7ad0c0 00000004 00000003 00000001
+[   39.473528] d060: 00000000 b58774a1 6c637865 00000003 61740065 ab7ad06c 00000001 b5a515a4
+[   39.473539] d080: 00000009 ab7ad0c0 0000005a 5bf3ce00 00000004 b587a138 b5877451 b5877385
+[   39.473549] d0a0: ab7ad0c0 b5a515a4 00000000 b5878317 00000002 ab7ad4d8 00000009 ab7ad4d8
+[   39.473559] d0c0: 75626f52 57527473 6b636f4c 7070632e 6e75203a 6b636f6c 32393128 203e2029
+[   39.473570] d0e0: 6f6c6e75 29286b63 3239313a 636f6c20 2f203a6b 2f6e7572 5f535654 68636163
+[   39.473580] d100: 6f6c5f65 75206b63 636f6c6e 2064656b 6c637865 76697375 61740065 313a2928
+[   39.473591] d120: 54203235 732e5356 61447465 54286174 50495356 63614343 315f6568 3a313430
+[   39.473601] d140: 31202c30 00000004 00000000 00000028 b57ff110 b57e1284 b5da2000 00000000
+[   39.473611] d160: b57ff148 00000004 00000000 00000028 39323610 31343631 b5da2000 00000004
+[   39.473621] d180: 00000000 0000002a b57ff4fc b57e1284 b5da2000 00000000 b57ff4a8 b4a2d1d0
+[   39.473631] d1a0: ab7af978 ab7af9b9 ab7afcc4 0000002d 00000000 00000000 00000002 00000000
+[   39.473641] d1c0: b57ff224 b4a2d1d0 ab7af978 ab7af9a5 ab7afcc4 ab7af9d3 00000000 00000000
+[   39.473651] d1e0: 00000002 00000000 00000002 31000000 b57ff8a4 00000004 00000000 00000033
+[   39.473662] d200: b57f3820 b57e1284 b5da2000 00000000 b57f3904 b4a2d1d0 ab7af978 ab7af984
+[   39.473671] d220: ab7afcc4 00000000 00000000 00000000 00000002 000000e3 00000000 ab7ad280
+[   39.473682] d240: b5d8dfe5 b5d9cff8 b57ff0c4 0000000d ab7ad280 000000e5 000000e3 ab7b036c
+[   39.473692] d260: 00000012 ab7af978 b5d8dfe5 b57ff0c4 b5d9cff8 00000012 ab7ad212 317b036c
+[   39.473702] d280: 54746547 00000004 00000000 00000026 b57ee404 b57e1284 b5da2000 00000000
+[   39.473713] d2a0: b57ee530 b4a2d1d0 ab7af978 ab7af9b2 ab7afcc4 ab7ad2f8 00000000 00000000
+[   39.473723] d2c0: 00000002 00000019 ab7ad2f8 00001cd2 000000e4 ab7b036c 00000012 ab7af978
+[   39.473733] d2e0: 63697672 b57eb6d4 b5d9cff8 00000012 b5877412 ab7b036c 68435f74 506b6365
+[   39.473744] d300: 6c657069 44656e69 74636165 74617669 00000065 ab7ad730 43435049 65686361
+[   39.473754] d320: 6c697455 5bf3ce00 b57eb6d4 00000000 0000000c ab7b036c b57e1284 000000e5
+[   39.473764] d340: 00000000 ab7ad388 b5d8dfe5 b5d9cff8 b57eb6d4 0000000c ab7ad388 000005aa
+[   39.473774] d360: 000000e5 ab7b036c 00000012 ab7af978 43435049 b57eb6d4 b5d9cff8 00000012
+[   39.473785] d380: 65532012 ab7b036c 65535f74 72655374 65636976 2c646500 73767420 646e6148
+[   39.473795] d3a0: 315b656c 30303030 6572205d 20644971 0a343031 ab7ad400 b618001c b5a5b000
+[   39.473806] d3c0: 00000005 00000000 00000803 0a9d2d7c ab7ad3d8 00000003 00303a31 54656e69
+[   39.473816] d3e0: 743a3a56 7465535f 65706950 656e696c 74202d20 7543705f 6e657272 70695074
+[   39.473827] d400: 6e696c65 78652065 73747369 ffffff00 00000012 b5a4bae9 01561490 ab7ad4d0
+[   39.473837] d420: fffffff8 ab7ad4d8 ffffffb8 00000012 ffffffc0 017a77b8 ab7ad48c 00000001
+[   39.473848] d440: b6180020 00000001 00000000 00000001 00000001 b6180000 00000001 ab7ad558
+[   39.473858] d460: b618001c b5a5b000 b5a515d2 b5a5176c 00000098 0a9d2cd4 00000098 015614bc
+[   39.473869] d480: 0a9d2ba0 0a9d2b9c 0a9d2b98 0a9d2cbc 00000001 0a9d2cb4 0a9d2cb0 00000004
+[   39.473879] d4a0: 00000004 b5a571dc ab7ad4b0 5bf3ce00 01556060 b5a54782 b5a54b68 b5a515a4
+[   39.473890] d4c0: 01561490 b618005c 017a77b8 01561474 b5a4949f b5a54be8 b5a54782 b5a54b68
+[   39.473900] d4e0: 000000c0 b5a54b68 b4c85adc 00000000 b4e85e18 00000005 00000001 ab7ad568
+[   39.473911] d500: b4e85e18 b4c7b93c ab7ad56c b6198acc 00000001 b4c85adc 00000a1a b4c8a18c
+[   39.473945] d520: b4e85e18 ab7ad56c ab7ad568 00000000 b4e85e18 00000000 000000c9 b5ea0865
+[   39.473957] d540: b5e8e888 b4c85adc 00000000 ab7ad5f0 b11c7db8 00000000 00000000 b4c8a18c
+[   39.473969] d560: b4e85e18 ab7ad5ac 00000000 00000000 ab7ad608 00000000 00000005 ab7ad658
+[   39.473980] d580: b6169774 00000000 ab7ad5f8 b5ea0865 b61695a8 b61995fc ab7ad5f8 b61bbbd4
+[   39.473990] d5a0: 00000048 00000000 00000005 00000000 00000001 b61695a8 00000005 00000000
+[   39.474015] d5c0: b4e85e18 b6169774 b61bb008 00000000 b61ba278 b61995fc b5b29180 00000000
+[   39.474025] d5e0: b5b29180 0000000c b5ee5861 b5d8c365 00000008 b5d8c6dd 01797a30 00000000
+[   39.474035] d600: ab7ad64c 00000006 b4d9af2c 00000001 ab7ad754 ab7ad734 ab7ad73c ab7ad628
+[   39.474045] d620: 00000000 b574fc13 31303030 33303230 35303430 37303630 39303830 31313031
+[   39.474055] d640: 33313231 35313431 37313631 39313831 31323032 33323232 35323432 37323632
+[   39.474065] d660: 39323832 31333033 33333233 35333433 37333633 39333833 31343034 33343234
+[   39.474076] d680: 35343434 37343634 39343834 31353035 33353235 35353435 37353635 00000001
+[   39.474086] d6a0: ab7ad7e4 ab7ad7c4 ab7ad7cc ab7ad6b8 00000000 b574fc13 31303030 33303230
+[   39.474096] d6c0: 35303430 37303630 39303830 31313031 33313231 35313431 37313631 39313831
+[   39.474106] d6e0: 31323032 33323232 35323432 37323632 39323832 31333033 33333233 35333433
+[   39.474117] d700: 37333633 39333833 31343034 33343234 35343434 37343634 39343834 31353035
+[   39.474126] d720: 33353235 35353435 37353635 39353835 31363036 33363236 35363436 37363636
+[   39.474137] d740: 39363836 31373037 33373237 35373437 37373637 39373837 31383038 33383238
+[   39.474147] d760: 35383438 37383638 39383838 31393039 33393239 35393439 ab7ad7ac ab7ad7ac
+[   39.474158] d780: ab7ad7ac ab7ad7b4 0000000c 5bf3ce00 ab7ad7cc b5d8deb9 ab7ad848 b5da119c
+[   39.474168] d7a0: 00000004 b5d8deb9 014cec00 ab7ad848 00000004 b5d8e777 b57eb6d4 b57ee404
+[   39.474178] d7c0: b57ee3f4 ffffffff 0000000d 00000018 0000001b 00000026 00000005 00000000
+[   39.474190] d7e0: 00000803 00300030 00000000 5bf3ce00 00000013 00000000 00000000 01716d30
+[   39.474203] d800: ab7ad8c0 ab7ad888 b57eb6d4 ab7ad8c8 b57ee404 b57ee3f4 014cebf8 b5765d69
+[   39.474214] d820: b57eb6d4 b57ee404 b57ee3f4 ffffffff 0000000d 00000018 0000001b 00000026
+[   39.474226] d840: 000005aa b57ee530 ab7ad8c8 00000001 006000c0 00000000 ab7ad89c ab7ad97c
+[   39.474237] d860: 01716d64 b581d000 00000001 00000001 ab7ad880 b57e1284 006000c0 00000000
+[   39.474248] d880: 016e6e98 01615f78 00000011 01615f00 00010000 00000000 016d2b50 014c4aa8
+[   39.474258] d8a0: 015d25b0 014c4ac0 015fb9c0 0151b4d8 00000000 00000000 00000000 01799068
+[   39.474268] d8c0: ab7ad8c8 00000003 00303a31 545f5356 43545f56 65706950 656e696c 3a3a5654
+[   39.474278] d8e0: 65535f74 72655374 65636976 00000000 ab7ad8e8 ab7ad8e8 00000000 ab7ad928
+[   39.474291] d900: 00000000 00000000 ab7ad900 ab7ad900 00000000 ab7ad914 ab7ad914 00000000
+[   39.474301] d920: ab7ad920 ab7ad920 00000000 00000000 00000000 5bf3ce00 00000000 00000000
+[   39.474311] d940: 00000000 5bf3ce00 00000000 00000000 00000000 b576594d ab7ad97c 00000001
+[   39.474322] d960: 00000022 ab7ada00 ab7ade40 b581d000 b5d42291 b575fe89 00000000 b4d9af8c
+[   39.474333] d980: 00000000 5bf3ce00 017a8eb8 5bf3ce00 ab7ade38 01716d30 ab7ada08 b57749cd
+[   39.474344] d9a0: b57eb6d4 b57f1844 b57e3558 ffffffff 0000000d 00000018 0000001b 00000022
+[   39.474355] d9c0: 000010be b57f09a4 ab7ade40 69656365 006000c0 00000000 01716d64 01592f3c
+[   39.474365] d9e0: ab7ada20 00050edc 696c6570 5654656e 6461202c 73657264 00203a73 00000001
+[   39.474377] da00: 006000c0 00000000 00056fec 00000000 00010000 ffffffff ffffffff 35286574
+[   39.474388] da20: b5da1510 50435401 6c657069 54656e69 743a3a56 7463415f 00657669 303a315b
+[   39.474399] da40: 535b205d 54524154 0000005d 00000000 00000008 b4b0379c b4b0379c 00000002
+[   39.474409] da60: 00000000 00000000 ab7adb08 00000000 b5337000 00000000 00000001 b4a08d44
+[   39.474419] da80: b5b872b6 ab7adf60 b5b872b7 ffffffff 00000001 b61a0000 00000001 b61a0000
+[   39.474429] daa0: 00000001 b61a0000 00000001 b61a0000 00000001 00000000 00000001 b61a0000
+[   39.474441] dac0: 00000001 b61a0000 00000000 00000000 00000000 00000020 00000000 00000000
+[   39.474451] dae0: 00000000 00000001 00000000 ab7adf37 ab7af940 00000000 00000000 00000002
+[   39.474462] db00: b4b03f20 b4a0fa18 b5da1510 50435401 6c657069 54656e69 453a3a56 75636578
+[   39.474472] db20: 75416574 4d6f6964 00657475 b5d4485d 0000000a ab7af9ca 00000007 b4a08d44
+[   39.474482] db40: b5d44874 ab7ae020 b5d44874 00000001 00000010 b4a0fbcc b5877451 b5877385
+[   39.474492] db60: ab7adb80 b5c451d9 00000000 b5878317 00000002 00000000 00000008 b4b0379c
+[   39.474502] db80: b4b0379c 00000005 00001388 0000000a ab7ae088 ab7ae060 0000000a ab7af9a7
+[   39.474512] dba0: 00000010 b4a08d44 b5d9de55 ab7ae088 b5d9de65 ffffffff 0000000a b4a0fbcc
+[   39.474523] dbc0: 00000000 b4a0fa18 00000000 33373234 b5d4483d b5d4415c 00000000 00000004
+[   39.474533] dbe0: 00000001 00000000 00000001 00000004 00000000 00000000 00000000 00000020
+[   39.474543] dc00: 00000000 00000000 00000000 00000001 b5d36128 ab7af440 00000000 b5d36128
+[   39.474553] dc20: b5d36128 ab7af440 b5d36128 b5d8c75f ab7adc94 b6198acc 00000001 b5c7b2ac
+[   39.474564] dc40: 00000642 b5c8094c ab7adc88 ab7adc88 ab7adc88 ab7adc90 00000001 ab7adca0
+[   39.474574] dc60: 37373188 38653339 ab7adc88 00000004 00000000 00000025 b5d441a0 b5d4415c
+[   39.474585] dc80: b5da2000 00000000 b5d44164 b4a2d1d0 ab7af978 ab7af9bf ab7afcc4 b5d8c365
+[   39.474595] dca0: 00000000 00000000 00000002 b4a494b0 00000000 0000000c ab7adcc0 00000001
+[   39.474605] dcc0: ab7a0030 ab7b0514 373731ec 38653339 31303030 00000004 00000000 00000025
+[   39.474616] dce0: b5d441a0 b5d4415c b5da2000 00000000 b5d44164 b4a2d1d0 ab7af978 ab7af9bf
+[   39.474626] dd00: ab7afcc4 37323632 00000000 5bf3ce00 b5d44216 00000000 00000009 ab7b036c
+[   39.474636] dd20: b5d4415c 00000053 00000000 ab7add70 b5d8dfe5 b5d9cff8 b5d44216 00000009
+[   39.474647] dd40: ab7add70 000000a7 00000053 ab7b036c 00000012 ab7af978 00000004 b5d44216
+[   39.474657] dd60: b5d9cff8 00000012 b5b8c512 ab7b036c 73627553 62697263 b5d40065 00000000
+[   39.474667] dd80: 00000009 ab7b036c b5d4415c 00000050 00000000 ab7addd8 b5d8dfe5 b5d9cff8
+[   39.474679] dda0: b5d44216 00000009 ab7addd8 000000a7 00000050 ab7b036c 00000012 ab7af978
+[   39.474691] ddc0: 01716d7c b5d44216 b5d9cff8 00000012 b5b8c512 ab7b036c 73627553 62697263
+[   39.474701] dde0: 00000065 0000002b 00000184 b5b8c64c ab7ade24 ffffffff 00000001 00050ec8
+[   39.474711] de00: 01508874 ab7adea8 01502f28 b5d9a705 00010000 00000000 00000005 00000000
+[   39.474721] de20: 00000803 00303a31 00000005 00000000 00000803 000587e0 ab7ade40 00000003
+[   39.474732] de40: 00303a31 5f56545f 69504354 696c6570 5654656e 5f743a3a 69746341 53206576
+[   39.474742] de60: 75437465 6e657272 756f5374 49656372 006f666e b587006f ab7ade98 b5b82214
+[   39.474753] de80: 00000000 b5878317 017794e0 01600b90 6e694d74 ab7ae2b0 65706950 656e696c
+[   39.474765] dea0: 6d6d6f43 632e6e6f b5da1510 50435401 6c657069 42656e69 3a657361 7465533a
+[   39.474775] dec0: 72756f53 74536563 00657461 38313a64 5b207c20 5d303a31 76457020 3d746e65
+[   39.474785] dee0: 4e455645 49505f54 494c4550 415f454e 56495443 20455441 65764570 3e2d746e
+[   39.474795] df00: 76726573 49656369 38315b64 37363434 37303434 39303733 36313535 205d3531
+[   39.474805] df20: 65764570 3e2d746e 74537674 6d616572 696e285b 005d296c 2c5d305b 71657220
+[   39.474816] df40: 74736575 5b20726f b5005d32 b5b81cb0 b5da2000 00000003 b5b87290 b4a2d1d0
+[   39.474827] df60: ab7af978 ab7af9ae ab7afcc4 5bf3ce00 00000000 00000000 00000002 ab7b036c
+[   39.474838] df80: b5c451d9 00000017 00000000 ab7adfd0 b5d8dfe5 b5d9cff8 b5c485e3 00000010
+[   39.474848] dfa0: ab7adfd0 ab7ae56a 00000001 b4a08d44 b5d9c969 ab7ae490 b5d9c969 ffffffff
+[   39.474858] dfc0: 0000000a b4a0fbcc 0000000d ab7b036c 42746547 55746f6f 61684370 5bf3ce00
+[   39.474868] dfe0: b5b86dbe 00000000 00000010 00000000 38343201 33343030 00000000 00000004
+[   39.474879] e000: 00000000 00000024 b5d4488c b5d4415c b5da2000 00000000 b5d44834 b4a2d1d0
+[   39.474889] e020: ab7af978 ab7af9d1 ab7afcc4 00000002 00000000 00000000 00000002 b5d9c964
+[   39.474900] e040: b5d9c964 53746f6f 00000000 ffffffff 616c5000 3234c969 36393439 30393237
+[   39.474910] e060: 01715148 00000004 00000000 00000021 b5d9ddac b5d9b9c4 b5da2000 00000000
+[   39.474920] e080: b5d9de2c b4a2d1d0 ab7af978 ab7af9b7 ab7afcc4 b5326434 00000000 00000000
+[   39.474930] e0a0: 00000002 00000000 00000010 ab7b036c b5d4415c 00000035 00000000 ab7ae100
+[   39.474940] e0c0: b5d8dfe5 b5d9cff8 0151504c ab7af440 00000000 0151504c 0151504c ab7af440
+[   39.474951] e0e0: 0151504c b5d8c75f ab7ae14c b6198acc 00000001 b5d380a4 000000b0 b5d38114
+[   39.474961] e100: b616a390 ab7ae14c ab7ae148 00000000 0000000a 00000000 000000c9 b52eacd1
+[   39.474971] e120: b52e72d8 b5d380a4 00000000 ab7ae1d0 b11c7db8 00000000 00000000 0151504c
+[   39.474981] e140: 0151504c ab7af440 00000000 00000000 b532ad2c 00000000 00000005 ab7ae238
+[   39.474991] e160: b53f3494 00000000 ab7ae1d8 b52eacd1 00000009 5bf3ce00 00000000 b5d8deb9
+[   39.475002] e180: ab7ae230 b5da119c 00000004 b5d8deb9 014cec00 ab7ae230 00000004 b5d8e777
+[   39.475012] e1a0: b5d44216 b5d441a0 b5d440c0 ffffffff 0000000d 0000001a 0000001d 00000025
+[   39.475023] e1c0: 000000a7 b5d44164 ab7ae230 00003591 00000000 0179089c ab7ae238 b5d3bf51
+[   39.475033] e1e0: 00000000 000000a7 01779468 014cebf8 0151504c 5bf3ce00 0151501c 000000a7
+[   39.475043] e200: 01779468 b5d3cfd7 b5d44216 b5d441a0 b5d440c0 ffffffff 0000000d 0000001a
+[   39.475053] e220: 0000001d 00000025 000000a7 b5d44164 01779468 017793e8 0168c638 b5d40c01
+[   39.475064] e240: ab7ae2a0 017793e8 b5337000 ab7ae250 00003591 5bf3ce00 ab7affff 01716d30
+[   39.475077] e260: b5337000 01515018 b5d3cea9 01716d64 ab7ae328 01716d7c b5d3cea9 b5303a33
+[   39.475087] e280: 0000000d 0000001a 0000001d 00000025 000000a7 b5d44164 01779468 017793e8
+[   39.475098] e2a0: 016d2280 b5b8d901 ab7ae310 017793e8 00000005 ab7ae2b8 00003583 0000ffff
+[   39.475108] e2c0: 0000ffff 5bf3ce00 01716d30 ab7ae320 ab7ae338 01515018 01716d64 ab7ae328
+[   39.475118] e2e0: 01716d7c b5b7f641 b5b8c356 b5b8d954 b5b8d8e8 ffffffff 00000005 00000014
+[   39.475129] e300: 00000017 00000020 000001f5 b5b8d944 ab7ae328 b5d454fc b5b96000 b5d4554c
+[   39.475139] e320: ab7ae328 00000003 00303a31 00000000 00000803 b5d455e8 b5da1510 50435401
+[   39.475149] e340: 6c657069 43656e69 6f6d6d6f 6d3a3a6e 7463415f 74617669 20650065 6547202d
+[   39.475160] e360: 63762074 28666e6f 74636166 5f79726f 65646f6d b5d40029 b5d4577c b5d4579c
+[   39.475171] e380: b5d457b8 b5d457d8 b5d457ec b5d45808 b5d45820 b5d45844 b5d45858 b5d4587c
+[   39.475181] e3a0: b5d45890 b5d458b0 b5d458d0 b5d458e8 b5d458fc b5d45920 b5d45934 b5d45958
+[   39.475192] e3c0: b5d4596c b5d45988 b5d459a0 b5d459c0 b5d459dc b5d459fc b5d45a20 b5d45a34
+[   39.475202] e3e0: b5d45a48 b5d45a6c b5d45a9c b5d45ab8 b5d45ad4 b5d45af0 b5d45b10 b5d45b34
+[   39.475213] e400: b5d45b54 b5d45b74 b5d45ba0 b5d45bc0 b5d45be0 b5d45c00 b5d45c20 b5d45c34
+[   39.475223] e420: b5d45c60 b5d45c90 b5d45cbc b5d45cec b5d45d0c b5d45d2c b5d45d48 b5d45d68
+[   39.475233] e440: b5d45d84 b5d45da0 b5d4a810 00000000 b5d4a810 014cebf8 ab7ae5e4 b5d8c365
+[   39.475244] e460: 00000008 b5d8c6dd b5d45e98 b5d45eb4 b5d45ec8 b5d45ee0 b5d45f0c b5d45f34
+[   39.475256] e480: b5d45f54 b5d45f74 b5d45f90 b5d45fb0 b5d45fd0 b5d45fe4 b5d46004 b5d46024
+[   39.475267] e4a0: b5d46048 b5d46064 b5d4607c b5d46094 b5d460bc b5d460d8 b5d460fc 00000000
+[   39.475277] e4c0: b5d4a810 014cebf8 ab7ae7c4 ab7ae4dc 00003567 00000000 b5d4a810 b581d000
+[   39.475288] e4e0: ab7ae7cc ab7ae4f4 00003519 b5d3bb87 b5d466a8 00000000 b5d4a810 01716d30
+[   39.475299] e500: ab7ae7d4 ab7ae514 00003519 b5d3bb87 b5d466d4 b5d46644 b5d46658 b5d4666c
+[   39.475309] e520: b5d46680 b5d46694 b5d466a8 b5d466b8 b5d466d4 b5d466f0 b5d46704 b5d46720
+[   39.475319] e540: b5d46734 b5d4674c b5d46768 b5d46788 b5d467a4 b5d467c0 b5d467d4 b5d467ec
+[   39.475330] e560: b5d46804 b5d46828 b5d46840 b5d46854 b5d46870 b5d46888 b5d468a4 b5d468bc
+[   39.475340] e580: b5d468d8 b5d468f0 b5d46908 b5d4691c b5d46938 b5d46954 b5d46974 b5d46990
+[   39.475351] e5a0: b5d469a4 b5d469c0 b5d469d4 b5d469e8 b5d469fc b5d46a10 b5d46a20 b5d46a34
+[   39.475361] e5c0: b5d46a48 b5d46a5c b5d46a70 b5d46a80 b5d46a90 b5d46aa8 00000001 ab7ae648
+[   39.475372] e5e0: b5b97000 b5b3ba4c ab7ae64c b6198acc 00000001 b5b3cfbc 00000157 b5b3f1ec
+[   39.475382] e600: b5b97000 ab7ae64c ab7ae648 b5d46bf0 b5d46c08 00000000 000000c9 b5b480dc
+[   39.475392] e620: b5b3cfbc b5b3cfbc 00000000 ab7ae6d0 b11c7db8 00000000 00000000 01716d30
+[   39.475403] e640: ab7ae7d4 b5d8c365 00000000 00000000 b5d46dc8 00000000 00000005 ab7ae738
+[   39.475413] e660: b5b971cc 00000000 ab7ae6d8 b5b480dc b5b97000 b61995fc ab7ae6d8 b61bbbd4
+[   39.475423] e680: 0000000c 00000000 00000005 00000000 00000001 b5b97000 b5d47014 00000000
+[   39.475433] e6a0: b5b97000 b5b971cc b61bb008 00000000 b61ba278 b5d470ec b5d47104 b5d47120
+[   39.475444] e6c0: b5d4713c b5d47158 b5d47170 b5d47188 ffffffff b5d471c0 b5b3cfbc b5b97000
+[   39.475454] e6e0: b5d47218 b5d47234 00000009 5bf3ce00 b5d47298 b5d8deb9 ab7ae7a8 b5da119c
+[   39.475464] e700: 00000004 b5b97000 00000140 b5b960ac ab7af940 b5b4b404 ffffffff 00000000
+[   39.475474] e720: 00000001 b619fbdc 00000000 00000001 00000005 00000000 b5b3cfbc b5b7f4d9
+[   39.475484] e740: 00000005 00000000 00000803 000001a3 01716d30 5bf3ce00 ffffffff ab7ae7cc
+[   39.475494] e760: ab7aed18 000001a3 01716d30 ffffffff ffffffff 00000000 ab7aef3c b5b81231
+[   39.475505] e780: b5b8c356 b5b8dd7c b5b8dd70 ffffffff 0000000d 0000001c 0000001f 00000027
+[   39.475514] e7a0: 000001a3 b5b8cfcc ab7ae7d4 b5d468a4 ffffffff ffffffff 00000000 00000000
+[   39.475525] e7c0: 016949a4 ab7ae7cc 00000003 ab7ae7d4 00000003 00303a31 00000006 5bf3ce00
+[   39.475536] e7e0: 00000018 5bf3ce00 ab7aed18 01716d30 ab7ae8a8 b581d000 ab7ae868 01592f3c
+[   39.475548] e800: 00000000 b5766871 00000000 00000000 00000004 b4a08d44 b4b0b861 ab7aecf8
+[   39.475557] e820: b4b0b861 fffffffc 0000000a b4a0fbcc 00000000 00000000 00000000 00000000
+[   39.475567] e840: 00000000 00000000 00000000 00000000 00050edc 00000000 00000001 00000001
+[   39.475576] e860: 00000000 00000000 00000002 00000020 00000000 00000000 00000000 00000004
+[   39.475587] e880: 00000000 ab7aeccc ab7af940 00000000 00000000 00000000 b4b03f20 b4a0fa18
+[   39.475597] e8a0: 00000000 b4b0b848 b5da1510 50435401 6c657069 54656e69 743a3a56 456e4f5f
+[   39.475608] e8c0: 746e6576 6f632028 2074736e 76455354 2a746e65 76457020 20746e65 00000029
+[   39.475617] e8e0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475627] e900: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475637] e920: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475647] e940: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475656] e960: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475666] e980: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475676] e9a0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475686] e9c0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475695] e9e0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475705] ea00: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475715] ea20: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475725] ea40: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475734] ea60: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.475744] ea80: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 b5d71c8c
+[   39.475755] eaa0: ab7aeba8 ab7aebb0 ab7aebd8 b5d78000 ab7aebb0 ab7aebc8 ab7aef3c b4a2d1d0
+[   39.475765] eac0: ab7b036c ab7b0378 ab7b03ac 00000000 00000000 00000000 00000002 00000000
+[   39.475774] eae0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 31353032
+[   39.475785] eb00: 00000000 ab7aec00 0000026e 0000003c b5a72098 00000064 ab7af440 ab5b0000
+[   39.475795] eb20: ab7aef3c b4a2d1d0 ab7aec00 ab7aec08 ab7aed50 00000000 b5d7cf8c 00000000
+[   39.475805] eb40: b4c71000 00000001 ab7aed50 00000000 0171fd00 017793e8 ab7aeba8 ab7aebc0
+[   39.475815] eb60: b5d71c8c b4a0d108 00000000 ab7aeba8 ab7aebc0 ab7aeb84 b5d78000 b5d60d65
+[   39.475826] eb80: b5d71c8c ab7aebb0 b5d78000 ab7aecb4 ab7aecd0 00000001 00000012 ab7aebe0
+[   39.475836] eba0: ab7aebe0 00000001 ab7aebb0 0000000c 62632732 7961772d 646e616c 00000000
+[   39.475847] ebc0: ab7aebc8 00000000 62632700 7961772d 646e616c 00000000 ab7aebe0 00000000
+[   39.475857] ebe0: 62632700 7961772d 646e616c 00000000 ab7aebf8 0000000b 2d626327 6c796177
+[   39.475867] ec00: 00646e61 b4a37d7c 00000000 00000000 b5da27f8 00000000 ab7aec80 00000001
+[   39.475877] ec20: 00000001 00000000 ab7aec30 016003c8 b4a37878 ab7aec40 ab7aec84 00000000
+[   39.475888] ec40: 00000015 00000000 016003a0 b5da27f8 00000000 b5d60bcd b5d71c8c 01773bd4
+[   39.475898] ec60: 00000000 b5da27f8 00000001 10624dd3 000f4240 01773bd4 ab7aef3c b4a37fbc
+[   39.475908] ec80: 00000027 00000000 2e339360 00000001 00000001 b5d96ab7 00000026 2e3393fc
+[   39.475918] eca0: 00000000 01773bc4 b5da27f8 00000001 00000005 00000000 00000803 01773bd4
+[   39.475929] ecc0: 00000000 5bf3ce00 00000000 ab7aed18 01778b88 b5da2000 ab7aed50 ab7aed18
+[   39.475939] ece0: ab7af440 ab5b0000 ab7aef3c b5ce0511 b5ce0535 017793e8 01778b88 b5d90a11
+[   39.475949] ed00: ab7aed08 00000000 00000000 00000000 00000000 00000000 00000000 017793e8
+[   39.475959] ed20: b0699440 00003519 00000000 00000000 00000001 00000000 ffffffff ffffffff
+[   39.475969] ed40: 00000000 00000000 ab7aed50 0000000c 62632731 7961772d 646e616c 00000000
+[   39.475979] ed60: 00000012 00000000 00000000 00000000 00000000 5bf3ce00 00000000 01773b88
+[   39.475990] ed80: 01778b88 b5da2000 012c272b ab7af440 ab7af440 b5d904a3 01773b88 b4b1a64c
+[   39.476000] eda0: ab5b1000 000000af ab7af440 b5d96ba1 00000000 b4a386e0 ab7af654 b4a38844
+[   39.476010] edc0: 00000000 ab7af440 00000000 696c6720 203a6362 72687470 20646165 63617473
+[   39.476021] ede0: 32203a6b 00313530 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476031] ee00: 00000000 00000000 00000000 00000000 00000000 00000000 9f09f687 80d09c9f
+[   39.476041] ee20: 00200000 b4b1a64c ab5b1000 00000152 ab7af440 ab7af440 ab5b0000 ab7aef3c
+[   39.476051] ee40: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476061] ee60: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476071] ee80: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476081] eea0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476091] eec0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476100] eee0: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476110] ef00: 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   39.476120] ef20: 00000000 00000000 00000000 00000000 00000000 000001b3 b0496788 b4aa7f2c
+[   39.476128] -----------------------------------------------------------
+[   39.478230] [kpi_fault_info] [k] 0 -> write function call
+[   39.478251] [kpi_fault_info] [k] 0 -> p:0xb4a3a6dc l:0xb4a3a6d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:619
+[   39.478271] [kpi_fault_info] [k] PC Start: 0xb49bc000 Offset: 0x0007e6dc
+[   39.478283] [kpi_fault_info] [k] d_path : [/usr/lib/libc-2.40.so]
+[   39.478291] [kpi_fault_info] [k] exe d_path : [/usr/bin/tvs-daemon]
+[   39.478298] [kpi_fault_info] [k] LR Start: 0xb49bc000 Offset: 0x0007e6d0
+[   39.478306] [kpi_fault_info] [K] start time:5001090582, end time:39477192240
+[   39.478342] [Pid:2051][VDLP COREDUMP] SIGNR:6
+[   39.484927] [Extended-Mincore] do_minimal_core called for signal 6 and comm PipelineTV and group_leader_comm tvs-daemon
+[   39.484956] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   39.488632] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.488662] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.504411] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.504442] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.513721] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.513757] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.522704] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.522738] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.537570] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.537601] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.540155] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.540190] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.547389] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.547421] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.550687] lwipc: [  695     data-service] c#0 '/tmp/source_service_ready', status=1
+[   39.550715] lwipc: [  695     data-service] wake-up, event=<null>, ret=4
+[   39.591876] [ALSA-CTRL] audio level start: put 1 [990:data-service]
+[   39.689221] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   39.715176] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   39.715199] [D/SOC_KMLBX]Write[1]0x00B1FFFF
+[   39.715207] [D/SOC_KMLBX]Write[2]0x00000000
+[   39.715214] [D/SOC_KMLBX]Write[3]0x000000B1
+[   39.715220] [D/SOC_KMLBX]Write[4]0x00000000
+[   39.715227] [D/SOC_KMLBX]Write[5]0x00000000
+[   39.715233] [D/SOC_KMLBX]Write[6]0x00000000
+[   39.715240] [D/SOC_KMLBX]Write[7]0x00000000
+[   39.715248] [MC:S][39.7151][2224][fault_TH] FF FF B1 00 00 00 00 00 B1
+[   39.722188] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   39.722947] [MC:A][39.7222]Boot status: 0xB4, 0xB4, 0xB4, 0xB4, 0xB4
+[   39.722989] [MC:A][39.7222] FF FF B1 B4 B4 B4 B4 B4 35
+[   39.723978] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   39.723991] [D/SOC_KMLBX]Write[1]0x006DFFFF
+[   39.723999] [D/SOC_KMLBX]Write[2]0x00000000
+[   39.724006] [D/SOC_KMLBX]Write[3]0x0000006D
+[   39.724012] [D/SOC_KMLBX]Write[4]0x00000000
+[   39.724019] [D/SOC_KMLBX]Write[5]0x00000000
+[   39.724025] [D/SOC_KMLBX]Write[6]0x00000000
+[   39.724025] [MC:S][39.7239][2224][fault_TH] FF FF 6D 00 00 00 00 00 6D
+[   39.724032] [D/SOC_KMLBX]Write[7]0x00000000
+[   39.735553] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   39.735625] [MC:A][39.7355] FF FF 6D 00 00 00 00 00 6D
+[   39.738753] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   39.738779] [D/SOC_KMLBX]Write[1]0x00B1FFFF
+[   39.738781] [MC:S][39.7387][2224][fault_TH] FF FF B1 00 00 00 00 00 B1
+[   39.738787] [D/SOC_KMLBX]Write[2]0x00000000
+[   39.738794] [D/SOC_KMLBX]Write[3]0x000000B1
+[   39.738801] [D/SOC_KMLBX]Write[4]0x00000000
+[   39.738807] [D/SOC_KMLBX]Write[5]0x00000000
+[   39.738814] [D/SOC_KMLBX]Write[6]0x00000000
+[   39.738820] [D/SOC_KMLBX]Write[7]0x00000000
+[   39.744746] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   39.744847] [MC:A][39.7447]Boot status: 0xB4, 0xB4, 0xB4, 0xB4, 0xB4
+[   39.744880] [MC:A][39.7447] FF FF B1 B4 B4 B4 B4 B4 35
+[   39.750659] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   39.750686] [D/SOC_KMLBX]Write[1]0x006DFFFF
+[   39.750694] [D/SOC_KMLBX]Write[2]0x00000000
+[   39.750690] [MC:S][39.7506][2224][fault_TH] FF FF 6D 00 00 00 00 00 6D
+[   39.750700] [D/SOC_KMLBX]Write[3]0x0000006D
+[   39.750707] [D/SOC_KMLBX]Write[4]0x00000000
+[   39.750714] [D/SOC_KMLBX]Write[5]0x00000000
+[   39.750720] [D/SOC_KMLBX]Write[6]0x00000000
+[   39.750727] [D/SOC_KMLBX]Write[7]0x00000000
+[   39.762269] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   39.762358] [MC:A][39.7622] FF FF 6D 00 00 00 00 00 6D
+[   39.880194] lwipc: [ 2185      bms-service] c#0 '/tmp/fms_ready', status=1
+[   39.880230] lwipc: [ 2185      bms-service] wake-up, event=<null>, ret=4
+[   39.904196] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   39.975551] lwipc: [ 2185      bms-service] c#0 '/tmp/dbus_launch', status=1
+[   39.975578] lwipc: [ 2185      bms-service] wake-up, event=<null>, ret=4
+[   40.005562] lwipc: [ 2185      bms-service] c#0 '/tmp/dbus_launch', status=1
+[   40.005605] lwipc: [ 2185      bms-service] wake-up, event=<null>, ret=4
+[   40.005887] lwipc: [ 2185      bms-service] c#0 '/tmp/deviced-ready', status=1
+[   40.005901] lwipc: [ 2185      bms-service] wake-up, event=<null>, ret=4
+[   40.017002] lwipc: [ 2185      bms-service] c#0 '/tmp/deviced-ready', status=1
+[   40.017029] lwipc: [ 2185      bms-service] wake-up, event=<null>, ret=4
+[   40.021165] [I/SOC_KVD]
+[   40.113048] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   40.116602] input: voice_app_keyboard as /devices/virtual/input/input17
+[   40.129158] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[   40.232445] lwipc: [ 2111        voice-app] c#0 '/tmp/dbus_launch', status=1
+[   40.232478] lwipc: [ 2111        voice-app] wake-up, event=<null>, ret=4
+[   40.232738] lwipc: [ 2111        voice-app] c#0 '/tmp/deviced-ready', status=1
+[   40.232752] lwipc: [ 2111        voice-app] wake-up, event=<null>, ret=4
+[   40.317142] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   40.499479] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   40.529116] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   40.681134] [I/SOC_KVD]
+[   40.681346] [V4L2-HDMISW][65:kworker/3:1][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[   40.699221] [Verification correct][/opt/usr/apps/org.tizen.voice-client/bin/voice-client].Level:3
+[   40.723171] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   40.733129] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   40.739420] [Verification correct][/opt/usr/apps/org.tizen.voice-client/lib/libbixby_proxy.so].Level:3
+[   40.779599] [SetupSignatureContext] Uses sha256-ce hash algorithm
+[   40.784520] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   40.784537] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[   40.784545] [D/SOC_KMLBX]Write[2]0x00000000
+[   40.784552] [D/SOC_KMLBX]Write[3]0x00000018
+[   40.784558] [D/SOC_KMLBX]Write[4]0x00000000
+[   40.784565] [D/SOC_KMLBX]Write[5]0x00000000
+[   40.784571] [D/SOC_KMLBX]Write[6]0x00000000
+[   40.784577] [D/SOC_KMLBX]Write[7]0x00000000
+[   40.784614] [MC:S][40.7845][303][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[   40.788828] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[   40.788874] [MC:A][40.7888] FF FF 29 13 00 00 00 00 3C
+[   40.805063] [Verification correct][/opt/usr/apps/org.tizen.voice-client/lib/libcapi-context-engine.so.1].Level:3
+[   40.888322] [M/SOC_KCHIP]\x016(/proc/sdp_chip_ids_ma) called
+[   40.937115] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   40.965955] [IRQMON] CPU0:  203ms( 7369/ 3559/ 1117|ffe00000.gpu    _54|)  CPU1:  173ms( 5348/ 6736/ 6640|mmc0            _35|)  CPU2:  246ms( 4695/ 1971/ 1885|AUD_TOP_DO      _67|)  CPU3:  414ms( 6719/ 2033/  936|AUD_KRU_0       _68|)
+[   40.966018] [SOFTIRQ_MON] ==================================================
+[   40.966026] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[   40.966032] [SOFTIRQ_MON] ==================================================
+[   40.966040] [SOFTIRQ_MON] TASKLET CPU2: total=200484 us, count=482, max=1207 us [kernel]
+[   40.966049] [SOFTIRQ_MON]   Action:
+[   41.141123] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   41.153247] TMU: temperature = 57 'C
+[   41.153271] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   41.345213] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   41.365402] [I/SOC_KVD]
+[   41.394606] lwipc: [ 2273     voice-client] c#0 '/tmp/fms_ready', status=1
+[   41.394635] lwipc: [ 2273     voice-client] wake-up, event=<null>, ret=4
+[   41.546747] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   41.723302] kdbus: timeout(sync), S[P:1737:1737(context-aware-s) C:173 @40.22]->D[P:990:695(common-daemon-b) C:136 @40.22]
+[   41.754656] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   41.961048] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   42.029205] [I/SOC_KVD]
+[   42.036536] lwipc: [    1          systemd] D '/run/systemd/targets/vdtizen-bootseq-predelayed.target'
+[   42.069862] lwipc: [ 2280          ewaiter] D '/tmp/predelayed_target_start'
+[   42.115618] kdbus: timeout(sync), S[P:1737:1737(context-aware-s) C:173 @40.60]->D[P:990:695(common-daemon-b) C:136 @40.60]
+[   42.118144] lwipc: [ 2279        resourced] c#0 '/tmp/fms_ready', status=1
+[   42.118170] lwipc: [ 2279        resourced] wake-up, event=<null>, ret=4
+[   42.141934] [LMF] lv1 threshold set : 150 MB
+[   42.142026] [LMF] lv2 threshold set : 130 MB
+[   42.142096] [LMF] leave threshold set : 200 MB
+[   42.142190] [LMF] high threshold set : 250 MB
+[   42.142259] [LMF] extramem_alloc threshold set : 1000 MB
+[   42.142376] [LMF] panic_ratelimit_interval : 20000
+[   42.142446] [LMF] panic_ratelimit_burst : 8
+[   42.161206] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   42.173158] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   42.260441] [LMF] lowmemnotify_poll (66%, Used 521MB, Swapfree 502 MB, Free 20MB, Available 267MB, extramem_alloc)
+[   42.260500] MemTotal: 807924 kB HighTotal: 279632 kB HighFree: 676 kB LowTotal: 528292 kB LowFree: 20548 kB SwapTotal: 524892 kB SwapFree: 514668 kB
+[   42.262872] VmallocUsed:      121168 kB
+[   42.262917] CMAFree:        652 kB CMAUsed-DMA:      676 kB
+[   42.312417] [bptime] process open : pvr-service(2278)
+[   42.324921] lwipc: [ 2278      pvr-service] c#0 '/tmp/fms_ready', status=1
+[   42.324956] lwipc: [ 2278      pvr-service] wake-up, event=<null>, ret=4
+[   42.331764] [bptime] process released : pvr-service(2278)
+[   42.365221] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   42.367105] [LMF] lowmemnotify_poll (65%, Used 518MB, Swapfree 499 MB, Free 21MB, Available 270MB, high          )
+[   42.367146] MemTotal: 807924 kB HighTotal: 279632 kB HighFree: 2132 kB LowTotal: 528292 kB LowFree: 20180 kB SwapTotal: 524892 kB SwapFree: 511852 kB
+[   42.367954] VmallocUsed:      121168 kB
+[   42.367990] CMAFree:       2004 kB CMAUsed-DMA:      676 kB
+[   42.501193] [PMUMON] Core:[63.9%/65.8%/72.8%/68.8%] IPC:[0.34/0.32/0.35/0.36] Stall:[43%/43%/41%/41%] BW:[ 160/ 177/ 201/ 166]
+[   42.569171] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   42.625953] [D/SOC_AUD].[(p__4--)(s__0--)(   ?--)(n _0--)(n__0--)(N_R7--)(N_R7--)(N_R7--)[N_R7--](   ?--)][xxAxxAxxA][0|0|84|43]
+[   42.701145] [I/SOC_KVD]
+[   42.773155] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   42.977160] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   43.181172] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   43.197109] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[   43.223943] kdbus: timeout(sync), S[P:1737:1737(context-aware-s) C:173 @41.72]->D[P:990:695(common-daemon-b) C:136 @41.72]
+[   43.261339] [V4L2-HDMISW][65:kworker/3:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[   43.361186] [I/SOC_KVD]
+[   43.385169] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   43.529282] [bptime] process released : gmain(1880)
+[   43.589119] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   43.793110] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   43.997144] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   44.045186] [I/SOC_KVD]
+[   44.201105] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   44.225112] [D/SOC_THERMAL]TMU: NORMAL polling. 56'C
+[   44.354988] BH[E]:can't opendir /proc/2273/task (No such file or directory)
+[   44.370459] [BT_MONITOR-1225][__bt_notify_callback][Version:OneMain-26.10.23-1:add bt-adapter enabled check for dbus delay] notified isDebug=0 Mediatek 7668 BT Combo Chip(26090820)
+[   44.371841] [BT_MONITOR-1225][__bt_notify_callback]2026-12-22 21:12:32
+[   44.405352] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   44.609111] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   44.701202] [I/SOC_KVD]
+[   44.724589] kdbus: timeout(sync), S[P:1737:1737(context-aware-s) C:173 @43.22]->D[P:990:695(common-daemon-b) C:136 @43.22]
+[   44.813109] [Extended-Mincore] [PipelineTV | 2051] Waiting for get_coredump_config to return..
+[   44.997230] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[   44.997253] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[   44.997261] [D/SOC_KMLBX]Write[2]0x00000000
+[   44.997268] [D/SOC_KMLBX]Write[3]0x00000018
+[   44.997276] [D/SOC_KMLBX]Write[4]0x00000000
+[   44.997283] [D/SOC_KMLBX]Write[5]0x00000000
+[   44.997290] [D/SOC_KMLBX]Write[6]0x00000000
+[   44.997296] [D/SOC_KMLBX]Write[7]0x00000000
+[   44.997334] [MC:S][44.9972][303][kthread_watchdo] FF FF 18 00 00 00 00 00 18
