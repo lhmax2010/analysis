@@ -641,3 +641,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   (tztv-tuner a6a08552ef815fd182e5a058cdd02e01); movw/movt atsc 5643, drv 1338.
 - Note: the earlier "GCC uses literal pools, 0 MOVW" was measured on tztv-media pq (q107); GCC also uses movw/movt for
   other code -> the movw/movt difference is per code base, not absolute (keep in the report wording).
+
+## 34. s100 DONE (12-23 07:08 PST): recommended vdlinux shelve 14596850 (TEST-ONLY)
+- 14596850 = 25 files of 14582983 (content verified identical) + linux-6.12/arch/arm/include/asm/module.lds.h
+  (#ifndef CONFIG_ARM_UNWIND: SECTIONS { /DISCARD/ : { *(.ARM.exidx) *(.ARM.exidx.*) *(.ARM.extab) *(.ARM.extab.*) } }).
+- The 25 files of 14582983 had stayed opened in the client; reverted with -k (shelf 14582983 verified unchanged).
+- Next: r1v8 REC=14596850 on the GCC server -> QB (4). After QB: check (4) .ko have no .ARM.exidx (q112-style) and
+  that kernel-devel scripts/module.lds carries the discard (external modules).
