@@ -436,3 +436,6 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   every file looked "deleted upstream" -> 0 files merged; head built WITHOUT our edits and failed exactly where 14585305
   fixes it (Si2151_kernelTunerDriver.c:810 -Werror,-Wself-assign) -> confirms the shelve is still needed on head.
   Fix `${f#"$T/"}` (q96's table printed full paths for the same reason; its revision data were correct). sha 7f9111777d58.
+- s97 run 3 (prefix fixed): 16 files merged cleanly, 2 *_GPL.c dropped (deleted upstream), 1 conflict in
+  Common_ISDB/Silabs_L0_Connection.c -> stopped, nothing built/shelved. q98 (read-only, sha d6e1b09ceefa) prints the
+  conflict and checks whether our _GPL.c edits must move into the head Silabs_L0_Connection.c (HQ merged the split files).
