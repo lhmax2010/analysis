@@ -396,3 +396,8 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Reading: tuner wrapper module fails to load on both images (product license/export design issue, not LLVM) -> no
   tuner -> ATV assert whenever ATV starts. LLVM shows it at boot, GCC 1219.1 at 2796 s (why later: 0014b task 4).
   The W taint has the same cause on both (WARN path differs only by symbol order). Request 0014b to verify on board.
+- User 21:43: HQ's newest GCC Lite image surely does not have this -> find WHY (old code in our manifest?). Our package
+  list has tztv-tuner from MAIN `//TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-tuner/...@14379278`
+  (from the first -Os QB list); many other Lite packages come from the Lite branch `[Pre2026]/[26_Tizen_Lite_Prj]/.../1GUHD`.
+  q94 (sha 814e9103a60c): newest HQ PRECEDENCE Lite snapshots + 1117.2 + our b946: tuner rpm VCS (path@CL), module
+  licenses, load simulation; P4 tztv-tuner history after 14379278, Lite-branch path, MODULE_LICENSE per CL.
