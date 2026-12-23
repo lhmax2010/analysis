@@ -260,8 +260,11 @@ class Boot:
                 self.capture('B-vmalloc', "grep -Ei 'module|\\[[^]]+\\]' /proc/vmallocinfo")
                 self.capture('B-slab', 'cat /proc/slabinfo')
         self.log('B complete')
-        for name, cmd in [('time',''), ('blame','blame | head -20'), ('chain','critical-chain')]:
-            self.capture('D-'+name,'systemd-analyze '+cmd)
+        for name, cmd in [('time',''), ('blame','blame'), ('chain','critical-chain')]:
+            data = self.capture('D-'+name,'systemd-analyze '+cmd)
+            if name == 'blame':
+                self.save('D-blame', ''.join(data.splitlines(True)[:20]))
+        self.capture('D-manager', 'systemctl show -p KernelTimestampMonotonic -p UserspaceTimestampMonotonic -p FinishTimestampMonotonic -p InitRDTimestampMonotonic')
         self.log('D complete')
 
     def full(self):

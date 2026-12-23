@@ -19,3 +19,7 @@ The 600 s capture shared B’s first cache drop. Full smaps was streamed to a te
 ## DRYRUN • B
 
 5/5 vd_memps and meminfo captures plus first verbose output and kernel totals. After the first transition, the next four were within 0.43 s of target. [CSV](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/vd_memps.csv) · [kernel](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/kernel.csv) · [slab](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/slab-top15.csv). VmallocUsed is absent in this kernel's meminfo, available in vd_memps. The separate vmallocinfo fields were read during the same sampling windows.
+
+## DRYRUN • D
+
+**Blocked.** systemd-analyze-244-0.armv7l is present but all three commands fail to resolve `utmp_put_init_process` (version SD_SHARED). The original blame pipeline masked the exit code. The script now takes 20 lines on the workstation. A read-only systemctl show fallback recorded monotonic microseconds, userspace 4,460,936 and finish 112,828,106. There is no verified blame or critical chain. Do not mix fallback timestamps and systemd-analyze results across images.
