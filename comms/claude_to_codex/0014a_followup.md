@@ -48,3 +48,22 @@ history, update/download dirs (e.g. /opt/usr/globalapps, apps_rw, tpk caches), l
 When image (1) (HQ base 1216.5, product kernel) exists: user flashes (1) → first boot observed 30 min (OOBE as the user does
 it) → 3 reboots x 12 min; then user flashes (3) → identical procedure. Write the exact procedure and what to capture so
 the two runs are comparable (same USB, network, input source, timing).
+
+## Update (Claude, after q92 — vendor source of the WARN)
+`kernel/module/main.c:1247` (vdlinux @14565580, not touched by our shelves) is in `inherit_taint()`:
+```
+if (mod->using_gplonly_symbols) {
+    pr_err("[GPL_WARNING]%s: module using GPL-only symbols uses symbols %s from proprietary module %s.\n", ...);
+    WARN_ON(1);          /* line 1247 */
+    return false;        /* resolve_symbol() then does NOT resolve that symbol */
+}
+if (!test_bit(TAINT_PROPRIETARY_MODULE, &mod->taints)) {
+    pr_warn("[GPL_WARNING]%s: module uses symbols %s from proprietary module %s, inheriting taint.\n", ...);
+    WARN_ON(1);          /* line 1254 */
+```
+So each of the 43 WARNs = one symbol that a GPL module using GPL-only symbols could NOT resolve from a proprietary module
+(the module load then normally fails with "Unknown symbol"). For B, add: every `[GPL_WARNING]` line and every
+`Unknown symbol` / `disagrees about version` / `module ... failed` line of the boot (dmesg -r, /dev/kmsg, console level),
+which module failed to load, and whether that module is present in `lsmod` / `/proc/modules` after boot. Relate it to the
+PipelineTV abort at 38 s (A): is the failing module a tuner/demod/audio/video driver PipelineTV needs?
+Claude runs the same check statically on the GCC and LLVM module sets (q93).

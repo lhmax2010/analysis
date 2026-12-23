@@ -377,3 +377,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Claude: q92 (vendor main.c:1247 source, P4 read-only, sha 5bd7348ad165); needs the 20261222.3 QB artifacts URL for
   package diff vs b688 (http://repos.vd.sec.samsung.net/priv/168.219.236.23:81/PRV/builds/b688/19698688/artifacts/
   TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1/) and debuginfo rpms to USB.
+- QB artifacts (user, 12-22): 20261222.3 = b946/19714946 (host 168.219.246.225), 20261222.2 = b955/19714955 (host
+  168.219.236.22); both base A, build.conf @14518614, product 1117.2, 2243/2243 OK, 0 errors. (3) = 20261222.3 (board
+  BUILD_ID); 20261222.2 presumably (4) (to confirm).
+- q92 (verified): main.c:1247 (vdlinux @14565580 #16, not in our shelve) = inherit_taint(): GPL-only-symbol module uses a
+  symbol of a proprietary module -> pr_err [GPL_WARNING] + WARN_ON(1) + return false (symbol NOT resolved); :1254 = GPL
+  module uses proprietary symbols -> WARN + inherits P. 43 WARNs = 43 unresolved symbols -> a module load probably fails.
+  Next q93 (static simulation on all .ko of LLVM 1222.3 vs GCC 1219.1 / product 1117.2, sha 2be291bc6173); 0014a updated.
