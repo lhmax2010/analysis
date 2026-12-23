@@ -597,3 +597,8 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   -> nothing to compile -> NOT a missing-MLGO case. All compiled .ko of image (3) are clang via kbuild with MLGO.
 - s99 (sha 4a4fbdaa9c04): fresh gbs.conf per image (product repo of that QB + its base only), check the s98 L rpms first
   (fingerprint, license, load, vermagic == shipped b946 tztv-tuner-perf) -> L_READY, rebuild G (and L if needed).
+- 12-23 06:24 user rule: an unwind/debug feature that the GCC build has must NOT be removed. Candidate R-a (drop
+  .ARM.exidx from clang modules) passes this rule: GCC 14.2 modules have no .ARM.exidx at all (q107, 0 B); kernel uses
+  UNWINDER_FRAME_POINTER (b946 .config) so module exidx is only read with CONFIG_ARM_UNWIND (source check of
+  arch/arm/kernel/module.c + vmlinux.lds.h still to do); userspace coredumps untouched. Board check before proposing:
+  WARN/oops backtrace through a clang module function still symbolized.
