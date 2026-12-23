@@ -432,3 +432,7 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   all 5 manifests (GCCKernel_B Os/O2: package only; LLVMKernel_A, LLVMKernelRec_A, LLVMKernel_B: package + shelve 14585305 -> TUNER_CL).
 - s97 run 1 stopped at the gate: l58/gbs-A.conf is not base A 20261221.2 (older base). Fix: take the gbs conf that contains
   20261221.2 (q74/gbs-A2.conf, as s78 used). Patched in place -> sha a2f853bba9b8.
+- s97 run 2: my bug: `${f#$T/}` treats the [MAIN]-style brackets in the depot path as a glob class, so no prefix was cut and
+  every file looked "deleted upstream" -> 0 files merged; head built WITHOUT our edits and failed exactly where 14585305
+  fixes it (Si2151_kernelTunerDriver.c:810 -Werror,-Wself-assign) -> confirms the shelve is still needed on head.
+  Fix `${f#"$T/"}` (q96's table printed full paths for the same reason; its revision data were correct). sha 7f9111777d58.
