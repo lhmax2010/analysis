@@ -122,10 +122,25 @@ class Export:
         if str(hz) not in kernel.splitlines():
             raise ValueError('auxv and getconf disagree')
         metrics = {}
+        statuses = []
         for name in ('coremark','dhry','whet','micro'):
             for i in range(1, 6 if name == 'micro' else 4):
-                for k, v in score(name, self.read('E-'+name+str(i)), hz).items():
+                label = 'E-'+name+str(i)
+                try:
+                    data = self.read(label)
+                    result = score(name,data,hz)
+                except (FileNotFoundError, ValueError, AttributeError) as error:
+                    detail = str(error)
+                    if (self.src/(label+'.txt')).exists() and 'Operation not permitted' in data:
+                        detail = 'execution denied'
+                    statuses.append([name,i,'INVALID',detail])
+                    continue
+                statuses.append([name,i,'OK',''])
+                for k, v in result.items():
                     metrics.setdefault(k, []).append(v)
+        self.table('benchmark-status',['binary','trial','status','detail'],statuses)
+        if any(row[2] != 'OK' for row in statuses):
+            metrics.clear()
         self.table('benchmarks', ['metric','n','min','median','max','r1','r2','r3','r4','r5'],
                    [[k,len(a),min(a),median(a),max(a),*a,*['']*(5-len(a))] for k,a in metrics.items()])
 

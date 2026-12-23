@@ -23,3 +23,9 @@ The 600 s capture shared B’s first cache drop. Full smaps was streamed to a te
 ## DRYRUN • D
 
 **Blocked.** systemd-analyze-244-0.armv7l is present but all three commands fail to resolve `utmp_put_init_process` (version SD_SHARED). The original blame pipeline masked the exit code. The script now takes 20 lines on the workstation. A read-only systemctl show fallback recorded monotonic microseconds, userspace 4,460,936 and finish 112,828,106. There is no verified blame or critical chain. Do not mix fallback timestamps and systemd-analyze results across images.
+
+## DRYRUN • E
+
+**Blocked by executable signing.** The on-board hashes matched the four frozen binaries. All 14 attempts returned 126 (Operation not permitted). The kernel logged `[Verification fail] file /tmp/lite0015/… is not signed. Sign it.` for every attempt. No code executed and there are no scores. [Trial status](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/benchmark-status.csv) · [kernel evidence](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/E-denials.txt.gz). No change to enforcement. The kit now stops E on the first denial.
+
+The approved TV signing process is required before real measurements. Unsigned inputs and build.txt are frozen at `/home/toolchain/Desktop/temp/input-backups/20261223/0015/frozen/` on the workstation. Retain the signed set once and pin its resulting hashes separately for all three images. Dhrystone uses the board's 250 Hz timebase in the CSV conversion. No device performance or duration can be inferred from rejected invocations.

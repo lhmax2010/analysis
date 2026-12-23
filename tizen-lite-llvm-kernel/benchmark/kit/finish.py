@@ -36,6 +36,9 @@ def benchmarks(b):
                 b.check_network(name+str(i))
             label = 'E-'+name+str(i)
             data = b.capture(label, 'cd '+TEMP+' && '+command, 180)
+            if 'Operation not permitted' in data:
+                b.capture('E-denials', "dmesg | grep -F '/tmp/lite0015/' | tail -20")
+                raise RuntimeError('executable rejected, stop benchmark attempts')
             required = {'coremark':'Correct operation validated', 'dhry':'Dhrystones per Second:',
                         'whet':'Double Precision Whetstones:', 'micro':'read_MB_per_s='}
             if required[name] not in data or 'ERROR!' in data:
