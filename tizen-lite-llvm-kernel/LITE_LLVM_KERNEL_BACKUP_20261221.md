@@ -488,3 +488,9 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - User 04:41: HQ also compares packages and images -> add. q102 (sha see reply): per-package installed/rpm size from
   repodata for (1)(2)(3)+prod 1117.2, deltas (1)->(3), (1)->(2), prod->(1); PERF image dir file sizes + members of the
   PERF tar.gz (streamed). Report sections: package size table, image/partition size table, kernel size (q101), idle memory.
+- User 04:45: no new QB, INSTALL the fixed tztv-tuner on each flashed image. s98 (sha see backup reply) builds in parallel:
+  G = plain @14425620 with GCC against QB b297's tztv-kernel-devel (for images (1) and (2): same vdlinux line; module flags
+  come from the kernel build, not build.conf), L = s97 merged tree with clang against QB b946's kernel-devel (image (3));
+  checks compiler (.comment), license, load simulation, vermagic. Per image in 0015: after OOBE Codex installs the matching
+  rpm (save old files), reboots, verifies tztv_tuner_atsc + DVB frontend, then measures. Report limitation: tztv-tuner
+  replaced on top of the QB images (same CL 14425620 in all, built locally against each image's kernel).
