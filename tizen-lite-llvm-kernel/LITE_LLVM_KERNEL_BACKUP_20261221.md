@@ -414,3 +414,12 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   spec/BuildRequires diff, files changed. Then update tztv-tuner in all manifests (Lite rule: latest CL).
 - Wider lesson: every package-only line pinned from the first -Os QB list and the 1117.2 product snapshot is a month old;
   other coredumps may have the same cause (to check after the tuner fix).
+- 0014b (Codex, verified on board, 482b59d): one TEST insmod of tztv_tuner_atsc failed: 57 GPL rejections, 57 WARN
+  main.c:1247, 57 Unknown symbol (err -2) = q93 exactly. Tuner platform device unbound, DVB adapter0 without frontend,
+  libtv-player 0 tuners. Chain closed: old tztv-tuner CL -> module not loaded -> no tuner -> ATV assert.
+- q95 (verified): license Proprietary -> GPL in all tztv_tuner_api_common.c by CL 14425620 (2026-11-04, auto-integrated
+  from FET COSMOS @14424274, also deletes *_GPL.c split files). Head of INT tztv-tuner = 14577234 (12-17). spec
+  Version/BuildRequires/Requires unchanged 14379278 -> head.
+- Complication: images (3)/(4) carry our clang-fix shelve 14585305 on tztv-tuner, based on 14379278. Moving to head needs
+  a rebased shelve (old shelved files would revert HQ's newer files, possibly the license line). q96 (sha aaf79b273e02)
+  checks the shelve's files vs upstream changes and local LLVM kernel-devel rpms for a test build.
