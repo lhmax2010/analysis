@@ -631,3 +631,13 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - s100 (sha 8d13a8e0b931): combined TEST-ONLY vdlinux shelve for (4) = 14582983 files + module.lds.h discard block.
   r1v8 (GCC server, sha 4b4901c7e786): (4) vdlinux shelve 14582983 -> REC CL.
 - 0016 sent to Codex: coredump inventory/root cause on image 3, tuner rpm install (Part C), -mno-movt user-space proxy (Part D).
+
+## 33. s99c DONE (verified 12-23 07:00 PST): fixed tuner rpms for the board
+- W gbs/s99-20261223T144541Z. Both: license GPL, load check OK (1247=0 1254=0 denied=0), vermagic MATCH shipped
+  "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ".
+- G (GCC 14.2, b297 kernel-devel, images (1)/(2)): tztv-tuner-perf md5 a4e61f40cf5d736a39626d4dd79a4aea
+  (tztv-tuner 7fe0120121eaa57565202a2b1ae52c31). GCC emits MOVW/MOVT here too (atsc 4497, drv 703), no .ARM.exidx.
+- L (clang 22.1.8 + MLGO, b946 kernel-devel, image (3)): tztv-tuner-perf md5 3fa0472d9e8452f07823bd8bdf921eb0
+  (tztv-tuner a6a08552ef815fd182e5a058cdd02e01); movw/movt atsc 5643, drv 1338.
+- Note: the earlier "GCC uses literal pools, 0 MOVW" was measured on tztv-media pq (q107); GCC also uses movw/movt for
+  other code -> the movw/movt difference is per code base, not absolute (keep in the report wording).
