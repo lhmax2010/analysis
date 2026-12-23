@@ -430,3 +430,5 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   @14577234), drop files deleted upstream, local GBS (base A, build.conf @14518614, LLVM kernel from d3/krepo), load check of
   every tuner .ko vs kernel Module.symvers, then new TEST-ONLY shelve (TUNER_CL). Afterwards r1v7: tztv-tuner -> @14577234 in
   all 5 manifests (GCCKernel_B Os/O2: package only; LLVMKernel_A, LLVMKernelRec_A, LLVMKernel_B: package + shelve 14585305 -> TUNER_CL).
+- s97 run 1 stopped at the gate: l58/gbs-A.conf is not base A 20261221.2 (older base). Fix: take the gbs conf that contains
+  20261221.2 (q74/gbs-A2.conf, as s78 used). Patched in place -> sha a2f853bba9b8.
