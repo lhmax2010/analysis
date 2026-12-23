@@ -1,0 +1,688 @@
+[Identity]
+39fec379-3e25-439b-bdb4-0eec99fab654
+3326.27 11177.29
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+[system] db/sdk/develop/mode = Int32: 1
+
+[SDB and tuner]
+$ id -u; sha256sum /lib/modules/linux/kernel/tztv_tuner*.ko
+0
+f2acf08cfe32e6be92845521533852c1234b1e2f4d97323943ec4e1952b48f90  /lib/modules/linux/kernel/tztv_tuner.ko
+46b0a5a5b801ffc841a607b05c10517075c899b110ac5f99e359defdd682a452  /lib/modules/linux/kernel/tztv_tuner_drv.ko
+
+[kzram.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState kzram.service
+Result=exit-code
+NRestarts=0
+ExecMainStatus=255
+ExecStart={ path=/usr/bin/kzram.sh ; argv[]=/usr/bin/kzram.sh ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:07 PST] ; stop_time=[Wed 2026-12-23 07:18:00 PST] ; pid=827 ; code=exited ; status=255 }
+Id=kzram.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/kzram.service
+DropInPaths=
+
+[bpftool.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState bpftool.service
+Result=exit-code
+NRestarts=0
+ExecMainStatus=1
+ExecStart={ path=/usr/bin/irq_storm ; argv[]=/usr/bin/irq_storm ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:03 PST] ; stop_time=[Wed 2026-12-23 07:18:04 PST] ; pid=1404 ; code=exited ; status=1 }
+Id=bpftool.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/bpftool.service
+DropInPaths=
+
+[buds-conn-manager.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState buds-conn-manager.service
+Result=exit-code
+NRestarts=0
+ExecMainStatus=1
+ExecStart={ path=/usr/apps/buds-conn-manager/bin/buds-conn-manager ; argv[]=/usr/apps/buds-conn-manager/bin/buds-conn-manager ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:05 PST] ; stop_time=[Wed 2026-12-23 07:18:09 PST] ; pid=1468 ; code=exited ; status=1 }
+Id=buds-conn-manager.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/buds-conn-manager.service
+DropInPaths=
+
+[ses-usb-installer@sda1.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState ses-usb-installer@sda1.service
+Result=exit-code
+NRestarts=0
+ExecMainStatus=81
+ExecStart={ path=/usr/bin/ses-usb-installer.sh ; argv[]=/usr/bin/ses-usb-installer.sh sda1 ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:08 PST] ; stop_time=[Wed 2026-12-23 07:18:11 PST] ; pid=1590 ; code=exited ; status=81 }
+Id=ses-usb-installer@sda1.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/ses-usb-installer@.service
+DropInPaths=
+
+[aifw-data-manager.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState aifw-data-manager.service
+Result=exit-code
+NRestarts=5
+ExecMainStatus=203
+ExecStart={ path=/usr/bin/aifw-data-managerd ; argv[]=/usr/bin/aifw-data-managerd ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:18 PST] ; stop_time=[Wed 2026-12-23 07:18:18 PST] ; pid=2033 ; code=exited ; status=203 }
+Id=aifw-data-manager.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/aifw-data-manager.service
+DropInPaths=
+
+[vdca-update.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState vdca-update.service
+Result=exit-code
+NRestarts=0
+ExecMainStatus=1
+ExecStart={ path=/usr/apps/ca-manager/update_emp_vdca.sh ; argv[]=/usr/apps/ca-manager/update_emp_vdca.sh ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:20 PST] ; stop_time=[Wed 2026-12-23 07:18:21 PST] ; pid=2146 ; code=exited ; status=1 }
+Id=vdca-update.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/vdca-update.service
+DropInPaths=
+
+[security-emdaemon.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState security-emdaemon.service
+Result=exit-code
+NRestarts=0
+ExecMainStatus=0
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:08 PST] ; stop_time=[Wed 1969-12-31 16:00:10 PST] ; pid=961 ; code=exited ; status=0 }
+ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep 100 ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:11 PST] ; stop_time=[Wed 2026-12-23 07:19:40 PST] ; pid=1149 ; code=exited ; status=0 }
+ExecStartPost={ path=/usr/bin/EMdaemon ; argv[]=/usr/bin/EMdaemon ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:19:40 PST] ; stop_time=[Wed 2026-12-23 07:19:40 PST] ; pid=2988 ; code=exited ; status=23 }
+Id=security-emdaemon.service
+ActiveState=failed
+FragmentPath=/usr/lib/systemd/system/security-emdaemon.service
+DropInPaths=
+
+[app2sd-server.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState app2sd-server.service
+Result=success
+NRestarts=0
+ExecMainStatus=0
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/md/dm-mod.ko ; ignore_errors=yes ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/md/dm-crypt.ko ; ignore_errors=yes ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+ExecStart={ path=/bin/app2sd-server ; argv[]=/bin/app2sd-server ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=app2sd-server.service
+ActiveState=inactive
+FragmentPath=/usr/lib/systemd/system/app2sd-server.service
+DropInPaths=
+
+[com.samsung.tv.context-aware-service.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState com.samsung.tv.context-aware-service.service
+Result=exit-code
+NRestarts=163
+ExecMainStatus=255
+ExecStart={ path=/usr/bin/app_launcher ; argv[]=/usr/bin/app_launcher -s com.samsung.tv.context-aware-service ; ignore_errors=no ; start_time=[Wed 2026-12-23 08:13:05 PST] ; stop_time=[Wed 2026-12-23 08:13:15 PST] ; pid=1005 ; code=exited ; status=255 }
+Id=com.samsung.tv.context-aware-service.service
+ActiveState=activating
+FragmentPath=/usr/lib/systemd/system/com.samsung.tv.context-aware-service.service
+DropInPaths=
+
+[sshd.service]
+$ systemctl show -p Id,FragmentPath,DropInPaths,ExecCondition,ExecStartPre,ExecStart,ExecStartPost,ExecReload,ExecStop,ExecStopPost,Result,ExecMainStatus,NRestarts,ActiveState sshd.service
+Result=success
+NRestarts=1
+ExecMainStatus=0
+ExecStartPre={ path=/usr/sbin/sshd-gen-keys-start ; argv[]=/usr/sbin/sshd-gen-keys-start ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:20 PST] ; stop_time=[Wed 2026-12-23 07:18:20 PST] ; pid=2116 ; code=exited ; status=0 }
+ExecStart={ path=/usr/sbin/sshd ; argv[]=/usr/sbin/sshd -D $SSHD_OPTS ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:18:20 PST] ; stop_time=[n/a] ; pid=2120 ; code=(null) ; status=0/0 }
+ExecReload={ path=/bin/kill ; argv[]=/bin/kill -HUP $MAINPID ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=sshd.service
+ActiveState=active
+FragmentPath=/usr/lib/systemd/system/sshd.service
+DropInPaths=
+
+[Owner /bin/app2sd-server]
+$ if test -e /bin/app2sd-server || test -L /bin/app2sd-server; then printf 'present '; readlink -f /bin/app2sd-server; else echo absent; fi; /usr/bin/rpm -qf /bin/app2sd-server; true
+present /usr/bin/app2sd-server
+app2usb-plugin-tv-1.6.1-1.armv7l
+
+[Canonical owner /bin/app2sd-server]
+$ /usr/bin/rpm -qf /usr/bin/app2sd-server; true
+app2usb-plugin-tv-1.6.1-1.armv7l
+
+[Owner /bin/kill]
+$ if test -e /bin/kill || test -L /bin/kill; then printf 'present '; readlink -f /bin/kill; else echo absent; fi; /usr/bin/rpm -qf /bin/kill; true
+present /usr/bin/kill
+coreutils-6.9-15.3.armv7l
+
+[Canonical owner /bin/kill]
+$ /usr/bin/rpm -qf /usr/bin/kill; true
+coreutils-6.9-15.3.armv7l
+
+[Owner /dev/kzram0]
+$ if test -e /dev/kzram0 || test -L /dev/kzram0; then printf 'present '; readlink -f /dev/kzram0; else echo absent; fi; /usr/bin/rpm -qf /dev/kzram0; true
+absent
+error: file /dev/kzram0: No such file or directory
+
+[Owner /dev/zram0]
+$ if test -e /dev/zram0 || test -L /dev/zram0; then printf 'present '; readlink -f /dev/zram0; else echo absent; fi; /usr/bin/rpm -qf /dev/zram0; true
+present /dev/zram0
+file /dev/zram0 is not owned by any package
+
+[Owner /etc/sysmount/iniz/iniz-plt]
+$ if test -e /etc/sysmount/iniz/iniz-plt || test -L /etc/sysmount/iniz/iniz-plt; then printf 'present '; readlink -f /etc/sysmount/iniz/iniz-plt; else echo absent; fi; /usr/bin/rpm -qf /etc/sysmount/iniz/iniz-plt; true
+present /etc/sysmount/iniz/iniz-plt
+sysmount-plt-debug-0-1.armv7l
+
+[Owner /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko]
+$ if test -e /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko || test -L /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko; then printf 'present '; readlink -f /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko; else echo absent; fi; /usr/bin/rpm -qf /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko
+file /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko is not owned by any package
+
+[Canonical owner /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko]
+$ /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko; true
+file /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko is not owned by any package
+
+[Owner /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko]
+$ if test -e /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko || test -L /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko; then printf 'present '; readlink -f /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko; else echo absent; fi; /usr/bin/rpm -qf /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko
+file /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko is not owned by any package
+
+[Canonical owner /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko]
+$ /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko; true
+file /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko is not owned by any package
+
+[Owner /lib/modules/linux/kernel/drivers/md/dm-crypt.ko]
+$ if test -e /lib/modules/linux/kernel/drivers/md/dm-crypt.ko || test -L /lib/modules/linux/kernel/drivers/md/dm-crypt.ko; then printf 'present '; readlink -f /lib/modules/linux/kernel/drivers/md/dm-crypt.ko; else echo absent; fi; /usr/bin/rpm -qf /lib/modules/linux/kernel/drivers/md/dm-crypt.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko
+file /lib/modules/linux/kernel/drivers/md/dm-crypt.ko is not owned by any package
+
+[Canonical owner /lib/modules/linux/kernel/drivers/md/dm-crypt.ko]
+$ /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko; true
+file /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko is not owned by any package
+
+[Owner /lib/modules/linux/kernel/drivers/md/dm-mod.ko]
+$ if test -e /lib/modules/linux/kernel/drivers/md/dm-mod.ko || test -L /lib/modules/linux/kernel/drivers/md/dm-mod.ko; then printf 'present '; readlink -f /lib/modules/linux/kernel/drivers/md/dm-mod.ko; else echo absent; fi; /usr/bin/rpm -qf /lib/modules/linux/kernel/drivers/md/dm-mod.ko; true
+absent
+error: file /lib/modules/linux/kernel/drivers/md/dm-mod.ko: No such file or directory
+
+[Owner /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko]
+$ if test -e /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko || test -L /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko; then printf 'present '; readlink -f /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko; else echo absent; fi; /usr/bin/rpm -qf /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko
+file /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko is not owned by any package
+
+[Canonical owner /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko]
+$ /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko; true
+file /usr/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko is not owned by any package
+
+[Owner /opt/media/USBDriveA1/ses_tpk]
+$ if test -e /opt/media/USBDriveA1/ses_tpk || test -L /opt/media/USBDriveA1/ses_tpk; then printf 'present '; readlink -f /opt/media/USBDriveA1/ses_tpk; else echo absent; fi; /usr/bin/rpm -qf /opt/media/USBDriveA1/ses_tpk; true
+absent
+error: file /opt/media/USBDriveA1/ses_tpk: No such file or directory
+
+[Owner /opt/usr/apps/appbinarymanager/default]
+$ if test -e /opt/usr/apps/appbinarymanager/default || test -L /opt/usr/apps/appbinarymanager/default; then printf 'present '; readlink -f /opt/usr/apps/appbinarymanager/default; else echo absent; fi; /usr/bin/rpm -qf /opt/usr/apps/appbinarymanager/default; true
+present /opt/usr/apps/appbinarymanager/default
+appbinary-manager-0.0.1-1.armv7l
+
+[Owner /opt/usr/apps/appbinarymanager/default/empVDCA.img]
+$ if test -e /opt/usr/apps/appbinarymanager/default/empVDCA.img || test -L /opt/usr/apps/appbinarymanager/default/empVDCA.img; then printf 'present '; readlink -f /opt/usr/apps/appbinarymanager/default/empVDCA.img; else echo absent; fi; /usr/bin/rpm -qf /opt/usr/apps/appbinarymanager/default/empVDCA.img; true
+absent
+error: file /opt/usr/apps/appbinarymanager/default/empVDCA.img: No such file or directory
+
+[Owner /prd/usr/bin/lists/index.json]
+$ if test -e /prd/usr/bin/lists/index.json || test -L /prd/usr/bin/lists/index.json; then printf 'present '; readlink -f /prd/usr/bin/lists/index.json; else echo absent; fi; /usr/bin/rpm -qf /prd/usr/bin/lists/index.json; true
+present /prd/usr/bin/lists/index.json
+fastboot-resource-0.1.2-0.armv7l
+
+[Owner /prd/usr/bin/lists/index_ew.json]
+$ if test -e /prd/usr/bin/lists/index_ew.json || test -L /prd/usr/bin/lists/index_ew.json; then printf 'present '; readlink -f /prd/usr/bin/lists/index_ew.json; else echo absent; fi; /usr/bin/rpm -qf /prd/usr/bin/lists/index_ew.json; true
+present /prd/usr/bin/lists/index_ew.json
+fastboot-resource-0.1.2-0.armv7l
+
+[Owner /sbin/init]
+$ if test -e /sbin/init || test -L /sbin/init; then printf 'present '; readlink -f /sbin/init; else echo absent; fi; /usr/bin/rpm -qf /sbin/init; true
+present /usr/sbin/init.wrapper
+system-plugin-tv-0.0.1-64.armv7l
+
+[Canonical owner /sbin/init]
+$ /usr/bin/rpm -qf /usr/sbin/init.wrapper; true
+system-plugin-tv-0.0.1-64.armv7l
+
+[Owner /sbin/iniz]
+$ if test -e /sbin/iniz || test -L /sbin/iniz; then printf 'present '; readlink -f /sbin/iniz; else echo absent; fi; /usr/bin/rpm -qf /sbin/iniz; true
+present /etc/sysmount/iniz/iniz-plt
+sysmount-plt-debug-0-1.armv7l
+
+[Canonical owner /sbin/iniz]
+$ /usr/bin/rpm -qf /etc/sysmount/iniz/iniz-plt; true
+sysmount-plt-debug-0-1.armv7l
+
+[Owner /sbin/insmod]
+$ if test -e /sbin/insmod || test -L /sbin/insmod; then printf 'present '; readlink -f /sbin/insmod; else echo absent; fi; /usr/bin/rpm -qf /sbin/insmod; true
+present /usr/bin/kmod
+kmod-compat-34-2.3.armv7l
+
+[Canonical owner /sbin/insmod]
+$ /usr/bin/rpm -qf /usr/bin/kmod; true
+kmod-34-2.3.armv7l
+
+[Owner /sys/block/kzram0]
+$ if test -e /sys/block/kzram0 || test -L /sys/block/kzram0; then printf 'present '; readlink -f /sys/block/kzram0; else echo absent; fi; /usr/bin/rpm -qf /sys/block/kzram0; true
+absent
+error: file /sys/block/kzram0: No such file or directory
+
+[Owner /sys/fs/bpf]
+$ if test -e /sys/fs/bpf || test -L /sys/fs/bpf; then printf 'present '; readlink -f /sys/fs/bpf; else echo absent; fi; /usr/bin/rpm -qf /sys/fs/bpf; true
+absent
+error: file /sys/fs/bpf: No such file or directory
+
+[Owner /sys/kernel/btf/vmlinux]
+$ if test -e /sys/kernel/btf/vmlinux || test -L /sys/kernel/btf/vmlinux; then printf 'present '; readlink -f /sys/kernel/btf/vmlinux; else echo absent; fi; /usr/bin/rpm -qf /sys/kernel/btf/vmlinux; true
+absent
+error: file /sys/kernel/btf/vmlinux: No such file or directory
+
+[Owner /usr/apps/buds-conn-manager/bin/buds-conn-manager]
+$ if test -e /usr/apps/buds-conn-manager/bin/buds-conn-manager || test -L /usr/apps/buds-conn-manager/bin/buds-conn-manager; then printf 'present '; readlink -f /usr/apps/buds-conn-manager/bin/buds-conn-manager; else echo absent; fi; /usr/bin/rpm -qf /usr/apps/buds-conn-manager/bin/buds-conn-manager; true
+present /usr/apps/buds-conn-manager/bin/buds-conn-manager
+buds-conn-manager-1.0-0.armv7l
+
+[Owner /usr/apps/ca-manager/update_emp_vdca.sh]
+$ if test -e /usr/apps/ca-manager/update_emp_vdca.sh || test -L /usr/apps/ca-manager/update_emp_vdca.sh; then printf 'present '; readlink -f /usr/apps/ca-manager/update_emp_vdca.sh; else echo absent; fi; /usr/bin/rpm -qf /usr/apps/ca-manager/update_emp_vdca.sh; true
+present /usr/apps/ca-manager/update_emp_vdca.sh
+ca-manager-1.0.4-0.armv7l
+
+[Owner /usr/bin/EMdaemon]
+$ if test -e /usr/bin/EMdaemon || test -L /usr/bin/EMdaemon; then printf 'present '; readlink -f /usr/bin/EMdaemon; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/EMdaemon; true
+present /usr/bin/EMdaemon
+EngineeringMode-1.0-1.armv7l
+
+[Owner /usr/bin/aifw-data-managerd]
+$ if test -e /usr/bin/aifw-data-managerd || test -L /usr/bin/aifw-data-managerd; then printf 'present '; readlink -f /usr/bin/aifw-data-managerd; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/aifw-data-managerd; true
+absent
+aifw-data-manager-1.0.1-0.armv7l
+
+[Owner /usr/bin/app_launcher]
+$ if test -e /usr/bin/app_launcher || test -L /usr/bin/app_launcher; then printf 'present '; readlink -f /usr/bin/app_launcher; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/app_launcher; true
+present /usr/bin/app_launcher
+aul-0.83.34-1.armv7l
+
+[Owner /usr/bin/fastinit]
+$ if test -e /usr/bin/fastinit || test -L /usr/bin/fastinit; then printf 'present '; readlink -f /usr/bin/fastinit; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/fastinit; true
+present /usr/bin/fastinit
+fastboot-0.2.0-0.armv7l
+
+[Owner /usr/bin/irq_storm]
+$ if test -e /usr/bin/irq_storm || test -L /usr/bin/irq_storm; then printf 'present '; readlink -f /usr/bin/irq_storm; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/irq_storm; true
+present /usr/bin/irq_storm
+vd_memps-0.3.5-1.armv7l
+
+[Owner /usr/bin/kzram.sh]
+$ if test -e /usr/bin/kzram.sh || test -L /usr/bin/kzram.sh; then printf 'present '; readlink -f /usr/bin/kzram.sh; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/kzram.sh; true
+present /usr/bin/kzram.sh
+kzram-perf-1-2.1.armv7l
+
+[Owner /usr/bin/ses-usb-installer.sh]
+$ if test -e /usr/bin/ses-usb-installer.sh || test -L /usr/bin/ses-usb-installer.sh; then printf 'present '; readlink -f /usr/bin/ses-usb-installer.sh; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/ses-usb-installer.sh; true
+present /usr/bin/ses-usb-installer.sh
+ses-common-4.0.26-1.armv7l
+
+[Owner /usr/bin/sleep]
+$ if test -e /usr/bin/sleep || test -L /usr/bin/sleep; then printf 'present '; readlink -f /usr/bin/sleep; else echo absent; fi; /usr/bin/rpm -qf /usr/bin/sleep; true
+present /usr/bin/sleep
+coreutils-6.9-15.3.armv7l
+
+[Owner /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko]
+$ if test -e /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko || test -L /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko; then printf 'present '; readlink -f /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko
+file /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko is not owned by any package
+
+[Owner /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko]
+$ if test -e /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko || test -L /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko; then printf 'present '; readlink -f /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko
+file /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko is not owned by any package
+
+[Owner /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko]
+$ if test -e /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko || test -L /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko; then printf 'present '; readlink -f /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko; true
+present /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko
+file /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko is not owned by any package
+
+[Owner /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko]
+$ if test -e /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko || test -L /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko; then printf 'present '; readlink -f /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko; true
+absent
+error: file /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko: No such file or directory
+
+[Owner /usr/lib/systemd/system/aifw-data-manager.service]
+$ if test -e /usr/lib/systemd/system/aifw-data-manager.service || test -L /usr/lib/systemd/system/aifw-data-manager.service; then printf 'present '; readlink -f /usr/lib/systemd/system/aifw-data-manager.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/aifw-data-manager.service; true
+present /usr/lib/systemd/system/aifw-data-manager.service
+aifw-data-manager-1.0.1-0.armv7l
+
+[Owner /usr/lib/systemd/system/app2sd-server.service]
+$ if test -e /usr/lib/systemd/system/app2sd-server.service || test -L /usr/lib/systemd/system/app2sd-server.service; then printf 'present '; readlink -f /usr/lib/systemd/system/app2sd-server.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/app2sd-server.service; true
+present /usr/lib/systemd/system/app2sd-server.service
+app2usb-plugin-tv-1.6.1-1.armv7l
+
+[Owner /usr/lib/systemd/system/bpftool.service]
+$ if test -e /usr/lib/systemd/system/bpftool.service || test -L /usr/lib/systemd/system/bpftool.service; then printf 'present '; readlink -f /usr/lib/systemd/system/bpftool.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/bpftool.service; true
+present /usr/lib/systemd/system/bpftool.service
+vd_memps-0.3.5-1.armv7l
+
+[Owner /usr/lib/systemd/system/buds-conn-manager.service]
+$ if test -e /usr/lib/systemd/system/buds-conn-manager.service || test -L /usr/lib/systemd/system/buds-conn-manager.service; then printf 'present '; readlink -f /usr/lib/systemd/system/buds-conn-manager.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/buds-conn-manager.service; true
+present /usr/lib/systemd/system/buds-conn-manager.service
+buds-conn-manager-1.0-0.armv7l
+
+[Owner /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service]
+$ if test -e /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service || test -L /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service; then printf 'present '; readlink -f /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service; true
+present /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service
+com.samsung.tv.context-aware-service-2.6.012-1.armv7l
+
+[Owner /usr/lib/systemd/system/kzram.service]
+$ if test -e /usr/lib/systemd/system/kzram.service || test -L /usr/lib/systemd/system/kzram.service; then printf 'present '; readlink -f /usr/lib/systemd/system/kzram.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/kzram.service; true
+present /usr/lib/systemd/system/kzram.service
+kzram-perf-1-2.1.armv7l
+
+[Owner /usr/lib/systemd/system/security-emdaemon.service]
+$ if test -e /usr/lib/systemd/system/security-emdaemon.service || test -L /usr/lib/systemd/system/security-emdaemon.service; then printf 'present '; readlink -f /usr/lib/systemd/system/security-emdaemon.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/security-emdaemon.service; true
+present /usr/lib/systemd/system/security-emdaemon.service
+EngineeringMode-1.0-1.armv7l
+
+[Owner /usr/lib/systemd/system/ses-usb-installer@.service]
+$ if test -e /usr/lib/systemd/system/ses-usb-installer@.service || test -L /usr/lib/systemd/system/ses-usb-installer@.service; then printf 'present '; readlink -f /usr/lib/systemd/system/ses-usb-installer@.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/ses-usb-installer@.service; true
+present /usr/lib/systemd/system/ses-usb-installer@.service
+ses-common-4.0.26-1.armv7l
+
+[Owner /usr/lib/systemd/system/sshd.service]
+$ if test -e /usr/lib/systemd/system/sshd.service || test -L /usr/lib/systemd/system/sshd.service; then printf 'present '; readlink -f /usr/lib/systemd/system/sshd.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/sshd.service; true
+present /usr/lib/systemd/system/sshd.service
+openssh-9.9p1-0.armv7l
+
+[Owner /usr/lib/systemd/system/vdca-update.service]
+$ if test -e /usr/lib/systemd/system/vdca-update.service || test -L /usr/lib/systemd/system/vdca-update.service; then printf 'present '; readlink -f /usr/lib/systemd/system/vdca-update.service; else echo absent; fi; /usr/bin/rpm -qf /usr/lib/systemd/system/vdca-update.service; true
+present /usr/lib/systemd/system/vdca-update.service
+ca-manager-1.0.4-0.armv7l
+
+[Owner /usr/sbin/sshd]
+$ if test -e /usr/sbin/sshd || test -L /usr/sbin/sshd; then printf 'present '; readlink -f /usr/sbin/sshd; else echo absent; fi; /usr/bin/rpm -qf /usr/sbin/sshd; true
+present /usr/sbin/sshd
+openssh-9.9p1-0.armv7l
+
+[Owner /usr/sbin/sshd-gen-keys-start]
+$ if test -e /usr/sbin/sshd-gen-keys-start || test -L /usr/sbin/sshd-gen-keys-start; then printf 'present '; readlink -f /usr/sbin/sshd-gen-keys-start; else echo absent; fi; /usr/bin/rpm -qf /usr/sbin/sshd-gen-keys-start; true
+present /usr/sbin/sshd-gen-keys-start
+openssh-9.9p1-0.armv7l
+
+[VCS EngineeringMode-1.0-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' EngineeringMode-1.0-1.armv7l; true
+EngineeringMode 1.0-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/SECURITY/Security/EngineeringMode#vbs-EngineeringMode-20261007.060922-0-14322155
+
+[VCS aifw-data-manager-1.0.1-0.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' aifw-data-manager-1.0.1-0.armv7l; true
+aifw-data-manager 1.0.1-0 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/MULTIMEDIA/Aifw/aifw-data-manager#14250485
+
+[VCS app2usb-plugin-tv-1.6.1-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' app2usb-plugin-tv-1.6.1-1.armv7l; true
+app2usb-plugin-tv 1.6.1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/APPFW/Appfw/app2usb-plugin-tv#13441569
+
+[VCS appbinary-manager-0.0.1-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' appbinary-manager-0.0.1-1.armv7l; true
+appbinary-manager 0.0.1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/WEB/Ws-sef/appbinarymanager#vbs-appbinarymanager-20261024.014147-0-14385475
+
+[VCS aul-0.83.34-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' aul-0.83.34-1.armv7l; true
+aul 0.83.34-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/COMMON/Profile/platform/core/appfw/aul-1#14572352
+
+[VCS buds-conn-manager-1.0-0.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' buds-conn-manager-1.0-0.armv7l; true
+buds-conn-manager 1.0-0 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/INTERACTION/AISound/buds-conn-manager#vbs-buds-conn-manager-20261028.192235-0-14400631
+
+[VCS ca-manager-1.0.4-0.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' ca-manager-1.0.4-0.armv7l; true
+ca-manager 1.0.4-0 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/SECURITY/Security/ca-manager#13414964
+
+[VCS com.samsung.tv.context-aware-service]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' com.samsung.tv.context-aware-service; true
+com.samsung.tv.context-aware-service 2.6.012-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/INTERACTION/Context-Aware/context-aware-framework#vbs-context-aware-framework-20261024.194327-0-14386684
+
+[VCS com.samsung.tv.context-aware-service-2.6.012-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' com.samsung.tv.context-aware-service-2.6.012-1.armv7l; true
+com.samsung.tv.context-aware-service 2.6.012-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/INTERACTION/Context-Aware/context-aware-framework#vbs-context-aware-framework-20261024.194327-0-14386684
+
+[VCS coreutils-6.9-15.3.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' coreutils-6.9-15.3.armv7l; true
+coreutils 6.9-15.3 //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/product/upstream/coreutils#vbs-coreutils-20261214.144817-0-13584803
+
+[VCS fastboot-0.2.0-0.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' fastboot-0.2.0-0.armv7l; true
+fastboot 0.2.0-0 //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PLATFORM/SYSTEM/Bootservice/FastBoot#14428679
+
+[VCS fastboot-resource-0.1.2-0.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' fastboot-resource-0.1.2-0.armv7l; true
+fastboot-resource 0.1.2-0 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSTEM/Bootservice/FastBoot-resource#vbs-FastBoot-resource-20261009.083539-0-14332740
+
+[VCS kmod-34-2.3.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' kmod-34-2.3.armv7l; true
+kmod 34-2.3 //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/kmod#vbs-kmod-20261214.144453-0-13584803
+
+[VCS kmod-compat-34-2.3.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' kmod-compat-34-2.3.armv7l; true
+kmod-compat 34-2.3 //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/kmod#vbs-kmod-20261214.144453-0-13584803
+
+[VCS kzram-perf-1-2.1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' kzram-perf-1-2.1.armv7l; true
+kzram-perf 1-2.1 //TIZEN/[MAIN]/[BASE2026_Prj]/[INT]/VD_PKGS/kzram#vbs-kzram-20251017.105456-0-13223260
+
+[VCS openssh-9.9p1-0.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' openssh-9.9p1-0.armv7l; true
+openssh 9.9p1-0 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/TESTAUTOMATION/Tomato/openssh#12537549
+
+[VCS ses-common-4.0.26-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' ses-common-4.0.26-1.armv7l; true
+ses-common 4.0.26-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/SERVICE_ENABLER/ses-common#13629422
+
+[VCS sysmount-plt-debug-0-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' sysmount-plt-debug-0-1.armv7l; true
+sysmount-plt-debug 0-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/SYSARCH/Sysarch/bsp/sysmount-plt#vbs-sysmount-plt-20261022.204939-0-14380736
+
+[VCS system-plugin-tv-0.0.1-64.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' system-plugin-tv-0.0.1-64.armv7l; true
+system-plugin-tv 0.0.1-64 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/SYSTEM/System-fw/system-plugin-tv#14126244
+
+[VCS tztv-kernel-perf]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' tztv-kernel-perf; true
+tztv-kernel-perf 1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux#14565580
+
+[VCS vd_memps-0.3.5-1.armv7l]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' vd_memps-0.3.5-1.armv7l; true
+vd_memps 0.3.5-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/VDLINUX/CSP/vd_memps#14391292
+
+[VCS vdlinux-usb-modules-perf]
+$ /usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' vdlinux-usb-modules-perf; true
+vdlinux-usb-modules-perf 2.0-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/usb/vdlinux-usb-modules#vbs-vdlinux-usb-modules-20261014.184128-0-14350434
+
+[Missing-file inventory]
+$ LC_ALL=C /usr/bin/rpm -qal | grep -Ei '(^|/)(empVDCA\.img|dm-mod\.ko([^/]*)|kzram0|aifw-data-managerd|ses_tpk|hid-samsung\.ko([^/]*)|usbhid\.ko([^/]*))$' | head -60; true
+/usr/bin/aifw-data-managerd
+/lib/modules/perf/6.12.60/kernel/drivers/hid/hid-samsung.ko
+/lib/modules/perf/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko
+
+[Missing-file condition]
+$ grep -nE 'kzram0|swapon|mkswap' /usr/bin/kzram.sh
+grep -nEi 'empVDCA|emp_file|exit 1' /usr/apps/ca-manager/update_emp_vdca.sh | head -25
+grep -nE 'ses_tpk|exit 81' /usr/bin/ses-usb-installer.sh
+/usr/bin/rpm -ql aifw-data-manager | grep -F 'aifw-data-managerd'
+ls -l /usr/bin/aifw-data-managerd.bak
+true
+3:/usr/bin/echo 1 > /sys/block/kzram0/reset
+4:/usr/bin/echo 'lz4' > /sys/block/kzram0/comp_algorithm
+5:/usr/bin/echo "20M" > /sys/block/kzram0/disksize
+6:/sbin/mkswap /dev/kzram0
+7:/sbin/swapon /dev/kzram0
+5:emp_file=/opt/usr/apps/appbinarymanager/default/empVDCA.img
+72:	emp_ver=`$HEAD -n 1 $emp_file`
+90:verify_signature_of_emp_file()
+92:	sign_line_num=`$GREP -n 'VDCASIGN=' $emp_file | $CUT -d: -f1 | $HEAD -1`
+94:	$SPLIT -d -l $sign_line_num $emp_file $splited_cert
+153:copy_emp_file_to_rw_and_compare_hash()
+155:	$CP -rf --preserve=all $emp_file $temp_pem_file_rw
+162:	compare_hash $emp_file $temp_pem_file_rw
+167:		size_emp=`$LS -l $emp_file | $AWK '{print $5}'`
+189:if [ ! -e "$emp_file" ]; then
+190:	exit 1
+195:	exit 1
+198:verify_signature_of_emp_file
+202:	size_emp_file=`$LS -l $emp_file | $AWK '{print $5}'`
+203:	write_log "[WARNING] Failed to check vdca signature (size:$size_emp_file, 1st try)"
+205:	verify_signature_of_emp_file
+209:		size_emp_file=`$LS -l $emp_file | $AWK '{print $5}'`
+210:		write_log "[WARNING] Failed to check vdca signature (size:$size_emp_file, 2nd try)"
+211:		exit 1
+215:copy_emp_file_to_rw_and_compare_hash
+222:	copy_emp_file_to_rw_and_compare_hash
+229:		exit 1
+233:exit 1
+30:            ses_usb_path="$mount_path/ses_tpk"
+35:                exit 81
+51:    /usr/bin/cp -r $1 /tmp/ses_tpk
+56:    ses_tmp_path="/tmp/ses_tpk"
+57:    local tpk_list=`/usr/bin/ls /tmp/ses_tpk/*tpk`
+/usr/bin/aifw-data-managerd
+/usr/share/packages/aifw-data-managerd.xml
+-rwxr-xr-x 1 root root 56494 Dec 21 15:58 /usr/bin/aifw-data-managerd.bak
+
+[Context-aware application identity and files]
+$ /usr/bin/rpm -ql com.samsung.tv.context-aware-service | head -40
+systemctl show -p FragmentPath,Id com.samsung.tv.context-aware-service.path org.tizen.tv.contextaware2.busname
+true
+/etc/dbus-1/system.d/context-aware-service.conf
+/usr/apps/.preload-rw-rpk/com.samsung.tv.contextengine-plugin-caf-1.0.04.rpk
+/usr/apps/.preload-rw-tpk/com.samsung.tv.context-aware-service-2.6.012-arm.tpk
+/usr/apps/.release-tpk/com.samsung.tv.contextengine-plugin-caf-1.0.04.tpk
+/usr/lib/systemd/system/com.samsung.tv.context-aware-service.path
+/usr/lib/systemd/system/com.samsung.tv.context-aware-service.service
+/usr/lib/systemd/system/multi-user.target.wants/com.samsung.tv.context-aware-service.path
+/usr/lib/systemd/system/multi-user.target.wants/com.samsung.tv.context-aware-service.service
+/usr/lib/systemd/system/vdtizen-bootseq-PNP-starter.target.wants/com.samsung.tv.context-aware-service.service
+Id=com.samsung.tv.context-aware-service.path
+FragmentPath=/usr/lib/systemd/system/com.samsung.tv.context-aware-service.path
+
+Id=org.tizen.tv.contextaware2.busname
+FragmentPath=
+
+[Loader lists]
+$ ls -l /sbin/iniz /usr/bin/fastinit
+grep -nEi 'fastinit|fastboot|exec.*systemd' /etc/sysmount/iniz/iniz-plt | head -25
+nl -ba /prd/usr/bin/lists/index.json | sed -n '346,363p;393,423p'
+grep -nHE 'hid-samsung|hid_samsung|usbhid' /prd/usr/bin/lists/index*.json
+ls -ld /proc/iwb /etc/lfd
+/sbin/modinfo -F depends /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko
+grep -E '^usbhid |^hid_samsung ' /proc/modules
+true
+lrwxrwxrwx 1 root root    27 Dec 21 10:29 /sbin/iniz -> /etc/sysmount/iniz/iniz-plt
+-rwxr-xr-x 1 root root 35488 Dec 21 17:21 /usr/bin/fastinit
+   346			"insmod" : [
+   347				"/lib/modules/linux/kernel/drivers/usb/host/usb_enable.ko"
+   348			]
+   349		},
+   350
+   351		"touch":{
+   352			"select":[
+   353				"file:/proc/iwb",
+   354				"0:insmod:/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+   355				"0:insmod:/lib/modules/linux/kernel/drivers/hid/hid-multitouch.ko",
+   356				"0:insmod:/lib/modules/linux/kernel/drivers/hid/hid-generic.ko",
+   357				"0:insmod:/lib/modules/linux/kernel/touch_out_drv.ko"
+   358			],
+   359			"select":[
+   360				"file:/etc/lfd",
+   361				"0:insmod:/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+   362				"0:insmod:/lib/modules/linux/kernel/drivers/hid/hid-multitouch.ko"
+   363			]
+   393		"bt":{
+   394			"insmod" : [
+   395				"/lib/modules/linux/kernel/drivers/brcm/btsbc/btsbc.ko",
+   396				"/lib/modules/linux/kernel/drivers/brcm/btpcm/btpcm.ko",
+   397				"/lib/modules/linux/kernel/drivers/brcm/btusb/btusb.ko",
+   398				"/lib/modules/linux/kernel/drivers/hid/hid-samsung.ko"
+   399			]
+   400		},
+   401
+   402		"pq":{
+   403			"insmod" : [
+   404				"/lib/modules/linux/kernel/soc/ndp_pq.ko"
+   405			]
+   406		},
+   407
+   408		"gamepad":{
+   409			"insmod" : [
+   410				"/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+   411				"/lib/modules/linux/kernel/drivers/input/ff-memless.ko",
+   412				"/lib/modules/linux/kernel/drivers/leds/led-class.ko",
+   413				"/lib/modules/linux/kernel/drivers/hid/hid-sony.ko",
+   414				"/lib/modules/linux/kernel/drivers/hid/hid-microsoft.ko",
+   415				"/lib/modules/linux/kernel/drivers/hid/hid-playstation.ko",
+   416				"/lib/modules/linux/kernel/drivers/hid/hid-amazon.ko",
+   417				"/lib/modules/linux/kernel/drivers/hid/hid-nvidia.ko",
+   418				"/lib/modules/linux/kernel/drivers/hid/hid-generic.ko",
+   419				"/lib/modules/linux/kernel/drivers/hid/hid-nintendo.ko",
+   420				"/lib/modules/linux/kernel/drivers/hid/hid-jzv3n.ko",
+   421				"/lib/modules/linux/kernel/drivers/hid/hid-generic-tizen.ko",
+   422				"/lib/modules/linux/kernel/drivers/input/joystick/xpad.ko"
+   423			]
+/prd/usr/bin/lists/index.json:354:			"0:insmod:/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+/prd/usr/bin/lists/index.json:361:			"0:insmod:/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+/prd/usr/bin/lists/index.json:398:			"/lib/modules/linux/kernel/drivers/hid/hid-samsung.ko"
+/prd/usr/bin/lists/index.json:410:			"/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+/prd/usr/bin/lists/index_ew.json:222:			"0:insmod:/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+/prd/usr/bin/lists/index_ew.json:229:			"0:insmod:/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+/prd/usr/bin/lists/index_ew.json:255:			"/lib/modules/linux/kernel/drivers/hid/hid-samsung.ko"
+/prd/usr/bin/lists/index_ew.json:261:			"/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko",
+ls: cannot access /proc/iwb: No such file or directory
+ls: cannot access /etc/lfd: No such file or directory
+usbhid
+usbhid 20480 2 hid_logitech_hidpp,hid_sony, Live 0xbf581000
+
+[Loader config discovery]
+$ for d in /etc /usr/lib/systemd /usr/lib/modules-load.d /lib/modules-load.d /prd/etc /opt/etc /prd/usr/bin; do
+test -d "$d" && grep -rIlE 'hid-samsung|hid_samsung|usbhid' "$d" 2>/dev/null | head -30
+done; true
+/etc/rc.d/rc.sysinit
+/prd/usr/bin/lists/index.json
+/prd/usr/bin/lists/index_ew.json
+/prd/usr/bin/lsusb.py
+
+[Same-boot early kernel excerpt]
+[    0.316035] Run /sbin/iniz as init process
+[    1.372517] [FB:INIT] fastinit start
+[    1.373402] [FB:INIT] insmod file : /prd/usr/bin/lists/index.json
+[    4.068596] init: hid_samsung
+[    4.068810] hid_samsung: Unknown symbol hid_is_usb (err -2)
+[    4.294973] init: usbhid
+[    4.296239] usbcore: registered new interface driver usbhid
+
+[PERF kernel package payloads and post-install layout]
+$ for k in drivers/hid/hid-samsung.ko drivers/hid/usbhid/usbhid.ko drivers/md/dm-mod.ko drivers/md/dm-crypt.ko; do
+p="/lib/modules/perf/6.12.60/kernel/$k"
+ls -l "$p"
+/usr/bin/rpm -qf "$p"
+done
+/usr/bin/rpm -q --scripts tztv-kernel-perf | grep -inE 'perf/|mv |cp |tztv-kernel|depmod|modules/linux' | cut -c1-240 | head -24
+ls -ld /sys/module/dm_mod /sys/module/dm_crypt /sys/module/zram /sys/module/kzram
+grep -nE '(dm-mod|kzram|hid-samsung|usbhid)\.ko' /usr/lib/modules/6.12.60/modules.builtin
+true
+ls: cannot access /lib/modules/perf/6.12.60/kernel/drivers/hid/hid-samsung.ko: No such file or directory
+tztv-kernel-perf-1-1.armv7l
+ls: cannot access /lib/modules/perf/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko: No such file or directory
+tztv-kernel-perf-1-1.armv7l
+ls: cannot access /lib/modules/perf/6.12.60/kernel/drivers/md/dm-mod.ko: No such file or directory
+error: file /lib/modules/perf/6.12.60/kernel/drivers/md/dm-mod.ko: No such file or directory
+ls: cannot access /lib/modules/perf/6.12.60/kernel/drivers/md/dm-crypt.ko: No such file or directory
+tztv-kernel-perf-1-1.armv7l
+2:mv /usr/include/perf/vdlp /usr/include/vdlp
+4:cp /lib/modules/perf/* /lib/modules/ -rf
+5:rm -rf /lib/modules/perf/
+6:depmod -a 6.12.60
+ls: cannot access /sys/module/dm_crypt: No such file or directory
+ls: cannot access /sys/module/zram: No such file or directory
+ls: cannot access /sys/module/kzram: No such file or directory
+drwxr-xr-x 3 root root 0 Dec 23 07:18 /sys/module/dm_mod
+282:kernel/drivers/md/dm-mod.ko
+
+[Additional loader match]
+$ grep -nEi 'hid-samsung|usbhid|fastinit' /etc/rc.d/rc.sysinit
+ls -l /lib/modules/usbhid.ko /etc/rc.d/rc.sysinit
+/usr/bin/rpm -qf /etc/rc.d/rc.sysinit /lib/modules/usbhid.ko
+true
+27:insmod /lib/modules/usbhid.ko
+ls: cannot access /lib/modules/usbhid.ko: No such file or directory
+-rwxr-xr-x 1 root root 5580 Dec 21 10:54 /etc/rc.d/rc.sysinit
+system-plugin-tv-0.0.1-64.armv7l
+error: file /lib/modules/usbhid.ko: No such file or directory

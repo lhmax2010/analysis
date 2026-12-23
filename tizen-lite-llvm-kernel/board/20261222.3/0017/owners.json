@@ -1,0 +1,360 @@
+{
+  "units": {
+    "kzram.service": {
+      "/usr/lib/systemd/system/kzram.service": "FragmentPath",
+      "/usr/bin/kzram.sh": "ExecStart"
+    },
+    "bpftool.service": {
+      "/usr/lib/systemd/system/bpftool.service": "FragmentPath",
+      "/usr/bin/irq_storm": "ExecStart"
+    },
+    "buds-conn-manager.service": {
+      "/usr/lib/systemd/system/buds-conn-manager.service": "FragmentPath",
+      "/usr/apps/buds-conn-manager/bin/buds-conn-manager": "ExecStart"
+    },
+    "ses-usb-installer@sda1.service": {
+      "/usr/lib/systemd/system/ses-usb-installer@.service": "FragmentPath",
+      "/usr/bin/ses-usb-installer.sh": "ExecStart"
+    },
+    "aifw-data-manager.service": {
+      "/usr/lib/systemd/system/aifw-data-manager.service": "FragmentPath",
+      "/usr/bin/aifw-data-managerd": "ExecStart"
+    },
+    "vdca-update.service": {
+      "/usr/lib/systemd/system/vdca-update.service": "FragmentPath",
+      "/usr/apps/ca-manager/update_emp_vdca.sh": "ExecStart"
+    },
+    "security-emdaemon.service": {
+      "/usr/lib/systemd/system/security-emdaemon.service": "FragmentPath",
+      "/sbin/insmod": "ExecStartPre",
+      "/usr/bin/sleep": "ExecStart",
+      "/usr/bin/EMdaemon": "ExecStartPost"
+    },
+    "app2sd-server.service": {
+      "/usr/lib/systemd/system/app2sd-server.service": "FragmentPath",
+      "/sbin/insmod": "ExecStartPre/ExecStartPre",
+      "/bin/app2sd-server": "ExecStart"
+    },
+    "com.samsung.tv.context-aware-service.service": {
+      "/usr/lib/systemd/system/com.samsung.tv.context-aware-service.service": "FragmentPath",
+      "/usr/bin/app_launcher": "ExecStart"
+    },
+    "sshd.service": {
+      "/usr/lib/systemd/system/sshd.service": "FragmentPath",
+      "/usr/sbin/sshd-gen-keys-start": "ExecStartPre",
+      "/usr/sbin/sshd": "ExecStart",
+      "/bin/kill": "ExecReload"
+    }
+  },
+  "files": {
+    "/bin/app2sd-server": {
+      "physical": "present /usr/bin/app2sd-server",
+      "rpm_qf": [
+        "app2usb-plugin-tv-1.6.1-1.armv7l"
+      ],
+      "canonical_rpm_qf": [
+        "app2usb-plugin-tv-1.6.1-1.armv7l"
+      ]
+    },
+    "/bin/kill": {
+      "physical": "present /usr/bin/kill",
+      "rpm_qf": [
+        "coreutils-6.9-15.3.armv7l"
+      ],
+      "canonical_rpm_qf": [
+        "coreutils-6.9-15.3.armv7l"
+      ]
+    },
+    "/dev/kzram0": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /dev/kzram0: No such file or directory"
+      ]
+    },
+    "/dev/zram0": {
+      "physical": "present /dev/zram0",
+      "rpm_qf": [
+        "file /dev/zram0 is not owned by any package"
+      ]
+    },
+    "/etc/sysmount/iniz/iniz-plt": {
+      "physical": "present /etc/sysmount/iniz/iniz-plt",
+      "rpm_qf": [
+        "sysmount-plt-debug-0-1.armv7l"
+      ]
+    },
+    "/lib/modules/linux/kernel/drivers/hid/hid-samsung.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko",
+      "rpm_qf": [
+        "file /lib/modules/linux/kernel/drivers/hid/hid-samsung.ko is not owned by any package"
+      ],
+      "canonical_rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko is not owned by any package"
+      ]
+    },
+    "/lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko",
+      "rpm_qf": [
+        "file /lib/modules/linux/kernel/drivers/hid/usbhid/usbhid.ko is not owned by any package"
+      ],
+      "canonical_rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko is not owned by any package"
+      ]
+    },
+    "/lib/modules/linux/kernel/drivers/md/dm-crypt.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko",
+      "rpm_qf": [
+        "file /lib/modules/linux/kernel/drivers/md/dm-crypt.ko is not owned by any package"
+      ],
+      "canonical_rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko is not owned by any package"
+      ]
+    },
+    "/lib/modules/linux/kernel/drivers/md/dm-mod.ko": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /lib/modules/linux/kernel/drivers/md/dm-mod.ko: No such file or directory"
+      ]
+    },
+    "/lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko",
+      "rpm_qf": [
+        "file /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko is not owned by any package"
+      ],
+      "canonical_rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko is not owned by any package"
+      ]
+    },
+    "/opt/media/USBDriveA1/ses_tpk": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /opt/media/USBDriveA1/ses_tpk: No such file or directory"
+      ]
+    },
+    "/opt/usr/apps/appbinarymanager/default": {
+      "physical": "present /opt/usr/apps/appbinarymanager/default",
+      "rpm_qf": [
+        "appbinary-manager-0.0.1-1.armv7l"
+      ]
+    },
+    "/opt/usr/apps/appbinarymanager/default/empVDCA.img": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /opt/usr/apps/appbinarymanager/default/empVDCA.img: No such file or directory"
+      ]
+    },
+    "/prd/usr/bin/lists/index.json": {
+      "physical": "present /prd/usr/bin/lists/index.json",
+      "rpm_qf": [
+        "fastboot-resource-0.1.2-0.armv7l"
+      ]
+    },
+    "/prd/usr/bin/lists/index_ew.json": {
+      "physical": "present /prd/usr/bin/lists/index_ew.json",
+      "rpm_qf": [
+        "fastboot-resource-0.1.2-0.armv7l"
+      ]
+    },
+    "/sbin/init": {
+      "physical": "present /usr/sbin/init.wrapper",
+      "rpm_qf": [
+        "system-plugin-tv-0.0.1-64.armv7l"
+      ],
+      "canonical_rpm_qf": [
+        "system-plugin-tv-0.0.1-64.armv7l"
+      ]
+    },
+    "/sbin/iniz": {
+      "physical": "present /etc/sysmount/iniz/iniz-plt",
+      "rpm_qf": [
+        "sysmount-plt-debug-0-1.armv7l"
+      ],
+      "canonical_rpm_qf": [
+        "sysmount-plt-debug-0-1.armv7l"
+      ]
+    },
+    "/sbin/insmod": {
+      "physical": "present /usr/bin/kmod",
+      "rpm_qf": [
+        "kmod-compat-34-2.3.armv7l"
+      ],
+      "canonical_rpm_qf": [
+        "kmod-34-2.3.armv7l"
+      ]
+    },
+    "/sys/block/kzram0": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /sys/block/kzram0: No such file or directory"
+      ]
+    },
+    "/sys/fs/bpf": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /sys/fs/bpf: No such file or directory"
+      ]
+    },
+    "/sys/kernel/btf/vmlinux": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /sys/kernel/btf/vmlinux: No such file or directory"
+      ]
+    },
+    "/usr/apps/buds-conn-manager/bin/buds-conn-manager": {
+      "physical": "present /usr/apps/buds-conn-manager/bin/buds-conn-manager",
+      "rpm_qf": [
+        "buds-conn-manager-1.0-0.armv7l"
+      ]
+    },
+    "/usr/apps/ca-manager/update_emp_vdca.sh": {
+      "physical": "present /usr/apps/ca-manager/update_emp_vdca.sh",
+      "rpm_qf": [
+        "ca-manager-1.0.4-0.armv7l"
+      ]
+    },
+    "/usr/bin/EMdaemon": {
+      "physical": "present /usr/bin/EMdaemon",
+      "rpm_qf": [
+        "EngineeringMode-1.0-1.armv7l"
+      ]
+    },
+    "/usr/bin/aifw-data-managerd": {
+      "physical": "absent",
+      "rpm_qf": [
+        "aifw-data-manager-1.0.1-0.armv7l"
+      ]
+    },
+    "/usr/bin/app_launcher": {
+      "physical": "present /usr/bin/app_launcher",
+      "rpm_qf": [
+        "aul-0.83.34-1.armv7l"
+      ]
+    },
+    "/usr/bin/fastinit": {
+      "physical": "present /usr/bin/fastinit",
+      "rpm_qf": [
+        "fastboot-0.2.0-0.armv7l"
+      ]
+    },
+    "/usr/bin/irq_storm": {
+      "physical": "present /usr/bin/irq_storm",
+      "rpm_qf": [
+        "vd_memps-0.3.5-1.armv7l"
+      ]
+    },
+    "/usr/bin/kzram.sh": {
+      "physical": "present /usr/bin/kzram.sh",
+      "rpm_qf": [
+        "kzram-perf-1-2.1.armv7l"
+      ]
+    },
+    "/usr/bin/ses-usb-installer.sh": {
+      "physical": "present /usr/bin/ses-usb-installer.sh",
+      "rpm_qf": [
+        "ses-common-4.0.26-1.armv7l"
+      ]
+    },
+    "/usr/bin/sleep": {
+      "physical": "present /usr/bin/sleep",
+      "rpm_qf": [
+        "coreutils-6.9-15.3.armv7l"
+      ]
+    },
+    "/usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko",
+      "rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/hid/hid-samsung.ko is not owned by any package"
+      ]
+    },
+    "/usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko",
+      "rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko is not owned by any package"
+      ]
+    },
+    "/usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko": {
+      "physical": "present /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko",
+      "rpm_qf": [
+        "file /usr/lib/modules/6.12.60/kernel/drivers/md/dm-crypt.ko is not owned by any package"
+      ]
+    },
+    "/usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko": {
+      "physical": "absent",
+      "rpm_qf": [
+        "error: file /usr/lib/modules/6.12.60/kernel/drivers/md/dm-mod.ko: No such file or directory"
+      ]
+    },
+    "/usr/lib/systemd/system/aifw-data-manager.service": {
+      "physical": "present /usr/lib/systemd/system/aifw-data-manager.service",
+      "rpm_qf": [
+        "aifw-data-manager-1.0.1-0.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/app2sd-server.service": {
+      "physical": "present /usr/lib/systemd/system/app2sd-server.service",
+      "rpm_qf": [
+        "app2usb-plugin-tv-1.6.1-1.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/bpftool.service": {
+      "physical": "present /usr/lib/systemd/system/bpftool.service",
+      "rpm_qf": [
+        "vd_memps-0.3.5-1.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/buds-conn-manager.service": {
+      "physical": "present /usr/lib/systemd/system/buds-conn-manager.service",
+      "rpm_qf": [
+        "buds-conn-manager-1.0-0.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/com.samsung.tv.context-aware-service.service": {
+      "physical": "present /usr/lib/systemd/system/com.samsung.tv.context-aware-service.service",
+      "rpm_qf": [
+        "com.samsung.tv.context-aware-service-2.6.012-1.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/kzram.service": {
+      "physical": "present /usr/lib/systemd/system/kzram.service",
+      "rpm_qf": [
+        "kzram-perf-1-2.1.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/security-emdaemon.service": {
+      "physical": "present /usr/lib/systemd/system/security-emdaemon.service",
+      "rpm_qf": [
+        "EngineeringMode-1.0-1.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/ses-usb-installer@.service": {
+      "physical": "present /usr/lib/systemd/system/ses-usb-installer@.service",
+      "rpm_qf": [
+        "ses-common-4.0.26-1.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/sshd.service": {
+      "physical": "present /usr/lib/systemd/system/sshd.service",
+      "rpm_qf": [
+        "openssh-9.9p1-0.armv7l"
+      ]
+    },
+    "/usr/lib/systemd/system/vdca-update.service": {
+      "physical": "present /usr/lib/systemd/system/vdca-update.service",
+      "rpm_qf": [
+        "ca-manager-1.0.4-0.armv7l"
+      ]
+    },
+    "/usr/sbin/sshd": {
+      "physical": "present /usr/sbin/sshd",
+      "rpm_qf": [
+        "openssh-9.9p1-0.armv7l"
+      ]
+    },
+    "/usr/sbin/sshd-gen-keys-start": {
+      "physical": "present /usr/sbin/sshd-gen-keys-start",
+      "rpm_qf": [
+        "openssh-9.9p1-0.armv7l"
+      ]
+    }
+  }
+}
