@@ -1,0 +1,14 @@
+### date; dmesg | tail -1; dlogutil -d 2>/dev/null | wc -l
+Mon Dec 21 03:35:04 PST 2026
+[ 6748.866201] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+1
+### date; app_launcher -s org.tizen.next-browser; echo RC=$?
+Mon Dec 21 03:35:05 PST 2026
+... launch failed
+RC=255
+### sleep 20 (Working PC)
+Completed at 2026-12-21T03:35:12-08:00
+### grep -nE 'CHROMIUM|BROWSER|next-browser|NEXT_BROWSER|EWK|launchpad|LAUNCHPAD|AMD|tvctx|resourced|RESOURCED|LMK|lowmem|kill|dlopen|error|Error|ERROR|fail|Fail' r88d/02_dlog_new.txt | head -600 (dump payload)
+
+### grep -nE 'browser|chromium|deliver signal|send signal|segfault|Unhandled|unhandled|dead-lock|kill' r88d/02_dmesg_tail.txt (dump payload)
+143:[ 6749.258694] RTPOLICY:S         browser(P 1291, T 1291) prio(120-> 94) policy(N->R) caller: boot-sockHandle(P  256, T  265)

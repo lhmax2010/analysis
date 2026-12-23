@@ -1,0 +1,302 @@
+### r88c/usb/log_dump.PipelineTV(645).1993/PipelineTV_645_20261221022933/PipelineTV_20261221022933.cs
+S/W Version Information
+Model: U8000F
+Tizen version: 10.1
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1
+Build-Date: 2026-12-19 14:26:01
+Crash Information
+Process Name: tvs-daemon
+PID: 645
+TID: 1993
+UID: 0
+GID: 0
+Signal: 6
+Date: 2026-12-21 02:29:33-0800
+Executable File Path: /usr/bin/tvs-daemon
+Procfs Information
+            Comm: tvs-daemon
+          CGroup: 9:name=resourced_cgroup:/
+       MAC Label: System::Privileged
+   OOM Score Adj: -1000
+         Cmdline:
+                    0: /usr/bin/tvs-daemon
+     Environment:
+                    0: DALI_PRINT_LOG_DEBUG_AS_INFO=1
+                    1: WRT_USE_ONSCREEN_RENDERING=
+                    2: EVAS_FONT_DPI=72
+                    3: DALI_TRACE_EGL=0
+                    4: HOSTNAME=
+                    5: WAYLAND_DISPLAY=wayland-0
+                    6: ECORE_INPUT_CANCEL=0
+                    7: EINA_LOG_ABORT_LEVEL=0
+                    8: DALI_EGL_PERFORMANCE_LOG_THRESHOLD_TIME=48
+                    9: DALI_ASYNC_MANAGER_THREAD_POOL_SIZE=8
+                   10: HISTSIZE=1000
+                   11: DALI_ENABLE_DECODE_JPEG_TO_YUV_422=0
+                   12: SDL_DYNAMIC_API=/usr/lib/libSDL2-2.0.so.0
+                   13: ISF_KEY_REPEAT_RATE=0.05
+                   14: DALI_ENABLE_DECODE_JPEG_TO_YUV_420=1
+                   15: DALI_LOAD_IMAGE_YUV_PLANES=1
+                   16: ELM_THUMBSCROLL_ENABLE=0
+                   17: EVAS_GL_MSAA_BITS_DISABLE=0
+                   18: ELM_WIN_NO_BORDER=1
+                   19: TIZEN_CURSOR_ENABLE=1
+                   20: ELM_ENGINE=wayland_shm
+                   21: DALI_TRACE_PERFORMANCE_MARKER=1
+                   22: DALI_TRACE_ENABLE_PRINT_LOG=1
+                   23: USER=root
+                   24: GST_DEBUG=2
+                   25: EVAS_GL_PARTIAL_DISABLE=1
+                   26: ECORE_EVAS_DEICONIFY_RENDER_UPDATE=1
+                   27: INVOCATION_ID=e6a9edd6eec64c5094d3b9d608d4822d
+                   28: ELM_CLOUSEAU=1
+                   29: ELM_ACCEL=gl
+                   30: MALLOC_CACHE_CLEAR_THRESHOLD=1
+                   31: ENABLE_TEXT_ASYNC_AUTO=1
+                   32: DALI_ENABLE_DECODE_JPEG_TO_YUV_411=0
+                   33: WRT_BLOCK_SINGLE_PROCESS=OFF
+                   34: EFL_NO_CPU_DEBUG=1
+                   35: DALI_SUPPRESS_SCREEN_READER=1
+                   36: DALI_DEBUG_IMAGE_VISUAL_SHADER_SCRIPT_FILE_NAME=/usr/share/dali/dali-extension-tv/debug-image-visual-shader-script.json
+                   37: DALI_CAPTURE_DUMP_MAX_COUNT=0
+                   38: DALI_DISABLE_ATSPI=0
+                   39: ECORE_IMF_MODULE=wayland
+                   40: ECORE_INPUT_TIMEOUT_FIX=0
+                   41: DALI_MATCH_SYSTEM_LANGUAGE_DIRECTION=0
+                   42: MAIL=/var/spool/mail/root
+                   43: PATH=/usr/local/sbin:/usr/sbin:/usr/local/bin:/usr/bin:/prd/bin:/prd/sbin:/prd/usr/bin
+                   44: ECTOR_BACKEND=default
+                   45: EINA_LOG_DLOG_ENABLE=1
+                   46: GST_REGISTRY=/opt/usr/home/owner/share/gstreamer/.gstreamer-0.10/registry.bin
+                   47: ECORE_VSYNC_DRM_ALL=1
+                   48: GST_REGISTRY_1_0=/opt/usr/home/owner/share/gstreamer/.gstreamer-1.0/registry.bin
+                   49: DALI_DPI_VERTICAL=72
+                   50: PWD=/
+                   51: ELM_MODULES=clock_input_spinner_tv
+                   52: DALI_TEXT_PERFORMANCE_LOG_THRESHOLD_TIME=48
+                   53: LANG=en_US.UTF-8
+                   54: EVAS_GL_EGL_SYNC_ON=0
+                   55: DALI_ASYNC_MANAGER_LOW_PRIORITY_THREAD_POOL_SIZE=4
+                   56: DALI_TRACE_ENABLE_PLATFORM_TRACE=0
+                   57: EVAS_SHM_FLUSH=1
+                   58: PIDFILE=/tmp/.tvs-daemon.pid
+                   59: DALI_TRACE_FONT_PERFORMANCE_MARKER=1
+                   60: DALI_DPI_HORIZONTAL=72
+                   61: HISTCONTROL=ignoredups
+                   62: ELM_FOCUS_POLICY_BTN1=1
+                   63: DALI_TRACE_VECTOR_ANIMATION_PERFORMANCE_MARKER=1
+                   64: SHLVL=1
+                   65: ECORE_EVAS_COMP_NOSYNC=1
+                   66: DALI_SHADER_USE_PROGRAM_BINARY=1
+                   67: ECORE_IMF_INPUT_PANEL_ENABLED=1
+                   68: DALI_MULTI_SAMPLING_LEVEL=4
+                   69: LD_USE_LOAD_BIAS=1
+                   70: LOGNAME=root
+                   71: EVAS_GL_NO_BLACKLIST=1
+                   72: DALI_ENABLE_DECODE_JPEG_TO_YUV_440=0
+                   73: EINA_LOG_ABORT=0
+                   74: EVAS_GL_PARTIAL_MERGE=f
+                   75: XDG_RUNTIME_DIR=/run
+                   76: ELM_DISPLAY=wl
+                   77: GTK_IM_MODULE=scim
+                   78: EINA_LOG_SYSLOG_ENABLE=0
+                   79: DALI_TRACE_IMAGE_PERFORMANCE_MARKER=1
+                   80: DALI_ENABLE_DECODE_JPEG_TO_YUV_444=0
+                   81: G_BROKEN_FILENAMES=1
+                   82: ECORE_EVAS_GL_SYNC_DRAW_DONE=1
+                   83: ELM_PROFILE=tv
+                   84: ECORE_WL_INPUT_KEY_CONVERSION_DISABLE=1
+                   85: _=/usr/bin/tvs-daemon
+     Memory Stat:
+                    0:  =================================================================================
+                    1:                   VMSize    Rss  Rss_max  Shared  Private    Pss   Swap Swap_pss
+                    2:     Process Cur:  220208  22484    28248   13012     9472  10138   4112   4056 (kB)
+                    3:        Code Cur:     280    180      236       0      180    180      0      0 (kB)
+                    4:     Data_RO Cur:       8      8        8       0        8      8      0      0 (kB)
+                    5:     Data_RW Cur:       4      0       12       0        0      0      4      4 (kB)
+                    6:     LibCode Cur:   85712  18456    20820   12556     5900   6548      0      0 (kB)
+                    7:  LibData_RO Cur:   51016   1172     1876       4     1168   1169    700    700 (kB)
+                    8:  LibData_RW Cur:    1192      0     1600       0        0      0   1188   1188 (kB)
+                    9:    Heap-BRK Cur:    3524   1544     2936       0     1544   1544   1804   1804 (kB)
+                   10:       Stack Cur:   61572    372       32       0      372    372    132    132 (kB)
+                   11:         Shm Cur:    2484    312        0     312        0     11     56      0 (kB)
+                   12:         Dev Cur:       0      0        0       0        0      0      0      0 (kB)
+                   13:       Other Cur:   14416    440     2708     140      300    306    228    228 (kB)
+                   14:  =================================================================================
+                   15:        Anon Cur:   79276   2200     3812       4     2196   2196   2144   2144 (kB)
+                   16:        File Cur:  140932  20284    24668   13008     7276   7942   1968   1912 (kB)
+     Memory Maps:
+                    0: 00010000-00056000 r-xp 00000000 00:14 12636160   /usr/bin/tvs-daemon
+                    1: Size:                280 kB
+                    2: KernelPageSize:        4 kB
+                    3: MMUPageSize:           4 kB
+                    4: Rss:                 180 kB
+                    5: Pss:                 180 kB
+                    6: Pss_Dirty:             0 kB
+                    7: Shared_Clean:          0 kB
+                    8: Shared_Dirty:          0 kB
+                    9: Private_Clean:       180 kB
+                   10: Private_Dirty:         0 kB
+                   11: Referenced:          168 kB
+                   12: Anonymous:             0 kB
+                   13: KSM:                   0 kB
+                   14: LazyFree:              0 kB
+                   15: AnonHugePages:         0 kB
+                   16: ShmemPmdMapped:        0 kB
+                   17: FilePmdMapped:         0 kB
+                   18: Shared_Hugetlb:        0 kB
+                   19: Private_Hugetlb:       0 kB
+                   20: Swap:                  0 kB
+                   21: SwapPss:               0 kB
+                   22: Locked:                0 kB
+### r88c/usb/log_dump.account-extra-s.2853/account-extra-s_2853_20261221024712/com.samsung.tv.account-extra-service_20261221024712.cs
+S/W Version Information
+Model: U8000F
+Tizen version: 10.1
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1
+Build-Date: 2026-12-19 14:26:01
+Crash Information
+Process Name: account-extra-service
+PID: 2853
+TID: 2853
+UID: 5001
+GID: 100
+Signal: 6
+Date: 2026-12-21 02:47:09-0800
+Executable File Path: /opt/usr/apps/com.samsung.tv.account-extra-service/bin/account-extra-service
+Package Information
+Package Name: com.samsung.tv.account-extra-service
+Package ID : com.samsung.tv.account-extra-service
+Version: 127.26.10161
+Package Type: tpk
+App Name: account-extra-service
+App ID: com.samsung.tv.account-extra-service
+Type: capp
+Categories: 
+Procfs Information
+            Comm: account-extra-s
+          CGroup: 9:name=resourced_cgroup:/
+       MAC Label: User::Pkg::com.samsung.tv.account-extra-service
+   OOM Score Adj: 240
+         Cmdline:
+                    0: /opt/usr/apps/com.samsung.tv.account-extra-service/bin/account-extra-service
+                    1: `zaybxcwdveuftgsh`
+                    2: __K_EX_USE_CANDIDATE_PROCESS
+                    3: MgAAAAEEAAAdAAAAX19LX0VYX1VTRV9DQU5ESURBVEVfUFJPQ0VTUwAFAAAAdHJ1ZQA=
+                    4: __APP_SVC_OP_TYPE__
+                    5: UgAAAAEEAAAUAAAAX19BUFBfU1ZDX09QX1RZUEVfXwAuAAAAaHR0cDovL3RpemVuLm9yZy9hcHBjb250cm9sL29wZXJhdGlvbi9kZWZhdWx0AA==
+                    6: __AUL_SEQ_NUM__
+                    7: RQAAAAEEAAAQAAAAX19BVUxfU0VRX05VTV9fACUAAAA3ZWM1NmM1Yi03NzI0LTQ2MGYtYmFkNi0xZGNiZmI4MTQ5ODEA
+                    8: __AUL_TARGET_UID__
+                    9: KAAAAAEEAAATAAAAX19BVUxfVEFSR0VUX1VJRF9fAAUAAAA1MDAxAA==
+                   10: __AUL_APPID__
+                   11: QwAAAAEEAAAOAAAAX19BVUxfQVBQSURfXwAlAAAAY29tLnNhbXN1bmcudHYuYWNjb3VudC1leHRyYS1zZXJ2aWNlAA==
+                   12: __AUL_STARTTIME__
+                   13: MQAAAAEEAAASAAAAX19BVUxfU1RBUlRUSU1FX18ADwAAADM2NTUvODYxOTM5Mjk0AA==
+                   14: __APP_SVC_PKG_NAME__
+                   15: SgAAAAEEAAAVAAAAX19BUFBfU1ZDX1BLR19OQU1FX18AJQAAAGNvbS5zYW1zdW5nLnR2LmFjY291bnQtZXh0cmEtc2VydmljZQA=
+                   16: __AUL_EX_CHECK_IS_WAS_APP
+                   17: LQAAAAEEAAAaAAAAX19BVUxfRVhfQ0hFQ0tfSVNfV0FTX0FQUAADAAAATm8A
+                   18: __AUL_CALLER_APPID__
+                   19: OgAAAAEEAAAVAAAAX19BVUxfQ0FMTEVSX0FQUElEX18AFQAAAG9yZy50aXplbi5zc29zZXJ2aWNlAA==
+                   20: __AUL_CALLER_PID__
+                   21: KAAAAAEEAAATAAAAX19BVUxfQ0FMTEVSX1BJRF9fAAUAAAAxNzkzAA==
+                   22: __AUL_CALLER_UID__
+                   23: KAAAAAEEAAATAAAAX19BVUxfQ0FMTEVSX1VJRF9fAAUAAAA1MDAxAA==
+                   24: __AUL_WAIT_RESULT__
+                   25: JgAAAAEEAAAUAAAAX19BVUxfV0FJVF9SRVNVTFRfXwACAAAAMQA=
+                   26: __AUL_HWACC__
+                   27: IgAAAAEEAAAOAAAAX19BVUxfSFdBQ0NfXwAEAAAAU1lTAA==
+                   28: __AUL_ROOT_PATH__
+                   29: VQAAAAEEAAASAAAAX19BVUxfUk9PVF9QQVRIX18AMwAAAC9vcHQvdXNyL2FwcHMvY29tLnNhbXN1bmcudHYuYWNjb3VudC1leHRyYS1zZXJ2aWNlAA==
+                   30: __AUL_EXEC__
+                   31: agAAAAEEAAANAAAAX19BVUxfRVhFQ19fAE0AAAAvb3B0L3Vzci9hcHBzL2NvbS5zYW1zdW5nLnR2LmFjY291bnQtZXh0cmEtc2VydmljZS9iaW4vYWNjb3VudC1leHRyYS1zZXJ2aWNlAA==
+                   32: __AUL_PACKAGETYPE__
+                   33: KAAAAAEEAAAUAAAAX19BVUxfUEFDS0FHRVRZUEVfXwAEAAAAdHBrAA==
+                   34: __AUL_PKGID_
+                   35: QgAAAAEEAAANAAAAX19BVUxfUEtHSURfACUAAABjb20uc2Ftc3VuZy50di5hY2NvdW50LWV4dHJhLXNlcnZpY2UA
+                   36: __AUL_INTERNAL_POOL__
+                   37: LAAAAAEEAAAWAAAAX19BVUxfSU5URVJOQUxfUE9PTF9fAAYAAABmYWxzZQA=
+                   38: __AUL_COMP_TYPE__
+                   39: KQAAAAEEAAASAAAAX19BVUxfQ09NUF9UWVBFX18ABwAAAHN2Y2FwcAA=
+                   40: __AUL_APP_TYPE__
+                   41: JgAAAAEEAAARAAAAX19BVUxfQVBQX1RZUEVfXwAFAAAAY2FwcAA=
+                   42: __AUL_API_VERSION__
+                   43: KAAAAAEEAAAUAAAAX19BVUxfQVBJX1ZFUlNJT05fXwAEAAAAMy4xAA==
+                   44: __AUL_IS_GLOBAL__
+                   45: JwAAAAEEAAASAAAAX19BVUxfSVNfR0xPQkFMX18ABQAAAHRydWUA
+                   46: __AUL_INSTALLED_STORAGE__
+                   47: MwAAAAEEAAAaAAAAX19BVUxfSU5TVEFMTEVEX1NUT1JBR0VfXwAJAAAAaW50ZXJuYWwA
+     Environment:
+                    0: DALI_PRINT_LOG_DEBUG_AS_INFO=1
+                    1: EVAS_FONT_DPI=72
+                    2: DALI_TRACE_EGL=0
+                    3: HOSTNAME=(none)
+                    4: WAYLAND_DISPLAY=wayland-0
+                    5: ECORE_INPUT_CANCEL=0
+                    6: EINA_LOG_ABORT_LEVEL=0
+                    7: TERM=linux
+                    8: DALI_EGL_PERFORMANCE_LOG_THRESHOLD_TIME=48
+                    9: DALI_ASYNC_MANAGER_THREAD_POOL_SIZE=8
+                   10: HISTSIZE=1000
+                   11: DALI_ENABLE_DECODE_JPEG_TO_YUV_422=0
+                   12: SDL_DYNAMIC_API=/usr/lib/libSDL2-2.0.so.0
+                   13: ISF_KEY_REPEAT_RATE=0.05
+                   14: DALI_ENABLE_DECODE_JPEG_TO_YUV_420=1
+                   15: DALI_LOAD_IMAGE_YUV_PLANES=1
+                   16: ELM_THUMBSCROLL_ENABLE=0
+                   17: EVAS_GL_MSAA_BITS_DISABLE=0
+                   18: ELM_WIN_NO_BORDER=1
+                   19: partition_ab=a
+                   20: TIZEN_CURSOR_ENABLE=1
+                   21: ELM_ENGINE=wayland_shm
+                   22: DALI_TRACE_PERFORMANCE_MARKER=1
+                   23: DALI_TRACE_ENABLE_PRINT_LOG=1
+                   24: GST_DEBUG=2
+                   25: EVAS_GL_PARTIAL_DISABLE=1
+                   26: ECORE_EVAS_DEICONIFY_RENDER_UPDATE=1
+                   27: ELM_CLOUSEAU=1
+                   28: ELM_ACCEL=gl
+                   29: MALLOC_CACHE_CLEAR_THRESHOLD=1
+                   30: ENABLE_TEXT_ASYNC_AUTO=1
+                   31: DALI_ENABLE_DECODE_JPEG_TO_YUV_411=0
+                   32: WRT_BLOCK_SINGLE_PROCESS=OFF
+                   33: EFL_NO_CPU_DEBUG=1
+                   34: DALI_SUPPRESS_SCREEN_READER=1
+                   35: DALI_DEBUG_IMAGE_VISUAL_SHADER_SCRIPT_FILE_NAME=/usr/share/dali/dali-extension-tv/debug-image-visual-shader-script.json
+                   36: DALI_CAPTURE_DUMP_MAX_COUNT=0
+                   37: DALI_DISABLE_ATSPI=0
+                   38: ECORE_IMF_MODULE=wayland
+                   39: ECORE_INPUT_TIMEOUT_FIX=0
+                   40: DALI_MATCH_SYSTEM_LANGUAGE_DIRECTION=0
+                   41: PATH=/usr/local/sbin:/usr/sbin:/usr/local/bin:/usr/bin:/prd/bin:/prd/sbin:/prd/usr/bin
+                   42: ECTOR_BACKEND=default
+                   43: EINA_LOG_DLOG_ENABLE=1
+                   44: GST_REGISTRY=/opt/usr/home/owner/share/gstreamer/.gstreamer-0.10/registry.bin
+                   45: ECORE_VSYNC_DRM_ALL=1
+                   46: GST_REGISTRY_1_0=/opt/usr/home/owner/share/gstreamer/.gstreamer-1.0/registry.bin
+                   47: DALI_DPI_VERTICAL=72
+                   48: PWD=/
+                   49: ELM_MODULES=clock_input_spinner_tv>clock/api:access_output_tts>access/api:utility>utility/api:cursor>win/api:focus_anim>focus_anim/api
+                   50: DALI_TEXT_PERFORMANCE_LOG_THRESHOLD_TIME=48
+                   51: EVAS_GL_EGL_SYNC_ON=0
+                   52: DALI_ASYNC_MANAGER_LOW_PRIORITY_THREAD_POOL_SIZE=4
+                   53: DALI_TRACE_ENABLE_PLATFORM_TRACE=0
+                   54: EVAS_SHM_FLUSH=1
+                   55: dtsversion=260727.0_KSU2E_10_kantsu2e-1.5G-Builtin-U8000H
+                   56: DALI_TRACE_FONT_PERFORMANCE_MARKER=1
+                   57: DALI_DPI_HORIZONTAL=72
+                   58: HISTCONTROL=ignoredups
+                   59: ELM_FOCUS_POLICY_BTN1=1
+                   60: DALI_TRACE_VECTOR_ANIMATION_PERFORMANCE_MARKER=1
+                   61: SHLVL=3
+                   62: HOME=/home/owner
+                   63: ECORE_EVAS_COMP_NOSYNC=1
+                   64: DALI_SHADER_USE_PROGRAM_BINARY=1
+                   65: ECORE_IMF_INPUT_PANEL_ENABLED=1
+                   66: DALI_MULTI_SAMPLING_LEVEL=4
+                   67: DBUS_SESSION_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/5001-user/bus;unix:path=/run/user/5001/dbus/user_bus_socket
+                   68: EVAS_GL_NO_BLACKLIST=1
+                   69: DALI_ENABLE_DECODE_JPEG_TO_YUV_440=0
+                   70: EINA_LOG_ABORT=0
+                   71: XDG_RUNTIME_DIR=/run/user/5001

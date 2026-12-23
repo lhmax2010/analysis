@@ -1,0 +1,57 @@
+### sdb connect 192.168.108.26
+192.168.108.26:26101 is already connected
+
+### sdb root on
+Switched to 'root' account mode
+
+### id -u
+0
+
+### uptime; systemctl status media-analytics-service.service --no-pager -l 2>&1 | head -30
+ 05:14:16 up  3:31,  0 user,  load average: 33.57, 32.89, 31.45
+● media-analytics-service.service - the media analytics service daemon
+     Loaded: loaded (/usr/lib/systemd/system/media-analytics-service.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 03:08:43 PST; 2h 5min ago
+TriggeredBy: ● org.tizen.tv.media.analytics.service.busname
+    Process: 3813 ExecStart=/usr/bin/media-analytics-service (code=exited, status=1/FAILURE)
+   Main PID: 3813 (code=exited, status=1/FAILURE)
+
+### systemctl show media-analytics-service.service -p Result -p ExecMainStatus -p ExecMainCode -p NRestarts -p ExecMainStartTimestamp -p ExecMainExitTimestamp -p Restart -p StartLimitBurst 2>&1
+Restart=no
+Result=exit-code
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-21 03:03:35 PST
+ExecMainExitTimestamp=Mon 2026-12-21 03:08:43 PST
+ExecMainCode=1
+ExecMainStatus=1
+StartLimitBurst=5
+
+### systemctl cat media-analytics-service.service 2>&1
+[0;1;34m# /usr/lib/systemd/system/media-analytics-service.service[0m
+[Unit]
+Description=the media analytics service daemon
+
+[Service]
+Type=dbus
+User=owner
+Group=users
+BusName=org.tizen.tv.media.analytics.service
+ExecStart=/usr/bin/media-analytics-service
+Environment=DBUS_SYSTEM_BUS_ADDRESS=kernel:path=/sys/fs/kdbus/0-system/bus;unix:
+path=/run/dbus/system_bus_socket
+
+### dmesg | grep -inE 'media-analy|MAManager|deliver signal|dead-lock' | tail -40
+
+
+### timeout 60 ls -la --full-time /opt/media/USBDriveA1/ (board)
+An earlier attempt returned 127. Retrying the same listing with the timeout on the Working PC.
+
+### timeout 60 (Working PC) sdb shell ls -la --full-time /opt/media/USBDriveA1/ 2>&1 | grep -iE 'Coredump|Dtvlog|log_dump' (Working PC filter)
+TIMEOUT
+
+### sdb root off
+Switched to 'sdk user' account mode
+
+### id -u
+5001
+

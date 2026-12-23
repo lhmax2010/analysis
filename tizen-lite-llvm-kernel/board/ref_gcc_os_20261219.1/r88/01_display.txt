@@ -1,0 +1,22 @@
+### ps -eo pid,etime,stat,comm,args | grep -iE 'enlightenment|e20|display|tvs-daemon|settings-service' | grep -v grep
+ 230       11:04 Sl   enlightenment   /usr/bin/enlightenment
+ 645       11:01 Sl   tvs-daemon      /usr/bin/tvs-daemon
+1317       10:52 Ssl  settings-servic /usr/bin/settings-service
+### ls -la --full-time /run/.wm_ready /tmp/wm_start 2>&1
+-rw-r--r-- 1 root root 0 1969-12-31 16:00:04.407999998 -0800 /run/.wm_ready
+-rw-r--r-- 1 root root 0 1969-12-31 16:00:04.707999998 -0800 /tmp/wm_start
+### systemctl status display-manager.service --no-pager -l 2>&1 | head -25
+● display-manager.service - Display manager setup service
+     Loaded: loaded (/usr/lib/systemd/system/display-manager.service; disabled; vendor preset: enabled)
+     Active: active (exited) since Mon 2026-12-21 01:42:50 PST; 10min ago
+TriggeredBy: ● display-manager.path
+    Process: 1309 ExecStart=/bin/sh -c /usr/bin/awaiter 0.1 /run/.wm_ready (code=exited, status=0/SUCCESS)
+   Main PID: 1309 (code=exited, status=0/SUCCESS)
+### ls -la /dev/dri/ 2>&1
+total 0
+drwxr-xr-x  3 root root         120 Dec 21 01:42 .
+drwxr-xr-x 15 root root        5860 Dec 21 01:43 ..
+drwxr-xr-x  2 root root         100 Dec 21 01:42 by-path
+crw-rw-rw-  1 root display 226,   0 Dec 21 01:42 card0
+crw-rw-rw-  1 root display 226,   1 Dec 21 01:42 card1
+crw-rw-rw-  1 root display 226, 128 Dec 21 01:42 renderD128

@@ -1,0 +1,26 @@
+### sdb connect 192.168.108.26
+192.168.108.26:26101 is already connected
+### sdb -s 192.168.108.26:26101 root on
+Switched to 'root' account mode
+### id -u
+0
+### sdb -s 192.168.108.26:26101 root off
+Switched to 'sdk user' account mode
+### id -u
+5001
+### sdb -s 192.168.108.26:26101 root on
+Switched to 'root' account mode
+### id -u
+0
+### sdb -s 192.168.108.26:26101 root off
+Switched to 'sdk user' account mode
+### id -u
+5001
+### sdb -s 192.168.108.26:26101 root on
+Switched to 'root' account mode
+### id -u
+0
+### sdb -s 192.168.108.26:26101 root off
+Switched to 'sdk user' account mode
+### id -u
+5001

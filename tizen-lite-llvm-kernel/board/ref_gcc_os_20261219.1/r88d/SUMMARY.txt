@@ -1,0 +1,45 @@
+### Dlog line counts (dump payload, excluding command headers)
+Before: 9 lines, 0 timestamped.
+Pre-launch wc -l: 1.
+After: 9 lines, 0 timestamped.
+Selected: 9 lines. Selection: tail -n 6000 (line count unavailable, outside dump bounds, or retained prefix unverified).
+
+### Browser launch
+RC=255
+
+### Launch-window dlog matches (capture order, first 80)
+Matching lines: 0.
+None in the selected dlog lines.
+
+### Matched post-launch dmesg lines (dump payload line numbers)
+143:[ 6749.258694] RTPOLICY:S         browser(P 1291, T 1291) prio(120-> 94) policy(N->R) caller: boot-sockHandle(P  256, T  265)
+
+### ldd 'not found' lines
+/usr/share/chromium-efl/upgrade/lib/libchromium-impl.so: 	libcynara-client-helpers.so.0 => not found
+
+### cat /usr/share/chromium-efl/version
+1.1.130
+
+### cat /usr/share/chromium-efl/upgrade/version
+1.1.144
+
+### Cleanup and collection status
+SDK mode verified after root off: yes
+Step 1: pre-launch dump contained no timestamped dlog messages
+Step 2: browser launcher returned 255
+Step 2: post-launch dump contained no timestamped dlog messages
+
+### Plain dlog dump after the requested capture
+Plain dump: 9 lines (02_dlog_plain_followup.txt).
+02_dmesg_tail.txt payload 136:[ 6748.902023] logger: Masking status of log buffer : f
+02_dmesg_tail.txt payload 398:[ 6769.570211] logger: Masking status of log buffer : f
+Plain dump output:
+Start dlogutil(1904) by 1903
+Version: T-KSU2EJAKUC-0101-0919.10
+Build: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1 (perf)
+Dlog Config: plog(0) vlog(0) enable_apps(0) enable_public(1) vlog_size(0)
+Command: dlogutil -d 
+
+argc 2, optind 2, Kb 16, rotate 4
+/dev/log_main: cyclic ring buffer is 2048Kb. Max read entry log payload size is 1Kb
+Exit successfully

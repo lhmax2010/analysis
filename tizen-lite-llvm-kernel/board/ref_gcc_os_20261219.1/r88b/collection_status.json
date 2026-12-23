@@ -1,0 +1,99 @@
+{
+  "issues": [
+    [
+      2,
+      ".26 command TIMEOUT in 02_crash.txt"
+    ],
+    [
+      6,
+      "browser launcher returned 255"
+    ]
+  ],
+  "root_ready": {
+    "26": true,
+    "25": true
+  },
+  "sdk_restored": {
+    "26": true,
+    "25": true
+  },
+  "mount_sent": false,
+  "launch_sent": true,
+  "finished": true,
+  "crash_usb_mounts": [
+    "/opt/media/USBDriveA1"
+  ],
+  "crash_directories": [
+    "/usr/share/licenses/crash-worker-tv"
+  ],
+  "crash_cutoff": 1797846120,
+  "crash_counts": {},
+  "failed_units": {
+    "26": [
+      "aifw-data-manager.service",
+      "bpftool.service",
+      "buds-conn-manager.service",
+      "kzram.service",
+      "media-analytics-service.service",
+      "security-emdaemon.service",
+      "ses-usb-installer@sda1.service",
+      "svc_db_backup.service",
+      "vdca-update.service"
+    ],
+    "25": [
+      "com.samsung.tv.qse-daemon.service",
+      "kzram.service",
+      "muse-server.service",
+      "org.tizen.mbr-daemon.service",
+      "security-emdaemon.service",
+      "ses-usb-installer@sda1.service",
+      "vdca-update.service"
+    ]
+  },
+  "exec_paths": {
+    "aifw-data-manager.service": {
+      "/usr/bin/aifw-data-managerd": "no"
+    },
+    "bpftool.service": {
+      "/usr/bin/irq_storm": "yes"
+    },
+    "buds-conn-manager.service": {
+      "/usr/apps/buds-conn-manager/bin/buds-conn-manager": "yes"
+    },
+    "security-emdaemon.service": {
+      "/usr/bin/sleep": "yes",
+      "/usr/bin/EMdaemon": "yes"
+    },
+    "ses-usb-installer@sda1.service": {
+      "/usr/bin/ses-usb-installer.sh": "yes"
+    },
+    "vdca-update.service": {
+      "/usr/apps/ca-manager/update_emp_vdca.sh": "yes"
+    },
+    "kzram.service": {
+      "/usr/bin/kzram.sh": "yes"
+    },
+    "media-analytics-service.service": {
+      "/usr/bin/media-analytics-service": "yes"
+    },
+    "svc_db_backup.service": {
+      "/usr/bin/sqlite3": "yes"
+    }
+  },
+  "packages": {
+    "engine": {
+      "Version": "0.4.28144",
+      "Install time": "1797850040"
+    },
+    "browser": {
+      "Version": "11.0.12180",
+      "Install time": "1797850079"
+    }
+  },
+  "system_mount": [
+    "/dev/loop0 on /usr/share/chromium-efl/upgrade type squashfs (ro,relatime,loopback_dio,errors=continue)"
+  ],
+  "launch_rc": 255,
+  "browser_rows": [],
+  "browser_mapped_impl": []
+}

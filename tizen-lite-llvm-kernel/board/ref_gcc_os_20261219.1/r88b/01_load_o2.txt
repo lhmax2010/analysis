@@ -1,0 +1,231 @@
+### .25 uptime; cat /proc/loadavg; nproc; cat /proc/pressure/cpu /proc/pressure/memory /proc/pressure/io 2>&1
+ 02:59:15 up  1:10,  0 user,  load average: 27.65, 27.84, 27.58
+27.65 27.84 27.58 1/1196 2059
+/bin/sh: nproc: command not found
+some avg2=2.03 avg6=2.11 avg10=2.12 total=190490287
+full avg2=0.00 avg6=0.00 avg10=0.00 total=0
+some avg2=0.00 avg6=0.00 avg10=0.00 total=861638
+full avg2=0.00 avg6=0.00 avg10=0.00 total=570663
+some avg2=0.00 avg6=0.00 avg10=0.00 total=6051127
+full avg2=0.00 avg6=0.00 avg10=0.00 total=1884556
+### .25 free -k; cat /proc/meminfo | head -25; cat /proc/swaps; cat /sys/block/zram0/mm_stat 2>&1
+               total        used        free      shared  buff/cache   available
+Mem:         1602220      466708      571408        3148      608540     1135512
+Swap:        1041180      112092      929088
+MemTotal:        1602220 kB
+MemFree:          571560 kB
+MemAvailable:    1135664 kB
+Buffers:            6728 kB
+Cached:           569204 kB
+SwapCached:          716 kB
+Active:           717912 kB
+Inactive:          62488 kB
+Active(anon):     213332 kB
+Inactive(anon):        0 kB
+Active(file):     504580 kB
+Inactive(file):    62488 kB
+Unevictable:        7356 kB
+Mlocked:            7356 kB
+HighTotal:       1037568 kB
+HighFree:         293272 kB
+LowTotal:         564652 kB
+LowFree:          278288 kB
+SwapTotal:       1041180 kB
+SwapFree:         929088 kB
+Dirty:                16 kB
+Writeback:             0 kB
+AnonPages:        211156 kB
+Mapped:           204268 kB
+Shmem:              3148 kB
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	1041180		112092		-2
+112590848 21969497 33472512        0 43139072      272        0       18       45        0        0  3290896
+### .25 echo VMSTAT_START; cut -d' ' -f1 /proc/uptime; cat /proc/vmstat | grep -E '^(pswpin|pswpout|pgmajfault|pgfault|workingset_refault_file|workingset_refault_anon|allocstall|oom_kill) '; sleep 30; echo VMSTAT_END; cut -d' ' -f1 /proc/uptime; cat /proc/vmstat | grep -E '^(pswpin|pswpout|pgmajfault|pgfault|workingset_refault_file|workingset_refault_anon|allocstall|oom_kill) '
+VMSTAT_START
+4221.51
+workingset_refault_anon 15588
+workingset_refault_file 13442
+pswpin 15502
+pswpout 43268
+pgfault 5786555
+pgmajfault 17817
+oom_kill 0
+VMSTAT_END
+4251.53
+workingset_refault_anon 15588
+workingset_refault_file 13466
+pswpin 15502
+pswpout 43268
+pgfault 5796259
+pgmajfault 17817
+oom_kill 0
+### .25 top -b -n 2 -d 5 2>&1 | tail -45
+ 1091 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-k+
+ 1265 root      20   0    0.0m   0.0m   0.0   0.0   0:01.97 I  `- [kworker/0:4+
+ 1412 root      -2   0    0.0m   0.0m   0.2   0.0   0:09.30 S  `- [RTW_CMD_THR+
+ 1477 root      20   0    0.0m   0.0m   0.0   0.0   0:00.82 S  `- [smdl_daemon]
+ 1592 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [ecryptfs-kt+
+ 1409 root      -2   0    0.0m   0.0m   0.0   0.0   0:00.06 S  `- [psimon]
+ 1838 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.92 I  `- [kworker/1:1+
+ 2145 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-k+
+ 2689 root      20   0    0.0m   0.0m   0.0   0.0   0:03.02 I  `- [kworker/2:1+
+ 2951 root      20   0    0.0m   0.0m   0.0   0.0   0:00.12 I  `- [kworker/u27+
+ 3255 root      20   0    0.0m   0.0m   0.0   0.0   0:00.05 I  `- [kworker/u26+
+ 3755 root       0 -20    0.0m   0.0m   0.0   0.0   0:05.05 I  `- [kworker/u30+
+ 3762 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.12 I  `- [kworker/0:0+
+ 3767 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.18 I  `- [kworker/2:0+
+ 3775 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 S  `- [NTUAUD-EVT0]
+ 3134 root      20   0    0.0m   0.0m   0.0   0.0   0:00.15 I  `- [kworker/u25+
+ 3214 root      20   0    0.0m   0.0m   0.0   0.0   0:00.06 I  `- [kworker/u26+
+ 3517 root      20   0    0.0m   0.0m   0.0   0.0   0:00.03 I  `- [kworker/u27+
+ 3656 root      20   0    0.0m   0.0m   0.0   0.0   0:00.02 I  `- [kworker/u28+
+ 3720 root      20   0    0.0m   0.0m   0.0   0.0   0:00.02 I  `- [kworker/u27+
+ 3915 root      20   0    0.0m   0.0m   0.1   0.0   0:00.23 I  `- [kworker/0:0+
+ 3952 root      20   0    0.0m   0.0m   0.0   0.0   0:00.05 I  `- [kworker/u25+
+ 4052 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/u26+
+ 4085 root      20   0    0.0m   0.0m   0.0   0.0   0:00.02 I  `- [kworker/u28+
+  499 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/1:2+
+  805 root      20   0    0.0m   0.0m   0.0   0.0   0:00.20 I  `- [kworker/1:2+
+ 1228 root      20   0    0.0m   0.0m   0.0   0.0   0:00.83 I  `- [kworker/3:2+
+ 1231 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/3:0+
+ 1232 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/2:2+
+ 1233 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/0:1+
+ 1411 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/1:0+
+ 1553 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/u25+
+ 1566 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/2:1+
+ 1677 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/3:1+
+ 1699 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/u28+
+ 1785 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/u25+
+ 1786 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/0:2+
+ 1848 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/u28+
+ 1914 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/1:1+
+ 1923 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/3:1+
+ 1930 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/0:1+
+ 1993 root     -30   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/2:2+
+ 2054 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/u26+
+ 2102 root      20   0    0.0m   0.0m   0.2   0.0   0:00.04 I  `- [kworker/3:0+
+ 2104 root      20   0    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/2:0+
+### .25 ps -eo pid,stat,etime,time,rss,comm --sort=-time | head -40
+ PID STAT     ELAPSED     TIME   RSS COMMAND
+1730 Ssl     01:10:33 00:06:54 16336 source-service
+  83 D       01:10:57 00:04:00     0 zram_bgrecompd
+ 726 Sl      01:10:51 00:03:09 13532 avocd
+  49 S       01:10:57 00:02:16     0 printk
+ 537 D       01:10:53 00:01:15     0 PQ_MPFW_TASK
+ 732 Sl      01:10:50 00:01:15 30572 tvs-daemon
+ 491 Ssl     01:10:53 00:00:55 69788 TA_native-home
+  31 S       01:10:57 00:00:52     0 ksoftirqd/2
+1687 Ssl     01:10:34 00:00:38 30788 ira_main
+ 843 Ssl     01:10:50 00:00:31 13304 security-soluti
+ 504 Ssl     01:10:53 00:00:26 67040 wrt-loader
+ 791 Ssl     01:10:50 00:00:22  7468 deviced
+ 255 Sl      01:10:55 00:00:20 25244 enlightenment
+ 383 S<      01:10:55 00:00:19     0 tzdev-tee-threads
+1254 Ssl     01:10:43 00:00:19 35396 home-mainhub
+2036 Ssl     01:10:28 00:00:18  1360 tsr
+ 495 S       01:10:53 00:00:16     0 SCLR_DP0
+ 262 Sl      01:10:55 00:00:15  5824 boot-helper-dyb
+ 438 D       01:10:54 00:00:14     0 DRV_VD
+  37 S       01:10:57 00:00:14     0 ksoftirqd/3
+ 516 S       01:10:53 00:00:14     0 SCLR_IP0
+2777 Ssl     01:09:36 00:00:13 11024 sdbd
+1487 Ssl     01:10:39 00:00:10  7772 scenario-mgr-tv
+1412 S       01:10:40 00:00:09     0 RTW_CMD_THREAD
+ 673 Ssl     01:10:51 00:00:09 16636 amd
+ 674 Ssl     01:10:51 00:00:09 13964 adagent-service
+2158 Ssl     01:10:23 00:00:08 16104 org.tizen.easys
+ 308 D       01:10:55 00:00:08     0 DRV_DBG_UART
+1085 Ssl     01:10:46 00:00:08 14200 vd-net-config
+ 212 Ssl     01:10:55 00:00:07  7372 cynara
+ 546 D       01:10:53 00:00:07     0 CHK5V_NDP_HDMI
+2204 Ssl     01:10:22 00:00:07 12836 smartthings-thi
+   1 D<      01:10:57 00:00:07  6176 systemd
+1123 Ss      01:10:45 00:00:07  5388 wpa_supplicant
+2041 SLl     01:10:27 00:00:06 15568 argot
+ 227 Sl      01:10:55 00:00:06  7460 buxton2d_worker
+ 514 D       01:10:53 00:00:05     0 DRV_VBI
+ 525 D       01:10:53 00:00:05     0 VPL_SCLR_CTRL_MONITOR
+ 509 D       01:10:53 00:00:05     0 SRC_MonitorTask
+### .25 ps -eo pid,stat,wchan:32,comm | awk '$2 ~ /D/' | head -30
+   1 D<   ?                                systemd
+  47 D    ?                                kiomond
+  81 D    ?                                softirq_mon
+  83 D    ?                                zram_bgrecompd
+  84 D    ?                                memnotify
+  94 D    ?                                mmc_trace_vlog
+  97 D    ?                                kworker/u24:1+dvb_core_wq
+ 202 Dl   ?                                kfactoryd
+ 291 D    ?                                _NerveMTask_
+ 308 D    ?                                DRV_DBG_UART
+ 319 D    ?                                MLBX_TEST_Thread
+ 334 D    ?                                tztv_mc_debug_print
+ 427 D    ?                                tzlogd
+ 438 D    ?                                DRV_VD
+ 485 D    ?                                TSD_TASK
+ 489 D    ?                                ATSC30_CB_TASK
+ 490 D    ?                                KER_CI_timer
+ 496 D    ?                                DRV_TVADC
+ 497 D    ?                                _VPL_SRC_KADC
+ 507 D    ?                                SRC_ModeTask
+ 509 D    ?                                SRC_MonitorTask
+ 514 D    ?                                DRV_VBI
+ 525 D    ?                                VPL_SCLR_CTRL_MONITOR
+ 537 D    ?                                PQ_MPFW_TASK
+ 538 D    ?                                PQ_SHELL_DBG_TASK
+ 546 D    ?                                CHK5V_NDP_HDMI
+ 551 D    ?                                CLK_DET_NDP_HDMI
+ 579 D    ?                                eArcTask
+### .25 for i in 1 2 3 4 5 6; do cat /proc/loadavg; head -1 /proc/stat; sleep 10; done
+27.44 27.76 27.56 10/1197 2224
+cpu  122973 3 306825 3379738 1672 0 248077 0 0 0
+27.37 27.73 27.55 1/1196 2274
+cpu  123230 3 307359 3387908 1672 0 248867 0 0 0
+27.31 27.71 27.54 1/1195 2282
+cpu  123378 3 307827 3396267 1672 0 249651 0 0 0
+27.34 27.70 27.54 4/1195 2291
+cpu  123517 3 308300 3404630 1672 0 250411 0 0 0
+27.29 27.68 27.54 1/1196 2323
+cpu  123658 3 308742 3412979 1674 0 251196 0 0 0
+27.24 27.65 27.53 2/1195 2333
+cpu  123842 3 309200 3421311 1677 0 251944 0 0 0
+### .25 dmesg | grep -iE 'oom|lowmem|lmk|memory pressure|hung_task|blocked for more than|soft lockup|rcu.*stall|throttl|thermal' | tail -40
+[ 4278.009192] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4279.033202] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4280.057264] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4281.081225] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4282.109186] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4283.129270] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4284.153187] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4285.181201] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4286.201224] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4287.225197] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4288.249210] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4289.273185] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4290.297216] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4291.321283] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4292.349194] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4293.373287] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4294.393196] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4295.421186] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4296.441265] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4297.469184] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4298.489204] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4299.513185] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4300.537186] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4301.561223] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4302.585193] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4303.609229] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4304.637265] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4305.657244] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4306.685215] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4307.709201] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4308.729210] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4309.753234] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4310.781191] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4311.801221] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4312.825203] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4313.849189] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4314.873207] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4315.901177] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4316.921354] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4317.945200] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C

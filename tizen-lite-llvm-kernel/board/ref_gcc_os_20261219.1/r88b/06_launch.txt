@@ -1,0 +1,13 @@
+### .26 sdb root off
+SDK UID verified in 00_root_mode.txt.
+### .26 id; app_launcher -s org.tizen.next-browser; printf 'RC=%s\n' "$?"; sleep 30; app_launcher -S | grep -iE 'browser|chromium'
+uid=5001(owner) gid=100(users) groups=29(audio),44(video),100(users),201(display),1901(log),6509(app_logging),6525(usb_device),10001(priv_externalstorage),10002(priv_externalstorage_appdata),10013(priv_tee_client),10014(priv_peripheralio),10212(priv_platform),10501(priv_camera),10502(priv_mediastorage),10503(priv_recorder),10704(priv_internet),10705(priv_network_get),10711(priv_tethering_admin),10901(priv_email),10903(priv_message_read),11103(priv_mapservice),11201(priv_appdebugging) context="User::Shell"
+... launch failed
+RC=255
+	  org.tizen.next-browser (4053)
+### .26 sdb root on
+Root UID verified in 00_root_mode.txt.
+### .26 ps -eo pid,etime,rss,comm,args | grep -iE 'browser|chromium' | grep -v grep; dmesg | grep -iE 'squash|lzo|segfault|chromium' | tail -20
+[ 4830.848912] [Verification correct][/opt/usr/apps/org.tizen.next-browser/lib/libchromium-ewk.so].Level:3
+### .26 for p in $(pgrep -f -i 'browser|chromium'); do grep -E 'libchromium-impl' "/proc/$p/maps" 2>/dev/null | awk '{print $6}' | sort -u; done
+

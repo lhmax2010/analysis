@@ -1,0 +1,881 @@
+### systemctl status cynara.service cynara.socket --no-pager -l 2>&1 | head -40; systemctl cat cynara.service 2>&1
+Unit cynara.socket could not be found.
+● cynara.service - Cynara service
+     Loaded: loaded (/usr/lib/systemd/system/cynara.service; disabled; vendor preset: enabled)
+     Active: active (exited) since Mon 2026-12-21 01:42:44 PST; 4h 2min ago
+    Process: 720 ExecStart=/usr/bin/echo empty cynara service (code=exited, status=0/SUCCESS)
+   Main PID: 720 (code=exited, status=0/SUCCESS)
+[0;1;34m# /usr/lib/systemd/system/cynara.service[0m
+[Unit]
+Description=Cynara service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/echo 'empty cynara service'
+
+[Install]
+WantedBy=sysinit.target
+
+### systemctl cat cynara.socket 2>&1
+No files found for cynara.socket.
+
+### cat /usr/sbin/cynara-db-migration 2>&1; cat /etc/cynara/creds.conf 2>&1
+#!/bin/sh
+#
+# Copyright (c) 2014-2020 Samsung Electronics Co., Ltd All Rights Reserved
+#
+# This file is licensed under the terms of MIT License or the Apache License
+# Version 2.0 of your choice. See the LICENSE.MIT file for MIT license details.
+# See the LICENSE file or the notice below for Apache License Version 2.0
+# details.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# @file        migration/cynara-db-migration
+# @author      Pawel Wieczorek <p.wieczorek2@samsung.com>
+# @brief       Migration tool for Cynara's database
+#
+
+##### Constants (these must not be modified by shell)
+
+PATH=/bin:/usr/bin:/sbin:/usr/sbin
+STATE_PATH='/var/cynara'
+DB_DIR='db'
+INDEX_NAME='buckets'
+DEFAULT_BUCKET_NAME='_'
+CHECKSUM_NAME='checksum'
+GUARD_NAME='guard'
+DENY_POLICY=';0x0;'
+
+# Return values for comparison
+LESS=-1
+EQUAL=0
+GREATER=1
+
+# Cynara version which introduced checksums
+CHS_INTRO_VERSION='0.6.0'
+CHS_MD5_VERSION='0.10.0'
+
+##### Variables, with default values (optional)
+
+CYNARA_USER='cynara'
+CYNARA_GROUP='cynara'
+
+SMACK_LABEL='System'
+
+OLD_VERSION=
+NEW_VERSION=
+
+##### Functions
+
+version_compare() {
+    local MAJOR1=
+    local MAJOR2=
+    local MINOR1=
+    local MINOR2=
+    local PATCH1=
+    local PATCH2=
+
+    # Parse
+    i=1
+    while [ 2 -ge $i ] ; do
+        eval "ARG=\$$i"
+        eval "MAJOR$i=${ARG%%.*}"
+        eval "TMP=${ARG#*.}"
+        eval "MINOR$i=${TMP%%.*}"
+        eval "PATCH$i=${ARG##*.}"
+        i=$(($i+1))
+    done
+
+    # Compare
+    if [ $MAJOR1 -lt $MAJOR2 ] ; then
+        echo "$LESS"
+    elif [ $MAJOR1 -eq $MAJOR2 ] ; then
+        if [ $MINOR1 -lt $MINOR2 ] ; then
+            echo "$LESS"
+        elif [ $MINOR1 -eq $MINOR2 ] ; then
+            if [ $PATCH1 -lt $PATCH2 ] ; then
+                echo "$LESS"
+            elif [ $PATCH1 -eq $PATCH2 ] ; then
+                echo "$EQUAL"
+            else
+                echo "$GREATER"
+            fi
+        else
+            echo "$GREATER"
+        fi
+    else
+        echo "$GREATER"
+    fi
+}
+
+parse_opts() {
+    while getopts ":f:t:p:u:g:l:" opt; do
+        case $opt in
+            f )
+                OLD_VERSION="${OPTARG}"
+                ;;
+            t )
+                NEW_VERSION="${OPTARG}"
+                ;;
+            p )
+                STATE_PATH="${OPTARG}"
+                ;;
+            u )
+                CYNARA_USER="${OPTARG}"
+                ;;
+            g )
+                CYNARA_GROUP="${OPTARG}"
+                ;;
+            l )
+                SMACK_LABEL="${OPTARG}"
+                ;;
+            \? )
+                echo "Invalid option: -$OPTARG" >&2
+                failure
+                ;;
+            : )
+                echo "Option -$OPTARG requires an argument." >&2
+                failure
+                ;;
+        esac
+    done
+}
+
+generate_checksums() {
+    # Output file
+    CHECKSUMS="${STATE_PATH}/${DB_DIR}/${CHECKSUM_NAME}"
+    GUARD="${STATE_PATH}/${DB_DIR}/${GUARD_NAME}"
+    WILDCARD="*"
+
+    # Check if checksums should be generated from backup
+    if [ -e $GUARD ] ; then
+        WILDCARD="${WILDCARD}~"
+
+        # Database will be read from backup at next load
+        CHECKSUMS="${CHECKSUMS}~"
+    fi
+
+    # Mimic opening in truncate mode
+    echo -n "" > "${CHECKSUMS}"
+
+    # Actual checksums generation
+    for FILE in $(find ${STATE_PATH}/${DB_DIR}/${WILDCARD} -type f ! -name "${CHECKSUM_NAME}*" \
+                                                                   ! -name "${GUARD_NAME}"); do
+        CHECKSUM=""
+        if [ 1 -eq $(version_compare ${CHS_MD5_VERSION} ${NEW_VERSION}) ] ; then
+            CHECKSUM="$(/usr/sbin/cynara-db-chsgen ${FILE})"
+        else
+            CHECKSUM="$(/usr/sbin/cynara-db-chsgen ${FILE} -a md5)"
+        fi
+
+        if [ 0 -eq $? ] ; then
+            echo "${CHECKSUM}" >> ${CHECKSUMS}
+        else
+            exit_failure
+        fi
+    done
+
+    # Set proper permissions for newly created checksum file
+    chown -R ${CYNARA_USER}:${CYNARA_GROUP} ${CHECKSUMS}
+
+    # Set proper SMACK label for newly created checksum file
+    chsmack -a ${SMACK_LABEL} ${CHECKSUMS}
+}
+
+minimal_db() {
+    # Create Cynara's database directory
+    mkdir -p ${STATE_PATH}/${DB_DIR}
+
+    # Create contents of minimal database: first index file, then default bucket
+    echo ${DENY_POLICY} > ${STATE_PATH}/${DB_DIR}/${INDEX_NAME}
+    touch ${STATE_PATH}/${DB_DIR}/${DEFAULT_BUCKET_NAME}
+
+    # Set proper permissions for newly created database
+    chown -R ${CYNARA_USER}:${CYNARA_GROUP} ${STATE_PATH}/${DB_DIR}
+
+    # Set proper SMACK labels for newly created database
+    chsmack -a ${SMACK_LABEL} ${STATE_PATH}/${DB_DIR}
+    chsmack -a ${SMACK_LABEL} ${STATE_PATH}/${DB_DIR}/*
+}
+
+upgrade_db() {
+    # Add or update checksum file if necessary
+    if [ 0 -ge $(version_compare ${CHS_INTRO_VERSION} ${NEW_VERSION}) ] ; then
+        generate_checksums
+    fi
+}
+
+downgrade_db() {
+    # Remove checksum file if necessary
+    if [ 0 -lt $(version_compare ${CHS_INTRO_VERSION} ${NEW_VERSION}) ] ; then
+        rm "${STATE_PATH}/${DB_DIR}/${CHECKSUM_NAME}" > /dev/null 2>&1
+    fi
+}
+
+install_db() {
+    if [ -z ${NEW_VERSION} ] ; then
+        failure
+    fi
+
+    minimal_db
+    upgrade_db
+}
+
+migrate_db() {
+    if [ -z ${OLD_VERSION} -o -z ${NEW_VERSION} ]; then
+        failure
+    fi
+
+    # Create minimal database if there was none:
+    if [ ! -d "${STATE_PATH}/${DB_DIR}" ]; then
+        install_db
+        exit_success
+    fi
+
+#quick fix - always generate or remove checksums if needed
+    upgrade_db
+    downgrade_db
+
+#    case $(version_compare ${OLD_VERSION} ${NEW_VERSION}) in
+#        -1 )
+#            upgrade_db
+#            ;;
+#        0 )
+#            :
+#            # Same version given twice; take no action
+#            ;;
+#        1 )
+#            downgrade_db
+#            ;;
+#        * )
+#            failure
+#    esac
+}
+
+remove_db() {
+    if [ -z ${OLD_VERSION} ]; then
+        failure
+    fi
+
+    rm -rf "${STATE_PATH}/${DB_DIR}"
+}
+
+usage() {
+    cat << EOF
+Usage: $0 COMMAND OPTIONS
+
+This script installs, migrates to another version or removes Cynara's policies database
+
+Commands:
+  upgrade (up)    migrate data to different version of database
+  install (in)    create minimal database
+  uninstall (rm)  remove database entirely
+
+Options:
+  -f from   Set old version of database (mandatory for upgrade and uninstall)
+  -t to     Set new version of database (mandatory for upgrade and install)
+  -p path   Set path for storing database (default: /var/cynara)
+  -u user   Set database owner (default: cynara)
+  -g group  Set database group (default: cynara)
+  -l label  Set SMACK label for database (default: System)
+  -h        Show this help message
+EOF
+}
+
+failure() {
+    usage
+    exit_failure
+}
+
+exit_failure() {
+    exit 1
+}
+
+exit_success() {
+    exit 0
+}
+
+##### Main
+
+if [ 0 -eq $# ]; then
+    failure
+fi
+
+case $1 in
+    "up" | "upgrade" )
+        shift $OPTIND
+        parse_opts "$@"
+        migrate_db
+        ;;
+    "in" | "install" )
+        shift $OPTIND
+        parse_opts "$@"
+        install_db
+        ;;
+    "rm" | "uninstall" )
+        shift $OPTIND
+        parse_opts "$@"
+        remove_db
+        ;;
+    "-h" | "--help" )
+        usage
+        ;;
+    * )
+        failure
+esac
+# Client default method is defined in build time to 'smack', below value will be ignored
+client_default=smack
+# User default method is defined in build time to 'uid', below value will be ignored
+user_default=uid
+
+### cat /usr/sbin/cynara-db-migration 2>&1
+#!/bin/sh
+#
+# Copyright (c) 2014-2020 Samsung Electronics Co., Ltd All Rights Reserved
+#
+# This file is licensed under the terms of MIT License or the Apache License
+# Version 2.0 of your choice. See the LICENSE.MIT file for MIT license details.
+# See the LICENSE file or the notice below for Apache License Version 2.0
+# details.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# @file        migration/cynara-db-migration
+# @author      Pawel Wieczorek <p.wieczorek2@samsung.com>
+# @brief       Migration tool for Cynara's database
+#
+
+##### Constants (these must not be modified by shell)
+
+PATH=/bin:/usr/bin:/sbin:/usr/sbin
+STATE_PATH='/var/cynara'
+DB_DIR='db'
+INDEX_NAME='buckets'
+DEFAULT_BUCKET_NAME='_'
+CHECKSUM_NAME='checksum'
+GUARD_NAME='guard'
+DENY_POLICY=';0x0;'
+
+# Return values for comparison
+LESS=-1
+EQUAL=0
+GREATER=1
+
+# Cynara version which introduced checksums
+CHS_INTRO_VERSION='0.6.0'
+CHS_MD5_VERSION='0.10.0'
+
+##### Variables, with default values (optional)
+
+CYNARA_USER='cynara'
+CYNARA_GROUP='cynara'
+
+SMACK_LABEL='System'
+
+OLD_VERSION=
+NEW_VERSION=
+
+##### Functions
+
+version_compare() {
+    local MAJOR1=
+    local MAJOR2=
+    local MINOR1=
+    local MINOR2=
+    local PATCH1=
+    local PATCH2=
+
+    # Parse
+    i=1
+    while [ 2 -ge $i ] ; do
+        eval "ARG=\$$i"
+        eval "MAJOR$i=${ARG%%.*}"
+        eval "TMP=${ARG#*.}"
+        eval "MINOR$i=${TMP%%.*}"
+        eval "PATCH$i=${ARG##*.}"
+        i=$(($i+1))
+    done
+
+    # Compare
+    if [ $MAJOR1 -lt $MAJOR2 ] ; then
+        echo "$LESS"
+    elif [ $MAJOR1 -eq $MAJOR2 ] ; then
+        if [ $MINOR1 -lt $MINOR2 ] ; then
+            echo "$LESS"
+        elif [ $MINOR1 -eq $MINOR2 ] ; then
+            if [ $PATCH1 -lt $PATCH2 ] ; then
+                echo "$LESS"
+            elif [ $PATCH1 -eq $PATCH2 ] ; then
+                echo "$EQUAL"
+            else
+                echo "$GREATER"
+            fi
+        else
+            echo "$GREATER"
+        fi
+    else
+        echo "$GREATER"
+    fi
+}
+
+parse_opts() {
+    while getopts ":f:t:p:u:g:l:" opt; do
+        case $opt in
+            f )
+                OLD_VERSION="${OPTARG}"
+                ;;
+            t )
+                NEW_VERSION="${OPTARG}"
+                ;;
+            p )
+                STATE_PATH="${OPTARG}"
+                ;;
+            u )
+                CYNARA_USER="${OPTARG}"
+                ;;
+            g )
+                CYNARA_GROUP="${OPTARG}"
+                ;;
+            l )
+                SMACK_LABEL="${OPTARG}"
+                ;;
+            \? )
+                echo "Invalid option: -$OPTARG" >&2
+                failure
+                ;;
+            : )
+                echo "Option -$OPTARG requires an argument." >&2
+                failure
+                ;;
+        esac
+    done
+}
+
+generate_checksums() {
+    # Output file
+    CHECKSUMS="${STATE_PATH}/${DB_DIR}/${CHECKSUM_NAME}"
+    GUARD="${STATE_PATH}/${DB_DIR}/${GUARD_NAME}"
+    WILDCARD="*"
+
+    # Check if checksums should be generated from backup
+    if [ -e $GUARD ] ; then
+        WILDCARD="${WILDCARD}~"
+
+        # Database will be read from backup at next load
+        CHECKSUMS="${CHECKSUMS}~"
+    fi
+
+    # Mimic opening in truncate mode
+    echo -n "" > "${CHECKSUMS}"
+
+    # Actual checksums generation
+    for FILE in $(find ${STATE_PATH}/${DB_DIR}/${WILDCARD} -type f ! -name "${CHECKSUM_NAME}*" \
+                                                                   ! -name "${GUARD_NAME}"); do
+        CHECKSUM=""
+        if [ 1 -eq $(version_compare ${CHS_MD5_VERSION} ${NEW_VERSION}) ] ; then
+            CHECKSUM="$(/usr/sbin/cynara-db-chsgen ${FILE})"
+        else
+            CHECKSUM="$(/usr/sbin/cynara-db-chsgen ${FILE} -a md5)"
+        fi
+
+        if [ 0 -eq $? ] ; then
+            echo "${CHECKSUM}" >> ${CHECKSUMS}
+        else
+            exit_failure
+        fi
+    done
+
+    # Set proper permissions for newly created checksum file
+    chown -R ${CYNARA_USER}:${CYNARA_GROUP} ${CHECKSUMS}
+
+    # Set proper SMACK label for newly created checksum file
+    chsmack -a ${SMACK_LABEL} ${CHECKSUMS}
+}
+
+minimal_db() {
+    # Create Cynara's database directory
+    mkdir -p ${STATE_PATH}/${DB_DIR}
+
+    # Create contents of minimal database: first index file, then default bucket
+    echo ${DENY_POLICY} > ${STATE_PATH}/${DB_DIR}/${INDEX_NAME}
+    touch ${STATE_PATH}/${DB_DIR}/${DEFAULT_BUCKET_NAME}
+
+    # Set proper permissions for newly created database
+    chown -R ${CYNARA_USER}:${CYNARA_GROUP} ${STATE_PATH}/${DB_DIR}
+
+    # Set proper SMACK labels for newly created database
+    chsmack -a ${SMACK_LABEL} ${STATE_PATH}/${DB_DIR}
+    chsmack -a ${SMACK_LABEL} ${STATE_PATH}/${DB_DIR}/*
+}
+
+upgrade_db() {
+    # Add or update checksum file if necessary
+    if [ 0 -ge $(version_compare ${CHS_INTRO_VERSION} ${NEW_VERSION}) ] ; then
+        generate_checksums
+    fi
+}
+
+downgrade_db() {
+    # Remove checksum file if necessary
+    if [ 0 -lt $(version_compare ${CHS_INTRO_VERSION} ${NEW_VERSION}) ] ; then
+        rm "${STATE_PATH}/${DB_DIR}/${CHECKSUM_NAME}" > /dev/null 2>&1
+    fi
+}
+
+install_db() {
+    if [ -z ${NEW_VERSION} ] ; then
+        failure
+    fi
+
+    minimal_db
+    upgrade_db
+}
+
+migrate_db() {
+    if [ -z ${OLD_VERSION} -o -z ${NEW_VERSION} ]; then
+        failure
+    fi
+
+    # Create minimal database if there was none:
+    if [ ! -d "${STATE_PATH}/${DB_DIR}" ]; then
+        install_db
+        exit_success
+    fi
+
+#quick fix - always generate or remove checksums if needed
+    upgrade_db
+    downgrade_db
+
+#    case $(version_compare ${OLD_VERSION} ${NEW_VERSION}) in
+#        -1 )
+#            upgrade_db
+#            ;;
+#        0 )
+#            :
+#            # Same version given twice; take no action
+#            ;;
+#        1 )
+#            downgrade_db
+#            ;;
+#        * )
+#            failure
+#    esac
+}
+
+remove_db() {
+    if [ -z ${OLD_VERSION} ]; then
+        failure
+    fi
+
+    rm -rf "${STATE_PATH}/${DB_DIR}"
+}
+
+usage() {
+    cat << EOF
+Usage: $0 COMMAND OPTIONS
+
+This script installs, migrates to another version or removes Cynara's policies database
+
+Commands:
+  upgrade (up)    migrate data to different version of database
+  install (in)    create minimal database
+  uninstall (rm)  remove database entirely
+
+Options:
+  -f from   Set old version of database (mandatory for upgrade and uninstall)
+  -t to     Set new version of database (mandatory for upgrade and install)
+  -p path   Set path for storing database (default: /var/cynara)
+  -u user   Set database owner (default: cynara)
+  -g group  Set database group (default: cynara)
+  -l label  Set SMACK label for database (default: System)
+  -h        Show this help message
+EOF
+}
+
+failure() {
+    usage
+    exit_failure
+}
+
+exit_failure() {
+    exit 1
+}
+
+exit_success() {
+    exit 0
+}
+
+##### Main
+
+if [ 0 -eq $# ]; then
+    failure
+fi
+
+case $1 in
+    "up" | "upgrade" )
+        shift $OPTIND
+        parse_opts "$@"
+        migrate_db
+        ;;
+    "in" | "install" )
+        shift $OPTIND
+        parse_opts "$@"
+        install_db
+        ;;
+    "rm" | "uninstall" )
+        shift $OPTIND
+        parse_opts "$@"
+        remove_db
+        ;;
+    "-h" | "--help" )
+        usage
+        ;;
+    * )
+        failure
+esac
+
+### cat /usr/lib/systemd/system/cynara.service 2>&1
+[Unit]
+Description=Cynara service
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/echo 'empty cynara service'
+
+[Install]
+WantedBy=sysinit.target
+
+### cat /usr/lib/systemd/system/cynara.socket 2>&1
+cat: /usr/lib/systemd/system/cynara.socket: No such file or directory
+
+### cat /etc/cynara/creds.conf 2>&1
+# Client default method is defined in build time to 'smack', below value will be ignored
+client_default=smack
+# User default method is defined in build time to 'uid', below value will be ignored
+user_default=uid
+
+### ls -la /var/cynara /var/cynara/db /opt/var/cynara 2>&1 | head -40; du -sk /var/cynara 2>&1
+/opt/var/cynara:
+total 4
+drwx------ 1 cynara cynara  2 Dec 19 06:20 .
+drwxr-xr-x 1 root   root   19 Dec 19 06:19 ..
+drwxr-xr-x 1 cynara cynara 14 Dec 21 02:48 db
+-rw-r--r-- 1 root   root   59 Dec 19 06:20 usertype-admin.profile-timestamp
+
+/var/cynara:
+total 4
+drwx------ 1 cynara cynara  2 Dec 19 06:20 .
+drwxr-xr-x 1 root   root   19 Dec 19 06:19 ..
+drwxr-xr-x 1 cynara cynara 14 Dec 21 02:48 db
+-rw-r--r-- 1 root   root   59 Dec 19 06:20 usertype-admin.profile-timestamp
+
+/var/cynara/db:
+total 484
+drwxr-xr-x 1 cynara cynara     14 Dec 21 02:48 .
+drwx------ 1 cynara cynara      2 Dec 19 06:20 ..
+-rw-rw-rw- 1 cynara cynara     51 Dec 21 02:48 _
+-rw-rw-rw- 1 cynara cynara     24 Dec 21 02:48 _ADMIN
+-rw-rw-rw- 1 cynara cynara    599 Dec 21 02:48 _APPDEFINED
+-rw-rw-rw- 1 cynara cynara     62 Dec 21 02:48 _MAIN
+-rw-rw-rw- 1 cynara cynara 398433 Dec 21 02:48 _MANIFESTS_GLOBAL
+-rw-rw-rw- 1 cynara cynara    185 Dec 21 02:48 _MANIFESTS_LOCAL
+-rw-rw-rw- 1 cynara cynara      0 Dec 21 02:48 _PRIVACY_OVERRIDE
+-rw-rw-rw- 1 cynara cynara  14398 Dec 21 02:48 _USER_TYPE_ADMIN
+-rw-rw-rw- 1 cynara cynara   9590 Dec 21 02:48 _USER_TYPE_GUEST
+-rw-rw-rw- 1 cynara cynara   9590 Dec 21 02:48 _USER_TYPE_NORMAL
+-rw-rw-rw- 1 cynara cynara   9590 Dec 21 02:48 _USER_TYPE_SECURITY
+-rw-rw-rw- 1 cynara cynara   9590 Dec 21 02:48 _USER_TYPE_SYSTEM
+-rw-rw-rw- 1 cynara cynara    221 Dec 21 02:48 buckets
+-rw-rw-rw- 1 cynara cynara    607 Dec 21 02:48 checksum
+488	/var/cynara
+
+### du -sk /var/cynara/db /opt/var/cynara 2>&1; readlink -f /var/cynara/db
+484	/var/cynara/db
+488	/opt/var/cynara
+/opt/var/cynara/db
+
+### ls -la /usr/lib/libcynara* /usr/bin/cynara /usr/sbin/cyad /usr/sbin/cynara-db-* 2>&1
+-rwxr-xr-x 1 root root 136708 Dec 19 06:28 /usr/bin/cynara
+lrwxrwxrwx 1 root root     20 Dec 19 00:40 /usr/lib/libcynara-admin.so -> libcynara-admin.so.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-admin.so.0 -> libcynara-admin.so.0.26.0
+-rwxr-xr-x 1 root root  83240 Dec 19 06:28 /usr/lib/libcynara-admin.so.0.26.0
+lrwxrwxrwx 1 root root     20 Dec 19 00:40 /usr/lib/libcynara-agent.so -> libcynara-agent.so.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-agent.so.0 -> libcynara-agent.so.0.26.0
+-rwxr-xr-x 1 root root  42280 Dec 19 06:28 /usr/lib/libcynara-agent.so.0.26.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-client-async.so -> libcynara-client-async.so.0
+lrwxrwxrwx 1 root root     32 Dec 19 00:40 /usr/lib/libcynara-client-async.so.0 -> libcynara-client-async.so.0.26.0
+-rwxr-xr-x 1 root root  58664 Dec 19 06:28 /usr/lib/libcynara-client-async.so.0.26.0
+lrwxrwxrwx 1 root root     29 Dec 19 00:40 /usr/lib/libcynara-client-commons.so -> libcynara-client-commons.so.0
+lrwxrwxrwx 1 root root     34 Dec 19 00:40 /usr/lib/libcynara-client-commons.so.0 -> libcynara-client-commons.so.0.26.0
+-rwxr-xr-x 1 root root  29992 Dec 19 06:28 /usr/lib/libcynara-client-commons.so.0.26.0
+lrwxrwxrwx 1 root root     21 Dec 19 00:40 /usr/lib/libcynara-client.so -> libcynara-client.so.0
+lrwxrwxrwx 1 root root     26 Dec 19 00:40 /usr/lib/libcynara-client.so.0 -> libcynara-client.so.0.26.0
+-rwxr-xr-x 1 root root  42280 Dec 19 06:28 /usr/lib/libcynara-client.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-commons.so -> libcynara-commons.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-commons.so.0 -> libcynara-commons.so.0.26.0
+-rwxr-xr-x 1 root root 222508 Dec 19 06:28 /usr/lib/libcynara-commons.so.0.26.0
+lrwxrwxrwx 1 root root     28 Dec 19 00:40 /usr/lib/libcynara-creds-commons.so -> libcynara-creds-commons.so.0
+lrwxrwxrwx 1 root root     33 Dec 19 00:40 /usr/lib/libcynara-creds-commons.so.0 -> libcynara-creds-commons.so.0.26.0
+-rwxr-xr-x 1 root root  25904 Dec 19 06:28 /usr/lib/libcynara-creds-commons.so.0.26.0
+lrwxrwxrwx 1 root root     30 Dec 19 01:07 /usr/lib/libcynara-creds-dbus.so.0 -> libcynara-creds-dbus.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-dbus.so.0.26.0
+lrwxrwxrwx 1 root root     31 Dec 19 01:07 /usr/lib/libcynara-creds-gdbus.so.0 -> libcynara-creds-gdbus.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-gdbus.so.0.26.0
+lrwxrwxrwx 1 root root     24 Dec 19 00:40 /usr/lib/libcynara-creds-pid.so -> libcynara-creds-pid.so.0
+lrwxrwxrwx 1 root root     29 Dec 19 00:40 /usr/lib/libcynara-creds-pid.so.0 -> libcynara-creds-pid.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-pid.so.0.26.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-creds-self.so -> libcynara-creds-self.so.0
+lrwxrwxrwx 1 root root     30 Dec 19 00:40 /usr/lib/libcynara-creds-self.so.0 -> libcynara-creds-self.so.0.26.0
+-rwxr-xr-x 1 root root  17704 Dec 19 06:28 /usr/lib/libcynara-creds-self.so.0.26.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-creds-socket.so -> libcynara-creds-socket.so.0
+lrwxrwxrwx 1 root root     32 Dec 19 00:40 /usr/lib/libcynara-creds-socket.so.0 -> libcynara-creds-socket.so.0.26.0
+-rwxr-xr-x 1 root root  13556 Dec 19 06:28 /usr/lib/libcynara-creds-socket.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-monitor.so -> libcynara-monitor.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-monitor.so.0 -> libcynara-monitor.so.0.26.0
+-rwxr-xr-x 1 root root  38184 Dec 19 06:28 /usr/lib/libcynara-monitor.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-session.so -> libcynara-session.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-session.so.0 -> libcynara-session.so.0.26.0
+-rwxr-xr-x 1 root root   9460 Dec 19 06:28 /usr/lib/libcynara-session.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-storage.so -> libcynara-storage.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-storage.so.0 -> libcynara-storage.so.0.26.0
+-rwxr-xr-x 1 root root 111980 Dec 19 06:28 /usr/lib/libcynara-storage.so.0.26.0
+lrwxrwxrwx 1 root root     24 Dec 19 00:40 /usr/lib/libcynara-uid-creds.so -> libcynara-uid-creds.so.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-uid-creds.so..26.0
+lrwxrwxrwx 1 root root     28 Dec 19 00:40 /usr/lib/libcynara-uid-creds.so.0 -> libcynara-uid-creds.so..26.0
+lrwxrwxrwx 1 root root     18 Dec 19 00:40 /usr/lib/libcynara-uid.so -> libcynara-uid.so.0
+lrwxrwxrwx 1 root root     23 Dec 19 00:40 /usr/lib/libcynara-uid.so.0 -> libcynara-uid.so.0.26.0
+-rwxr-xr-x 1 root root   9252 Dec 19 06:28 /usr/lib/libcynara-uid.so.0.26.0
+-rwx------ 1 root root  75156 Dec 19 06:28 /usr/sbin/cyad
+-rwx------ 1 root root  21916 Dec 19 06:28 /usr/sbin/cynara-db-chsgen
+-rwx------ 1 root root   7697 Dec 19 00:36 /usr/sbin/cynara-db-migration
+
+### for p in /proc/[0-9]*; do grep -q libcynara $p/maps 2>/dev/null && cat $p/comm 2>/dev/null; done | sort | uniq -c | sort -rn
+      2 dseal
+      1 wpa_supplicant
+      1 wfd-manager
+      1 welcome-mode
+      1 webserver
+      1 webappservice
+      1 was_background_
+      1 voice-interacti
+      1 voice-client
+      1 voice-app
+      1 vd-sc-client-se
+      1 vd-net-config
+      1 utterance-recom
+      1 user-presence
+      1 usb-launcher-se
+      1 tzdaemon
+      1 tvs-lite
+      1 tvs-daemon
+      1 tvctx-manager
+      1 tv-viewer
+      1 tts-engine-neur
+      1 tizen-watcherd
+      1 systemd-udevd
+      1 systemd
+      1 storaged
+      1 sso-service
+      1 source-service
+      1 smartthings-thi
+      1 smartthings-cli
+      1 slive-provider-
+      1 settings-servic
+      1 sesd
+      1 security-soluti
+      1 security-manage
+      1 securestorage-s
+      1 sdbd
+      1 scenario-mgr-tv
+      1 rscmgr-service
+      1 resourced
+      1 remote-server
+      1 register-device
+      1 pushd
+      1 pulseaudio
+      1 psa-init
+      1 pkginfo-server
+      1 pisa-service
+      1 p2p-asm
+      1 org.tizen.multi
+      1 org.tizen.easys
+      1 net-config
+      1 mycontent-video
+      1 muse-server
+      1 license-manager
+      1 launchpad-proce
+      1 launcher-securi
+      1 kfactoryd
+      1 key-manager
+      1 isf
+      1 ira_main
+      1 home-mainhub
+      1 gumd
+      1 fw-update-watch
+      1 focus_server
+      1 fconfigd
+      1 eventd
+      1 esd
+      1 enlightenment
+      1 deviced
+      1 cynara
+      1 csf-content-eng
+      1 context-aware-s
+      1 contentservicem
+      1 connmand
+      1 connectivity-co
+      1 common-daemon-b
+      1 com.samsung.tv.
+      1 buxton2d_worker
+      1 buxton2d_lite_w
+      1 bt-service
+      1 bt-monitor
+      1 boot-helper-dyb
+      1 bnr-service
+      1 bms-service
+      1 avocd
+      1 app_launcher
+      1 amd
+      1 allshare-svc
+      1 aisctrlmgr_serv
+      1 adagent-service
+      1 TIFSDaemon
+      1 TAgentD
+      1 TA_native-home
+      1 SWUAutoUpgrade
+      1 HEPsqFNie0.tvpl
+      1 DN_loating-menu
+      1 DN_layer-type-a
+      1 CISAPIAppManage
+
+### sdb root off
+Switched to 'sdk user' account mode
+
+### id -u
+5001
+

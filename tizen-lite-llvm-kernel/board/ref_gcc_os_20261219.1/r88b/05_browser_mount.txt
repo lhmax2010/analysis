@@ -1,0 +1,57 @@
+### .26 pkginfo --pkg org.tizen.chromium-efl-upgrade 2>&1 | grep -E 'Version|Install time'
+Version: 0.4.28144
+Install time: 1797850040
+### .26 pkginfo --pkg org.tizen.next-browser 2>&1 | grep -E 'Version|Install time'
+Version: 11.0.12180
+Install time: 1797850079
+### .26 ls -la --full-time /tmp/chromium-efl-install.log* 2>&1; tail -80 /tmp/chromium-efl-install.log 2>&1
+-rw-r--r-- 1 owner users 1641 2026-12-21 02:47:43.168096070 -0800 /tmp/chromium-efl-install.log
+12-31 16:00:12:182 [1146] chromium_efl_install.cc:main(246) > /usr/bin/chromium-efl-install started.
+12-31 16:00:12:183 [1146] chromium_efl_install.cc:AlertUpgradeTPK(214) > No WebEngine Upgrade TPK found
+12-31 16:00:12:184 [1146] chromium_efl_install.cc:MountPatchedTPK(168) > /usr/share/chromium-efl/version file already exists.
+12-31 16:00:12:185 [1146] chromium_efl_install.cc:MountUpgradeTPK(234) > No WebEngine Upgrade TPK found
+12-31 16:00:12:185 [1146] chromium_efl_install.cc:main(302) > /usr/bin/chromium-efl-install ended. result:0
+12-31 17:05:06:804 [1447] chromium_efl_install.cc:main(246) > /usr/bin/chromium-efl-install started.
+12-31 17:05:06:805 [1447] chromium_efl_install.cc:AlertUpgradeTPK(206) > /opt/usr/apps/org.tizen.chromium-efl-upgrade/res/chromium-efl.img exists.
+12-31 17:05:06:807 [1447] chromium_efl_install.cc:MountPatchedTPK(168) > /usr/share/chromium-efl/version file already exists.
+12-31 17:05:06:808 [1447] chromium_efl_install.cc:MountUpgradeTPK(225) > /opt/usr/apps/org.tizen.chromium-efl-upgrade/res/chromium-efl.img exists.
+12-31 17:05:06:808 [1447] chromium_efl_install.cc:WaitPSAgentReady(95) > Waiting the ps_agent ready
+12-31 17:05:06:808 [1447] chromium_efl_install.cc:WaitPSAgentReady(99) > ps_agent is ready
+12-31 17:05:06:808 [1447] chromium_efl_install.cc:mount(141) > mount:1, args: "/opt/usr/apps/org.tizen.chromium-efl-upgrade/res/chromium-efl.img /usr/share/chromium-efl/upgrade -t squashfs -o loop,ro"
+12-31 17:05:07:008 [1447] chromium_efl_install.cc:mount(154) > result = 0, 0
+12-31 17:05:07:012 [1447] chromium_efl_install.cc:main(302) > /usr/bin/chromium-efl-install ended. result:0
+### .26 mount | grep -iE 'chromium|upgrade|squash|loop'; cat /usr/share/chromium-efl/version 2>&1; echo; ls -la /usr/share/chromium-efl/upgrade/ /usr/share/chromium-efl/upgrade/lib/ 2>&1 | head -20; ls -la --full-time /tmp/.chromium_* 2>&1
+/dev/mmcblk0p22 on /.org_rootfs/factory_peq type squashfs (ro,relatime,errors=continue)
+/dev/loop0 on /usr/share/chromium-efl/upgrade type squashfs (ro,relatime,loopback_dio,errors=continue)
+1.1.130
+
+/usr/share/chromium-efl/upgrade/:
+total 5
+drwxr-xr-x 7 root root 101 Dec 18 00:48 .
+drwxr-xr-x 6 root root 110 Dec 19 06:30 ..
+drwxr-xr-x 3 root root 121 Dec 18 00:48 bin
+drwxr-xr-x 2 root root  76 Dec 18 00:48 lib
+drwxr-xr-x 5 root root  69 Dec 18 00:48 res
+drwxr-xr-x 2 root root   3 Dec 18 00:48 upgrade
+-rw-r--r-- 1 root root   8 Dec 18 00:48 version
+drwxr-xr-x 3 root root  26 Dec 18 00:48 wrt
+
+/usr/share/chromium-efl/upgrade/lib/:
+total 133450
+drwxr-xr-x 2 root root        76 Dec 18 00:48 .
+drwxr-xr-x 7 root root       101 Dec 18 00:48 ..
+-rw-r--r-- 1 root root 104411554 Dec 18 00:49 libchromium-impl.so
+-rw-r--r-- 1 root root  15033562 Dec 18 00:49 libnode.so
+-rw-r--r-- 1 root root  17206706 Dec 18 00:49 libv8.so
+-rw-r--r-- 1 owner users 0 2026-12-21 02:47:42.960096070 -0800 /tmp/.chromium_update_or_preload_mount.ready
+-rw-r--r-- 1 root  users 0 2026-12-21 02:47:43.168096070 -0800 /tmp/.chromium_upgrade_mount.ready
+-rw-r--r-- 1 root  users 0 2026-12-21 02:47:42.960096070 -0800 /tmp/.chromium_upgrade_tpk.exists
+### .26 ls -la /opt/usr/apps/org.tizen.chromium-efl-upgrade/res/ 2>&1
+total 90176
+drwxr-xr-x 1 tizenglobalapp root        1 Dec 21 02:47 .
+drwxr-xr-x 1 tizenglobalapp root        5 Dec 21 02:47 ..
+-rw-r--r-- 1 tizenglobalapp root 92340224 Dec 21 02:47 chromium-efl.img
+### .26 losetup -a 2>&1
+/dev/loop0: [b315]:34933 (/opt/usr/apps/org.tizen.chromium-efl-upgrade/res/chromium-efl.i)
+SYSTEM_MOUNTED
+/dev/loop0 on /usr/share/chromium-efl/upgrade type squashfs (ro,relatime,loopback_dio,errors=continue)

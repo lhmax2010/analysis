@@ -1,0 +1,34 @@
+media-analytics-service.service
+
+### systemctl show (01_status.txt)
+Result=exit-code
+ExecMainStatus=1
+ExecMainCode=1
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-21 03:03:35 PST
+ExecMainExitTimestamp=Mon 2026-12-21 03:08:43 PST
+Restart=no
+StartLimitBurst=5
+
+### Service status (01_status.txt)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 03:08:43 PST; 2h 5min ago
+    Process: 3813 ExecStart=/usr/bin/media-analytics-service (code=exited, status=1/FAILURE)
+   Main PID: 3813 (code=exited, status=1/FAILURE)
+systemd recorded the main process exiting with status 1.
+
+### Matching unit journal lines (03_journal.txt)
+None captured.
+
+### Matching dmesg lines (01_status.txt)
+None captured.
+
+### Matching USB crash files (01_status.txt)
+Unavailable because the USB listing did not complete.
+
+### Dtvlog callstack, assertion or signal excerpts
+No matching Dtvlog excerpts collected.
+
+SDK mode verified after root off: yes
+
+### Collection issues
+USB listing TIMEOUT

@@ -1,0 +1,70 @@
+### grep -nE "dead-lock|watchdog timeout|deliver signal" 02_dmesg_full.txt
+none
+### systemctl show tvs-daemon.service -p ActiveState -p SubState -p NRestarts -p ExecMainStartTimestamp -p ExecMainPID -p WatchdogUSec 2>&1
+WatchdogUSec=0
+NRestarts=0
+ExecMainStartTimestamp=
+ExecMainPID=0
+ActiveState=inactive
+SubState=dead
+### systemctl status tvs-daemon.service --no-pager -l 2>&1 | head -20
+Unit tvs-daemon.service could not be found.
+### systemctl list-units --all --no-pager | grep -iE 'tvs|settings'
+  aaa_tvs_deamon.service                                                                                               loaded    active     running            Start the TV service daemon                                                          
+  aaa_tvs_lite.service                                                                                                 loaded    active     running            Start the TV lite service daemon                                                     
+  ep-iptv-service.service                                                                                              loaded    inactive   dead               EPIPTVServiceDaemonNotify                                                            
+  lynk.service                                                                                                         loaded    inactive   dead               Start the lynk(start after tvs-api)                                                  
+  settings-service.service                                                                                             loaded    active     running            SettingsService                                                                      
+● tvs-api.service                                                                                                      not-found inactive   dead               tvs-api.service                                                                      
+### systemctl show aaa_tvs_deamon.service -p ActiveState -p SubState -p NRestarts -p ExecMainStartTimestamp -p ExecMainPID -p WatchdogUSec 2>&1
+WatchdogUSec=0
+NRestarts=0
+ExecMainStartTimestamp=Wed 1969-12-31 16:00:06 PST
+ExecMainPID=645
+ActiveState=active
+SubState=running
+### systemctl status aaa_tvs_deamon.service --no-pager -l 2>&1 | head -20
+● aaa_tvs_deamon.service - Start the TV service daemon
+     Loaded: loaded (/usr/lib/systemd/system/aaa_tvs_deamon.service; disabled; vendor preset: enabled)
+     Active: active (running) since Wed 1969-12-31 16:00:06 PST; 56 years 11 months ago
+    Process: 640 ExecStart=/usr/bin/tvs-daemon.sh (code=exited, status=0/SUCCESS)
+   Main PID: 645 (tvs-daemon)
+     CGroup: /system.slice/aaa_tvs_deamon.service
+             └─645 /usr/bin/tvs-daemon
+### systemctl show aaa_tvs_lite.service -p ActiveState -p SubState -p NRestarts -p ExecMainStartTimestamp -p ExecMainPID -p WatchdogUSec 2>&1
+WatchdogUSec=0
+NRestarts=0
+ExecMainStartTimestamp=Wed 1969-12-31 16:00:04 PST
+ExecMainPID=641
+ActiveState=active
+SubState=running
+### systemctl status aaa_tvs_lite.service --no-pager -l 2>&1 | head -20
+● aaa_tvs_lite.service - Start the TV lite service daemon
+     Loaded: loaded (/usr/lib/systemd/system/aaa_tvs_lite.service; static; vendor preset: enabled)
+     Active: active (running) since Wed 1969-12-31 16:00:04 PST; 56 years 11 months ago
+   Main PID: 641 (tvs-lite)
+     CGroup: /system.slice/aaa_tvs_lite.service
+             └─641 /usr/bin/tvs-lite
+### systemctl show tvs-api.service -p ActiveState -p SubState -p NRestarts -p ExecMainStartTimestamp -p ExecMainPID -p WatchdogUSec 2>&1
+WatchdogUSec=0
+NRestarts=0
+ExecMainStartTimestamp=
+ExecMainPID=0
+ActiveState=inactive
+SubState=dead
+### systemctl status tvs-api.service --no-pager -l 2>&1 | head -20
+Unit tvs-api.service could not be found.
+### systemctl show settings-service.service -p ActiveState -p SubState -p NRestarts -p ExecMainStartTimestamp -p ExecMainPID -p WatchdogUSec 2>&1
+WatchdogUSec=0
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-21 01:42:49 PST
+ExecMainPID=1317
+ActiveState=active
+SubState=running
+### systemctl status settings-service.service --no-pager -l 2>&1 | head -20
+● settings-service.service - SettingsService
+     Loaded: loaded (/usr/lib/systemd/system/settings-service.service; disabled; vendor preset: enabled)
+     Active: active (running) since Mon 2026-12-21 01:42:49 PST; 10min ago
+   Main PID: 1317 (settings-servic)
+     CGroup: /system.slice/settings-service.service
+             └─1317 /usr/bin/settings-service

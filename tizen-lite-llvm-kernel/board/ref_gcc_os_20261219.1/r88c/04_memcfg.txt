@@ -1,0 +1,9 @@
+### .26 cat /proc/cmdline | tr ' ' '\n' | grep -E '^(mem|vmalloc|cma|dtsversion|model)='
+dtsversion=260727.0_KSU2E_10_kantsu2e-1.5G-Builtin-U8000H
+mem=828496K@48M
+vmalloc=300M
+model=4kbtin
+### .26 grep -E 'MemTotal|CmaTotal|CmaFree' /proc/meminfo; dmesg | grep -iE 'Memory:|reserved|cma' | head -20
+MemTotal:         807608 kB
+CmaTotal:         184320 kB
+CmaFree:           40628 kB

@@ -1,0 +1,6 @@
+### wc -l r88d/01_dlog_full_before.txt (dump payload)
+9
+### grep -nE 'CHROMIUM|BROWSER|next-browser|NEXT_BROWSER|EWK|launchpad|LAUNCHPAD|AMD|tvctx|preload|Preload' r88d/01_dlog_full_before.txt | tail -400 (dump payload)
+
+### dmesg | grep -nE 'dead-lock|watchdog timeout|deliver signal|send signal|account-extra|browser' | tail -60
+

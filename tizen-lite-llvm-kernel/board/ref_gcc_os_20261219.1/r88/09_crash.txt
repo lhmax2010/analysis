@@ -1,0 +1,7 @@
+### ls -la --full-time /opt/usr/share/crash/dump/ /opt/usr/share/crash/ 2>&1 | tail -60
+ls: cannot access /opt/usr/share/crash/dump/: No such file or directory
+ls: cannot access /opt/usr/share/crash/: No such file or directory
+### ls /opt/usr/share/crash/dump/ 2>/dev/null | sed -E 's/[0-9]+.*//' | sort | uniq -c | sort -rn | head -30
+
+### journalctl -b --no-pager 2>/dev/null | grep -iE 'core dump|crash-manager|segfault' | tail -40
+

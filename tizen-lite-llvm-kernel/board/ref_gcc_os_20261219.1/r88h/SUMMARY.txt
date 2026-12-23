@@ -1,0 +1,161 @@
+Cynara 0.27.1 preflight on 192.168.108.26
+
+### Archive MD5 (01_stage.txt)
+Observed: 792fc1e1732530863286c295f310802b
+Expected: 792fc1e1732530863286c295f310802b
+
+### Filesystems (02_fs.txt)
+Path	Resolved path	Backing mount	Type	Mode
+/	/	/	overlay	rw
+/usr	/usr	/	overlay	rw
+/etc	/etc	/	overlay	rw
+/opt	/opt	/opt	vdfs	rw
+/opt/usr	/opt/usr	/opt	vdfs	rw
+/var	/opt/var	/opt	vdfs	rw
+/tmp	/tmp	/tmp	tmpfs	rw
+/opt/usr available KB: 2492080
+/tmp available KB: 402560
+overlay listed in /proc/filesystems: yes
+
+### Tools (02_fs.txt)
+tar: /usr/bin/tar
+gzip: /usr/bin/gzip
+cpio: no path returned by which
+ldconfig: /usr/sbin/ldconfig
+busybox: no path returned by which
+
+### Cynara DB directories (03_cynara_now.txt)
+/var/cynara/db: 484 KiB
+/var/cynara: 488 KiB
+/opt/var/cynara: 488 KiB
+/opt/var/cynara/db
+
+### Installed vs. staged files (diff -u)
+
+### cynara-db-migration
+--- board/usr/sbin/cynara-db-migration
++++ stage/root/usr/sbin/cynara-db-migration
+@@ -148,8 +148,15 @@
+     echo -n "" > "${CHECKSUMS}"
+ 
+     # Actual checksums generation
+-    for FILE in $(find ${STATE_PATH}/${DB_DIR}/${WILDCARD} -type f ! -name "${CHECKSUM_NAME}*" \
+-                                                                   ! -name "${GUARD_NAME}"); do
++    for FILE in ${STATE_PATH}/${DB_DIR}/${WILDCARD}; do
++        # regular files only, no symlinks, just as `find -type f` would do
++        if [ ! -f "${FILE}" ] || [ -L "${FILE}" ]; then
++            continue
++        fi
++        case "${FILE##*/}" in
++            "${CHECKSUM_NAME}"*|"${GUARD_NAME}") continue ;;
++        esac
++
+         CHECKSUM=""
+         if [ 1 -eq $(version_compare ${CHS_MD5_VERSION} ${NEW_VERSION}) ] ; then
+             CHECKSUM="$(/usr/sbin/cynara-db-chsgen ${FILE})"
+
+### cynara.service
+--- board/usr/lib/systemd/system/cynara.service
++++ stage/root/usr/lib/systemd/system/cynara.service
+@@ -1,11 +1,28 @@
+ [Unit]
+ Description=Cynara service
+-DefaultDependencies=no
+ 
+ [Service]
+-Type=oneshot
+-RemainAfterExit=yes
+-ExecStart=/usr/bin/echo 'empty cynara service'
++ExecStart=/usr/bin/cynara
++
++Type=notify
++
++KillMode=process
++TimeoutStopSec=3
++Restart=always
++
++Sockets=cynara.socket
++Sockets=cynara-admin.socket
++Sockets=cynara-agent.socket
++Sockets=cynara-monitor-get.socket
++
++UMask=0026
++User=cynara
++Group=cynara
++SmackProcessLabel=System
++#NoNewPrivileges=yes
++
++#Environment="CYNARA_LOG_LEVEL=LOG_DEBUG"
++#Environment="CYNARA_AUDIT_LEVEL=ALL"
+ 
+ [Install]
+-WantedBy=sysinit.target
++WantedBy=multi-user.target
+
+### cynara.socket
+The board has no cynara.socket unit (03_cynara_now.txt).
+--- /dev/null
++++ stage/root/usr/lib/systemd/system/cynara.socket
+@@ -0,0 +1,14 @@
++[Socket]
++ListenStream=/run/cynara/cynara.socket
++SocketMode=0777
++SmackLabelIPIn=*
++SmackLabelIPOut=@
++
++Service=cynara.service
++
++[Unit]
++Wants=cynara.target
++Before=cynara.target
++
++[Install]
++WantedBy=sockets.target
+
+### creds.conf
+Identical.
+
+### Processes mapping libcynara (03_cynara_now.txt)
+Total: 98
+2	dseal
+1	wpa_supplicant
+1	wfd-manager
+1	welcome-mode
+1	webserver
+1	webappservice
+1	was_background_
+1	voice-interacti
+1	voice-client
+1	voice-app
+1	vd-sc-client-se
+1	vd-net-config
+1	utterance-recom
+1	user-presence
+1	usb-launcher-se
+1	tzdaemon
+1	tvs-lite
+1	tvs-daemon
+1	tvctx-manager
+1	tv-viewer
+1	tts-engine-neur
+1	tizen-watcherd
+1	systemd-udevd
+1	systemd
+1	storaged
+1	sso-service
+1	source-service
+1	smartthings-thi
+1	smartthings-cli
+1	slive-provider-
+1	settings-servic
+1	sesd
+1	security-soluti
+1	security-manage
+1	securestorage-s
+1	sdbd
+1	scenario-mgr-tv
+1	rscmgr-service
+1	resourced
+1	remote-server
+
+SDK mode verified after root off: yes

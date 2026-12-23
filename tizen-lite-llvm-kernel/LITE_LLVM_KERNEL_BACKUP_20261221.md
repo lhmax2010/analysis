@@ -295,8 +295,16 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   libeeprom-map, drm-util, ... (all modules, PORTING_IMPL, user-libs). (3)/(4) are not affected (shelve 14582983 drops it).
 - Next: q88 (banner of the product 1117.2 kernel image: clang 20 or GCC) -> then decide plan A (add llvm-mlgo-compiler
   20.0.0-1.1 to base A, OBS write, needs approval) for (1)/(2).
-- Board .26 has the newest LLVM-kernel image. Codex task B2 (`board/prompts/B2_codex_board26_fix_and_gcc_diff.md`):
+- Board .26 has the newest LLVM-kernel image. Codex task 0014 (`comms/claude_to_codex/0014_lite_board26_llvm_kernel_fix_and_gcc_diff.md`, first written as B2):
   goal 1 fix every issue whoever caused it; goal 2 explain why the crashes (team-launcher watchdog, home-mainhub
   EXCESS_CPU, wizard) do not appear on GCC -Os 20261219.1 (no smart-deadlock records there). Known differences: base
   (A vs 1215.2), kernel image (our clang 22 vs HQ clang 20 hook), modules (clang vs GCC), vd_kernel-interfaces
   14544867 vs 14377831, extra shelves, online app updates.
+
+## 15. Which Codex (user correction, 12-22 18:42)
+- This line's Codex is the one of this repo (lhmax2010/analysis, comms/claude_to_codex -> comms/codex_to_claude,
+  numbered requests; last regular-line request 0013z). The GCC -Os line's Codex (repo VD_GCC_Os_Checking, commits by
+  liushanshan) did the 20261222.3 board triage of section 10 by mistake; that data stays as input only.
+- Request 0014 (board .26) goes to our Codex. The GCC image 20261219.1 board data (r88..r88h, no cores) is copied to
+  `board/ref_gcc_os_20261219.1/` so our Codex can compare.
+- q88 (product 1117.2 kernel image banner) handed to the user 12-22 evening.

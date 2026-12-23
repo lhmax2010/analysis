@@ -1,0 +1,78 @@
+### .26 cat /proc/sys/kernel/core_pattern; ulimit -c; cat /etc/crash-manager.conf /usr/etc/crash-manager.conf 2>&1 | grep -viE '^#|^$' | head -40
+|/usr/bin/crash_noti %P %u %g %s %i %t %e %E
+0
+cat: /etc/crash-manager.conf: No such file or directory
+cat: /usr/etc/crash-manager.conf: No such file or directory
+### .26 mount | grep -iE '/dev/sd|usb|media'; ls -la /opt/media/ /media/ 2>&1
+tmpfs on /opt/media type tmpfs (rw,relatime)
+/dev/sda1 on /opt/media/USBDriveA1 type exfat (rw,nosuid,noexec,noatime,dirsync,gid=10001,fmask=0000,dmask=0000,shrink_batch=0,allow_utime=0022,codepage=cp437,iocharset=utf8,namecase=0,errors=remount-ro)
+/media/:
+total 256
+drwxrwxrwt  3 root root                     60 Dec 21 01:42 .
+drwxr-xr-x  1 root root                     28 Dec 31  1969 ..
+drwxrwxrwx 20 root priv_externalstorage 262144 Dec 21 02:51 USBDriveA1
+
+/opt/media/:
+total 256
+drwxrwxrwt  3 root root                     60 Dec 21 01:42 .
+drwxr-xr-x  1 root root                     28 Dec 31  1969 ..
+drwxrwxrwx 20 root priv_externalstorage 262144 Dec 21 02:51 USBDriveA1
+### .26 find / -xdev -type d -iname '*crash*' 2>/dev/null | head -40
+/usr/share/licenses/crash-worker-tv
+### .26 ls -la --full-time /opt/media/USBDriveA1 2>&1 | head -60; find /opt/media/USBDriveA1 -maxdepth 4 \( -iname '*crash*' -o -iname '*core*' -o -iname '*.cs' -o -iname '*dump*' -o -iname '*.zip' -o -iname '*.tar*' \) 2>/dev/null | head -100
+total 1589248
+drwxrwxrwx 20 root priv_externalstorage     262144 2026-12-21 02:51:07.000000000 -0800 .
+drwxrwxrwt  3 root root                         60 2026-12-21 01:42:46.812096999 -0800 ..
+-rwxrwxrwx  1 root priv_externalstorage     851976 2026-01-15 13:29:34.000000000 -0800 BlackScreenScenarioTest.wgt
+-rwxrwxrwx  1 root priv_externalstorage     921943 2026-12-21 02:50:58.000000000 -0800 Coredump.account-extra-s(account-extra-service).2853.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+-rwxrwxrwx  1 root priv_externalstorage    2207163 2026-12-21 02:29:38.000000000 -0800 Coredump.tvs-daemon.PipelineTV.1993.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+-rwxrwxrwx  1 root priv_externalstorage     262144 2026-12-21 02:51:06.000000000 -0800 Dtvlog.account-extra-s.2853_perf.txt
+-rwxrwxrwx  1 root priv_externalstorage     262144 2026-12-21 02:29:38.000000000 -0800 Dtvlog.tvs-daemon.1993_perf.txt
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-05-23 07:49:14.000000000 -0700 FOUND.000
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-06-11 09:19:46.000000000 -0700 FOUND.001
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-06-25 06:26:26.000000000 -0700 FOUND.002
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-10-30 08:00:30.000000000 -0700 FOUND.003
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-11-07 06:02:30.000000000 -0800 FOUND.004
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-11-07 10:32:12.000000000 -0800 FOUND.005
+drwxrwxrwx  2 root priv_externalstorage     131072 2026-01-20 10:55:40.000000000 -0800 FOUND.006
+drwxrwxrwx  5 root priv_externalstorage     131072 2025-12-16 01:38:30.000000000 -0800 HBBTV
+-rwxrwxrwx  1 root priv_externalstorage      12627 2024-12-27 01:16:16.000000000 -0800 MeerCATT_saber.wgt
+drwxrwxrwx  5 root priv_externalstorage     131072 2026-01-04 02:34:34.000000000 -0800 OneNote
+-r-xr-xr-x  1 root priv_externalstorage     921795 2024-08-07 09:06:04.000000000 -0700 PIE.wgt
+drwxrwxrwx  4 root priv_externalstorage     131072 2024-10-22 08:22:56.000000000 -0700 PerfTest
+drwxrwxrwx  2 root priv_externalstorage     131072 2024-09-03 02:09:32.000000000 -0700 System Volume Information
+-rwxrwxrwx  1 root priv_externalstorage 1611295608 2026-12-21 08:19:12.000000000 -0800 TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1_T-KSU2EJAKUC-0101-PERF.tar.gz
+drwxrwxrwx  9 root priv_externalstorage     131072 2024-11-18 08:37:02.000000000 -0800 Test File
+-rwxrwxrwx  1 root priv_externalstorage    6326852 2024-07-29 10:15:24.000000000 -0700 VUDU8.2.21a.wgt
+drwxrwxrwx  5 root priv_externalstorage     131072 2024-08-23 07:06:34.000000000 -0700 gdb
+-rwxrwxrwx  1 root priv_externalstorage     143669 2026-02-11 06:20:26.000000000 -0800 gst-openmax-1.0-1.armv7l.rpm
+-rwxrwxrwx  1 root priv_externalstorage     228662 2026-12-21 02:29:35.000000000 -0800 log_dump.PipelineTV(645).1993.tar.gz
+-rwxrwxrwx  1 root priv_externalstorage     200773 2026-12-21 02:50:56.000000000 -0800 log_dump.account-extra-s.2853.tar.gz
+-rwxrwxrwx  1 root priv_externalstorage        334 2025-06-24 03:00:12.000000000 -0700 mem.sh
+-rwxrwxrwx  1 root priv_externalstorage      52012 2025-06-26 13:03:44.000000000 -0700 playList.json
+drwxrwxrwx  2 root priv_externalstorage     131072 2026-02-06 17:17:24.000000000 -0800 updatePMD
+drwxrwxrwx  2 root priv_externalstorage     131072 2026-02-06 17:20:00.000000000 -0800 updatePMP
+drwxrwxrwx  2 root priv_externalstorage     131072 2025-10-09 08:28:04.000000000 -0700 updatePV
+drwxrwxrwx  2 root priv_externalstorage     131072 2026-12-21 09:03:28.000000000 -0800 updateSU2E
+drwxrwxrwx  2 root priv_externalstorage     131072 2026-07-08 06:23:12.000000000 -0700 zypper
+TIMEOUT
+### .26 find /opt/media/USBDriveA1 -maxdepth 4 -type d \( -iname '*crash*' -o -iname '*dump*' \) 2>/dev/null | head -100
+
+### .26 ls -la --full-time /usr/share/licenses/crash-worker-tv 2>&1 | tail -60
+total 40
+drwxr-xr-x   2 root root    46 2026-12-19 06:30:21.000000000 -0800 .
+drwxr-xr-x 886 root root 24351 2026-12-19 06:30:21.000000000 -0800 ..
+-rwxr-xr-x   1 root root 11361 2026-12-19 00:16:02.000000000 -0800 LICENSE
+### .26 ls /usr/share/licenses/crash-worker-tv | sed -E 's/_[0-9]+_.*//' | sort | uniq -c | sort -rn | head -30
+      1 LICENSE
+### .26 date '+%s %z'; cat /proc/uptime; grep '^btime ' /proc/stat; date -d '2026-12-21 01:42' +%s
+1797850994 -0800
+4838.48 13849.78
+btime 1797846156
+1797846120
+### Requested boot cutoff
+Epoch 1797846120 for 2026-12-21 01:42. Client-zone candidate 1797846120. Board-zone candidate 1797846120. Board btime 1797846156.
+### .26 find /usr/share/licenses/crash-worker-tv -maxdepth 6 -type f -printf '%T@\t%s\t%p\n' 2>/dev/null
+1797668162.0000000000	11361	/usr/share/licenses/crash-worker-tv/LICENSE
+### Post-boot dump file counts
+none

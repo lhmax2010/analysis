@@ -1,0 +1,301 @@
+### .26 dmesg | tail -300
+[ 5853.920506] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5853.924286] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5853.924324] [MC:A][5853.9243] FF FF 29 01 00 00 00 00 2A
+[ 5853.933471] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5854.108452] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5854.273750] [D/SOC_EMMC] set_clock: clk=180000000
+[ 5854.273796] [D/SOC_EMMC] clock_gating: clock status ON
+[ 5854.273827] [D/SOC_EMMC] clock_gating: Clock already ON
+[ 5854.356390] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5854.432507] [D/SOC_EMMC] set_clock: clk=0
+[ 5854.432535] [D/SOC_EMMC] clock_gating: clock status: OFF
+[ 5854.912399] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5854.934759] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5855.136381] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5855.476510] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5855.536525] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(n_R4--)(n_R4--)(n_R4--)[N_R0--](   ?--)][xxExxAxxA][0|0|93|46]
+[ 5855.936703] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5856.033792] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5856.127456] [AMPINFO][0(12)][1:1|p1(88df)|m0|r0,p0,t0] 
+[ 5856.156450] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5856.592402] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5856.732653] [V4L2-HDMISW][430:kworker/0:1][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[ 5856.935224] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5857.098916] [TZ_DAEMON] [615]: \xe2\x9c\x85 Notified watchdog, next after 10000000 us
+[ 5857.152504] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5857.184485] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5857.275293] [BT_MONITOR-1306][__bt_notify_callback][Version:OneMain-26.10.23-1:add bt-adapter enabled check for dbus delay] notified isDebug=0 Mediatek 7668 BT Combo Chip(26090820)
+[ 5857.276330] [BT_MONITOR-1306][__bt_notify_callback]2026-12-21 03:20:13
+[ 5857.281202] [IRQMON] CPU0:  184ms(11782/  405/  156|trustware_ipi   _52|)  CPU1:  152ms(10201/   65/   57|trustware_ipi   _52|)  CPU2:  232ms( 5131/ 2040/ 1920|AUD_TOP_DO      _63|)  CPU3:  461ms( 8479/ 2731/  961|AUD_KRU_0       _68|) 
+[ 5857.281295] [SOFTIRQ_MON] ==================================================
+[ 5857.281305] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[ 5857.281312] [SOFTIRQ_MON] ==================================================
+[ 5857.281322] [SOFTIRQ_MON] TASKLET CPU2: total=201019 us, count=288, max=1578 us [kernel]
+[ 5857.281333] [SOFTIRQ_MON]   Action: 
+[ 5857.500806] [PMUMON] Core:[40.4%/50.1%/47.4%/38.5%] IPC:[0.33/0.33/0.36/0.35] Stall:[42%/44%/42%/41%] BW:[  94/ 116/ 116/  86]
+[ 5857.712441] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5857.937141] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5858.044794] [ADBG](-80:-24) MS[-2:707] M:g[-1:-1]g2[-1:-1]o[0:707]m[1:707] SPK:g[20:707]m[0:707]u[-1:-1] SPD:f[3:707]om[0:707]A[-1:-1]eA[-1:-1]pt[-1:-1]sy[-1:-1] co[LPCM:LPCM]
+[ 5858.112451] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5858.112488] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[ 5858.112497] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5858.112504] [D/SOC_KMLBX]Write[3]0x00000018
+[ 5858.112511] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5858.112519] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5858.112527] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5858.112534] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5858.112843] [MC:S][5858.1124][321][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[ 5858.116997] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5858.117065] [MC:A][5858.1170] FF FF 29 01 00 00 00 00 2A
+[ 5858.204415] TMU: temperature = 57 'C
+[ 5858.204454] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5858.264440] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5858.836438] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5858.937094] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5859.232427] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5859.292528] [V4L2-HDMISW][430:kworker/0:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[ 5859.388664] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5859.841082] [M/SOC_KCHIP]\x016(/proc/sdp_chip_ids_ma) called
+[ 5859.937359] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5859.940406] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5860.252581] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5860.492436] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5860.539139] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(n_R4--)(n_R4--)(n_R4--)[N_R4--](   ?--)][xxExxAxxA][0|0|93|46]
+[ 5860.937779] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5861.005800] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5861.005838] [D/SOC_KMLBX]Write[1]0x0060FFFF
+[ 5861.005848] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5861.005855] [D/SOC_KMLBX]Write[3]0x00000060
+[ 5861.005862] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5861.005870] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5861.005877] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5861.005884] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5861.005931] [MC:S][5861.0057][3502][TCSystemTimeMan] FF FF 60 00 00 00 00 00 60
+[ 5861.010576] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5861.010658] [MC:A][5861.0106] FF FF 50 35 95 0B 14 10 49
+[ 5861.010687] [RTC]Get Current Time[0126:11:21 11:20:16][requester:TCSystemTimeMan]
+[ 5861.076416] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5861.276456] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5861.632384] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5861.938388] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5862.200465] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5862.292474] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5862.292507] [MC:S][5862.2924][321][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[ 5862.292513] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[ 5862.292522] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5862.292530] [D/SOC_KMLBX]Write[3]0x00000018
+[ 5862.292538] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5862.292545] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5862.292552] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5862.292559] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5862.296331] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5862.296459] [MC:A][5862.2964] FF FF 29 01 00 00 00 00 2A
+[ 5862.304401] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5862.396391] [SOFTIRQ_MON] ==================================================
+[ 5862.396421] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[ 5862.396428] [SOFTIRQ_MON] ==================================================
+[ 5862.396439] [SOFTIRQ_MON] TASKLET CPU2: total=200134 us, count=279, max=1751 us [kernel]
+[ 5862.396451] [SOFTIRQ_MON]   Action: 
+[ 5862.500429] [PMUMON] Core:[45.5%/43.9%/45.9%/43.8%] IPC:[0.32/0.33/0.39/0.35] Stall:[44%/43%/39%/42%] BW:[ 109/ 103/ 107/ 101]
+[ 5862.756380] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5862.876606] [V4L2-HDMISW][430:kworker/0:1][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[ 5862.941039] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5863.165750] [ADBG](-80:-24) MS[-2:707] M:g[-1:-1]g2[-1:-1]o[0:707]m[1:707] SPK:g[20:707]m[0:707]u[-1:-1] SPD:f[3:707]om[0:707]A[-1:-1]eA[-1:-1]pt[-1:-1]sy[-1:-1] co[LPCM:LPCM]
+[ 5863.320397] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5863.324401] TMU: temperature = 57 'C
+[ 5863.324431] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5863.872417] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5863.947975] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5864.348485] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 5864.428412] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5864.924748] [V4L2-HDMISW][430:kworker/0:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[ 5864.939359] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5864.989433] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5865.372382] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5865.541754] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(n_R7--)(n_R7--)(n_R7--)[N_R4--](   ?--)][xxExxAxxA][0|0|93|46]
+[ 5865.564371] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5865.939436] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5866.124422] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5866.369809] [AMPINFO][0(12)][1:1|p1(88df)|m0|r0,p0,t0] 
+[ 5866.400433] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5866.469251] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5866.469292] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[ 5866.469301] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5866.469309] [D/SOC_KMLBX]Write[3]0x00000018
+[ 5866.469317] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5866.469324] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5866.469331] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5866.469339] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5866.469468] [MC:S][5866.4692][321][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[ 5866.473599] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5866.473665] [MC:A][5866.4736] FF FF 29 01 00 00 00 00 2A
+[ 5866.692575] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5866.939831] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5867.101525] [TZ_DAEMON] [630]: \xe2\x9c\x85 Notified watchdog, next after 10000000 us
+[ 5867.232388] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5867.276181] [BT_MONITOR-1306][__bt_notify_callback][Version:OneMain-26.10.23-1:add bt-adapter enabled check for dbus delay] notified isDebug=0 Mediatek 7668 BT Combo Chip(26090820)
+[ 5867.277522] [BT_MONITOR-1306][__bt_notify_callback]2026-12-21 03:20:23
+[ 5867.420438] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5867.500909] [PMUMON] Core:[47.2%/48.2%/40.0%/41.3%] IPC:[0.32/0.32/0.36/0.36] Stall:[43%/45%/40%/41%] BW:[ 113/ 114/  99/  91]
+[ 5867.517203] [IRQMON] CPU0:  182ms(11620/  396/  147|trustware_ipi   _52|)  CPU1:  157ms(10434/   66/   61|trustware_ipi   _52|)  CPU2:  225ms( 4978/ 1967/ 1920|AUD_TOP_DO      _63|)  CPU3:  462ms( 8554/ 2725/  959|AUD_KRU_0       _68|) 
+[ 5867.517279] [SOFTIRQ_MON] ==================================================
+[ 5867.517290] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[ 5867.517297] [SOFTIRQ_MON] ==================================================
+[ 5867.517306] [SOFTIRQ_MON] TASKLET CPU2: total=201054 us, count=284, max=1576 us [kernel]
+[ 5867.517319] [SOFTIRQ_MON]   Action: 
+[ 5867.642285] lwipc: [ 1590  internalstorage] c#0 '/tmp/fms_ready', status=1
+[ 5867.642322] lwipc: [ 1590  internalstorage] wake-up, event=<null>, ret=4
+[ 5867.643325] [5867.641797][STORAGED] create_console_log_event_loop start: internalStorage
+[ 5867.647073] [5867.646648][STORAGED] free(62.594425)-current_level(2)-full(0.025689)-critical(0.100000)-warning(5.000000)
+[ 5867.647262] [5867.646889][STORAGED] avail/limit > (2555006976/10485760)
+[ 5867.724026] [5867.723608][STORAGED] no active notification - terminating service
+[ 5867.724118] [5867.723699][STORAGED] destroy console log event loop: internalStorage
+[ 5867.801127] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5867.941061] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5868.284596] [ADBG](-80:-24) MS[-2:707] M:g[-1:-1]g2[-1:-1]o[0:707]m[1:707] SPK:g[20:707]m[0:707]u[-1:-1] SPD:f[3:707]om[0:707]A[-1:-1]eA[-1:-1]pt[-1:-1]sy[-1:-1] co[LPCM:LPCM]
+[ 5868.360398] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5868.448440] TMU: temperature = 57 'C
+[ 5868.448477] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5868.928442] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5868.944845] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5869.024657] [V4L2-HDMISW][430:kworker/0:1][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[ 5869.468390] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 5869.481037] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5869.787003] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5869.787036] [D/SOC_KMLBX]Write[1]0x0071FFFF
+[ 5869.787044] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5869.787052] [D/SOC_KMLBX]Write[3]0x00000071
+[ 5869.787064] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5869.787072] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5869.787080] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5869.787088] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5869.788724] [MC:S][5869.7869][809][tcon-monitor] FF FF 71 00 00 00 00 00 71
+[ 5869.792007] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5869.792068] [MC:A][5869.7920] FF FF 71 00 84 E8 00 00 DD
+[ 5869.792068] [EXTRA:TEMPERATURE-SENSOR] _get_temperature_adc[809:tcon-monitor]: adc temperature sensor value[148] adc value[0] 
+[ 5869.942197] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5870.040594] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5870.300792] [M/SOC_KCHIP]\x016(/proc/sdp_chip_ids_ma) called
+[ 5870.492901] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5870.544423] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(n_R7--)(n_R7--)(n_R7--)[N_R4--](   ?--)][xxExxAxxA][0|0|93|46]
+[ 5870.556674] [V4L2-HDMISW][430:kworker/0:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[ 5870.596412] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5870.652411] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5870.652448] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[ 5870.652457] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5870.652464] [D/SOC_KMLBX]Write[3]0x00000018
+[ 5870.652471] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5870.652481] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5870.652488] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5870.652496] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5870.652529] [MC:S][5870.6523][321][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[ 5870.656839] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5870.656902] [MC:A][5870.6568] FF FF 29 01 00 00 00 00 2A
+[ 5870.942685] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5871.160412] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5871.516421] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 5871.712386] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5871.945238] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5872.190334] mm : proactive compaction is deferred for next 30secs due to zones not suitable for compaction
+[ 5872.276964] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5872.500613] [PMUMON] Core:[41.2%/54.7%/42.5%/42.3%] IPC:[0.32/0.32/0.36/0.36] Stall:[42%/45%/40%/42%] BW:[  94/ 132/ 106/  97]
+[ 5872.540451] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5872.636475] [SOFTIRQ_MON] ==================================================
+[ 5872.636518] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[ 5872.636525] [SOFTIRQ_MON] ==================================================
+[ 5872.636536] [SOFTIRQ_MON] TASKLET CPU2: total=200433 us, count=277, max=1760 us [kernel]
+[ 5872.636547] [SOFTIRQ_MON]   Action: 
+[ 5872.836502] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5872.953042] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5873.400502] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5873.404459] [ADBG](-80:-24) MS[-2:707] M:g[-1:-1]g2[-1:-1]o[0:707]m[1:707] SPK:g[20:707]m[0:707]u[-1:-1] SPD:f[3:707]om[0:707]A[-1:-1]eA[-1:-1]pt[-1:-1]sy[-1:-1] co[LPCM:LPCM]
+[ 5873.564566] TMU: temperature = 59 'C
+[ 5873.564619] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 5873.718289] [D/SOC_EMMC] set_clock: clk=180000000
+[ 5873.718332] [D/SOC_EMMC] clock_gating: clock status ON
+[ 5873.718363] [D/SOC_EMMC] clock_gating: Clock already ON
+[ 5873.900498] [D/SOC_EMMC] set_clock: clk=0
+[ 5873.900523] [D/SOC_EMMC] clock_gating: clock status: OFF
+[ 5873.944431] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5873.950436] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5874.514173] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5874.592412] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 5874.844406] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+[ 5874.844439] [D/SOC_KMLBX]Write[1]0x0018FFFF
+[ 5874.844449] [D/SOC_KMLBX]Write[2]0x00000000
+[ 5874.844456] [D/SOC_KMLBX]Write[3]0x00000018
+[ 5874.844463] [D/SOC_KMLBX]Write[4]0x00000000
+[ 5874.844472] [D/SOC_KMLBX]Write[5]0x00000000
+[ 5874.844479] [D/SOC_KMLBX]Write[6]0x00000000
+[ 5874.844491] [D/SOC_KMLBX]Write[7]0x00000000
+[ 5874.844774] [MC:S][5874.8443][321][kthread_watchdo] FF FF 18 00 00 00 00 00 18
+[ 5874.848649] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+[ 5874.848712] [MC:A][5874.8486] FF FF 29 01 00 00 00 00 2A
+[ 5874.953202] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5875.060857] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5875.164711] [V4L2-HDMISW][430:kworker/0:1][0][KANTSU2E] Power Indent: eSrc = 0x80001, 5v(0), PhysicalAddress(10 00 @ 4K_19)
+[ 5875.547124] [D/SOC_AUD].[(p__0--)(s__0--)(   ?--)(n _0--)(n__0--)(n_R4--)(n_R4--)(n_R4--)[N_R4--](   ?--)][xxExxAxxA][0|0|93|46]
+[ 5875.616417] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5875.632734] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5875.956194] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5876.176421] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5876.188600] [V4L2-HDMISW][430:kworker/0:1][0]Current_Src[0x80001], JackId_Status[Disconnect], EDID_Type[1.4]
+[ 5876.605650] [AMPINFO][0(12)][1:1|p1(88df)|m0|r0,p0,t0] 
+[ 5876.640419] [D/SOC_THERMAL]TMU: NORMAL polling. 57'C
+[ 5876.752407] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5876.958925] [ALSA-LKFS] dnse lkfs info: get (-80dB:-24dB) [1251:AppReadChannel]
+[ 5877.101861] [TZ_DAEMON] [631]: \xe2\x9c\x85 Notified watchdog, next after 10000000 us
+[ 5877.277342] [BT_MONITOR-1306][__bt_notify_callback][Version:OneMain-26.10.23-1:add bt-adapter enabled check for dbus delay] notified isDebug=0 Mediatek 7668 BT Combo Chip(26090820)
+[ 5877.278483] [BT_MONITOR-1306][__bt_notify_callback]2026-12-21 03:20:33
+[ 5877.292412] [I/SOC_KVD]
+                ***_ttx_GetOddParityLineCnt = 0 ***
+[ 5877.500438] [PMUMON] Core:[42.5%/44.8%/38.3%/54.1%] IPC:[0.32/0.33/0.36/0.38] Stall:[42%/44%/40%/42%] BW:[ 101/ 104/  94/ 123]
+[ 5877.661421] [D/SOC_THERMAL]TMU: NORMAL polling. 59'C
+[ 5877.757255] [IRQMON] CPU0:  192ms(12678/  363/  125|stbc-i2c        _31|)  CPU1:  151ms( 9763/  218/  124|mmc0            _35|)  CPU2:  231ms( 5252/ 1980/ 1920|AUD_TOP_DO      _63|)  CPU3:  458ms( 7941/ 2777/  960|AUD_KRU_0       _68|) 
+[ 5877.757407] [SOFTIRQ_MON] ==================================================
+[ 5877.757424] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+[ 5877.757431] [SOFTIRQ_MON] ==================================================
+[ 5877.757440] [SOFTIRQ_MON] TASKLET CPU2: total=201110 us, count=283, max=1642 us [kernel]
+[ 5877.757450] [SOFTIRQ_MON]   Action: 

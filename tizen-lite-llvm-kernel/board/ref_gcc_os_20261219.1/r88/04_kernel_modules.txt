@@ -1,0 +1,92 @@
+### uname -a; cat /proc/version
+Linux localhost 6.12.60 #1 SMP PREEMPT Sat Dec 19 08:58:54 UTC 2026 armv7l GNU/Linux
+Linux version 6.12.60 (abuild@A1303DKG) (clang version 20.0.0git (https://github.com/llvm/llvm-project.git 6a84af704f57defd919a4ec2e34b70a48d548719), GNU ld (GNU Binutils) 2.43) #1 SMP PREEMPT Sat Dec 19 08:58:54 UTC 2026
+### zcat /proc/config.gz 2>/dev/null | grep -E 'SQUASHFS_LZO|MODVERSIONS' || echo NO_PROC_CONFIG
+NO_PROC_CONFIG
+### lsmod | wc -l; lsmod
+79
+Module                  Size  Used by
+hid_logitech_hidpp     32768  0
+pms_proc_entry         12288  0
+uvcvideo               86016  0
+uvc                    12288  1 uvcvideo
+sim                   151552  0
+ecryptfs               65536  0
+exfat_fs               24576  1
+exfat_core             53248  1 exfat_fs
+smart_deadlock         16384  52
+emdev                  12288  0
+xpad                   36864  0
+hid_nintendo           28672  0
+hid_generic            12288  0
+hid_nvidia             16384  0
+hid_amazon             12288  0
+hid_playstation        28672  0
+hid_microsoft          16384  0
+hid_sony               20480  0
+led_class              12288  4 xpad,hid_nintendo,hid_sony,hid_playstation
+ff_memless             12288  5 xpad,hid_nintendo,hid_sony,hid_playstation,hid_microsoft
+usbhid                 20480  2 hid_sony,hid_logitech_hidpp
+mt7668               1875968  0
+usb_storage            49152  1
+btusb                 442368  1
+btpcm                  45056  1 btusb
+btsbc                  12288  0
+usb_enable             20480  0
+mt7668_prealloc        12288  1 mt7668
+cfg80211              569344  1 mt7668
+tztv_jackident         16384  0
+tztv_hdmi_switch      159744  0
+ehci_hcd               53248  0
+phy_nvt_u2             16384  3
+ax88179_178a           20480  0
+asix                   28672  0
+phylink                28672  1 asix
+usbnet                 32768  2 ax88179_178a,asix
+tztv_hdmi_switch_api   372736  1 tztv_hdmi_switch
+usbcore               180224  13 usbnet,uvcvideo,usbhid,usb_storage,ax88179_178a,ehci_hcd,xpad,hid_sony,mt7668,btusb,asix,hid_logitech_hidpp
+usb_common             12288  2 uvcvideo,usbcore
+ndp_drm               413696  24
+ndp_hdmi               77824  5 tztv_hdmi_switch_api
+ndp_misc               28672  1
+ndp_extin              45056  0
+ndp_pq               3575808  9
+ndp_tsd               425984  0
+ndp_codec             962560  1 ndp_drm
+tztv_tuner_drv_atsc   151552  0
+ndp_demod             524288  3 ndp_extin
+ndp_sbm                69632  4 ndp_tsd,ndp_codec
+tztv_audio_amp       2494464  2
+ndp_video            2732032  6 ndp_hdmi,ndp_pq,ndp_extin,ndp_codec,ndp_drm
+tztv_audio_amp_api     12288  1 tztv_audio_amp
+ndp_alsa             2314240  21
+kantsu2e_tcon          69632  0
+kantsu2e_frc           69632  0
+temperature_sensor     40960  0
+ndp_khdmi            1015808  4 ndp_hdmi,ndp_video
+tztv_frc_tcon         102400  20
+tztv_frc_tcon_api     110592  65 temperature_sensor,kantsu2e_tcon,tztv_frc_tcon,kantsu2e_frc
+ndp_led                77824  2
+ndp_tcon              307200  6 ndp_hdmi,ndp_video,ndp_pq,ndp_drm
+tztv_battery           24576  0
+mali_kbase            475136  19
+ndp_gfx               327680  2 ndp_pq,ndp_drm
+tzdev                 143360  11 ecryptfs,emdev
+system_drv             24576  26 tztv_audio_amp,tztv_audio_amp_api,tztv_hdmi_switch_api,tztv_jackident
+feature_config_driver    12288  14 tztv_hdmi_switch_api,tztv_jackident
+videobuf2_vmalloc      12288  4 ndp_hdmi,uvcvideo,ndp_extin,ndp_codec
+videobuf2_v4l2         20480  4 ndp_hdmi,uvcvideo,ndp_extin,ndp_codec
+videobuf2_memops       12288  1 videobuf2_vmalloc
+videobuf2_common       45056  7 ndp_hdmi,uvcvideo,videobuf2_vmalloc,ndp_extin,videobuf2_memops,ndp_codec,videobuf2_v4l2
+tztv_micom             81920  20 tztv_hdmi_switch_api
+tztv_eeprom            73728  86
+ndp_preinit           749568  20 ndp_hdmi,ndp_gfx,ndp_video,ndp_led,ndp_tcon,ndp_misc,ndp_pq,ndp_tsd,ndp_khdmi,ndp_alsa,tztv_micom,ndp_extin,ndp_codec,ndp_drm,ndp_demod,ndp_sbm
+kfactory_drv           24576  20 tztv_audio_amp,tztv_hdmi_switch_api,tztv_jackident,system_drv
+logger                184320  0
+lwipc                  16384  0
+### cut -d'|' -f1 04_ko_vermagic_all.txt | sort | uniq -c
+    351 14565580, perf SMP preempt mod_unload ARMv7 p2v8 
+### wc -l 04_ko_vermagic_all.txt
+351 module rows (command header excluded)
+### grep -inE "version magic|invalid module format|disagrees about version|unknown symbol|module verification|failed to load" 02_dmesg_full.txt
+none

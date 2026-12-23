@@ -1,0 +1,120 @@
+### ls -la /opt/usr/apps/org.tizen.next-browser/ /opt/usr/apps/org.tizen.next-browser/bin/ /opt/usr/apps/org.tizen.next-browser/lib/ 2>&1 | head -60
+/opt/usr/apps/org.tizen.next-browser/:
+total 288
+drwxr-xr-x 1 tizenglobalapp root      7 Dec 21 02:48 .
+drwxrwxr-x 1 root           root    268 Dec 21 03:03 ..
+-rw-r--r-- 1 tizenglobalapp root 280011 Dec 21 02:47 author-signature.xml
+drwxr-xr-x 1 tizenglobalapp root      5 Dec 21 02:47 bin
+drwxr-xr-x 1 tizenglobalapp root      4 Dec 21 02:47 lib
+drwxr-xr-x 1 tizenglobalapp root      5 Dec 21 02:48 res
+drwxr-xr-x 1 tizenglobalapp root      1 Dec 21 02:48 shared
+-rw-r--r-- 1 tizenglobalapp root   7471 Dec 21 02:47 tizen-manifest.xml
+-rw-r--r-- 1 tizenglobalapp root      8 Dec 21 02:47 version
+
+/opt/usr/apps/org.tizen.next-browser/bin/:
+total 13376
+drwxr-xr-x 1 tizenglobalapp root       5 Dec 21 02:47 .
+drwxr-xr-x 1 tizenglobalapp root       7 Dec 21 02:48 ..
+-rwxr-xr-x 1 tizenglobalapp root    4962 Dec 21 02:47 browser
+-rwxr-xr-x 1 tizenglobalapp root 4037869 Dec 21 02:47 chrome_100_percent.pak
+drwxr-xr-x 1 tizenglobalapp root     248 Dec 21 02:47 locales
+-rwxr-xr-x 1 tizenglobalapp root 9311080 Dec 21 02:47 resources.pak
+-rwxr-xr-x 1 tizenglobalapp root  333196 Dec 21 02:47 snapshot_blob.bin
+
+/opt/usr/apps/org.tizen.next-browser/lib/:
+total 504
+drwxr-xr-x 1 tizenglobalapp root      4 Dec 21 02:47 .
+drwxr-xr-x 1 tizenglobalapp root      7 Dec 21 02:48 ..
+-rw-r--r-- 1 tizenglobalapp root  56270 Dec 21 02:47 libbixby.so
+-rw-r--r-- 1 tizenglobalapp root 213234 Dec 21 02:47 libchromium-ewk.so
+-rw-r--r-- 1 tizenglobalapp root 179250 Dec 21 02:47 libmcf_api.so
+-rw-r--r-- 1 tizenglobalapp root  60126 Dec 21 02:47 libsamsungcloud.so
+### cat /opt/usr/apps/org.tizen.next-browser/tizen-manifest.xml 2>&1 | head -60
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns="http://tizen.org/ns/packages" api-version="10.1" package="org.tizen.next-browser" version="11.0.12180">
+    <profile name="tv-samsung"/>
+    <ui-application appid="org.tizen.next-browser" exec="browser" nodisplay="false" process-pool="true" multiple="false" type="capp" taskmanage="true">
+        <label>Browser</label>
+        <description>WebBrowser</description>
+        <icon>org.tizen.browser.png</icon>
+	<metadata key="http://tizen.org/metadata/app_ui_type/base_screen_resolution" value="responsive"/>
+	<metadata key="http://tizen.org/metadata/aliasappid" value="org.tizen.browser"/>
+        <metadata key="http://developer.samsung.com/tizen/metadata/bixby/companion-app/version" value="10000"/>
+        <metadata key="http://developer.samsung.com/tizen/metadata/bixby/sdk/version" value="v1.0-beta.1.4"/>
+        <metadata key="http://samsung.com/tv/metadata/appbootingsupport" />
+	<metadata key="http://samsung.com/tv/metadata/use.preview" value="true" />
+	<metadata key="http://samsung.com/tv/metadata/disable.below.home" value="true"/>
+        <metadata value="true" key="multiview_support_new"/>
+        <metadata key="multiview_min_resource" value="UHD"/>
+        <metadata key="multiview_menu_enable" value="true"/>
+        <metadata key="multiview_hid_support" value="ALL" />
+        <metadata key="multiview_screen_maximization_type" value="FULL" />
+        <!-- provider for Tizen.Action.Browser actions -->
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_ControlMedia" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_ControlTab" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_Exit" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_GetCurrentPage" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_GetMedia" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_GetTabs" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_GoToScreen" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_Navigate" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_OpenPage" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_Search" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_SearchPageList" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_SetScreenOption" />
+        <metadata key="http://tizen.org/metadata/action/provider" value="Tv_Tizen.Action.Browser_UpdatePageList" />
+        <res-control resource-type="tizen.browser.extension"/>
+    </ui-application>
+    <privileges>
+        <privilege>http://tizen.org/privilege/filesystem.read</privilege>
+        <privilege>http://tizen.org/privilege/window.priority.set</privilege>
+        <privilege>http://tizen.org/privilege/content.write</privilege>
+        <privilege>http://tizen.org/privilege/content.read</privilege>
+        <privilege>http://tizen.org/privilege/datasharing</privilege>
+        <privilege>http://tizen.org/privilege/alarm.get</privilege>
+        <privilege>http://tizen.org/privilege/alarm.set</privilege>
+        <privilege>http://tizen.org/privilege/apphistory.read</privilege>
+        <privilege>http://tizen.org/privilege/appmanager.kill.bgapp</privilege>
+        <privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+        <privilege>http://tizen.org/privilege/content.read</privilege>
+        <privilege>http://tizen.org/privilege/datacontrol.consumer</privilege>
+        <privilege>http://tizen.org/privilege/datasharing</privilege>
+        <privilege>http://tizen.org/privilege/externalstorage</privilege>
+        <privilege>http://tizen.org/privilege/internet</privilege>
+        <privilege>http://tizen.org/privilege/mediastorage</privilege>
+        <privilege>http://tizen.org/privilege/network.get</privilege>
+        <privilege>http://tizen.org/privilege/notification</privilege>
+        <privilege>http://tizen.org/privilege/package.info</privilege>
+        <privilege>http://tizen.org/privilege/packagemanager.admin</privilege>
+        <privilege>http://tizen.org/privilege/packagemanager.clearcache</privilege>
+        <privilege>http://tizen.org/privilege/packagemanager.info</privilege>
+        <privilege>http://tizen.org/privilege/push</privilege>
+        <privilege>http://tizen.org/privilege/telephony</privilege>
+### cd /opt/usr/apps/org.tizen.next-browser/bin && LD_LIBRARY_PATH=/opt/usr/apps/org.tizen.next-browser/lib ldd ./browser 2>&1 | grep -iE 'not found|chromium|ewk' (Working PC filter)
+	libchromium-ewk.so => /opt/usr/apps/org.tizen.next-browser/lib/libchromium-ewk.so (0xb60a0000)
+### for f in /opt/usr/apps/org.tizen.next-browser/lib/*.so /usr/share/chromium-efl/upgrade/lib/libchromium-impl.so; do echo "== $f"; LD_LIBRARY_PATH=/opt/usr/apps/org.tizen.next-browser/lib:/usr/share/chromium-efl/upgrade/lib ldd "$f" 2>&1; done (Working PC filter for 'not found')
+== /opt/usr/apps/org.tizen.next-browser/lib/libbixby.so
+== /opt/usr/apps/org.tizen.next-browser/lib/libchromium-ewk.so
+== /opt/usr/apps/org.tizen.next-browser/lib/libmcf_api.so
+== /opt/usr/apps/org.tizen.next-browser/lib/libsamsungcloud.so
+== /usr/share/chromium-efl/upgrade/lib/libchromium-impl.so
+	libcynara-client-helpers.so.0 => not found
+### ls -la /usr/share/chromium-efl/ /usr/lib/libchromium-ewk* /usr/lib/chromium-efl* 2>&1 | head -30; cat /usr/share/chromium-efl/version /usr/share/chromium-efl/upgrade/version 2>&1
+ls: cannot access /usr/lib/chromium-efl*: No such file or directory
+-rw-r--r-- 1 root root 196240 Dec 19 06:28 /usr/lib/libchromium-ewk.so
+
+/usr/share/chromium-efl/:
+total 20
+drwxr-xr-x 6 root root 110 Dec 19 06:30 .
+drwxr-xr-x 1 root root   3 Dec 19 06:30 ..
+drwxr-xr-x 3 root root 137 Dec 19 06:30 bin
+drwxr-xr-x 2 root root 100 Dec 19 06:30 lib
+drwxr-xr-x 5 root root  81 Dec 19 06:30 res
+drwxr-xr-x 7 root root 101 Dec 18 00:48 upgrade
+-rw-r--r-- 1 root root   8 Dec 19 04:02 version
+1.1.130
+1.1.144
+### cat /usr/share/chromium-efl/version 2>&1
+1.1.130
+### cat /usr/share/chromium-efl/upgrade/version 2>&1
+1.1.144

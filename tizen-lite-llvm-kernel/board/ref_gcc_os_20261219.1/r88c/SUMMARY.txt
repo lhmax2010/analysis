@@ -1,0 +1,53 @@
+Round 88c
+
+USB crash files pulled (name, timestamp from ls, bytes):
+Coredump.account-extra-s(account-extra-service).2853.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz	2026-12-21 02:50:58.000000000 -0800	921943	usb/Coredump.account-extra-s(account-extra-service).2853.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+Coredump.tvs-daemon.PipelineTV.1993.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz	2026-12-21 02:29:38.000000000 -0800	2207163	usb/Coredump.tvs-daemon.PipelineTV.1993.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261219.1__T-KSU2EJAKUC-0101_perf.gz
+Dtvlog.account-extra-s.2853_perf.txt	2026-12-21 02:51:06.000000000 -0800	262144	usb/Dtvlog.account-extra-s.2853_perf.txt
+Dtvlog.tvs-daemon.1993_perf.txt	2026-12-21 02:29:38.000000000 -0800	262144	usb/Dtvlog.tvs-daemon.1993_perf.txt
+log_dump.PipelineTV(645).1993.tar.gz	2026-12-21 02:29:35.000000000 -0800	228662	usb/log_dump.PipelineTV(645).1993.tar.gz
+log_dump.account-extra-s.2853.tar.gz	2026-12-21 02:50:56.000000000 -0800	200773	usb/log_dump.account-extra-s.2853.tar.gz
+
+Crash signals and first 15 callstack frames from the pulled evidence:
+
+account-extra-s PID 2853
+Signal: 6 (usb/log_dump.account-extra-s.2853/account-extra-s_2853_20261221024712/com.samsung.tv.account-extra-service_20261221024712.cs)
+No callstack frames recorded in the pulled .cs, .info or callstack files.
+
+tvs-daemon.PipelineTV PID 1993
+Signal: 6 (usb/log_dump.PipelineTV(645).1993/PipelineTV_645_20261221022933/PipelineTV_20261221022933.cs)
+No callstack frames recorded in the pulled .cs, .info or callstack files.
+
+Launch RC 255.
+Browser and memory samples after root was restored:
+Sample	Board time	PC elapsed s	Browser PID and RSS KiB	MemAvailable KiB	SwapFree KiB
+1	03:19:33	0.00	967 (6736)	324448	227972
+2	03:19:38	5.00	1017 (4192)	322196	227972
+3	03:19:43	10.00	1067 (5068)	318108	227972
+4	03:19:48	15.00	1141 (1068)	319468	227972
+5	03:19:53	20.00	1211 (2472)	322012	227972
+6	03:19:58	25.00	no matching process	326736	228236
+7	03:20:03	30.00	1333 (2840)	323304	228236
+8	03:20:08	35.00	no matching process	320072	227980
+9	03:20:13	40.00	no matching process	321392	227980
+10	03:20:18	45.00	1528 (3528)	322852	227980
+11	03:20:23	50.00	1577 (7348)	325724	227980
+12	03:20:28	55.00	1657 (6856)	321972	227724
+
+Last pre-launch dmesg timestamp 5816.552440.
+Matched lines from the post-launch dmesg tail:
+None captured.
+
+Crash files with a modification time later than the launch:
+The pre-launch USB listing timed out. The post-launch listing supplied the dated files.
+None in the post-launch listing had a modification time later than the launch.
+
+.26 memory configuration:
+dtsversion=260727.0_KSU2E_10_kantsu2e-1.5G-Builtin-U8000H
+mem=828496K@48M
+MemTotal:         807608 kB
+
+Collection issues
+Step 1. .26 command TIMEOUT in 01_usb_list.txt.
+Step 1. USB directory listing incomplete.
+Step 3. browser launcher returned 255.

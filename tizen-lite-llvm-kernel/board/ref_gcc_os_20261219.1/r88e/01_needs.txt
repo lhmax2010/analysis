@@ -1,0 +1,208 @@
+### sdb connect 192.168.108.26
+192.168.108.26:26101 is already connected
+
+### sdb root on
+Switched to 'root' account mode
+
+### sdb shell 'id -u'
+0
+
+### sdb pull /usr/share/chromium-efl/upgrade/lib/libchromium-impl.so r88e/libchromium-impl.so
+pulled            libchromium-impl.so	  0%	      0MB	    0KB/spulled            libchromium-impl.so	  5%	      5MB	 5246KB/spulled            libchromium-impl.so	 11%	     11MB	 5860KB/spulled            libchromium-impl.so	 17%	     17MB	 6202KB/spulled            libchromium-impl.so	 23%	     23MB	 6519KB/spulled            libchromium-impl.so	 30%	     30MB	 6788KB/spulled            libchromium-impl.so	 36%	     36MB	 6278KB/spulled            libchromium-impl.so	 42%	     42MB	 6019KB/spulled            libchromium-impl.so	 48%	     48MB	 6261KB/spulled            libchromium-impl.so	 54%	     53MB	 5854KB/spulled            libchromium-impl.so	 60%	     60MB	 6492KB/spulled            libchromium-impl.so	 66%	     65MB	 5828KB/spulled            libchromium-impl.so	 72%	     72MB	 6639KB/spulled            libchromium-impl.so	 79%	     78MB	 6660KB/spulled            libchromium-impl.so	 85%	     85MB	 6361KB/spulled            libchromium-impl.so	 91%	     90MB	 6099KB/spulled            libchromium-impl.so	 97%	     96MB	 5664KB/spulled            libchromium-impl.so	100%	     99MB	 4106KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/usr/share/chromium-efl/upgrade/lib/libchromium-impl.so   5954KB/s (104411554 bytes in 17.123s)
+
+### sha256sum r88e/libchromium-impl.so
+3a933bca62fd3f9061c593e4cbb721640bfd234b218b4667676e02d34780f9aa  r88e/libchromium-impl.so
+
+### readelf -d | grep -E 'NEEDED|SONAME'
+ 0x00000001 (NEEDED)                     Shared library: [libv8.so]
+ 0x00000001 (NEEDED)                     Shared library: [libnode.so]
+ 0x00000001 (NEEDED)                     Shared library: [libecore.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libeina.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libevas.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libecore_evas.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-base-common.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libecore_imf.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libecore_input.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libecore_wayland.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libedje.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libeldbus.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libelementary.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libtbm.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libtizen-extension-client.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libwayland-client.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libwayland-tbm-client.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libvconf.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-system-info.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libdlog.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [liblwipc.so]
+ 0x00000001 (NEEDED)                     Shared library: [libefl-extension.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libttrace.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libglib-2.0.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libbrotlidec.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libfreetype.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libwebp.so.7]
+ 0x00000001 (NEEDED)                     Shared library: [libopus.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libjsoncpp.so.22]
+ 0x00000001 (NEEDED)                     Shared library: [libpng16.so.16]
+ 0x00000001 (NEEDED)                     Shared library: [libcdmbase.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libdrmdecrypt.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libautoinput.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libecore_wl2.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libgobject-2.0.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-appfw-app-manager.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libpkgmgr-info.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libsecurity-privilege-manager.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libatk-1.0.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libatk-bridge-2.0.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libicui18n.so.76]
+ 0x00000001 (NEEDED)                     Shared library: [libicuuc.so.76]
+ 0x00000001 (NEEDED)                     Shared library: [libnspr4.so]
+ 0x00000001 (NEEDED)                     Shared library: [libnss3.so]
+ 0x00000001 (NEEDED)                     Shared library: [libnssutil3.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsmime3.so]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-system-sensor.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libsecurity-manager-client.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-appfw-app-common.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-appfw-app-control.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-appfw-application.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libtzplatform-config-2.0.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libwebauthn-client.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-media-tool.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libmv_barcode_generator.so]
+ 0x00000001 (NEEDED)                     Shared library: [libesplusplayer.so]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-media-player.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-media-sound-manager.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-network-bluetooth.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-network-bluetooth-tv.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libdbus-1.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libfontconfig.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libappsvc.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libaul.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libbundle.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcynara-client.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcynara-client-helpers.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [liblaunchpad.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libwebappenc.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-screensaver.so]
+ 0x00000001 (NEEDED)                     Shared library: [libmessage-port.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libsqlite3.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libvd-win-util.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-boost-tv.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libwebpdemux.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libwebpmux.so.3]
+ 0x00000001 (NEEDED)                     Shared library: [libgraphics-control.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-ui-autofill.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-ui-autofill-common.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [librpc-port.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libxml2.so.2]
+ 0x00000001 (NEEDED)                     Shared library: [libudev.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libtizen-hwc-client.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libtizen-policy-ext-client.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libvideo-dp-control.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libavoc.so]
+ 0x00000001 (NEEDED)                     Shared library: [libvideo-mm-control.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libvideoenhance.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libtv-resource-information.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libtv-resource-manager.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libppi-mm-audioout.so]
+ 0x00000001 (NEEDED)                     Shared library: [libresource-center-api.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libaudio-control.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libatspi.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libminizip.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-encoder-tv.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libppi-mm-omxil.so]
+ 0x00000001 (NEEDED)                     Shared library: [libxslt.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libhdr10plus-cloudgaming-api.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsmart-deadlock.so]
+ 0x00000001 (NEEDED)                     Shared library: [libunifiedAuthentication.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libVDCurl.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libsso_api.so]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-cloud-tab.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-cloud-watch-later.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-media-image-util.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-ui-config-manager-tv.so.0.1.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-window-tv.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libuifw_misc.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libwas_db_api.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsettings-api.so]
+ 0x00000001 (NEEDED)                     Shared library: [libmultiprofile-mapi.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-cloud-bookmark.so.0]
+ 0x00000001 (NEEDED)                     Shared library: [libcapi-appfw-tizen-action.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libCLogger.so]
+ 0x00000001 (NEEDED)                     Shared library: [libmanifest-parser.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libwgt-manifest-handlers.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libstdc++.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [libgcc_s.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so.6]
+ 0x00000001 (NEEDED)                     Shared library: [ld-linux.so.3]
+ 0x0000000e (SONAME)                     Library soname: [libchromium-impl.so]
+
+### readelf -W -V | grep -iE 'cynara|Name:.*GLIBC_2.(3[5-9]|4[0-9])' | head -40
+  0x0140:   Name: GLIBC_2.35  Flags: none  Version: 45
+  0x0150:   Name: GLIBC_2.38  Flags: none  Version: 85
+  0x0630:   Name: GLIBC_2.38  Flags: none  Version: 18
+
+### wc -l r88e/02_cynara_undef.txt
+5
+
+### sdb shell 'ls -la /usr/lib/libcynara* 2>&1'
+lrwxrwxrwx 1 root root     20 Dec 19 00:40 /usr/lib/libcynara-admin.so -> libcynara-admin.so.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-admin.so.0 -> libcynara-admin.so.0.26.0
+-rwxr-xr-x 1 root root  83240 Dec 19 06:28 /usr/lib/libcynara-admin.so.0.26.0
+lrwxrwxrwx 1 root root     20 Dec 19 00:40 /usr/lib/libcynara-agent.so -> libcynara-agent.so.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-agent.so.0 -> libcynara-agent.so.0.26.0
+-rwxr-xr-x 1 root root  42280 Dec 19 06:28 /usr/lib/libcynara-agent.so.0.26.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-client-async.so -> libcynara-client-async.so.0
+lrwxrwxrwx 1 root root     32 Dec 19 00:40 /usr/lib/libcynara-client-async.so.0 -> libcynara-client-async.so.0.26.0
+-rwxr-xr-x 1 root root  58664 Dec 19 06:28 /usr/lib/libcynara-client-async.so.0.26.0
+lrwxrwxrwx 1 root root     29 Dec 19 00:40 /usr/lib/libcynara-client-commons.so -> libcynara-client-commons.so.0
+lrwxrwxrwx 1 root root     34 Dec 19 00:40 /usr/lib/libcynara-client-commons.so.0 -> libcynara-client-commons.so.0.26.0
+-rwxr-xr-x 1 root root  29992 Dec 19 06:28 /usr/lib/libcynara-client-commons.so.0.26.0
+lrwxrwxrwx 1 root root     21 Dec 19 00:40 /usr/lib/libcynara-client.so -> libcynara-client.so.0
+lrwxrwxrwx 1 root root     26 Dec 19 00:40 /usr/lib/libcynara-client.so.0 -> libcynara-client.so.0.26.0
+-rwxr-xr-x 1 root root  42280 Dec 19 06:28 /usr/lib/libcynara-client.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-commons.so -> libcynara-commons.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-commons.so.0 -> libcynara-commons.so.0.26.0
+-rwxr-xr-x 1 root root 222508 Dec 19 06:28 /usr/lib/libcynara-commons.so.0.26.0
+lrwxrwxrwx 1 root root     28 Dec 19 00:40 /usr/lib/libcynara-creds-commons.so -> libcynara-creds-commons.so.0
+lrwxrwxrwx 1 root root     33 Dec 19 00:40 /usr/lib/libcynara-creds-commons.so.0 -> libcynara-creds-commons.so.0.26.0
+-rwxr-xr-x 1 root root  25904 Dec 19 06:28 /usr/lib/libcynara-creds-commons.so.0.26.0
+lrwxrwxrwx 1 root root     30 Dec 19 01:07 /usr/lib/libcynara-creds-dbus.so.0 -> libcynara-creds-dbus.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-dbus.so.0.26.0
+lrwxrwxrwx 1 root root     31 Dec 19 01:07 /usr/lib/libcynara-creds-gdbus.so.0 -> libcynara-creds-gdbus.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-gdbus.so.0.26.0
+lrwxrwxrwx 1 root root     24 Dec 19 00:40 /usr/lib/libcynara-creds-pid.so -> libcynara-creds-pid.so.0
+lrwxrwxrwx 1 root root     29 Dec 19 00:40 /usr/lib/libcynara-creds-pid.so.0 -> libcynara-creds-pid.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-pid.so.0.26.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-creds-self.so -> libcynara-creds-self.so.0
+lrwxrwxrwx 1 root root     30 Dec 19 00:40 /usr/lib/libcynara-creds-self.so.0 -> libcynara-creds-self.so.0.26.0
+-rwxr-xr-x 1 root root  17704 Dec 19 06:28 /usr/lib/libcynara-creds-self.so.0.26.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-creds-socket.so -> libcynara-creds-socket.so.0
+lrwxrwxrwx 1 root root     32 Dec 19 00:40 /usr/lib/libcynara-creds-socket.so.0 -> libcynara-creds-socket.so.0.26.0
+-rwxr-xr-x 1 root root  13556 Dec 19 06:28 /usr/lib/libcynara-creds-socket.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-monitor.so -> libcynara-monitor.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-monitor.so.0 -> libcynara-monitor.so.0.26.0
+-rwxr-xr-x 1 root root  38184 Dec 19 06:28 /usr/lib/libcynara-monitor.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-session.so -> libcynara-session.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-session.so.0 -> libcynara-session.so.0.26.0
+-rwxr-xr-x 1 root root   9460 Dec 19 06:28 /usr/lib/libcynara-session.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-storage.so -> libcynara-storage.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-storage.so.0 -> libcynara-storage.so.0.26.0
+-rwxr-xr-x 1 root root 111980 Dec 19 06:28 /usr/lib/libcynara-storage.so.0.26.0
+lrwxrwxrwx 1 root root     24 Dec 19 00:40 /usr/lib/libcynara-uid-creds.so -> libcynara-uid-creds.so.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-uid-creds.so..26.0
+lrwxrwxrwx 1 root root     28 Dec 19 00:40 /usr/lib/libcynara-uid-creds.so.0 -> libcynara-uid-creds.so..26.0
+lrwxrwxrwx 1 root root     18 Dec 19 00:40 /usr/lib/libcynara-uid.so -> libcynara-uid.so.0
+lrwxrwxrwx 1 root root     23 Dec 19 00:40 /usr/lib/libcynara-uid.so.0 -> libcynara-uid.so.0.26.0
+-rwxr-xr-x 1 root root   9252 Dec 19 06:28 /usr/lib/libcynara-uid.so.0.26.0
+
+### sdb root off
+Switched to 'sdk user' account mode
+
+### sdb shell 'id -u'
+5001
+

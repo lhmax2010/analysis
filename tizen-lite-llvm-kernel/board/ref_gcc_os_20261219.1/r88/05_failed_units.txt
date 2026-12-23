@@ -1,0 +1,77 @@
+### systemctl --failed --no-pager 2>&1
+  [0mUNIT                           LOAD   ACTIVE SUB    DESCRIPTION              [0m
+[0;1;31m●[0m [0;1;31maifw-data-manager.service     [0m loaded [0;1;31mfailed failed[0m Data Manager Daemon      
+[0;1;31m●[0m [0;1;31mbpftool.service               [0m loaded [0;1;31mfailed failed[0m Ebpf based IRQ Storm Detection
+[0;1;31m●[0m [0;1;31mbuds-conn-manager.service     [0m loaded [0;1;31mfailed failed[0m Service file of buds-conn-manager daemon
+[0;1;31m●[0m [0;1;31mkzram.service                 [0m loaded [0;1;31mfailed failed[0m Load KZRAM module        
+[0;1;31m●[0m [0;1;31msecurity-emdaemon.service     [0m loaded [0;1;31mfailed failed[0m Start the TrustZone Engineering Mode daemon
+[0;1;31m●[0m [0;1;31mses-usb-installer@sda1.service[0m loaded [0;1;31mfailed failed[0m Tizen SES usb installer  
+[0;1;31m●[0m [0;1;31mvdca-update.service           [0m loaded [0;1;31mfailed failed[0m Check emp update of vdca.pem
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+7 loaded units listed.
+### systemctl status aifw-data-manager.service --no-pager -l 2>&1 | head -25
+● aifw-data-manager.service - Data Manager Daemon
+     Loaded: loaded (/usr/lib/systemd/system/aifw-data-manager.service; disabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:42:56 PST; 13min ago
+    Process: 1672 ExecStart=/usr/bin/aifw-data-managerd (code=exited, status=203/EXEC)
+   Main PID: 1672 (code=exited, status=203/EXEC)
+### journalctl -b -u aifw-data-manager.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### systemctl status bpftool.service --no-pager -l 2>&1 | head -25
+● bpftool.service - Ebpf based IRQ Storm Detection
+     Loaded: loaded (/usr/lib/systemd/system/bpftool.service; disabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:42:48 PST; 13min ago
+    Process: 1145 ExecStart=/usr/bin/irq_storm (code=exited, status=1/FAILURE)
+   Main PID: 1145 (code=exited, status=1/FAILURE)
+### journalctl -b -u bpftool.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### systemctl status buds-conn-manager.service --no-pager -l 2>&1 | head -25
+● buds-conn-manager.service - Service file of buds-conn-manager daemon
+     Loaded: loaded (/usr/lib/systemd/system/buds-conn-manager.service; disabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:42:51 PST; 13min ago
+    Process: 1307 ExecStart=/usr/apps/buds-conn-manager/bin/buds-conn-manager (code=exited, status=1/FAILURE)
+   Main PID: 1307 (code=exited, status=1/FAILURE)
+### journalctl -b -u buds-conn-manager.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### systemctl status kzram.service --no-pager -l 2>&1 | head -25
+● kzram.service - Load KZRAM module
+     Loaded: loaded (/usr/lib/systemd/system/kzram.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:42:45 PST; 13min ago
+    Process: 724 ExecStart=/usr/bin/kzram.sh (code=exited, status=255/EXCEPTION)
+   Main PID: 724 (code=exited, status=255/EXCEPTION)
+### journalctl -b -u kzram.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### systemctl status security-emdaemon.service --no-pager -l 2>&1 | head -25
+● security-emdaemon.service - Start the TrustZone Engineering Mode daemon
+     Loaded: loaded (/usr/lib/systemd/system/security-emdaemon.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:44:27 PST; 11min ago
+    Process: 958 ExecStartPre=/sbin/insmod /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko (code=exited, status=0/SUCCESS)
+    Process: 1038 ExecStart=/usr/bin/sleep 100 (code=exited, status=0/SUCCESS)
+    Process: 2535 ExecStartPost=/usr/bin/EMdaemon (code=exited, status=23)
+   Main PID: 1038 (code=exited, status=0/SUCCESS)
+### journalctl -b -u security-emdaemon.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### systemctl status ses-usb-installer@sda1.service --no-pager -l 2>&1 | head -25
+● ses-usb-installer@sda1.service - Tizen SES usb installer
+     Loaded: loaded (/usr/lib/systemd/system/ses-usb-installer@.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:42:50 PST; 13min ago
+    Process: 1180 ExecStart=/usr/bin/ses-usb-installer.sh sda1 (code=exited, status=81)
+   Main PID: 1180 (code=exited, status=81)
+### journalctl -b -u ses-usb-installer@sda1.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### systemctl status vdca-update.service --no-pager -l 2>&1 | head -25
+● vdca-update.service - Check emp update of vdca.pem
+     Loaded: loaded (/usr/lib/systemd/system/vdca-update.service; disabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:43:07 PST; 12min ago
+    Process: 1879 ExecStart=/usr/apps/ca-manager/update_emp_vdca.sh (code=exited, status=1/FAILURE)
+   Main PID: 1879 (code=exited, status=1/FAILURE)
+### journalctl -b -u vdca-update.service --no-pager 2>/dev/null | tail -40
+-- No entries --
+### lsmod | grep -iE 'zram|kzram'; ls /sys/block | grep -i zram; cat /proc/swaps 2>&1
+zram0
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524676		160100		-2

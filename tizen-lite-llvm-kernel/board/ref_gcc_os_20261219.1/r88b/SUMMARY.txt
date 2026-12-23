@@ -1,0 +1,237 @@
+Round 88b
+
+.26 Os load and memory
+Uptime 02:59:13 up  1:16,  0 user,  load average: 28.18, 30.90, 32.53
+Loadavg 28.18 30.90 32.53 4/1307 2969
+PSI lines in collection order (CPU, memory, I/O):
+Unavailable.
+MemAvailable:     286044 kB
+SwapFree:         144860 kB
+zram mm_stat:
+380399616 98690964 105160704        0 118218752      537    52698       40      380     2429   595335  1476880
+VMStat interval 30.03 s.
+pswpin 408680 → 408910, delta +230.
+pswpout 543493 → 543641, delta +148.
+pgmajfault 465062 → 465293, delta +231.
+Ten processes by cumulative CPU time (PID STAT ELAPSED TIME RSS COMMAND):
+1318 Ssl     01:16:59 00:05:47  3468 slive-provider-
+ 707 Sl      01:17:08 00:02:52  5692 avocd
+ 425 Ssl     01:17:11 00:02:23 19204 TA_native-home
+1153 Ssl     01:17:02 00:01:49  5372 scenario-mgr-tv
+  49 S       01:17:13 00:01:42     0 printk
+  83 D       01:17:13 00:01:26     0 zram_bgrecompd
+ 230 Sl      01:17:12 00:01:11  7776 enlightenment
+ 929 Ssl     01:17:06 00:01:04 14548 home-mainhub
+ 472 D       01:17:10 00:00:56     0 PQ_MPFW_TASK
+1311 Ssl     01:16:59 00:00:53 10424 ira_main
+D-state processes (PID STAT WCHAN COMMAND):
+  47 D    ?                                kiomond
+  81 D    ?                                softirq_mon
+  83 D    ?                                zram_bgrecompd
+  84 D    ?                                memnotify
+  94 D    ?                                mmc_trace_vlog
+  97 D    ?                                kworker/u24:1+dvb_core_wq
+ 195 Dl   ?                                kfactoryd
+ 269 D    ?                                _NerveMTask_
+ 288 D    ?                                DRV_DBG_UART
+ 293 D    ?                                MLBX_TEST_Thread
+ 299 D    ?                                tztv_mc_debug_print
+ 429 D    ?                                tzlogd
+ 447 D    ?                                DRV_VD
+ 458 D    ?                                TSD_TASK
+ 468 D    ?                                ATSC30_CB_TASK
+ 470 D    ?                                KER_CI_timer
+ 472 D    ?                                PQ_MPFW_TASK
+ 474 D    ?                                PQ_SHELL_DBG_TASK
+ 476 D    ?                                DRV_TVADC
+ 480 D    ?                                _VPL_SRC_KADC
+ 489 D    ?                                SRC_ModeTask
+ 490 D    ?                                SCLR_SHL_Bio
+ 491 D    ?                                DRV_VBI
+ 492 D    ?                                VPL_SCLR_CTRL_MONITOR
+ 498 D    ?                                SRC_MonitorTask
+ 500 D    ?                                CHK5V_NDP_HDMI
+ 501 D    ?                                CLK_DET_NDP_HDMI
+ 502 D    ?                                VRR_ST_NDP_HDMI
+ 512 D    ?                                eArcTask
+Dmesg lines matching OOM / hung task / lockup / thermal:
+[ 4653.756386] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4654.780403] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4655.804415] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4656.828375] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4657.852390] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4658.876418] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4659.900390] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4660.924373] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4661.948393] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4662.976399] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4663.996393] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4665.020433] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4666.044431] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4667.068372] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4668.092392] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4669.116382] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4670.140418] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4671.164377] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4672.188460] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4673.216369] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4674.236379] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4675.264404] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4676.284381] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4677.312374] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4678.332370] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4679.356432] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4680.380429] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4681.404392] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4682.432078] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4683.452381] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4684.480382] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4685.500403] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4686.524371] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4687.552410] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4688.572372] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4689.596371] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4690.620409] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4691.644412] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4692.668375] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+[ 4693.696378] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+
+.25 O2 load and memory
+Uptime 02:59:15 up  1:10,  0 user,  load average: 27.65, 27.84, 27.58
+Loadavg 27.65 27.84 27.58 1/1196 2059
+PSI lines in collection order (CPU, memory, I/O):
+Unavailable.
+MemAvailable:    1135664 kB
+SwapFree:         929088 kB
+zram mm_stat:
+112590848 21969497 33472512        0 43139072      272        0       18       45        0        0  3290896
+VMStat interval 30.02 s.
+pswpin 15502 → 15502, delta +0.
+pswpout 43268 → 43268, delta +0.
+pgmajfault 17817 → 17817, delta +0.
+Ten processes by cumulative CPU time (PID STAT ELAPSED TIME RSS COMMAND):
+1730 Ssl     01:10:33 00:06:54 16336 source-service
+  83 D       01:10:57 00:04:00     0 zram_bgrecompd
+ 726 Sl      01:10:51 00:03:09 13532 avocd
+  49 S       01:10:57 00:02:16     0 printk
+ 537 D       01:10:53 00:01:15     0 PQ_MPFW_TASK
+ 732 Sl      01:10:50 00:01:15 30572 tvs-daemon
+ 491 Ssl     01:10:53 00:00:55 69788 TA_native-home
+  31 S       01:10:57 00:00:52     0 ksoftirqd/2
+1687 Ssl     01:10:34 00:00:38 30788 ira_main
+ 843 Ssl     01:10:50 00:00:31 13304 security-soluti
+D-state processes (PID STAT WCHAN COMMAND):
+   1 D<   ?                                systemd
+  47 D    ?                                kiomond
+  81 D    ?                                softirq_mon
+  83 D    ?                                zram_bgrecompd
+  84 D    ?                                memnotify
+  94 D    ?                                mmc_trace_vlog
+  97 D    ?                                kworker/u24:1+dvb_core_wq
+ 202 Dl   ?                                kfactoryd
+ 291 D    ?                                _NerveMTask_
+ 308 D    ?                                DRV_DBG_UART
+ 319 D    ?                                MLBX_TEST_Thread
+ 334 D    ?                                tztv_mc_debug_print
+ 427 D    ?                                tzlogd
+ 438 D    ?                                DRV_VD
+ 485 D    ?                                TSD_TASK
+ 489 D    ?                                ATSC30_CB_TASK
+ 490 D    ?                                KER_CI_timer
+ 496 D    ?                                DRV_TVADC
+ 497 D    ?                                _VPL_SRC_KADC
+ 507 D    ?                                SRC_ModeTask
+ 509 D    ?                                SRC_MonitorTask
+ 514 D    ?                                DRV_VBI
+ 525 D    ?                                VPL_SCLR_CTRL_MONITOR
+ 537 D    ?                                PQ_MPFW_TASK
+ 538 D    ?                                PQ_SHELL_DBG_TASK
+ 546 D    ?                                CHK5V_NDP_HDMI
+ 551 D    ?                                CLK_DET_NDP_HDMI
+ 579 D    ?                                eArcTask
+Dmesg lines matching OOM / hung task / lockup / thermal:
+[ 4278.009192] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4279.033202] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4280.057264] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4281.081225] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4282.109186] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4283.129270] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4284.153187] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4285.181201] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4286.201224] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4287.225197] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4288.249210] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4289.273185] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4290.297216] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4291.321283] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4292.349194] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4293.373287] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4294.393196] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4295.421186] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4296.441265] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4297.469184] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4298.489204] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4299.513185] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4300.537186] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4301.561223] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4302.585193] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4303.609229] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4304.637265] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4305.657244] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4306.685215] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4307.709201] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4308.729210] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4309.753234] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4310.781191] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4311.801221] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4312.825203] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4313.849189] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4314.873207] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4315.901177] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+[ 4316.921354] [D/SOC_THERMAL]TMU: NORMAL polling. 52'C
+[ 4317.945200] [D/SOC_THERMAL]TMU: NORMAL polling. 53'C
+
+Crash directories:
+/usr/share/licenses/crash-worker-tv
+USB mount points:
+/opt/media/USBDriveA1
+Dump files at or after the requested boot cutoff:
+none
+Dump file counts per process:
+none
+
+kzram service and script evidence:
+     Active: failed (Result: exit-code) since Mon 2026-12-21 01:42:45 PST; 1h 20min ago
+    Process: 724 ExecStart=/usr/bin/kzram.sh (code=exited, status=255/EXCEPTION)
+   Main PID: 724 (code=exited, status=255/EXCEPTION)
+
+Failed units
+.26 aifw-data-manager.service, bpftool.service, buds-conn-manager.service, kzram.service, media-analytics-service.service, security-emdaemon.service, ses-usb-installer@sda1.service, svc_db_backup.service, vdca-update.service.
+.25 com.samsung.tv.qse-daemon.service, kzram.service, muse-server.service, org.tizen.mbr-daemon.service, security-emdaemon.service, ses-usb-installer@sda1.service, vdca-update.service.
+Unit	.26 failed	.25 failed	.26 ExecStart / ExecStartPost path status
+aifw-data-manager.service	yes	no	/usr/bin/aifw-data-managerd exists=no
+bpftool.service	yes	no	/usr/bin/irq_storm exists=yes
+buds-conn-manager.service	yes	no	/usr/apps/buds-conn-manager/bin/buds-conn-manager exists=yes
+com.samsung.tv.qse-daemon.service	no	yes	No executable path captured
+kzram.service	yes	yes	/usr/bin/kzram.sh exists=yes
+media-analytics-service.service	yes	no	/usr/bin/media-analytics-service exists=yes
+muse-server.service	no	yes	No executable path captured
+org.tizen.mbr-daemon.service	no	yes	No executable path captured
+security-emdaemon.service	yes	yes	/usr/bin/sleep exists=yes, /usr/bin/EMdaemon exists=yes
+ses-usb-installer@sda1.service	yes	yes	/usr/bin/ses-usb-installer.sh exists=yes
+svc_db_backup.service	yes	no	/usr/bin/sqlite3 exists=yes
+vdca-update.service	yes	yes	/usr/apps/ca-manager/update_emp_vdca.sh exists=yes
+
+Browser package and mount state
+org.tizen.chromium-efl-upgrade Version 0.4.28144. Install time 1797850040.
+org.tizen.next-browser Version 11.0.12180. Install time 1797850079.
+SYSTEM_MOUNTED
+/dev/loop0 on /usr/share/chromium-efl/upgrade type squashfs (ro,relatime,loopback_dio,errors=continue)
+Launch RC 255.
+Browser process observed after 30 s no.
+libchromium-impl.so mapped paths:
+None captured.
+
+Collection issues
+Step 2. .26 command TIMEOUT in 02_crash.txt.
+Step 6. browser launcher returned 255.

@@ -1,0 +1,190 @@
+WebEngine libchromium-impl.so
+
+DT_NEEDED
+libv8.so
+libnode.so
+libecore.so.1
+libeina.so.1
+libm.so.6
+libevas.so.1
+libecore_evas.so.1
+libcapi-base-common.so.0
+libecore_imf.so.1
+libecore_input.so.1
+libecore_wayland.so.1
+libedje.so.1
+libeldbus.so.1
+libelementary.so.1
+libtbm.so.1
+libtizen-extension-client.so.0
+libwayland-client.so.0
+libwayland-tbm-client.so.0
+libvconf.so.0
+libcapi-system-info.so.0
+libdlog.so.0
+liblwipc.so
+libefl-extension.so.0
+libttrace.so.1
+libglib-2.0.so.0
+libbrotlidec.so.1
+libfreetype.so.6
+libwebp.so.7
+libopus.so.0
+libjsoncpp.so.22
+libpng16.so.16
+libcdmbase.so.0
+libdrmdecrypt.so.0
+libautoinput.so.0
+libecore_wl2.so.1
+libgobject-2.0.so.0
+libcapi-appfw-app-manager.so.0
+libpkgmgr-info.so.0
+libsecurity-privilege-manager.so.1
+libatk-1.0.so.0
+libatk-bridge-2.0.so.0
+libicui18n.so.76
+libicuuc.so.76
+libnspr4.so
+libnss3.so
+libnssutil3.so
+libsmime3.so
+libcapi-system-sensor.so.0
+libsecurity-manager-client.so.3
+libcapi-appfw-app-common.so.0
+libcapi-appfw-app-control.so.0
+libcapi-appfw-application.so.0
+libtzplatform-config-2.0.so.2
+libwebauthn-client.so.1
+libcapi-media-tool.so.0
+libmv_barcode_generator.so
+libesplusplayer.so
+libcapi-media-player.so.0
+libcapi-media-sound-manager.so.0
+libcapi-network-bluetooth.so.0
+libcapi-network-bluetooth-tv.so.0
+libdbus-1.so.3
+libfontconfig.so.1
+libappsvc.so.0
+libaul.so.0
+libbundle.so.0
+libcynara-client.so.0
+libcynara-client-helpers.so.0
+liblaunchpad.so.0
+libwebappenc.so.1
+libcapi-screensaver.so
+libmessage-port.so.1
+libsqlite3.so.0
+libvd-win-util.so.0
+libcapi-boost-tv.so.0
+libz.so.1
+libwebpdemux.so.2
+libwebpmux.so.3
+libgraphics-control.so.0
+libcapi-ui-autofill.so.0
+libcapi-ui-autofill-common.so.0
+librpc-port.so.1
+libxml2.so.2
+libudev.so.1
+libtizen-hwc-client.so.0
+libtizen-policy-ext-client.so.0
+libvideo-dp-control.so.0
+libavoc.so
+libvideo-mm-control.so.0
+libvideoenhance.so.0
+libtv-resource-information.so.1
+libtv-resource-manager.so.1
+libppi-mm-audioout.so
+libresource-center-api.so.0
+libaudio-control.so.0
+libatspi.so.0
+libminizip.so.1
+libcapi-encoder-tv.so.0
+libppi-mm-omxil.so
+libxslt.so.1
+libhdr10plus-cloudgaming-api.so
+libsmart-deadlock.so
+libunifiedAuthentication.so.0
+libVDCurl.so.0
+libsso_api.so
+libcapi-cloud-tab.so.0
+libcapi-cloud-watch-later.so.0
+libcapi-media-image-util.so.0
+libcapi-ui-config-manager-tv.so.0.1.0
+libcapi-window-tv.so.0
+libuifw_misc.so.0
+libwas_db_api.so
+libsettings-api.so
+libmultiprofile-mapi.so.1
+libcapi-cloud-bookmark.so.0
+libcapi-appfw-tizen-action.so.1
+libCLogger.so
+libmanifest-parser.so.1
+libwgt-manifest-handlers.so.1
+libstdc++.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux.so.3
+
+Direct cynara DT_NEEDED entries
+libcynara-client.so.0
+libcynara-client-helpers.so.0
+
+Undefined cynara symbols (binding and name): 5
+GLOBAL cynara_check
+GLOBAL cynara_creds_pid_get_client
+GLOBAL cynara_creds_self_get_client
+GLOBAL cynara_finish
+GLOBAL cynara_initialize
+
+Board /usr/lib/libcynara*
+lrwxrwxrwx 1 root root     20 Dec 19 00:40 /usr/lib/libcynara-admin.so -> libcynara-admin.so.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-admin.so.0 -> libcynara-admin.so.0.26.0
+-rwxr-xr-x 1 root root  83240 Dec 19 06:28 /usr/lib/libcynara-admin.so.0.26.0
+lrwxrwxrwx 1 root root     20 Dec 19 00:40 /usr/lib/libcynara-agent.so -> libcynara-agent.so.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-agent.so.0 -> libcynara-agent.so.0.26.0
+-rwxr-xr-x 1 root root  42280 Dec 19 06:28 /usr/lib/libcynara-agent.so.0.26.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-client-async.so -> libcynara-client-async.so.0
+lrwxrwxrwx 1 root root     32 Dec 19 00:40 /usr/lib/libcynara-client-async.so.0 -> libcynara-client-async.so.0.26.0
+-rwxr-xr-x 1 root root  58664 Dec 19 06:28 /usr/lib/libcynara-client-async.so.0.26.0
+lrwxrwxrwx 1 root root     29 Dec 19 00:40 /usr/lib/libcynara-client-commons.so -> libcynara-client-commons.so.0
+lrwxrwxrwx 1 root root     34 Dec 19 00:40 /usr/lib/libcynara-client-commons.so.0 -> libcynara-client-commons.so.0.26.0
+-rwxr-xr-x 1 root root  29992 Dec 19 06:28 /usr/lib/libcynara-client-commons.so.0.26.0
+lrwxrwxrwx 1 root root     21 Dec 19 00:40 /usr/lib/libcynara-client.so -> libcynara-client.so.0
+lrwxrwxrwx 1 root root     26 Dec 19 00:40 /usr/lib/libcynara-client.so.0 -> libcynara-client.so.0.26.0
+-rwxr-xr-x 1 root root  42280 Dec 19 06:28 /usr/lib/libcynara-client.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-commons.so -> libcynara-commons.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-commons.so.0 -> libcynara-commons.so.0.26.0
+-rwxr-xr-x 1 root root 222508 Dec 19 06:28 /usr/lib/libcynara-commons.so.0.26.0
+lrwxrwxrwx 1 root root     28 Dec 19 00:40 /usr/lib/libcynara-creds-commons.so -> libcynara-creds-commons.so.0
+lrwxrwxrwx 1 root root     33 Dec 19 00:40 /usr/lib/libcynara-creds-commons.so.0 -> libcynara-creds-commons.so.0.26.0
+-rwxr-xr-x 1 root root  25904 Dec 19 06:28 /usr/lib/libcynara-creds-commons.so.0.26.0
+lrwxrwxrwx 1 root root     30 Dec 19 01:07 /usr/lib/libcynara-creds-dbus.so.0 -> libcynara-creds-dbus.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-dbus.so.0.26.0
+lrwxrwxrwx 1 root root     31 Dec 19 01:07 /usr/lib/libcynara-creds-gdbus.so.0 -> libcynara-creds-gdbus.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-gdbus.so.0.26.0
+lrwxrwxrwx 1 root root     24 Dec 19 00:40 /usr/lib/libcynara-creds-pid.so -> libcynara-creds-pid.so.0
+lrwxrwxrwx 1 root root     29 Dec 19 00:40 /usr/lib/libcynara-creds-pid.so.0 -> libcynara-creds-pid.so.0.26.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-creds-pid.so.0.26.0
+lrwxrwxrwx 1 root root     25 Dec 19 00:40 /usr/lib/libcynara-creds-self.so -> libcynara-creds-self.so.0
+lrwxrwxrwx 1 root root     30 Dec 19 00:40 /usr/lib/libcynara-creds-self.so.0 -> libcynara-creds-self.so.0.26.0
+-rwxr-xr-x 1 root root  17704 Dec 19 06:28 /usr/lib/libcynara-creds-self.so.0.26.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-creds-socket.so -> libcynara-creds-socket.so.0
+lrwxrwxrwx 1 root root     32 Dec 19 00:40 /usr/lib/libcynara-creds-socket.so.0 -> libcynara-creds-socket.so.0.26.0
+-rwxr-xr-x 1 root root  13556 Dec 19 06:28 /usr/lib/libcynara-creds-socket.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-monitor.so -> libcynara-monitor.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-monitor.so.0 -> libcynara-monitor.so.0.26.0
+-rwxr-xr-x 1 root root  38184 Dec 19 06:28 /usr/lib/libcynara-monitor.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-session.so -> libcynara-session.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-session.so.0 -> libcynara-session.so.0.26.0
+-rwxr-xr-x 1 root root   9460 Dec 19 06:28 /usr/lib/libcynara-session.so.0.26.0
+lrwxrwxrwx 1 root root     22 Dec 19 00:40 /usr/lib/libcynara-storage.so -> libcynara-storage.so.0
+lrwxrwxrwx 1 root root     27 Dec 19 00:40 /usr/lib/libcynara-storage.so.0 -> libcynara-storage.so.0.26.0
+-rwxr-xr-x 1 root root 111980 Dec 19 06:28 /usr/lib/libcynara-storage.so.0.26.0
+lrwxrwxrwx 1 root root     24 Dec 19 00:40 /usr/lib/libcynara-uid-creds.so -> libcynara-uid-creds.so.0
+-rwxr-xr-x 1 root root  21800 Dec 19 06:28 /usr/lib/libcynara-uid-creds.so..26.0
+lrwxrwxrwx 1 root root     28 Dec 19 00:40 /usr/lib/libcynara-uid-creds.so.0 -> libcynara-uid-creds.so..26.0
+lrwxrwxrwx 1 root root     18 Dec 19 00:40 /usr/lib/libcynara-uid.so -> libcynara-uid.so.0
+lrwxrwxrwx 1 root root     23 Dec 19 00:40 /usr/lib/libcynara-uid.so.0 -> libcynara-uid.so.0.26.0
+-rwxr-xr-x 1 root root   9252 Dec 19 06:28 /usr/lib/libcynara-uid.so.0.26.0
+
+SDK mode verified: yes.

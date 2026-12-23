@@ -1,0 +1,111 @@
+### .26 systemctl --failed --no-pager --plain 2>&1
+  [0mUNIT                           LOAD   ACTIVE SUB    DESCRIPTION              [0m
+  aifw-data-manager.service      loaded failed failed Data Manager Daemon      
+  bpftool.service                loaded failed failed Ebpf based IRQ Storm Detection
+  buds-conn-manager.service      loaded failed failed Service file of buds-conn-manager daemon
+  kzram.service                  loaded failed failed Load KZRAM module        
+  media-analytics-service.service loaded failed failed the media analytics service daemon
+  security-emdaemon.service      loaded failed failed Start the TrustZone Engineering Mode daemon
+  ses-usb-installer@sda1.service loaded failed failed Tizen SES usb installer  
+  svc_db_backup.service          loaded failed failed Service db backup service
+  vdca-update.service            loaded failed failed Check emp update of vdca.pem
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+9 loaded units listed.
+### .25 systemctl --failed --no-pager --plain 2>&1
+  [0mUNIT                           LOAD   ACTIVE SUB    DESCRIPTION              [0m
+  com.samsung.tv.qse-daemon.service loaded failed failed Start QSE daemon         
+  kzram.service                  loaded failed failed Load KZRAM module        
+  muse-server.service            loaded failed failed muse server of vd product (tv)
+  org.tizen.mbr-daemon.service   loaded failed failed Start MBR daemon         
+  security-emdaemon.service      loaded failed failed Start the TrustZone Engineering Mode daemon
+  ses-usb-installer@sda1.service loaded failed failed Tizen SES usb installer  
+  vdca-update.service            loaded failed failed Check emp update of vdca.pem
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+7 loaded units listed.
+### .25 cat /etc/info.ini | grep -E 'Date|Build'; uname -a; systemctl status kzram.service --no-pager -l 2>&1 | head -12
+Build=latest;
+[Build]
+Date=20261214_192140;
+Linux localhost 6.12.60 #1 SMP PREEMPT Mon Dec 14 13:33:38 UTC 2026 armv7l GNU/Linux
+● kzram.service - Load KZRAM module
+     Loaded: loaded (/usr/lib/systemd/system/kzram.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Wed 1969-12-31 16:00:12 PST; 56 years 11 months ago
+    Process: 799 ExecStart=/usr/bin/kzram.sh (code=exited, status=255/EXCEPTION)
+   Main PID: 799 (code=exited, status=255/EXCEPTION)
+### .26 systemctl cat aifw-data-manager.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+ExecStart=/usr/bin/aifw-data-managerd
+### .26 ls -la /usr/bin/aifw-data-managerd 2>&1; file /usr/bin/aifw-data-managerd 2>&1 | head -2; if [ -e /usr/bin/aifw-data-managerd ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+ls: cannot access /usr/bin/aifw-data-managerd: No such file or directory
+/usr/bin/aifw-data-managerd: cannot open `/usr/bin/aifw-data-managerd' (No such file or directory)
+PATH_EXISTS=no
+### .26 systemctl cat bpftool.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+ExecStart=/usr/bin/irq_storm
+### .26 ls -la /usr/bin/irq_storm 2>&1; file /usr/bin/irq_storm 2>&1 | head -2; if [ -e /usr/bin/irq_storm ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 30236 Dec 19 06:28 /usr/bin/irq_storm
+/usr/bin/irq_storm: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3, BuildID[sha1]=0aa670cc6b457df37e73362371821b317aafc8c3, for GNU/Linux 3.2.0, stripped
+PATH_EXISTS=yes
+### .26 systemctl cat buds-conn-manager.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+After=vconf-setup.service
+ExecStart=/usr/apps/buds-conn-manager/bin/buds-conn-manager
+### .26 ls -la /usr/apps/buds-conn-manager/bin/buds-conn-manager 2>&1; file /usr/apps/buds-conn-manager/bin/buds-conn-manager 2>&1 | head -2; if [ -e /usr/apps/buds-conn-manager/bin/buds-conn-manager ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 63492 Dec 19 06:28 /usr/apps/buds-conn-manager/bin/buds-conn-manager
+/usr/apps/buds-conn-manager/bin/buds-conn-manager: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3, BuildID[sha1]=c36068fdb4082dbe3fb1f81c4cf99c55ba68ef71, for GNU/Linux 3.2.0, stripped
+PATH_EXISTS=yes
+### .26 systemctl cat security-emdaemon.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+After=security-tzdaemon.service
+After=secure-clock.service
+Requires=security-tzdaemon.service
+RemainAfterExit=yes
+ExecStartPre=/sbin/insmod /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko
+ExecStart=/usr/bin/sleep 100
+ExecStartPost=/usr/bin/EMdaemon
+### .26 ls -la /usr/bin/sleep 2>&1; file /usr/bin/sleep 2>&1 | head -2; if [ -e /usr/bin/sleep ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 18028 Dec 19 06:28 /usr/bin/sleep
+/usr/bin/sleep: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3, BuildID[sha1]=d2c06520a50d2dfbddf8c805ea43a029d54e326d, for GNU/Linux 3.2.0, stripped
+PATH_EXISTS=yes
+### .26 ls -la /usr/bin/EMdaemon 2>&1; file /usr/bin/EMdaemon 2>&1 | head -2; if [ -e /usr/bin/EMdaemon ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-r-x------ 1 root root 59288 Dec 19 06:28 /usr/bin/EMdaemon
+/usr/bin/EMdaemon: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3, BuildID[sha1]=bb4ed2837ab61b6c0cecff81b0149de7c29a4e3c, for GNU/Linux 3.2.0, stripped
+PATH_EXISTS=yes
+### .26 systemctl cat ses-usb-installer@sda1.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+ExecStart=/usr/bin/ses-usb-installer.sh %i
+### .26 ls -la /usr/bin/ses-usb-installer.sh 2>&1; file /usr/bin/ses-usb-installer.sh 2>&1 | head -2; if [ -e /usr/bin/ses-usb-installer.sh ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 6638 Dec 19 00:16 /usr/bin/ses-usb-installer.sh
+/usr/bin/ses-usb-installer.sh: Bourne-Again shell script, ASCII text executable
+PATH_EXISTS=yes
+### .26 systemctl cat vdca-update.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+RemainAfterExit=yes
+ExecStart=/usr/apps/ca-manager/update_emp_vdca.sh
+### .26 ls -la /usr/apps/ca-manager/update_emp_vdca.sh 2>&1; file /usr/apps/ca-manager/update_emp_vdca.sh 2>&1 | head -2; if [ -e /usr/apps/ca-manager/update_emp_vdca.sh ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwx------ 1 root root 5499 Dec 19 00:42 /usr/apps/ca-manager/update_emp_vdca.sh
+/usr/apps/ca-manager/update_emp_vdca.sh: POSIX shell script, ASCII text executable
+PATH_EXISTS=yes
+### .26 systemctl cat kzram.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+RemainAfterExit=yes
+ExecStart=/usr/bin/kzram.sh
+### .26 ls -la /usr/bin/kzram.sh 2>&1; file /usr/bin/kzram.sh 2>&1 | head -2; if [ -e /usr/bin/kzram.sh ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 207 Dec 14 03:15 /usr/bin/kzram.sh
+/usr/bin/kzram.sh: POSIX shell script, ASCII text executable
+PATH_EXISTS=yes
+### .26 systemctl cat media-analytics-service.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+ExecStart=/usr/bin/media-analytics-service
+### .26 ls -la /usr/bin/media-analytics-service 2>&1; file /usr/bin/media-analytics-service 2>&1 | head -2; if [ -e /usr/bin/media-analytics-service ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 162256 Dec 19 06:28 /usr/bin/media-analytics-service
+/usr/bin/media-analytics-service: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3, BuildID[sha1]=cd6999b17d1efa04b7cafde5e40904519e3430e9, for GNU/Linux 3.2.0, stripped
+PATH_EXISTS=yes
+### .26 systemctl cat svc_db_backup.service 2>&1 | grep -E 'Exec|Condition|Requires|After'
+ConditionPathExists = /opt/dbspace/user/5001/.appsvc.db
+RemainAfterExit=yes
+ExecStart=/usr/bin/sqlite3 /opt/dbspace/user/5001/.appsvc.db ".timeout 2000" ".backup /opt/dbspace/user/5001/.appsvc.db.backup"
+### .26 ls -la /usr/bin/sqlite3 2>&1; file /usr/bin/sqlite3 2>&1 | head -2; if [ -e /usr/bin/sqlite3 ]; then echo PATH_EXISTS=yes; else echo PATH_EXISTS=no; fi
+-rwxr-xr-x 1 root root 1063844 Dec 19 06:28 /usr/bin/sqlite3
+/usr/bin/sqlite3: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3, BuildID[sha1]=d1c81b6f583b531df39356c375b79040ac446e5c, for GNU/Linux 3.2.0, stripped
+PATH_EXISTS=yes

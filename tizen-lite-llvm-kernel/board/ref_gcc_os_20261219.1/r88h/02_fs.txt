@@ -1,0 +1,86 @@
+### mount | grep -E ' on / | on /usr| on /etc| on /opt | on /opt/usr | on /var| on /tmp | overlay' (Working PC filter)
+overlay on / type overlay (rw,relatime,lowerdir=/,upperdir=/opt/.overlay/platform/upperdir,workdir=/opt/.overlay/platform/workdir)
+overlay on /factory_peq type overlay (rw,relatime,lowerdir=/factory_peq,upperdir=/opt/.overlay/factory_peq/upperdir,workdir=/opt/.overlay/factory_peq/workdir)
+overlay on /prd type overlay (rw,relatime,lowerdir=/prd,upperdir=/opt/.overlay/prd/upperdir,workdir=/opt/.overlay/prd/workdir)
+tmpfs on /tmp type tmpfs (rw,relatime)
+/dev/mmcblk0p21 on /opt type vdfs (rw,noatime,dncs)
+/dev/loop0 on /usr/share/chromium-efl/upgrade type squashfs (ro,relatime,loopback_dio,errors=continue)
+
+### df -k / /usr /etc /opt /opt/usr /var /tmp 2>&1
+Filesystem           1K-blocks      Used Available Use% Mounted on
+overlay                3986176   1494096   2492080  38% /
+overlay                3986176   1494096   2492080  38% /
+overlay                3986176   1494096   2492080  38% /
+/dev/mmcblk0p21        3986176   1494096   2492080  38% /opt
+/dev/mmcblk0p21        3986176   1494096   2492080  38% /opt
+/dev/mmcblk0p21        3986176   1494096   2492080  38% /opt
+tmpfs                   403804      1244    402560   1% /tmp
+
+### grep -E 'overlay|tmpfs|squashfs|erofs' /proc/filesystems
+nodev	tmpfs
+nodev	devtmpfs
+	squashfs
+nodev	overlay
+	erofs
+
+### ls -la /etc/ld.so.conf /etc/ld.so.conf.d /etc/ld.so.cache /etc/ld.so.preload 2>&1; cat /etc/ld.so.conf 2>&1
+ls: cannot access /etc/ld.so.preload: No such file or directory
+-rw-r--r-- 1 root root 150607 Dec 19 06:19 /etc/ld.so.cache
+-rw-r--r-- 1 root root    202 Dec 19 00:51 /etc/ld.so.conf
+
+/etc/ld.so.conf.d:
+total 96
+drwxr-xr-x 2 root root 733 Dec 19 06:30 .
+drwxr-xr-x 1 root root   4 Dec 19 06:30 ..
+-rw-r--r-- 1 root root  34 Dec 19 05:58 atsc3uhdcp-dta.conf
+-rw-r--r-- 1 root root  35 Dec 19 05:51 atsc3us-cdm-dta.conf
+-rw-r--r-- 1 root root  20 Dec 19 02:32 billing.conf
+-rw-r--r-- 1 root root  29 Dec 19 02:29 billing_api_internal.conf
+-rw-r--r-- 1 root root  36 Dec 19 01:22 buffer-control.conf
+-rw-r--r-- 1 root root  28 Dec 19 05:51 chromium-efl-ut.conf
+-rw-r--r-- 1 root root  36 Dec 19 02:21 cloud-pdm-adapters.conf
+-rw-r--r-- 1 root root  21 Dec 19 05:50 escontainer.conf
+-rw-r--r-- 1 root root  27 Dec 19 05:50 fkp-dta.conf
+-rw-r--r-- 1 root root  15 Dec 19 05:58 gstreamer-drm.conf
+-rw-r--r-- 1 root root  23 Dec 19 05:50 gstreamer-ffsubtitle.conf
+-rw-r--r-- 1 root root  28 Dec 19 05:50 hdcp-common-dta.conf
+-rw-r--r-- 1 root root  24 Dec 19 05:50 ieme-plugin.conf
+-rw-r--r-- 1 root root  28 Dec 19 01:20 libhal-api.conf
+-rw-r--r-- 1 root root  29 Dec 19 02:52 lightweight-web-engine.conf
+-rw-r--r-- 1 root root  63 Dec 19 02:52 org.tizen.volume-app.conf
+-rw-r--r-- 1 root root  21 Dec 19 02:30 pc-ipc-proxy.conf
+-rw-r--r-- 1 root root   9 Dec 19 05:58 pr-dta.conf
+-rw-r--r-- 1 root root  23 Dec 14 03:05 rustlib-dylib.conf
+-rw-r--r-- 1 root root 111 Dec 19 04:57 tv-viewer.conf
+-rw-r--r-- 1 root root 230 Dec 19 05:56 unfied-authentication.conf
+-rw-r--r-- 1 root root  35 Dec 19 05:50 wvcdm-dta.conf
+-rw-r--r-- 1 root root  39 Dec 19 05:58 wvclassic-dta.conf
+/usr/local/lib
+/prd/usr/lib
+include /etc/ld.so.conf.d/*.conf
+# /lib64, /lib, /usr/lib64 and /usr/lib gets added
+# automatically by ldconfig after parsing this file.
+# So, they do not need to be listed.
+
+### which tar gzip cpio ldconfig busybox 2>&1
+/usr/bin/tar
+/usr/bin/gzip
+/usr/sbin/ldconfig
+
+### for p in / /usr /etc /opt /opt/usr /var /tmp; do printf "%s\t" "$p"; readlink -f "$p"; done
+/	/
+/usr	/usr
+/etc	/etc
+/opt	/opt
+/opt/usr	/opt/usr
+/var	/opt/var
+/tmp	/tmp
+
+### df -k /opt/usr 2>&1
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/mmcblk0p21        3986176   1494096   2492080  38% /opt
+
+### df -k /tmp 2>&1
+Filesystem           1K-blocks      Used Available Use% Mounted on
+tmpfs                   403804      1244    402560   1% /tmp
+

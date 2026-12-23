@@ -1,0 +1,14 @@
+### grep -niE "symbol lookup error|undefined symbol|cannot open shared object" 02_dmesg_full.txt
+none
+### journalctl -b --no-pager 2>/dev/null | grep -iE 'symbol lookup error|undefined symbol|cannot open shared object' | head -60
+
+### ls /usr/lib/ecore_imf/modules/*/*/module.so /usr/lib/ecore_imf/modules/*/module.so 2>&1; for p in /proc/[0-9]*; do grep -l 'ecore_imf/modules' "$p/maps" 2>/dev/null; done | head -20
+ls: cannot access /usr/lib/ecore_imf/modules/*/module.so: No such file or directory
+/usr/lib/ecore_imf/modules/wayland/v-1.25/module.so
+/proc/2059/maps
+/proc/425/maps
+/proc/614/maps
+### for p in $(pidof pulseaudio); do grep -E 'module-tone-player|libtpl-egl' "/proc/$p/maps" | awk '{print $6}' | sort -u; done
+/usr/lib/pulse-15.0/modules/module-tone-player.so
+### for p in $(pidof enlightenment); do grep -E 'libtpl-egl' "/proc/$p/maps" | awk '{print $6}' | sort -u; done
+/usr/lib/libtpl-egl.so.1.12.10

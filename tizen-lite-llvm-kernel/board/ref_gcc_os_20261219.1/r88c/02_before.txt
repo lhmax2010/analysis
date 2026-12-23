@@ -1,0 +1,71 @@
+### .26 date; uptime; free -k; cat /proc/swaps
+Mon Dec 21 03:19:31 PST 2026
+ 03:19:31 up  1:36,  0 user,  load average: 31.12, 30.56, 31.46
+               total        used        free      shared  buff/cache   available
+Mem:          807608      483728       63748        1964      297932      323880
+Swap:         524676      296960      227716
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524676		296960		-2
+### .26 ps -eo pid,etime,rss,comm --sort=-rss | head -30
+ PID     ELAPSED   RSS COMMAND
+ 546       15:16 47648 TA_native-home
+3982       15:47 37768 HEPsqFNie0.tvpl
+ 699       15:11 28152 home-mainhub
+ 340       15:31 19644 DN_loating-menu
+ 230    01:36:54 16328 enlightenment
+ 761       38:43 14060 smartthings-cli
+3675       16:00 13668 tv-viewer
+1690       06:14 13476 context-aware-s
+ 716    01:36:50 12892 common-daemon-b
+2136    01:36:15 12296 bms-service
+ 644    01:36:51 12140 adagent-service
+3478       49:45 12096 tvs-daemon
+1311    01:36:42 11624 ira_main
+2059    01:36:18  9988 voice-app
+ 642    01:36:51  9740 amd
+3452       34:41  9172 utterance-recom
+ 652    01:36:51  9116 tvctx-manager
+2179    01:36:12  8728 webappservice
+1793    01:36:32  8660 sso-service
+ 827    01:36:49  8052 tizen-watcherd
+ 711    01:36:50  8024 bt-service
+ 760    01:36:50  7928 security-soluti
+1289    01:36:42  7696 esd
+1996    01:36:19  7596 resourced
+3357       34:59  7496 voice-client
+ 829    01:36:49  7236 vd-net-config
+1382    01:36:40  7008 contentservicem
+3481       34:39  6984 voice-interacti
+3006       35:52  6964 vd-sc-client-se
+### .26 grep -H VmSwap /proc/[0-9]*/status 2>/dev/null | sort -k2 -n | tail -20
+/proc/2179/status:VmSwap:	    3652 kB
+/proc/652/status:VmSwap:	    3692 kB
+/proc/707/status:VmSwap:	    3784 kB
+/proc/1319/status:VmSwap:	    3928 kB
+/proc/731/status:VmSwap:	    4248 kB
+/proc/761/status:VmSwap:	    4436 kB
+/proc/230/status:VmSwap:	    4708 kB
+/proc/717/status:VmSwap:	    4964 kB
+/proc/3478/status:VmSwap:	    5204 kB
+/proc/1317/status:VmSwap:	    5504 kB
+/proc/3357/status:VmSwap:	    6804 kB
+/proc/1311/status:VmSwap:	    6860 kB
+/proc/1793/status:VmSwap:	    7788 kB
+/proc/2059/status:VmSwap:	    8140 kB
+/proc/2136/status:VmSwap:	    8520 kB
+/proc/340/status:VmSwap:	   11452 kB
+/proc/3675/status:VmSwap:	   12484 kB
+/proc/546/status:VmSwap:	   14712 kB
+/proc/699/status:VmSwap:	   16260 kB
+/proc/3982/status:VmSwap:	   28988 kB
+### .26 dmesg | tail -1
+[ 5816.552440] [D/SOC_EMMC] clock_gating: clock status: OFF
+### .26 ls -la --full-time /tmp/*.log /tmp/.chromium_* 2>&1 | tail -30
+-rw-r--r-- 1 owner users    0 2026-12-21 02:47:42.960096070 -0800 /tmp/.chromium_update_or_preload_mount.ready
+-rw-r--r-- 1 root  users    0 2026-12-21 02:47:43.168096070 -0800 /tmp/.chromium_upgrade_mount.ready
+-rw-r--r-- 1 root  users    0 2026-12-21 02:47:42.960096070 -0800 /tmp/.chromium_upgrade_tpk.exists
+-rw-r--r-- 1 root  root   233 2026-12-21 01:43:53.164096983 -0800 /tmp/ccsf-server.log
+-rw-r--r-- 1 owner users 1641 2026-12-21 02:47:43.168096070 -0800 /tmp/chromium-efl-install.log
+-rw-r--r-- 1 root  root  7598 2026-12-21 03:09:42.460095755 -0800 /tmp/launcher-security.log
+-rw-r--r-- 1 root  root   353 2026-12-21 02:43:23.456096132 -0800 /tmp/sec_detection.log
+-rw-r----- 1 root  root  8564 2026-12-21 02:46:28.356096088 -0800 /tmp/tpkbackend-failed.log
