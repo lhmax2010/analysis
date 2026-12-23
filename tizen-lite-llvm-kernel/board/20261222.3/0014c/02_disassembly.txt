@@ -1,0 +1,115 @@
+SHA-256 verified against board files in 02_driver.txt. ARM .text virtual offsets.
+usbnet.ko readelf -SW / -sW and string at file offset 0x6220:
+  [29] .rodata.str1.1    PROGBITS        00000000 005f2b 0006f9 01 AMS  0   0  1
+    71: 000002f5    27 OBJECT  LOCAL  DEFAULT   29 .L.str.30
+0x6220 /opt/etc/HyperUART_IP_Addr
+
+.0014c-private/usbnet.ko:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+000017d0 <usbnet_probe>:
+    1c78: ea0000ae     	b	0x1f38 <usbnet_probe+0x768> @ imm = #0x2b8
+    1c7c: e3000000     	movw	r0, #0x0
+			00001c7c:  R_ARM_MOVW_ABS_NC	.L.str.30
+    1c80: e3a01000     	mov	r1, #0
+    1c84: e3400000     	movt	r0, #0x0
+			00001c84:  R_ARM_MOVT_ABS	.L.str.30
+    1c88: e3a02000     	mov	r2, #0
+    1c8c: ebfffffe     	bl	0x1c8c <usbnet_probe+0x4bc> @ imm = #-0x8
+			00001c8c:  R_ARM_CALL	filp_open
+    1c90: e3700a01     	cmn	r0, #4096
+    1c94: 8a000125     	bhi	0x2130 <usbnet_probe+0x960> @ imm = #0x494
+    1c98: e1a09000     	mov	r9, r0
+    1c9c: e3500000     	cmp	r0, #0
+    1ca0: 0a000122     	beq	0x2130 <usbnet_probe+0x960> @ imm = #0x488
+    1ca4: e3a00000     	mov	r0, #0
+    1ca8: e24b101e     	sub	r1, r11, #30
+    1cac: e28d3020     	add	r3, sp, #32
+    1cb0: e58d0024     	str	r0, [sp, #0x24]
+    1cb4: e58d0020     	str	r0, [sp, #0x20]
+    1cb8: e1a00009     	mov	r0, r9
+    1cbc: e3a02001     	mov	r2, #1
+    1cc0: ebfffffe     	bl	0x1cc0 <usbnet_probe+0x4f0> @ imm = #-0x8
+			00001cc0:  R_ARM_CALL	kernel_read
+    1cc4: e59a0000     	ldr	r0, [r10]
+    1cc8: e3a01f93     	mov	r1, #588
+    1ccc: e19000b1     	ldrh	r0, [r0, r1]
+    1cd0: e3100c01     	tst	r0, #256
+    1cd4: 0a000121     	beq	0x2160 <usbnet_probe+0x990> @ imm = #0x484
+    1cd8: e55b001e     	ldrb	r0, [r11, #-0x1e]
+    1cdc: e3a01000     	mov	r1, #0
+    1ce0: e3500030     	cmp	r0, #48
+    1ce4: e3070568     	movw	r0, #0x7568
+    1ce8: e3470261     	movt	r0, #0x7261
+    1cec: 1a000006     	bne	0x1d0c <usbnet_probe+0x53c> @ imm = #0x18
+    1cf0: e585100c     	str	r1, [r5, #0xc]
+    1cf4: e5851008     	str	r1, [r5, #0x8]
+    1cf8: e3031174     	movw	r1, #0x3174
+    1cfc: e3461425     	movt	r1, #0x6425
+    1d00: e5850000     	str	r0, [r5]
+    1d04: e5851004     	str	r1, [r5, #0x4]
+    1d08: ea000007     	b	0x1d2c <usbnet_probe+0x55c> @ imm = #0x1c
+    1d0c: e585100c     	str	r1, [r5, #0xc]
+    1d10: e5851008     	str	r1, [r5, #0x8]
+    1d14: e3021574     	movw	r1, #0x2574
+    1d18: e3401064     	movt	r1, #0x64
+    1d1c: e5850000     	str	r0, [r5]
+    1d20: e3a00001     	mov	r0, #1
+    1d24: e5851004     	str	r1, [r5, #0x4]
+    1d28: e58706bc     	str	r0, [r7, #0x6bc]
+    1d2c: e1a00009     	mov	r0, r9
+    1d30: e3a01000     	mov	r1, #0
+    1d34: ebfffffe     	bl	0x1d34 <usbnet_probe+0x564> @ imm = #-0x8
+			00001d34:  R_ARM_CALL	filp_close
+
+.0014c-private/usbnet.ko:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+000017d0 <usbnet_probe>:
+    1f04: e1a00001     	mov	r0, r1
+    1f08: ebfffffe     	bl	0x1f08 <usbnet_probe+0x738> @ imm = #-0x8
+			00001f08:  R_ARM_CALL	register_netdev
+    1f0c: e3500000     	cmp	r0, #0
+
+.0014c-private/ndp_preinit.ko:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+000180bc <_UTIL_ThreadUart>:
+   18134: e1a00009     	mov	r0, r9
+   18138: e3001428     	movw	r1, #0x428
+   1813c: ebfffffe     	bl	0x1813c <_UTIL_ThreadUart+0x80> @ imm = #-0x8
+			0001813c:  R_ARM_CALL	get_cmd
+
+.0014c-private/ndp_preinit.ko:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+0001c12c <get_cmd>:
+   1c12c: e92d48f0     	push	{r4, r5, r6, r7, r11, lr}
+   1c130: e28db010     	add	r11, sp, #16
+   1c134: e1a04000     	mov	r4, r0
+   1c138: e3a00000     	mov	r0, #0
+   1c13c: e3540000     	cmp	r4, #0
+   1c140: 0a000017     	beq	0x1c1a4 <get_cmd+0x78>  @ imm = #0x5c
+   1c144: e1a05001     	mov	r5, r1
+   1c148: e3510001     	cmp	r1, #1
+   1c14c: ba000014     	blt	0x1c1a4 <get_cmd+0x78>  @ imm = #0x50
+   1c150: e3006000     	movw	r6, #0x0
+			0001c150:  R_ARM_MOVW_ABS_NC	g_stDebugMenuCmd
+   1c154: e3017008     	movw	r7, #0x1008
+   1c158: e3406000     	movt	r6, #0x0
+			0001c158:  R_ARM_MOVT_ABS	g_stDebugMenuCmd
+   1c15c: e7960007     	ldr	r0, [r6, r7]
+   1c160: e3500001     	cmp	r0, #1
+   1c164: 0a000002     	beq	0x1c174 <get_cmd+0x48>  @ imm = #0x8
+   1c168: e3a00001     	mov	r0, #1
+   1c16c: ebfffffe     	bl	0x1c16c <get_cmd+0x40>  @ imm = #-0x8
+			0001c16c:  R_ARM_CALL	msleep
+   1c170: eafffff9     	b	0x1c15c <get_cmd+0x30>  @ imm = #-0x1c
+
+Little-endian words assembled by MOVW / MOVT on the two ASIX naming paths:
+0x72617568 0x64253174 b'huart1%d'
+0x72617568 0x642574 b'huart%d\x00'

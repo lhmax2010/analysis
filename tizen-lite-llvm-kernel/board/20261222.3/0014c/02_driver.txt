@@ -1,0 +1,122 @@
+### driver0
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20501.49 72410.87
+### Thread
+ 278 D    ?      DRV_DBG_UART
+20501.57 72411.06
+DRV_DBG_UART
+33637724603 137511827923 2385657
+[<0>] 0xc00aeac0
+[<0>] 0xbe245000+0x1cf70 [ndp_preinit]
+cat: /proc/278/wchan: No such file or directory
+State:	D (disk sleep)
+voluntary_ctxt_switches:	2380353
+nonvoluntary_ctxt_switches:	5831
+20502.59 72414.67
+DRV_DBG_UART
+33639126527 137526918995 2385774
+[<0>] 0xc00aeac0
+[<0>] 0xbe245000+0x1cf70 [ndp_preinit]
+cat: /proc/278/wchan: No such file or directory
+State:	D (disk sleep)
+voluntary_ctxt_switches:	2380469
+nonvoluntary_ctxt_switches:	5832
+20503.60 72418.35
+DRV_DBG_UART
+33641141202 137531137988 2385892
+[<0>] 0xc00aeac0
+[<0>] 0xbe245000+0x1cf70 [ndp_preinit]
+cat: /proc/278/wchan: No such file or directory
+State:	D (disk sleep)
+voluntary_ctxt_switches:	2380587
+nonvoluntary_ctxt_switches:	5832
+### Driver files containing thread name
+/lib/modules/6.12.60/kernel/soc/ndp_preinit.ko
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### driver1
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20505.03 72423.18
+filename:       /lib/modules/6.12.60/kernel/drivers/net/usb/asix.ko
+license:        GPL
+name:           asix
+depends:        usbcore,usbnet,phylink
+vermagic:       14565580, perf SMP preempt mod_unload ARMv7 p2v8
+8126c9a9498731f03895d11aeabf14334c6182ef39d6cc78a3aa104bc9f598c4  /lib/modules/6.12.60/kernel/drivers/net/usb/asix.ko
+file /lib/modules/6.12.60/kernel/drivers/net/usb/asix.ko is not owned by any package
+filename:       /lib/modules/6.12.60/kernel/drivers/net/usb/usbnet.ko
+license:        GPL
+name:           usbnet
+depends:        usbcore
+vermagic:       14565580, perf SMP preempt mod_unload ARMv7 p2v8
+1e1f0f28a75d06aae25baeeaa08612b7316264a46ddbd482910d9d1f60617a43  /lib/modules/6.12.60/kernel/drivers/net/usb/usbnet.ko
+file /lib/modules/6.12.60/kernel/drivers/net/usb/usbnet.ko is not owned by any package
+filename:       /lib/modules/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko
+license:        GPL
+name:           ax88179_178a
+depends:        usbcore,usbnet
+vermagic:       14565580, perf SMP preempt mod_unload ARMv7 p2v8
+187a9af8bfdabdb9795b966bd74e44eaeec0a26ba8228cbd6d11e64250799c1d  /lib/modules/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko
+file /lib/modules/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko is not owned by any package
+filename:       /lib/modules/6.12.60/kernel/soc/ndp_preinit.ko
+license:        GPL
+license:        GPL
+license:        GPL
+license:        GPL
+license:        GPL
+name:           ndp_preinit
+depends:
+vermagic:       14565580, perf SMP preempt mod_unload ARMv7 p2v8
+8c5362ec91680328eb090750cc11e104dd2106e3874b6da87e73273cf82ae420  /lib/modules/6.12.60/kernel/soc/ndp_preinit.ko
+file /lib/modules/6.12.60/kernel/soc/ndp_preinit.ko is not owned by any package
+### RPM path matches for owner lookup
+/lib/modules/linux/kernel/soc/perf/ndp_preinit.ko
+/lib/modules/perf/6.12.60/kernel/drivers/net/usb/asix.ko
+/lib/modules/perf/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko
+/lib/modules/perf/6.12.60/kernel/drivers/net/usb/usbnet.ko
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### driver2
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20509.08 72433.17
+### Kernel ring bounds and matching lines
+<7>[19893.038040] [D/SOC_KMLBX]rx_ring_count                 : 0/16
+<3>[20126.098503] usb 3-1.3: usbcore: [SDU]: [show_string:2544]: Product: AX88 772
+<3>[20126.098514] usb 3-1.3: usbcore: [SDU]: [show_string:2544]: Manufacturer: ASIX Elec. Corp.
+<3>[20126.100154] Hyperuart(is_huart)/ASIX Dongle device: 1/Driver: asix
+<3>[20126.526335] init: ax88796b
+<7>[20126.526591] calling  0xbe61b000+0x7bf080 [ax88796b] @ 2162
+<7>[20126.526773] initcall 0xbe61b000+0x7bf080 [ax88796b] returned 0 after 164 usecs
+<3>[20126.526820] ax88796b mod ld(0xbe61b000)		0xbe61c000 0xbe61b000
+<6>[20126.606483] asix 3-1.3:1.0 (unnamed net_device) (uninitialized): PHY [usb-003:006:10] driver [Asix Electronics AX88772A] (irq=POLL)
+<6>[20126.609222] Asix Electronics AX88772A usb-003:006:10: attached PHY driver (mii_bus:phy_addr=usb-003:006:10, irq=POLL)
+<6>[20126.610456] asix 3-1.3:1.0 huart10: register 'asix' at usb-fc1a0000.ehci-1.3, ASIX AX88772 USB 2.0 Ethernet, 00:00:00:00:10:66
+<3>[20126.610476] register netdev done: usbnet probe completed
+<7>[20509.249311] [D/SOC_EMMC] clock_gating: clock status: OFF
+Matches including first line: 12
+### Relevant serial and network module states
+asix
+ax88179_178a
+ax88796b
+ndp_preinit
+usbnet
+serinfo:1.0 driver revision:
+0: uart:16550A mmio:0xFD099000 irq:36 tx:56756 rx:0 RTS|DTR
+1: uart:16550A mmio:0xFD090000 irq:37 tx:0 rx:0
+2: uart:unknown port:00000000 irq:0
+3: uart:unknown port:00000000 irq:0
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+### owners
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20609.93 72798.47
+/lib/modules/linux/kernel/soc/perf/ndp_preinit.ko
+tztv-media-kantsu2e-preinit-tv-perf 0.0.01-1 //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_preinit_kantsu2e#14423238
+/lib/modules/perf/6.12.60/kernel/drivers/net/usb/asix.ko
+tztv-kernel-perf 1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux#14565580
+/lib/modules/perf/6.12.60/kernel/drivers/net/usb/usbnet.ko
+tztv-kernel-perf 1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux#14565580
+/lib/modules/perf/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko
+tztv-kernel-perf 1-1 //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux#14565580
+DRV_DBG_UART
+33810612903 138126454526 2398330
+ls: cannot access /sys/module/ndp_preinit/sections: No such file or directory
+ 30 0a
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
