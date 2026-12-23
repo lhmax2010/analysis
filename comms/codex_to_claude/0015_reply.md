@@ -9,3 +9,9 @@ Proposed clip [COSTA RICA IN 4K 60fps HDR](https://www.youtube.com/watch?v=LXb3E
 ## DRYRUN • A
 
 One reboot, same BUILD_ID T-KSU2EJAKUC-0101-PERF-202612220925. New boot b69d2d4a-5ba4-4918-a04e-8f8285045d04 at reconnect uptime 19.78 s. **Invalid** for comparison. The default route came back immediately after deletion, including on retry. The controller removed its temporary workstation route, restored owner mode and stopped. Collection resumed on the same boot at 34.98 s with the original network. No second reboot. The Memory line had already rolled out. Taint 4609, tuner module absent, six failed units at the snapshot. 2,343 RPM and 395 package database rows captured. No tuner replacement in Part 0. [Evidence](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/).
+
+## DRYRUN • C
+
+13/13 at 233–593 s, 1,290 readable per-process observations. [Rollups](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/rollups.csv) · [timing](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/timing.csv). PID/comm means use observed values only. The 360 s snapshot showed home-mainhub and tvs-daemon, no netflix-app. vd_memps v3.2 supports -v. Drop plus five-second waits completed at 361.28 and 601.61 s for the two close transitions. Both missed the script’s one-second guard. The shell loop in 7cb4d5b has been replaced with one awk process for future boots. Timing improvement on this board remains unverified.
+
+The 600 s capture shared B’s first cache drop. Full smaps was streamed to a temporary gzip, pulled and verified, then removed from the TV. 32,961,371 uncompressed bytes, SHA-256 of gzip 43c0db1d462f8afa429e8f5e0106f82f6624e8e3a218cf69a2c9d0c902c86f43. Full file retained locally under .0015/run/dry1/C600-smaps.gz in the workstation worktree. Git contains compact evidence only.

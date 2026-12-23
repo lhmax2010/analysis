@@ -17,3 +17,27 @@ Workstation worktree .0015/ contains source/, cache/, toolchain/ and bin/. Extra
 CoreMark uses the POSIX performance port with iteration auto-calibration. Require successful validation. Netlib Dhrystone 2.1 uses separate translation units, standard declarations and explicit main return. Original scanf emits an unchecked-result warning. Input is fixed. Its printed rate assumes 100 Hz. Scale by measured AT_CLKTCK / 100 before aggregation (250 on this board, confirmed with getconf and auxv). Netlib double Whetstone uses a monotonic fractional timer and a volatile module endpoint instead of printing inside the timed loop. Treat as internal comparisons only.
 
 Micro uses a forced getpid syscall, half the elapsed round trip of two processes pinned to the first available CPU (includes pipe overhead), fork with _exit and waitpid, minor faults from getrusage over a 64 MiB mapping with one write per page, and eight sequential passes after one warm pass over a 64 MiB tmpfs file. Throughput is decimal MB/s. No disk-throughput inference.
+
+## Workstation operation
+
+Run only after authorization for the specific boot and image. The launcher is a one-boot collector. The output directory must be new. The rehearsal was started with the following command. Do not repeat it as part of this delivery.
+
+```
+python3 -B -u tizen-lite-llvm-kernel/benchmark/kit/collect.py --build T-KSU2EJAKUC-0101-PERF-202612220925 --out .0015/run/dry1 --dryrun --youtube rehearse
+```
+
+For future real runs wait for the user's ready signal and complete the separate tuner prerequisite in 0015 revision fca4f84 for that image. This kit does not install an RPM. Verify the correct image, kernel-specific fixed tuner, frontend, player count and absence of PipelineTV abort before authorizing measurement. Use a distinct output directory per boot, supply the verified BUILD_ID, omit --dryrun and set --youtube remote. Do not proceed with report runs until an offline method passes. A return of the default route invalidates isolation. The current-image rehearsal continued online after the initial cleanup, under the same boot ID.
+
+### Playback cue
+
+The installed manifest names com.samsung.tv.cobalt-yt. The installed app_launcher lists -s for application IDs and no video argument. Wait for F online. Use the remote to select [COSTA RICA IN 4K 60fps HDR](https://www.youtube.com/watch?v=LXb3EKWsInQ), signed out if possible. Skip ads, set quality to 2160p and restart the selected content from the beginning. At the first content frame, the workstation operator runs
+
+```
+python3 -B tizen-lite-llvm-kernel/benchmark/kit/mark.py BOOT_DIRECTORY LXb3EKWsInQ
+```
+
+Capture player/decoder dlog lines after start and around each memory sample. Compare with the pre-launch log. Require a new decoded video size of 3840×2160 tied to this playback, a continuing player session and no downshift, ad, pause, seek or buffering interruption. UI dimensions, requested quality and a 4K video title are insufficient. A manual review is mandatory. If blocked by consent, sign-in, region or connectivity, record the gate and stop scoring F. No credentials in evidence. In rehearsal-only mode the clock starts after the launch attempt and the three samples exercise collection only.
+
+## Export
+
+Use `python3.10 -B tizen-lite-llvm-kernel/benchmark/kit/render.py INPUT_DIRECTORY OUTPUT_DIRECTORY` on the workstation. CSV memory values are KiB unless the field explicitly specifies bytes. The verbose TOTAL row splits code and data into shared and private fields. Default TOTAL combines each pair. NA means unavailable. vd_memps supplies VmallocUsed, which /proc/meminfo omits on this image. VmallocUsedVirt and ModulesUsedVirt come independently from /proc/vmallocinfo. Top lists average only nonmissing rollups for a PID and comm, with an observation count. Review for PID reuse. The raw SHA-256 ledger hashes the local originals, before per-file compression for Git. Full smaps stays local. Check timing, route logs, boot identity, launch outcome and G manually. No automatism authorizes an image run or promotes a rehearsal to a report.

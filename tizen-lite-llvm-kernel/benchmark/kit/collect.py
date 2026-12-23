@@ -17,14 +17,21 @@ TEMP = '/tmp/lite0015'
 KIT = Path(__file__).resolve().parent
 USB = r"""grep ' /opt/media/USBDriveA1 ' /proc/mounts >/dev/null &&
 find /opt/media/USBDriveA1 -maxdepth 1 -type f \( -iname '*core*' -o -iname '*exception*' -o -iname '*dump*' -o -iname '*crash*' \) -exec stat -c '%Y %s %n' {} +"""
-ROLLUP = r'''for p in /proc/[0-9]*; do
-  read -r name < "$p/comm" || continue
-  a=-; b=-; c=-; d=-
-  while read k v rest; do
-    case $k in Pss:) a=$v;; Pss_File:) b=$v;; Pss_Anon:) c=$v;; Swap:) d=$v;; esac
-  done < "$p/smaps_rollup"
-  echo "$p|$name|$a|$b|$c|$d"
-done 2>/dev/null'''
+ROLLUP = r"""awk 'BEGIN {
+ for (i=1;i<ARGC;i++) {
+  p=ARGV[i]; c=p"/comm"; r=p"/smaps_rollup"
+  if ((getline name < c)<=0) {close(c);continue}
+  close(c); a=b=d=e="-"
+  while ((getline < r)>0) {
+   if ($1=="Pss:") a=$2
+   if ($1=="Pss_File:") b=$2
+   if ($1=="Pss_Anon:") d=$2
+   if ($1=="Swap:") e=$2
+  }
+  close(r); print p"|"name"|"a"|"b"|"d"|"e
+ }
+ exit
+}' /proc/[0-9]*"""
 MEM = 'cat /proc/meminfo; cat /proc/swaps; cat /sys/block/zram0/mm_stat'
 ID = 'cat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release'
 RESTART = "systemctl show '*.service' -p Id -p NRestarts --no-pager"
@@ -123,7 +130,7 @@ class Boot:
         data = sh('/sbin/ip -4 route show table all; /sbin/ip -6 route show table all')
         with (self.out/'routes.log').open('a') as f:
             print(label, data, file=f)
-        if re.search(r'(?m)^default ', data) or data.startswith('default '):
+        if re.search(r'(?m)^default ', data):
             self.issue('default returned '+label)
             if DEFAULT in routes():
                 sh('/sbin/ip route del '+DEFAULT)
@@ -177,23 +184,36 @@ class Boot:
         self.log(f'A {bid} up={up}')
         if sh('id -u').strip() != '0':
             root(True)
-        self.offline('A')
+        try:
+            self.offline('A')
+        except Exception as error:
+            self.issue('A network '+str(error)[:180])
+            self.online('A-abort')
+            if not self.args.dryrun:
+                raise
         self.identity()
 
     def identity(self):
         self.capture('A-kernel', "cat /proc/version /proc/sys/kernel/tainted; dmesg | grep -m1 'Memory:' || echo RING_LINE_MISSING; getconf CLK_TCK; od -An -w8 -tu4 /proc/self/auxv | awk '$1==17'")
         self.capture('A-failed', FAILED)
+        self.capture('A-frontends', 'ls /dev/dvb/adapter*/frontend* || echo NO_FRONTEND')
         mods = self.capture('A-modules', 'lsmod')
         self.capture('A-usb', USB)
-        self.capture('A-restarts', RESTART)
+        self.capture('A-restarts', RESTART, 60)
         self.versions('A')
         if not re.search(r'(?m)^tztv_tuner_atsc\s', mods):
             self.issue('tztv_tuner_atsc missing at A')
+            if not self.args.dryrun:
+                raise RuntimeError('tuner prerequisite')
         self.log('A complete')
 
     def wait(self, target):
         while True:
-            up = self.state()[1]
+            try:
+                up = self.state()[1]
+            except (RuntimeError, sp.TimeoutExpired):
+                local(['sdb','connect',SERIAL], 5)
+                up = self.state()[1]
             delay = target-up
             if delay < .03:
                 return up
@@ -213,6 +233,8 @@ class Boot:
     def memory(self, label, verbose):
         self.capture(label+'-mem', MEM)
         self.capture(label+'-vd', 'vd_memps')
+        if label.startswith('B'):
+            self.capture(label+'-vm', 'cat /proc/sys/kernel/random/boot_id /proc/uptime; head -3 /proc/vmallocinfo')
         if verbose:
             self.capture(label+'-verbose', 'vd_memps -v')
 
