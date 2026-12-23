@@ -473,3 +473,7 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   per-process PSS, enlightenment detail, history, limits), "why .text shrinks but PSS does not" (mapping size vs resident
   pages per file class). HQ limits to avoid: different boot procedure, 1 boot per image, different days, smaps at
   different uptimes, different build dates.
+- User 04:31: the report must also have IDLE memory comparison (vd_memps) and Linux kernel size comparison.
+  Kernel size, static: q101 (sha 0e0eb7124c81) per image: perf/release uImage+zImage size, System.map sections
+  (text/rodata/data/init/bss/span) from tztv-kernel-devel, perf modules count/file/loaded bytes. Runtime part (dmesg
+  "Memory:" line, meminfo, lsmod sizes, vmalloc, slab) and idle vd_memps (drop_caches, fixed uptime, 3 boots x 5) go to 0015.
