@@ -1,5 +1,12 @@
 # 0015 — Benchmark of the Lite KantSU2e images on board .26 (HQ "ROUND2" report format)
 
+Images = the QB images already built (no new QB): (1) 20261223.1, (2) 20261223.2, (3) 20261222.3. All carry the old
+tztv-tuner @14379278 (tuner module cannot load). After the user's OOBE "ready", FIRST install the fixed tztv-tuner-perf
+(@14425620, built by Claude's s98 against that image's own kernel; the user puts it on USB with its md5): GCC-built rpm on
+(1) and (2), clang-built rpm on (3). Save the installed files first (undo), `rpm -Uvh --force <usb rpm>`, reboot, verify
+tztv_tuner_atsc loaded, DVB frontend present, libtv-player tuner count > 0, no PipelineTV abort; only then start block A.
+Report limitation: tztv-tuner replaced on top of the QB images, same CL in all.
+
 Images (final names follow when the QB with the fixed tztv-tuner is done; Claude tells you which one is flashed):
 (1) GCC -Os (product kernel: image clang 20 + GNU ld, modules GCC 14.2; base HQ 1216.5; build.conf @14518614)
 (2) O2 (same kernel as (1); build.conf @14404267)
