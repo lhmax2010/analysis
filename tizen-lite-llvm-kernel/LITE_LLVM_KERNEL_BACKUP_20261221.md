@@ -285,3 +285,18 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   in-tree + external modules are GCC 14.2 = mixed toolchain. Verify with q88 (banner in product tztv-kernel rpms).
 - If confirmed: baseline (1) = plan A after all (add llvm-mlgo-compiler 20.0.0-1.1 to base A, vdlinux @14565580
   unchanged) = exactly the product build. Plan c (force GCC) would NOT match the product.
+
+## 14. 12-22 evening: work continues in the main chat (user decision)
+- The user moved this line back to the main chat ("the other side went off track"). This chat is the source of truth;
+  sections 11-13 stay as verified input.
+- QB (1) and (2) expansion list (pasted by the user, verified): 128 unresolvable = 1 root + 127 cascades. Root:
+  `tztv-kernel (vdlinux @14565580): nothing provides llvm-mlgo-compiler`. Cascades: pkgconfig(tztv-kernel),
+  vd_kernel-headers, tztv-kernel-headers, libmicom, prd-factory-api, libsec-audio, libtvsystem, tinycompress, libave,
+  libeeprom-map, drm-util, ... (all modules, PORTING_IMPL, user-libs). (3)/(4) are not affected (shelve 14582983 drops it).
+- Next: q88 (banner of the product 1117.2 kernel image: clang 20 or GCC) -> then decide plan A (add llvm-mlgo-compiler
+  20.0.0-1.1 to base A, OBS write, needs approval) for (1)/(2).
+- Board .26 has the newest LLVM-kernel image. Codex task B2 (`board/prompts/B2_codex_board26_fix_and_gcc_diff.md`):
+  goal 1 fix every issue whoever caused it; goal 2 explain why the crashes (team-launcher watchdog, home-mainhub
+  EXCESS_CPU, wizard) do not appear on GCC -Os 20261219.1 (no smart-deadlock records there). Known differences: base
+  (A vs 1215.2), kernel image (our clang 22 vs HQ clang 20 hook), modules (clang vs GCC), vd_kernel-interfaces
+  14544867 vs 14377831, extra shelves, online app updates.
