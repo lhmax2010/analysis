@@ -18,3 +18,4 @@
 - [0014a review + next board steps](0014a_followup.md)
 - [0014b tuner module load failure, both images](0014b_tuner_module.md)
 - [0014c HyperUART cannot be opened](0014c_hyperuart.md)
+- [0014d board test of fixed tztv-tuner package](0014d_tuner_package_test.md)

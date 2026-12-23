@@ -439,3 +439,12 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - s97 run 3 (prefix fixed): 16 files merged cleanly, 2 *_GPL.c dropped (deleted upstream), 1 conflict in
   Common_ISDB/Silabs_L0_Connection.c -> stopped, nothing built/shelved. q98 (read-only, sha d6e1b09ceefa) prints the
   conflict and checks whether our _GPL.c edits must move into the head Silabs_L0_Connection.c (HQ merged the split files).
+- q98 (verified): the ISDB conflict = HQ moved/merged the block where 14585305 resized ucBuffer; our _GPL.c edits (ucBuffer
+  resize + 5 self-assign lines each) now live in head Common_EU/ and Common_ISDB/Silabs_L0_Connection.c (old lines found).
+  s97 v4 (sha 7604259e992c): those two files get the same edits rule-based on head; other 16 by 3-way merge; also copies the
+  built rpms to $W/out for USB.
+- User decision 12-23 03:16: after the fix, INSTALL the package on the board and verify before making images. Request 0014d
+  (pre-check, live insmod TEST, rpm --force TEST + 3 boots, undo paths). 0014c (HyperUART): selector /opt/etc/HyperUART_IP_Addr
+  = 0 (needs Factory HyperUART:1, likely reset by flashing), ASIX adapter named huart10 not huart0, sdbd_start.sh exits on
+  developer mode 1; not compiler-related (unverified vs GCC). Codex crashed TIFSDaemon once with guessed Factory item IDs
+  (auto-restarted) -> forbidden from now on.
