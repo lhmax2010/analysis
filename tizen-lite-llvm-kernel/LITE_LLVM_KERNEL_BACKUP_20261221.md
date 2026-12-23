@@ -676,3 +676,18 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   usbhid on image (3), stays unloaded; GCC ref dmesg starts at 86 s.
 - q114 (verified 07:55): hid-samsung.ko depends=usbhid and needs hid_is_usb in BOTH b297 (GCC) and b946 (clang); modules.dep
   identical -> load-order issue of the boot module loading, not compiler-related (P); confirm with full early dmesg on (1).
+
+## 37. 12-23 08:32 PST status (user leaving)
+- 0016b: /root runs OK after the user enabled root mode; CoreMark pilot (300,000 iterations, ~82 s) killed by the CPU stability
+  monitor (SIGABRT, 98.8% CPU) -> short runs (0015 Update 4). Non-PIC gate PASS (default 41-91 MOVW/MOVT pairs, -mno-movt 0,
+  replaced by 43-92 literal loads; .text -0..64 B). Part D board timing: NOT yet measured at 08:32.
+- -mno-movt: NOT in any QB tonight (no runtime data). If D shows no regression: separate image (5) = (4) + -mno-movt
+  (kernel Makefile, clang only) tomorrow.
+- 0017 (fdf20e7): owners + CLs: kzram-perf 13223260 (BASE2026 VD_PKGS), vd_memps 14391292, buds-conn-manager 14400631,
+  ses-common 13629422, aifw-data-manager 14250485 (its own manifest lists aifw-data-managerd but the file is absent, .bak present),
+  ca-manager 13414964 (empVDCA.img absent; appbinary-manager 14385475 owns the dir), EngineeringMode 14322155, app2usb-plugin-tv
+  13441569, context-aware-framework 14386684 / aul 14572352, openssh 12537549.
+  hid_samsung: FastInit (/usr/bin/fastinit, fastboot 14428679, Lite DEV) insmods from /prd/usr/bin/lists/index.json
+  (fastboot-resource 14332740): bt.insmod list has hid-samsung.ko (line 398) before gamepad.insmod with usbhid.ko (line 410);
+  insmod = no dependency resolution -> fix belongs in fastboot-resource list order (product, same on GCC).
+- Next: q115 = newer CLs per package after these CLs (INT/Lite) with descriptions + keyword hits.
