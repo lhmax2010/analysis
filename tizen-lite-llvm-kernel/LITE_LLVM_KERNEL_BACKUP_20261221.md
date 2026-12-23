@@ -648,3 +648,6 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - The 25 files of 14582983 had stayed opened in the client; reverted with -k (shelf 14582983 verified unchanged).
 - Next: r1v8 REC=14596850 on the GCC server -> QB (4). After QB: check (4) .ko have no .ARM.exidx (q112-style) and
   that kernel-devel scripts/module.lds carries the discard (external modules).
+- r1v8 DONE 12-23 07:11 PST: (4) KantSU2e_Os_LLVMKernelRec_A_Full_QB.txt line 123 vdlinux shelve 14582983 -> 14596850,
+  md5 980352033101be4a69d8f47baf997a3c -> ce24cf445eb5a9a9d9599dceb80e794b (backup .bak-r1v8-20261223T231844).
+  Final QB manifests: (1) 3890202b..., (2) 9fe2e152..., (3) 7d250405..., (4) ce24cf44.... User submits QB (1)-(4).
