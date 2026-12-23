@@ -15,9 +15,9 @@ IP6 = '/sbin/ip6tables'
 ALLOW = '-o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT'
 DROP = '! -d 192.168.108.0/24 -o eth0 -j DROP'
 DROP6 = '-o eth0 -j DROP'
-PING = 'ping -n -c 2 -W 1 1.1.1.1; echo ping_rc=$?'
+PING = 'ping -c 2 -W 1 1.1.1.1; echo ping_rc=$?'
 PEER = "grep -i ':65F5 ' /proc/net/tcp6 | awk '$4==\"01\" {print $2,$3}'"
-MEMORY = "cat /proc/uptime; dmesg | grep -m1 'Memory:' || echo Memory_line_absent; dmesg | head -1"
+MEMORY = "cat /proc/uptime; dmesg | grep -m1 'Memory:' || echo Memory_line_absent; dmesg | sed -n '1p'"
 JOURNAL = "journalctl -k -b --no-pager 2>&1 | grep -Ei 'Memory:|no journal|no entries|denied' | head -10"
 
 

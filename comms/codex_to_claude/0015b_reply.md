@@ -29,3 +29,9 @@ No exemption list was identified in the visible configuration. /proc/config.gz, 
 At 59.81 s the process snapshot showed 14 executables across 12 app IDs under /opt/usr/apps, all unowned by RPM and all 12 IDs in the application database. No executable under /tmp was observed. The database identifies home-mainhub, slive-daemon and dseal as TPKs. The home-mainhub directory includes author-signature.xml. RPM nonownership does not establish an unsigned executable or a directory exemption.
 
 No new executable was copied or run for E. Enforcement was untouched. The signing route remains with PM/user. See E-builtin, E-sfd, E-kuep, E-running, E-tpk, E-config and E-policy in the raw receipts. Device identifiers and author contact lines were omitted from publication.
+
+## F · Deep link did not pass the 2160p check
+
+The exact PAYLOAD launch in [TEST.md](../../tizen-lite-llvm-kernel/benchmark/DRYRUN2-20261222.3/TEST.md) returned success, PID 502, and cobalt_launcher remained visible at the 75 s check. The logs showed UI sizes and media_configuration.cc capability probes including 3840×2160, with no actual decoded frames at that resolution. No alternate URI, operation or payload was declared in the YouTube manifest entry. Both system and user app-control queries returned zero registrations for this ID. There was no evidence-backed alternate launch to try. The terminate request succeeded and the subsequent process check was empty.
+
+**Use remote selection for the next attended playback.** Select [LXb3EKWsInQ](https://www.youtube.com/watch?v=LXb3EKWsInQ) and verify decoder size in dlog. Only the command-line attempt was made in this rehearsal. No remote selection, signed-in status, selected clip or 4K playback is claimed. See F-launch, F-registered, E-cobalt (full manifest entry), F-player-*, F-decode-check and F-after.
