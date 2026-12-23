@@ -16,3 +16,4 @@
 
 - [Request 0014: Tizen Lite board .26 LLVM-kernel image, fix + GCC diff](0014_lite_board26_llvm_kernel_fix_and_gcc_diff.md)
 - [0014a review + next board steps](0014a_followup.md)
+- [0014b tuner module load failure, both images](0014b_tuner_module.md)

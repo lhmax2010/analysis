@@ -384,3 +384,15 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   symbol of a proprietary module -> pr_err [GPL_WARNING] + WARN_ON(1) + return false (symbol NOT resolved); :1254 = GPL
   module uses proprietary symbols -> WARN + inherits P. 43 WARNs = 43 unresolved symbols -> a module load probably fails.
   Next q93 (static simulation on all .ko of LLVM 1222.3 vs GCC 1219.1 / product 1117.2, sha 2be291bc6173); 0014a updated.
+
+## 19. 0014a (Codex, verified) + q93 (verified static) -> PipelineTV root cause candidate, same on GCC
+- 0014a A: LLVM and GCC aborts are the same assert `libtv-player tvp_common_stream.cpp:303` with the same ATV call path.
+  LLVM boot: QuickLaunch starts ATV (service 0x6000c0) at ~38.8 s; `tv_player_rm_get_number_of_tuner = 0`,
+  `tuner_id[-1], tuner_num[0]`, `Invalid Tuner number[0]` -> SIGABRT 39.457 s. RF input empty (user verified).
+- q93: tztv_tuner_atsc/eu/isdb (GPL) import from proprietary tztv_tuner_drv_atsc/eu (and szdrv_core, tztv_hdmi_switch
+  are proprietary too). LLVM .ko: GPL-only import first -> 57x main.c:1247 (unresolved) -> load fails. GCC product
+  1117.2 .ko: proprietary import first -> 1x :1254 (inherit P) -> 26 GPL-only imports denied -> load fails. GCC 1219.1
+  repo expired. Board lsmod: tztv_tuner_drv_atsc used-by 0 and NO tztv_tuner_atsc on both GCC 1219.1 and LLVM.
+- Reading: tuner wrapper module fails to load on both images (product license/export design issue, not LLVM) -> no
+  tuner -> ATV assert whenever ATV starts. LLVM shows it at boot, GCC 1219.1 at 2796 s (why later: 0014b task 4).
+  The W taint has the same cause on both (WARN path differs only by symbol order). Request 0014b to verify on board.
