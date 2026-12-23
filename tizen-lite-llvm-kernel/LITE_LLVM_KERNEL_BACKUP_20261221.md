@@ -535,3 +535,14 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - .ko ELF sections, top 8 (1)->(3) ko packages: total +4716574 B. .rel.text +2160296, .strtab +1622806, .text +438132, .ARM.exidx +181208 (+ .rel.ARM.exidx +181208; GCC has none), .rodata -166508, .data -101366, .symtab +114544.
 - Alloc-section delta of those 8 packages ~ +484 KB (sum of .text/.text.*/.ARM.exidx/.rodata/.data/init etc.) vs q101 "174 perf .ko alloc +16 KB": inconsistent scopes, UNVERIFIED; board lsmod (block B) decides.
 - Hypotheses (UNVERIFIED): .ARM.exidx because ARM UNWINDER_FRAME_POINTER is not available with clang (kernel then uses UNWINDER_ARM); .rel.text growth from movw/movt address pairs vs GCC literal pools; .strtab growth from longer local symbol names.
+
+## 26. q105 (12-23 05:52 PST): MLGO in image (3)
+- VERIFIED: base A 20261221.2 clang/llvm/libllvm 22.1.8-15.4 DISTURL srcmd5 0b38aead137ec42dcd99dee28091acc1 = OBS
+  Tizen:10.0:Base:Dev:LLVM llvm r16 (2026-12-16) = same source as r12 (Custom MLGO, SR runtime, 2026-11-17).
+  spec defaults: %bcond_without mlgo, mlgo_custom_inliner 1, mlgo_custom_regalloc 1, mlgo_sr_runtime 1 -> Custom models.
+  (r13/r15 = 80f8afd runtime-rebuild variant; r17-r20 on 2026-12-22 are newer than base A, content not checked.)
+- VERIFIED (shelve text): vdlinux 14582983 adds CONFIG_MLGO/MLGO_INLINER/MLGO_REGALLOC (=y in KANTSU2E debug/perf/release
+  defconfigs); Makefile adds -mllvm -enable-ml-inliner=release / -mllvm -regalloc-enable-advisor=release; Kconfig MLGO
+  depends on cc-option -> silently off if clang lacks the model.
+- NOT YET VERIFIED: b946's built .config (q105 part 4 found no armv7l tztv-kernel-devel in the b946 repo) and the
+  compile lines (no local GBS log with the flags found). -> q106. Same lookup is used by s98/q103 (risk: s98 step 1 STOP).
