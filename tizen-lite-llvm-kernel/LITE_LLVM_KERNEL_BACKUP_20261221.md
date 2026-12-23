@@ -546,3 +546,17 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   depends on cc-option -> silently off if clang lacks the model.
 - NOT YET VERIFIED: b946's built .config (q105 part 4 found no armv7l tztv-kernel-devel in the b946 repo) and the
   compile lines (no local GBS log with the flags found). -> q106. Same lookup is used by s98/q103 (risk: s98 step 1 STOP).
+
+## 27. q106 + 0015b (12-23 05:55 PST)
+- VERIFIED: b946 tztv-kernel-devel .config (debug/perf/release): clang 22.1.8, AS_IS_LLVM, LD_IS_LLD, CONFIG_MLGO=y,
+  MLGO_INLINER=y, MLGO_REGALLOC=y (Kconfig cc-option passed), OPTIMIZE_FOR_PERFORMANCE, LTO_NONE,
+  UNWINDER_FRAME_POINTER=y (UNWINDER_ARM not set). With section 26: image (3) kernel = Custom MLGO (SR models, llvm r16 = r12 source).
+- REFUTED: section 25 hypothesis ".ARM.exidx because clang forces UNWINDER_ARM" (frame-pointer unwinder is on). Cause of
+  .ARM.exidx in clang modules: unverified.
+- q105 part 4 failure was a q105 bug (el.clear() on every element emptied <name>), not a missing package; s98/q103 clear
+  only on </package> -> unaffected.
+- 0015b DRYRUN2 (image 3, invalid for report): /proc/iomem kernel code 8,348,504 B, rodata 1,683,456 B, data 2,526,216 B;
+  early Memory: line not retained (dmesg starts 3.28 s). systemd finish 113.080232 s (userspace 109.86 s); top-30 from
+  ActiveEnter-InactiveExit. iptables isolation PASS (SDB exception for 192.168.107.10:26101 first). YouTube deep link
+  does not select the clip -> remote needed. Exec signing = built-in SFD/UEP (security/sfd), no exemption found.
+  PipelineTV core again (tuner still old). Board still .config-less (/proc/config.gz absent).
