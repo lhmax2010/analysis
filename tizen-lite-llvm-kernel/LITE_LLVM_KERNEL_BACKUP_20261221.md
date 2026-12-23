@@ -335,3 +335,8 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Proposal to user: all four benchmark images on HQ 1216.5 (same base, = final delivery base, no OBS write), A stays our
   own track. Mixed bases ((1)/(2) on HQ, (3)/(4) on A) rejected: 9 userland libraries + qemu would differ.
 - 0014 difference table corrected (A vs 1215.2 differ in LLVM/qemu/mlgo/clang-contrib/gcc-contrib, not in c-ares etc.).
+- 19:06 user: the base mainly supplies toolchain + basic libraries; the only thing that matters is LLVM, which is what we
+  test; the 9 other libraries can be ignored if their effect is small. Agreed in principle: (1)/(2) on HQ 1216.5 (product
+  toolchain incl. llvm-mlgo-compiler), (3)/(4) stay on A ((3) 20261222.3 already exists). Quantify first with q90
+  (read-only: versions + installed/ELF loaded size of the 9 sources' runtime rpms A vs 1216.5; gcc/llvm/glibc/qemu
+  versions). Open: vd-net-config in (1)/(2) on 1216.5 (c-ares 1.21.0) -> product CL @14400830, local GBS check.
