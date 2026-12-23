@@ -41,3 +41,11 @@ Capture player/decoder dlog lines after start and around each memory sample. Com
 ## Export
 
 Use `python3.10 -B tizen-lite-llvm-kernel/benchmark/kit/render.py INPUT_DIRECTORY OUTPUT_DIRECTORY` on the workstation. CSV memory values are KiB unless the field explicitly specifies bytes. The verbose TOTAL row splits code and data into shared and private fields. Default TOTAL combines each pair. NA means unavailable. vd_memps supplies VmallocUsed, which /proc/meminfo omits on this image. VmallocUsedVirt and ModulesUsedVirt come independently from /proc/vmallocinfo. Top lists average only nonmissing rollups for a PID and comm, with an observation count. Review for PID reuse. The raw SHA-256 ledger hashes the local originals, before per-file compression for Git. Full smaps stays local. Check timing, route logs, boot identity, launch outcome and G manually. No automatism authorizes an image run or promotes a rehearsal to a report.
+
+## What the rehearsal established
+
+Unsigned binaries are unusable on this image. The 14 denied attempts and dmesg are kept for review. Stop after the first denial on future boots. Use the project's authorized signing service and freeze the approved result before scheduling comparisons. If signing changes the files, review and pin the new hashes explicitly. Do not disable signature checks.
+
+All four original binaries completed under qemu-arm-static on the workstation with the same inputs as E. CoreMark validated, Dhrystone and Whetstone produced their result lines, and the micro test produced all five metrics. The parser read all outputs. Emulated timings are intentionally excluded. Run `python3.10 -B tizen-lite-llvm-kernel/benchmark/kit/test_kit.py` for local regression checks.
+
+In the recorded rehearsal, A was resumed at identity() after the board restored its default route. The A–D code in 7cb4d5b then collected the same boot. A separate read of the first three /proc/vmallocinfo lines was triggered at each B clock receipt. The current code includes these reads, the fallback manager timestamps, a single-process rollup and explicit error handling. These changes have not had a second board rehearsal.
