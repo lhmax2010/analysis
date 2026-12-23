@@ -522,3 +522,16 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - (1)->(3) top deltas are kernel-module packages (wifi-driver-*, tztv-media-*, sim-module +0.4..1.2 MB each) and tztv-kernel-devel +3.7 MB: consistent with q101 .ko file +4.1 MB (non-alloc sections).
 - PERF image (tar.gz MB): (1) 1520.8, (2) 1537.2, (3) 1523.6. platform.img MB: 1099.0 / 1115.0 / 1102.0. do_not_use.img 943.0 / 944.4 / 943.2. uImage 10.9/10.9/10.6, zImage 5.1/5.1/5.0.
 - Next: q104 (image-installed packages only, ko vs other, ELF section breakdown of clang vs GCC .ko).
+
+## 25. q104 image-installed package comparison (verified 12-23 05:45 PST)
+- PERF .packages: 2335/2335/2334 lines, 2149 matched to the product repo in each image; the ~186 unmatched are base-repo packages (not compared here; base A vs 1216.5 = +474 KB installed per q90).
+| image | product pkgs in image | total KB | kernel-module pkgs KB | other KB |
+|---|---|---|---|---|
+| (1) GCC -Os | 2149 | 3151074.4 | 93332.0 | 3057742.5 |
+| (2) O2 | 2149 | 3171563.8 | 93357.4 | 3078206.4 |
+| (3) LLVM | 2149 | 3157824.2 | 98675.0 | 3059149.2 |
+- (1)->(3): +6749.7 KB = kernel-module pkgs +5343.0 + other +1406.7 (tizen-locale +1216.2 of it; cause unverified, not kernel-related). tztv-kernel-perf -111.7 KB.
+- (1)->(2): +20489.4 KB, almost all userspace (+20463.9); kernel-module pkgs +25.4.
+- .ko ELF sections, top 8 (1)->(3) ko packages: total +4716574 B. .rel.text +2160296, .strtab +1622806, .text +438132, .ARM.exidx +181208 (+ .rel.ARM.exidx +181208; GCC has none), .rodata -166508, .data -101366, .symtab +114544.
+- Alloc-section delta of those 8 packages ~ +484 KB (sum of .text/.text.*/.ARM.exidx/.rodata/.data/init etc.) vs q101 "174 perf .ko alloc +16 KB": inconsistent scopes, UNVERIFIED; board lsmod (block B) decides.
+- Hypotheses (UNVERIFIED): .ARM.exidx because ARM UNWINDER_FRAME_POINTER is not available with clang (kernel then uses UNWINDER_ARM); .rel.text growth from movw/movt address pairs vs GCC literal pools; .strtab growth from longer local symbol names.
