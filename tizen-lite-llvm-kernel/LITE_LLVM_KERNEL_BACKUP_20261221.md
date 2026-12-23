@@ -340,3 +340,8 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   toolchain incl. llvm-mlgo-compiler), (3)/(4) stay on A ((3) 20261222.3 already exists). Quantify first with q90
   (read-only: versions + installed/ELF loaded size of the 9 sources' runtime rpms A vs 1216.5; gcc/llvm/glibc/qemu
   versions). Open: vd-net-config in (1)/(2) on 1216.5 (c-ares 1.21.0) -> product CL @14400830, local GBS check.
+- q90 (verified, A 20261221.2 vs HQ 1216.5, armv7l runtime rpms of the 9 sources): installed 17349 vs 16875 KB (A +474 KB);
+  ELF loaded bytes 11901 vs 11614 KB (A +287 KB, upper bound, not all in the image; biggest: nss libfreebl3 +154,
+  c-ares +60). gcc 14.2.0 (A 2.22 / B 1.15), llvm 22.1.8 (A 15.4 / B 1.1), glibc 2.40 both: same upstream versions.
+  -> base effect on benchmarks negligible, and it goes AGAINST (3)/(4) (A is bigger), so it is conservative for us.
+  Decision path: (1)/(2) on 1216.5, (3)/(4) on A. Next q91: local GBS vd-net-config @14400830 vs @14578444 on 1216.5.
