@@ -27,7 +27,7 @@ Both absolute relocation types occur in every default program build. **All 16 in
 
 CoreMark has 35 default pairs in main at both levels. At -O2 the remaining six are in initialization and timing helpers. At -Os two pairs also occur in core_bench_list. These totals alone cannot predict a CPU cost. This is a user-space proxy.
 
-### Owner follow-up · Device timing still unmeasured
+### Earlier read-only preflights
 
 The owner confirmed that /root is the team's intended PERF test location and that root mode is enabled. On .26 at 2,474 s, I verified UID 0, SDK mode 1 and the same boot 39fec379. Both s99 modules remained loaded, taint 4097. /root/lite0016 was absent.
 
@@ -38,3 +38,17 @@ The [kernel denials](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/ra
 The eight Clang series remain at 0/5 board runs each. Both frozen GCC references remain at 0/1 each. No medians, ranges or runtime deltas are available. The earlier statement about what this board would require under /root was unverified.
 
 **Workstation validation.** All ten executables passed functional checks in QEMU. The second build reproduced all 32 object hashes and all eight Clang executable hashes. No QEMU timings used. [Gate](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/gate.csv) · [Per object](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/objects.csv) · [Per function](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/functions.csv) · [Validation](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/functional-checks.txt) · [Build and hashes](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/)
+
+### Board pilot · Execution confirmed, stability monitor aborted the run
+
+On the owner-enabled PERF session, SDB reported UID 0 before staging. The board was on boot `39fec379`, image 20261222.3, with SDK mode 1. I staged and SHA-256 checked only the non-PIC Clang CoreMark `-O2` default build, hash prefix `0f5c8154`. I invoked it once with 300,000 iterations, the same workload used for workstation validation.
+
+| Check | Board result |
+|---|---|
+| Execution | PID 3592 ran as UID 0. The recorded PC `0x00011384` maps to a store in `matrix_test`. |
+| Signing log | Zero new `not signed` or `Verification fail` lines in the post-invocation dmesg scan. |
+| Pilot outcome | At boot +2906.838 s, about 82.4 s after the pre-run sample, PID 3592 received `SIGABRT`. Exit 134. No score. |
+| Cause | The archived dlog records `STABILITY_ABORT_EXCESSIVE_CPU_USAGE` and 98.826668% CPU for PID 3592. The core's `NT_SIGINFO` reports sender PID 1472, UID 0. PID 1472 was `issue_report_agent.service` on this boot. |
+| Cleanup | Verified `/root/lite0016` absent. The system-generated crash report and USB dump were retained. Both s99 tuner hashes still match and TVS has zero restarts. |
+
+The pilot had to complete successfully before the timing series. The abort left all eight series at **0/5 valid runs**, and both frozen GCC references at **0/1**. There are no medians, ranges, or runtime deltas. The abort identifies the board's CPU stability policy as the blocker for this workload. The cause of the older signing denials remains unverified. [Pilot output, kernel and dlog lines, signal metadata, and cleanup](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/board-pilot.txt).

@@ -1,0 +1,107 @@
+Board 192.168.108.26:26101, PERF 20261222.3. One invocation only.
+./coremark-O2 0 0 0x66 300000 7 1 2000
+
+[Board preflight]
+39fec379-3e25-439b-bdb4-0eec99fab654
+2823.04 9536.24
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+[system] db/sdk/develop/mode = Int32: 1
+0
+27.63 27.44 26.27 2/1128 3515
+cpu  59096 2 103076 2384182 1253 0 175269 0 0 0
+MainPID=654
+NRestarts=0
+ActiveState=active
+tztv_tuner_atsc 536576 5 - Live 0xbeecb000 (O)
+tztv_tuner_drv_atsc 409600 1 tztv_tuner_atsc, Live 0xbee64000 (O)
+f2acf08cfe32e6be92845521533852c1234b1e2f4d97323943ec4e1952b48f90  /lib/modules/linux/kernel/tztv_tuner.ko
+46b0a5a5b801ffc841a607b05c10517075c899b110ac5f99e359defdd682a452  /lib/modules/linux/kernel/tztv_tuner_drv.ko
+target_absent
+
+[Staged SHA-256]
+0f5c8154fd68e125f3a2da9805e7218567469cfc4288b0a0dd9e37a49cfb2d41  /root/lite0016/coremark-O2
+
+[Invocation output]
+boot=39fec379-3e25-439b-bdb4-0eec99fab654
+start_uptime=2824.43
+sh: line 3:  3592 Aborted                 (core dumped) ./coremark-O2 0 0 0x66 300000 7 1 2000
+
+BENCH_RC=134
+
+[Post-invocation signing scan]
+zero new matching lines
+
+[Kernel signal]
+[ 2906.838199] deliver signal SIG : 6, coremark-O2(3592), print_deliver_signal
+[ 2906.839627] [kpi_fault_info] [k] 0 -> p:0x00011384 l:0x00000003 th:coremark-O2 pro:coremark-O2 ty:SIGABRT pgid:3582
+
+[Archived dlog]
+ 2905.912 E/STABD   (P 1472, T 1982): pidPgidList.c: handleProcessAbortion(963) > Excess CPU usage : 98.826668 Abort Candidate : coremark-O2(3592)
+ 2905.934 E/STABD   (P 1472, T 1982): pidPgidList.c: abortPid(380) > [STABILITY_ABORT_EXCESSIVE_CPU_USAGE] Aborting : coremark-O2[3592] due to Excess CPU Usage
+ 2907.076 E/IRA     (P 1472, T 1949): IRAReadKPIFaults.cpp: isARCSignal(1120) > trigger_buf = 4996 3 coremark-O2 coremark-O2 STABILITY_EXCESS_CPU 3592 3582 /root/lite0016/coremark-O2 /root/lite0016/coremark-O2 2824590592575 2906837189473
+ 2907.076 E/IRA     (P 1472, T 1949): IRAReadKPIFaults.cpp: faultKPI_thread_function(1047) > trigger_buf = 4996 3 coremark-O2 coremark-O2 STABILITY_EXCESS_CPU 3592 3582 /root/lite0016/coremark-O2 /root/lite0016/coremark-O2 2824590592575 2906837189473
+
+[Verified pilot core signal metadata]
+SHA-256 matches board 03980be912709621e274c7235bfad81bd68017749aca17159425655d515ef131
+NT_SIGINFO signo=6 errno=0 code=0
+NT_SIGINFO si_pid=1472 si_uid=0
+
+[Live signal sender]
+ira_main
+/usr/bin/issue_report_agent
+● issue_report_agent.service - Issue Report Agent
+     Loaded: loaded (/usr/lib/systemd/system/issue_report_agent.service; disabled; vendor preset: enabled)
+     Active: active (running) since Wed 2026-12-23 07:18:05 PST; 49min ago
+   Main PID: 1472 (ira_main)
+     CGroup: /system.slice/issue_report_agent.service
+             └─1472 /bin/issue_report_agent
+
+[PC symbolization with byte-identical .text]
+Identical .text SHA-256 8da7a2379ab2658bf675388e2c2e6b87198b413d5240afc8aea7320d539ab2f4 at VA 000101c0
+0x00011384
+matrix_test
+??:?
+
+.0016b/owner-test-20261223/coremark-O2.unstripped:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00011370 <matrix_test+0x20c>:
+   11370:	e093c0f4 	ldrsh	ip, [r3], r4
+   11374:	e2555001 	subs	r5, r5, #1
+   11378:	e0d2b0f2 	ldrsh	fp, [r2], #2
+   1137c:	e1066b8c 	smlabb	r6, ip, fp, r6
+   11380:	1afffffa 	bne	11370 <matrix_test+0x20c>
+   11384:	e7816107 	str	r6, [r1, r7, lsl #2]
+   11388:	e2877001 	add	r7, r7, #1
+   1138c:	e2800002 	add	r0, r0, #2
+   11390:	e157000a 	cmp	r7, sl
+   11394:	1afffff1 	bne	11360 <matrix_test+0x1fc>
+   11398:	e28ee001 	add	lr, lr, #1
+   1139c:	e0888004 	add	r8, r8, r4
+
+[Cleanup check]
+target_absent
+
+[Board postflight]
+39fec379-3e25-439b-bdb4-0eec99fab654
+2928.71 9826.10
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+[system] db/sdk/develop/mode = Int32: 1
+0
+28.71 27.84 26.54 6/1138 3778
+cpu  78738 2 106564 2456602 1350 0 181932 0 0 0
+MainPID=654
+NRestarts=0
+ActiveState=active
+tztv_tuner_atsc 536576 5 - Live 0xbeecb000 (O)
+tztv_tuner_drv_atsc 409600 1 tztv_tuner_atsc, Live 0xbee64000 (O)
+f2acf08cfe32e6be92845521533852c1234b1e2f4d97323943ec4e1952b48f90  /lib/modules/linux/kernel/tztv_tuner.ko
+46b0a5a5b801ffc841a607b05c10517075c899b110ac5f99e359defdd682a452  /lib/modules/linux/kernel/tztv_tuner_drv.ko
