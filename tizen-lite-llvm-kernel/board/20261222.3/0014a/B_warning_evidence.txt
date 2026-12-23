@@ -1,0 +1,404 @@
+e519927373f4d8f968dd5a5b40441fe96c25312a7c340280f38e865d73f3adc0  B_recovered.raw (workstation raw)
+6068021bab2141e65227eba3ec67e8fbf5e41659eae54e4d042fd0aa932a73f4  b_live.raw (workstation raw)
+
+# Step A boot. Early recovery at 224.79 s. dmesg -r, first 300 lines
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+224.79 636.77
+4609
+dtsversion=260727.0_KSU2E_10_kantsu2e-1.5G-Builtin-U8000H console=ttyS0,115200 rs232=0 earlyprintk maxcpus=4 no_console_suspend only_entry_model root=/dev/dm-1       KDUMP=16 SELP_ENABLE=20102011 _nvtca9-16m rootfstype=erofs rw init=/sbin/iniz mem=828496K@48M vmalloc=300M rootwait quiet trace_event=early_event,user bdinfo=00000010 model=4kbtin   blperf=8_2_429           pba_none partition_ab=a dm-mod.waitfor=/dev/mmcblk0p18 dm-mod.create="plt_linear, , 0, ro, 0 2179072 linear /dev/mmcblk0p18 2048;plt_verity, , 1, ro, 0 2144960 verity 1 /dev/dm-0 /dev/dm-0 4096 4096 268120 268120 sha256 46f4b0d1669793dbba4371c6dbd060c0be261412a8b247a2df4fe24f5da3db17 bb7d8f2470f88357bff253745192e5bb0faeb744d8657837114340d56dad9f3e 12 check_at_most_once ignore_zero_blocks panic_on_corruption try_verify_in_tasklet use_fec_from_device /dev/dm-0 fec_roots 2 fec_blocks 270233 fec_start 270233;prd_linear, , 2, ro, 0 73728 linear /dev/mmcblk0p18 2181120;prd_verity, , 3, ro, 0 71600 verity 1 /dev/dm-2 /dev/dm-2 4096 4096 8950 8950 sha256 e97f02e4eb430417920ecc68c307fde5369277cf88a3f3afeb5bf44593b8a8a2 f5dde98d66c75f3d2a9eb23f3831663a658a8f461c88898254ebf8c6c1f84236 12 check_at_most_once ignore_zero_blocks panic_on_corruption try_verify_in_tasklet use_fec_from_device /dev/dm-2 fec_roots 2 fec_blocks 9021 fec_start 9021"
+ls: cannot access /sys/fs/pstore: No such file or directory
+ls: cannot access /sys/fs/pstore/*: No such file or directory
+ls: cannot access /proc/last_kmsg: No such file or directory
+
+### dmesg -r head -300
+<1>[    5.024599] [STACK EARLY EXTENSION] kernel stack for Comm: tzdaemon PID: 627 sp: ee83b370
+<1>[    5.024633] [STACK EXTENDED] got page from stack pool: eca03160 stack mapped: ee83a000, left: 1ffff
+<6>[    5.038897] [bptime] process open : tvs-lite(620)
+<1>[    5.043323] BH[E]:_set_Options 621:amd:1
+<6>[    5.055461] lwipc: [  620         tvs-lite] c#0 '/tmp/dbus_launch', status=1
+<6>[    5.055493] lwipc: [  620         tvs-lite] wake-up, event=<null>, ret=4
+<1>[    5.059401] BH[E]:_set_Options 638:app-boot-manager:1
+<3>[    5.097963] [#eARC-HDMISW][557:eArcTask][0][KANTSU2E] EARC_INIT_STATE -> EARC_WAITING_STATE
+<3>[    5.098007] [#eARC-HDMISW][557:eArcTask][0][KANTSU2E]  EARC_STATE [1] : earc_status(0)
+<1>[    5.102686] BH[E]:_set_Options 634:adagent-service:1
+<6>[    5.126333] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<6>[    5.134127] [bptime] process open : app-boot-manage(638)
+<6>[    5.145415] [SOFTIRQ_MON] ==================================================
+<6>[    5.145498] [SOFTIRQ_MON] SOFTIRQ MONITOR: 1 violations
+<6>[    5.145505] [SOFTIRQ_MON] ==================================================
+<6>[    5.145513] [SOFTIRQ_MON] TASKLET CPU2: total=200174 us, count=493, max=1792 us [kernel]
+<6>[    5.145525] [SOFTIRQ_MON]   Action:
+<6>[    5.150174] lwipc: [  638  app-boot-manage] c#0 '/tmp/fms_ready', status=1
+<6>[    5.150205] lwipc: [  638  app-boot-manage] wake-up, event=<null>, ret=4
+<6>[    5.151049] [Verification correct][/opt/usr/apps/com.samsung.tv.pisa-service/bin/adagent-service].Level:3
+<6>[    5.157226] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<1>[    5.157899] BH[E]:_set_Options 643:tvctx-manager:1
+<6>[    5.163547] [Verification correct][/opt/usr/apps/com.samsung.tv.pisa-service/lib/libpisa-framework.so].Level:3
+<6>[    5.166580] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<6>[    5.167656] lwipc: [    1          systemd] c#0 '/tmp/fms_ready', status=1
+<6>[    5.168001] lwipc: [    1          systemd] wake-up, event=<null>, ret=4
+<3>[    5.170971] lwipc: [  638  app-boot-manage] D '/tmp/root_app_init_mode_check_done'
+<1>[    5.171428] BH[E]:_set_Options 638:app-boot-manager:0
+<6>[    5.171737] lwipc: [  475       app_resume] wake-up, event=<null>, ret=18024
+<6>[    5.180316] [Verification correct][/opt/usr/apps/com.samsung.tv.pisa-service/lib/libnd.so].Level:3
+<6>[    5.181951] lwipc: [  620         tvs-lite] c#0 '/tmp/fms_ready', status=1
+<6>[    5.181986] lwipc: [  620         tvs-lite] wake-up, event=<null>, ret=4
+<6>[    5.182195] lwipc: [  475       app_resume] c#0 '/tmp/boot_splash_resumed', status=0
+<6>[    5.182210] lwipc: [  475       app_resume] sleep, timeout=40000
+<6>[    5.182840] lwipc: [  620         tvs-lite] c#0 '/tmp/dbus_launch', status=1
+<6>[    5.182860] lwipc: [  620         tvs-lite] wake-up, event=<null>, ret=4
+<3>[    5.188384] lwipc: [  638  app-boot-manage] D '/tmp/init_mode_background'
+<6>[    5.197317] [I/SOC_KVD]
+                   ***_ttx_GetOddParityLineCnt = 0 ***
+<1>[    5.199939] BH[E]:_set_Options 647:avocd:1
+<6>[    5.208234] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<6>[    5.212904] [Verification correct][/opt/usr/apps/Ddrm/fkp/lib/libfkpInternal.so].Level:3
+<6>[    5.225208] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<6>[    5.245291] [Verification correct][/opt/usr/apps/com.samsung.tv.pisa-service/lib/libescargot.so].Level:3
+<6>[    5.322511] [bptime] process open : avocd(647)
+<4>[    5.324392] TMU: temperature = 55 'C
+<7>[    5.324421] [D/SOC_THERMAL]TMU: NORMAL polling. 55'C
+<1>[    5.355366] BH[E]:_set_Options 649:avocd:1
+<6>[    5.356744] lwipc: [  649            avocd] c#0 '/tmp/fms_ready', status=1
+<6>[    5.356776] lwipc: [  649            avocd] wake-up, event=<null>, ret=4
+<3>[    5.358188] lwipc: [  649            avocd] D '/tmp/avoc_db_load_boosting'
+<6>[    5.361495] [bptime] process open : tvctx-manager(643)
+<6>[    5.387645] [bptime] process open : adagent-service(634)
+<6>[    5.390099] lwipc: [  643    tvctx-manager] c#0 '/tmp/vconf_ready', status=1
+<6>[    5.390124] lwipc: [  643    tvctx-manager] wake-up, event=<null>, ret=4
+<6>[    5.390182] lwipc: [  643    tvctx-manager] c#0 '/run/.wm_ready', status=0
+<6>[    5.390192] lwipc: [  643    tvctx-manager] sleep, timeout=5000
+<6>[    5.415968] lwipc: [  634  adagent-service] c#0 '/tmp/fms_ready', status=1
+<6>[    5.415997] lwipc: [  634  adagent-service] wake-up, event=<null>, ret=4
+<1>[    5.433976] BH[E]:RPI is required connman
+<1>[    5.453589] [STACK EARLY EXTENSION] kernel stack for Comm: AVOCD_AVE_INIT PID: 652 sp: edcfd298
+<1>[    5.453632] [STACK EXTENDED] got page from stack pool: eca03080 stack mapped: edcfc000, left: ffff
+<1>[    5.468818] BH[E]:_set_Options 685:common-activato:1
+<6>[    5.494543] lwipc: [  653       bt-service] c#0 '/tmp/fms_ready', status=1
+<6>[    5.494584] lwipc: [  653       bt-service] wake-up, event=<null>, ret=4
+<6>[    5.520231] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<1>[    5.524558] [BT_PPI-653][oal_bt_init]PPI Version: OneMain-26.10.16-1:add feature support in bluetooth-hardware
+<6>[    5.524645] [Verification correct][/opt/usr/apps/org.tizen.nagsam/lib/libnagsam-activator.so.0.1.0].Level:3
+<1>[    5.524775] [BT_PPI-653][ppi_bluetooth_host_get_backend]Loading /prd/usr/lib/libbluetooth-impl.so
+<6>[    5.526167] lwipc: [  685   sysinit.target] c#0 '/tmp/fms_ready', status=1
+<6>[    5.526198] lwipc: [  685   sysinit.target] wake-up, event=<null>, ret=4
+<6>[    5.538457] lwipc: [  685     basic.target] c#0 '/tmp/extcon-ready', status=0
+<6>[    5.538489] lwipc: [  685     basic.target] sleep, timeout=5000
+<1>[    5.539669] BH[E]:_set_Options 685:common-activato:0
+<3>[    5.539870] RTPOLICY:S    basic.target(P  685, T  693) prio( 77->120) policy(F->N) caller: boot-tmpMonitor(P  302, T  396)
+<6>[    5.602975] lwipc: [  478       volume-app] failed to reset '/tmp/volume-app_ready_done', err=-19
+<6>[    5.603288] lwipc: [  478       volume-app] c#0 '/run/.wm_ready', status=0
+<6>[    5.603300] lwipc: [  478       volume-app] sleep, timeout=60000
+<6>[    5.608884] [I/SOC_AUD][_BTMEM_FOPS_Open]
+<6>[    5.665563] [bptime] process open : tvs-daemon(622)
+<4>[    5.665936] [ALSA-AMP]DON'T Support Amp4. DON'T start amp unit4.
+<4>[    5.665985] [ALSA-AMP]DON'T Support Amp5. DON'T start amp unit5.
+<4>[    5.666017] [ALSA-AMP]DON'T Support Amp6. DON'T start amp unit6.
+<4>[    5.666045] [ALSA-AMP]DON'T Support Amp7. DON'T start amp unit7.
+<4>[    5.675158] [ALSA-AMP]DON'T Support Amp8. DON'T start amp unit8.
+<3>[    5.676388] [USB]ehci_bt_wifi_boot
+<7>[    5.676417] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+<7>[    5.676426] [D/SOC_KMLBX]Write[1]0x0044FFFF
+<7>[    5.676434] [D/SOC_KMLBX]Write[2]0x00000000
+<7>[    5.676440] [D/SOC_KMLBX]Write[3]0x00000044
+<7>[    5.676447] [D/SOC_KMLBX]Write[4]0x00000000
+<7>[    5.676454] [D/SOC_KMLBX]Write[5]0x00000000
+<7>[    5.676460] [D/SOC_KMLBX]Write[6]0x00000000
+<7>[    5.676467] [D/SOC_KMLBX]Write[7]0x00000000
+<3>[    5.682216] [AMPINFO][0(12)][1:1|p1(88df)|m1|r0,p0,t0]
+<3>[    5.686909] [MC:S][5.6764][kworker/2:4]bt ctrl
+<3>[    5.686952] [MC:S][5.6764][598][kworker/2:4] FF FF 44 00 00 00 00 00 44
+<1>[    5.688289] BH[E]:_set_Options 697:connmand:1
+<1>[    5.692272] BH[E]:_set_Options 701:deviced:1
+<7>[    5.696772] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+<7>[    5.696859] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+<7>[    5.696870] [D/SOC_KMLBX]Write[1]0x0043FFFF
+<7>[    5.696878] [D/SOC_KMLBX]Write[2]0x00000000
+<7>[    5.696884] [D/SOC_KMLBX]Write[3]0x00000043
+<7>[    5.696891] [D/SOC_KMLBX]Write[4]0x00000000
+<7>[    5.696898] [D/SOC_KMLBX]Write[5]0x00000000
+<7>[    5.696904] [D/SOC_KMLBX]Write[6]0x00000000
+<7>[    5.696911] [D/SOC_KMLBX]Write[7]0x00000000
+<1>[    5.700545] [STACK EARLY EXTENSION] kernel stack for Comm: connmand PID: 697 sp: ee1a52a8
+<1>[    5.700578] [STACK EXTENDED] got page from stack pool: eca03060 stack mapped: ee1a4000, left: 7fff
+<6>[    5.706189] [SetupSignatureContext] Uses sha256-ce hash algorithm
+<3>[    5.710369] [MC:A][5.6968]bt ctrl
+<3>[    5.710413] [MC:A][5.6968] FF FF 44 00 00 00 00 00 44
+<3>[    5.710426] [MC:S][5.6968][kworker/2:4]wifi ctrl
+<3>[    5.710440] [MC:S][5.6968][598][kworker/2:4] FF FF 43 00 00 00 00 00 43
+<7>[    5.710784] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+<4>[    5.722744] [ALSA-AMP] All amp unit check complete. (1)
+<3>[    5.728663] [MC:A][5.7107]wifi ctrl
+<3>[    5.728696] [MC:A][5.7107] FF FF 43 00 00 00 00 00 43
+<6>[    5.752362] [Verification correct][/usr/bin/deviced].Level:7
+<3>[    5.763988] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] clock(148500)
+<3>[    5.764021] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] hdisplay(1920)
+<3>[    5.764070] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] htotal(2200)
+<3>[    5.764080] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] vdisplay(1080)
+<3>[    5.764087] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] vtotal(1125)
+<3>[    5.764093] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] width_mm(3840)
+<3>[    5.764103] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] height_mm(2160)
+<3>[    5.764111] [D/SOC_DRM_VIDEO][ndp_dp-common] [ModeInfo] vrefresh(60)
+<0>[    5.765374] [M/SOC_DRM_OSD]-CTL [ORDER]ndp_osd_plane_gfx_order,2112 set_order=4
+<6>[    5.770993] lwipc: [  621              amd] c#0 '/tmp/fms_ready', status=1
+<6>[    5.771032] lwipc: [  621              amd] wake-up, event=<null>, ret=4
+<1>[    5.777182] ESTART: 3.50196 [1.77396] - 	E_Output New
+<1>[    5.777367] ESTART: 3.50216 [0.00020] - 	E_Output Update
+<1>[    5.777456] ESTART: 3.50225 [0.00009] - 	E_Output Update Done
+<1>[    5.777476] ESTART: 3.50228 [0.00002] - 	E_Output Find Best Mode
+<1>[    5.777521] ESTART: 3.50232 [0.00005] - 	E_Output Find Best Mode Done
+<1>[    5.777540] ESTART: 3.50234 [0.00002] - 	E_Output Mode Apply
+<1>[    5.777947] ESTART: 3.50274 [0.00040] - 	E_Output Mode Apply Done
+<1>[    5.777968] ESTART: 3.50277 [0.00002] - 	E_Output Set DPMS ON
+<1>[    5.778379] ESTART: 3.50318 [0.00041] - 	E_Output Set DPMS ON Done
+<1>[    5.778400] ESTART: 3.50320 [0.00002] - 	E_Output Hwc Setup
+<1>[    5.778574] ESTART: 3.50337 [0.00017] - 	E_Output Hwc Setup Done
+<1>[    5.778604] ESTART: 3.50340 [0.00003] - 	e_display_init Done
+<1>[    5.778636] ESTART: 3.50343 [0.00003] - 	E_Comp_Canvas Init
+<1>[    5.778682] ESTART: 3.50348 [0.00005] - 	TBM Bufmgr Server Init
+<1>[    5.778713] ESTART: 3.50351 [0.00003] - 	TBM Bufmgr Server Init Done
+<1>[    5.778958] ESTART: 3.50375 [0.00024] - 	EE_GL_TBM New
+<6>[    5.786777] lwipc: [  701          deviced] c#0 '/tmp/fms_ready', status=1
+<6>[    5.786810] lwipc: [  701          deviced] wake-up, event=<null>, ret=4
+<3>[    5.792561] usb usb3-port1: usbcore: [SDU]: [hub_port_connect_change:6035]: status 0101, change 0000, 12 Mb/s
+<3>[    5.792617] usbcore: [SDU]: [hub_port_connect:5777]: device attached t_portstatus <101> t_portchange <0>
+<1>[    5.801037] [BT_PPI-653][ppi_bluetooth_host_get_backend]backend loaded. Current Version:[0x100:major:1, minor:0], Backend Version: [0x100:major:1, minor:0]
+<1>[    5.803133] [BT_OAL-653][oal_bt_init][INFO]Version: Onemain-26.10.28-1:261028 update stack library
+<1>[    5.803538] [BT_HOST-653][OalManager][INFO]port: /dev/btusb0
+<1>[    5.803824] [BT_HOST-653][NotifyBtState][INFO]0
+<6>[    5.815764] [FRC:KANT-SU2E] KantSU2eFrc_GetPanelInfo[652:AVOCD_AVE_INIT]: panel info-width=[3840],height=[2160],vfreq_type=[60],support_3d=[0],support_pc_3d=[0],mute_for_gamemode=[0],mute_for_photomode=[0]
+<3>[    5.823230] [TCON:KANT-SU2e] KantSU2eTcon_GetMicomStatus[652:AVOCD_AVE_INIT]: [BOOT] kant-su2e tcon state ng[0][hw:0x0][tcon:73]
+<7>[    5.831212] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+<7>[    5.831244] [D/SOC_KMLBX]Write[1]0xFF27FFFF
+<7>[    5.831252] [D/SOC_KMLBX]Write[2]0x00000001
+<7>[    5.831259] [D/SOC_KMLBX]Write[3]0x00000027
+<7>[    5.831266] [D/SOC_KMLBX]Write[4]0x00000000
+<7>[    5.831272] [D/SOC_KMLBX]Write[5]0x00000000
+<7>[    5.831279] [D/SOC_KMLBX]Write[6]0x00000000
+<7>[    5.831312] [D/SOC_KMLBX]Write[7]0x00000000
+<1>[    5.831561] [EGL_DBG]: eglGetDisplay:1974, Winsys [tizen] path
+<1>[    5.831760] [EGL_DBG]: eglGetDisplay:1988, got dispay
+<1>[    5.831783] [EGL_DBG]: eglInitialize:3195, [Novatek][Mali-G52][libmali.so][rel]: Rev: r54p1-12eac0, Winsys: <tizen + fbdev> SHA [GSW-924_0]
+<7>[    5.835952] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+<6>[    5.843327] lwipc: [  649            avocd] c#0 '/tmp/fb_audio_insmod_done', status=1
+<6>[    5.843363] lwipc: [  649            avocd] wake-up, event=<null>, ret=4
+<3>[    5.844537] [MC:S][5.8311][652][AVOCD_AVE_INIT] FF FF 27 FF 01 00 00 00 27
+<3>[    5.844573] [MC:A][5.8359] FF FF 26 00 00 00 00 00 26
+<6>[    5.853837] lwipc: [  622       tvs-daemon] c#0 '/tmp/app_ready', status=0
+<6>[    5.853837] lwipc: [  622       tvs-daemon] c#0 '/tmp/fms_ready', status=1
+<6>[    5.853864] lwipc: [  622       tvs-daemon] wake-up, event=<null>, ret=4
+<6>[    5.853867] lwipc: [  622       tvs-daemon] c#1 '/tmp/ev_tvs_ready', status=0
+<6>[    5.853876] lwipc: [  622       tvs-daemon] sleep, timeout=20000
+<6>[    5.855325] [I/SOC_KVD]
+                   ***_ttx_GetOddParityLineCnt = 0 ***
+<3>[    5.878827] lwipc: [  649   AVOCD_AVE_INIT] D '/tmp/avocd_ave_init_ready'
+<3>[    5.879260] lwipc: [  649   AVOCD_AVE_INIT] D '/tmp/avoc_logo_hide_request'
+<6>[    5.880023] [FRC:KANT-SU2E] KantSU2eFrc_GetPanelInfo[652:ave_avoc]: panel info-width=[3840],height=[2160],vfreq_type=[60],support_3d=[0],support_pc_3d=[0],mute_for_gamemode=[0],mute_for_photomode=[0]
+<3>[    5.880923] [ALSA_CTRL] sound mode: set [1]
+<3>[    5.880936] tztv-system tztv_system: system_drv_ioctl : invalid ioctl param. - CMD: 0x80044965
+<3>[    5.881733] [ALSA-CTRL] dnse soccer mode: put dnse soccer mode off [649:alsa_avoc]
+<3>[    5.882630] [ALSA-CTRL] dnse auto volume level mode: put OFF [649:alsa_avoc]
+<3>[    5.883803] [ALSA_CTRL] dnse 7band eq gain: set [0:50]
+<3>[    5.884061] [ALSA_CTRL] dnse 7band eq gain: set [1:50]
+<3>[    5.884197] [ALSA_CTRL] dnse 7band eq gain: set [2:50]
+<3>[    5.884323] [ALSA_CTRL] dnse 7band eq gain: set [3:50]
+<3>[    5.884448] [ALSA_CTRL] dnse 7band eq gain: set [4:50]
+<3>[    5.884572] [ALSA_CTRL] dnse 7band eq gain: set [5:50]
+<3>[    5.884696] [ALSA_CTRL] dnse 7band eq gain: set [6:50]
+<3>[    5.884943] [ALSA-CTRL] dnse balance: put 10 [649:alsa_avoc]
+<6>[    5.885325] lwipc: [  649            avocd] c#0 '/tmp/avocd_ave_init_ready', status=1
+<6>[    5.885349] lwipc: [  649            avocd] wake-up, event=<null>, ret=4
+<6>[    5.885835] lwipc: [  649            avocd] c#0 '/tmp/avoc_logo_hide_complete', status=1
+<6>[    5.885856] lwipc: [  649            avocd] wake-up, event=<null>, ret=4
+<1>[    5.888926] [STACK EXTENDED] put page in stack pool, Comm: avocd PID: 652 page: eca03080 stack: edcfc000
+<6>[    5.893940] lwipc: [  622       tvs-daemon] c#0 '/tmp/deviced-ready', status=0
+<6>[    5.893965] lwipc: [  622       tvs-daemon] sleep, timeout=10000
+<1>[    5.908441] BH[E]:_set_Options 757:net-config:1
+<3>[    5.910033] usb 3-1: usbcore: [SDU]: [hub_port_init:5267]: new high-speed USB device number 2 using ehci-hcd
+<6>[    5.938248] lwipc: [  622        EMSHelper] c#0 '/tmp/dbus_launch', status=1
+<6>[    5.938275] lwipc: [  622        EMSHelper] wake-up, event=<null>, ret=4
+<3>[    5.954503] usb usb2-port1: usbcore: [SDU]: [hub_port_connect_change:6035]: status 0101, change 0001, 12 Mb/s
+<3>[    5.954555] usbcore: [SDU]: [hub_port_connect:5777]: device attached t_portstatus <101> t_portchange <0>
+<4>[    5.970543] [M/SOC_KHDMA] HDMA wait done success. Channel = 0
+<4>[    5.970573] [M/SOC_KHDMA] Hline = 2196 , finish in 2213!
+<6>[    5.976957] lwipc: [  649            avocd] c#0 '/tmp/avoc_fastvideo_success', status=0
+<6>[    5.976985] lwipc: [  649            avocd] c#1 '/tmp/avoc_fastvideo_fail', status=1
+<6>[    5.976994] lwipc: [  649            avocd] wake-up, event=/tmp/avoc_fastvideo_fail, ret=4
+<6>[    5.977691] lwipc: [  649            avocd] c#0 '/tmp/root_app_init_mode_check_done', status=1
+<6>[    5.977714] lwipc: [  649            avocd] wake-up, event=<null>, ret=4
+<3>[    5.980545] [FRC:KANT-SU2E] set_resolution_info: H_RES[1920],V_RES[1080],MH_RES[0],MV_RES[0],H_TOTAL[0],V_TOTAL[0],SCAN_TYPE[0],V_FREQ[6000],VRR_V_FREQ[0],SOURCE[0x0] CHIP_INFO[0/0][pid:649,ave_avoc]
+<6>[    5.980582] [FRC:KANT-SU2E] m_kantsu2e_set_view_angle[649:ave_avoc]: [val:0][fac val:0][vae: 1][fac in/out:-1][photo play:-1][game:-1][pc:-1][seamless:-1][vrr:0][ambient:-1][lcm:0][h/v/mh/mv:1920/1080/0/0]
+<6>[    5.980601] [FRC:KANT-SU2E] m_kantsu2e_set_q_gamma[649:ave_avoc]: Q gamma set[0x0]
+<5>[    5.980614] [M/SOC_TCON]Vx1 board, ignore req_id = 0xA00,
+<6>[    5.980625] [FRC:KANT-SU2E] set_2d_video: [60HZ]VIDEO AMP[-1]PIC[0xffffffff][h/v/scan/vfreq:1920/1080/0/6000][pid:649,ave_avoc]
+<3>[    5.980644] [D/SOC_DRM_VIDEO][ndp_dp-common] set_onecmd: 0xf240(2D_PHOTO_60)(0x0)
+<3>[    5.980657] [D/SOC_DRM_VIDEO][ndp_dp-common] [ndp_dp-main] set_dlg: DLG mode is not support
+<3>[    5.980664] [D/SOC_DRM_VIDEO][ndp_dp-common] set_FR: OutFR(6000) InFR(6000) PwmMode(AUTOSYNC_3DMODE) isDLGOn(0) caller(DP_FRC_ONECMD)
+<3>[    5.980682] [D/SOC_DRM_VIDEO][ndp_dp-common] set_PwmMode: PwmMode(AUTOSYNC_3DMODE)
+<6>[    5.980691] [I/SOC_LED_TOP]Ori=1  New=1	In=15	Fre=6000
+<6>[    5.980699] [I/SOC_LED_TOP]2.NDP_Set_LEDPWM_Mode=>FRC_Frq=12000
+<6>[    5.980705] [I/SOC_LED_TOP]Ch0:g_Du=833333 , Ch12:g_Du=249999
+<5>[    5.980722] [M/SOC_TCON]Not Support brdtype(0)-FR(6000)-VRR(0)-DLG(0)
+<3>[    5.980735] #### ndp_drm_crtc_dp_frc_onecmd_proc >> CMD(f240):VAL(62016):DATA(0).
+<6>[    5.980744] [I/SOC_PQ][DBG_DRV_PQ][NDP_PQ] EN_FRC_ONECMD_NUM48_LED_CLEAR_MOTION_OFF_@60 ex_req->value=0x0
+<4>[    5.980887] can not find symbol ndp_drm_crtc_config_dp_output_res_for_led_clear_motion
+<6>[    5.980896] [I/SOC_PQ][DBG_DRV_PQ][NDP_PQ] req_id = ONECMD
+<3>[    5.983021] [D/SOC_DRM_VIDEO][ndp_dp-common] set_FR: InFR(6000) App_FR(6000) (reserved-8) (dp_output_res)
+<3>[    5.983047] [D/SOC_DRM_VIDEO][ndp_dp-common] set_FR: OutFR(6000) InFR(6000) PwmMode(AUTOSYNC_3DMODE) isDLGOn(0) caller((dp_output_res))
+<3>[    5.983065] [D/SOC_DRM_VIDEO][ndp_dp-common] set_PwmMode: PwmMode(AUTOSYNC_3DMODE)
+<6>[    5.983073] [I/SOC_LED_TOP]Ori=1  New=1	In=15	Fre=6000
+<6>[    5.983081] [I/SOC_LED_TOP]2.NDP_Set_LEDPWM_Mode=>FRC_Frq=12000
+<6>[    5.983089] [I/SOC_LED_TOP]Ch0:g_Du=833333 , Ch12:g_Du=249999
+<5>[    5.983106] [M/SOC_TCON]Not Support brdtype(0)-FR(6000)-VRR(0)-DLG(0)
+<3>[    5.983295] [D/SOC_DRM_VIDEO][ndp_dp-common] set_FR: InFR(6000) App_FR(6000) (reserved-1) (dp_output_res)
+<3>[    5.983305] [D/SOC_DRM_VIDEO][ndp_dp-common] set_FR: OutFR(6000) InFR(6000) PwmMode(AUTOSYNC_3DMODE) isDLGOn(0) caller((dp_output_res))
+<3>[    5.983317] [D/SOC_DRM_VIDEO][ndp_dp-common] set_PwmMode: PwmMode(AUTOSYNC_3DMODE)
+<6>[    5.983324] [I/SOC_LED_TOP]Ori=1  New=1	In=15	Fre=6000
+<6>[    5.983331] [I/SOC_LED_TOP]2.NDP_Set_LEDPWM_Mode=>FRC_Frq=12000
+<6>[    5.983337] [I/SOC_LED_TOP]Ch0:g_Du=833333 , Ch12:g_Du=249999
+<5>[    5.983349] [M/SOC_TCON]Not Support brdtype(0)-FR(6000)-VRR(0)-DLG(0)
+<7>[    5.985567] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+<7>[    5.985595] [D/SOC_KMLBX]Write[1]0x0060FFFF
+<7>[    5.985604] [D/SOC_KMLBX]Write[2]0x00000000
+<7>[    5.985610] [D/SOC_KMLBX]Write[3]0x00000060
+<7>[    5.985617] [D/SOC_KMLBX]Write[4]0x00000000
+<7>[    5.985623] [D/SOC_KMLBX]Write[5]0x00000000
+<7>[    5.985630] [D/SOC_KMLBX]Write[6]0x00000000
+<7>[    5.985636] [D/SOC_KMLBX]Write[7]0x00000000
+<7>[    5.990067] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+<4>[    5.990368] [RTC]Get Current Time[0126:11:23 05:11:54][requester:tvs-daemon]
+<4>[    6.000782] [RTC]Set Current Time[0126(26):11:23 05:11:54][requester:TCSystemTimeMan]
+<7>[    6.000821] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+<7>[    6.000829] [D/SOC_KMLBX]Write[1]0x3561FFFF
+<7>[    6.000837] [D/SOC_KMLBX]Write[2]0x360B0597
+<7>[    6.000844] [D/SOC_KMLBX]Write[3]0x00000073
+<7>[    6.000851] [D/SOC_KMLBX]Write[4]0x00000000
+<7>[    6.000857] [D/SOC_KMLBX]Write[5]0x00000000
+<7>[    6.000864] [D/SOC_KMLBX]Write[6]0x00000000
+<7>[    6.000870] [D/SOC_KMLBX]Write[7]0x00000000
+<7>[    6.006313] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+<3>[    6.009466] [MC:S][5.9855][767][tvs-daemon] FF FF 60 00 00 00 00 00 60
+<3>[    6.009502] [MC:A][5.9900] FF FF 50 35 97 05 0B 36 62
+<3>[    6.009518] [MC:S][6.0008][769][TCSystemTimeMan] FF FF 61 35 97 05 0B 36 73
+<3>[    6.009535] [MC:A][6.0063] FF FF 51 00 00 00 00 00 51
+<1>[    6.013177] [EGL_DBG]: eglInitialize:3482, success out
+<7>[    6.013204] [D/SOC_KMLBX]Write[0]0x00000009 (LEN)
+<7>[    6.013216] [D/SOC_KMLBX]Write[1]0x0060FFFF
+<7>[    6.013224] [D/SOC_KMLBX]Write[2]0x00000000
+<7>[    6.013231] [D/SOC_KMLBX]Write[3]0x00000060
+<7>[    6.013239] [D/SOC_KMLBX]Write[4]0x00000000
+<7>[    6.013248] [D/SOC_KMLBX]Write[5]0x00000000
+<7>[    6.013255] [D/SOC_KMLBX]Write[6]0x00000000
+<7>[    6.013263] [D/SOC_KMLBX]Write[7]0x00000000
+<3>[    6.013737] [MC:S][6.0131][26][kworker/1:0] FF FF 60 00 00 00 00 00 60
+<7>[    6.018180] [D/SOC_KMLBX]dequeue: CIRC_CNT = 1
+<3>[    6.018255] [MC:A][6.0182] FF FF 50 35 97 05 0B 36 62
+<4>[    6.019132] hrtimer: interrupt took 26750 ns
+<4>[    6.021283] [RTC]Get Current Time[0126:11:23 05:11:54][requester:kworker/1:0]
+<1>[    6.035783] [TEXTURE-TRACK] ioctl result: ret=0
+<1>[    6.038363] ESTART: 3.76314 [0.25938] - 	EE_GL_TBM New Done 0x20e7448 1920x1080
+<4>[    6.038879] [F/SOC_KFDT]no such memory node osd_cma
+<6>[    6.040980] lwipc: [  757       net-config] c#0 '/tmp/fms_ready', status=1
+<6>[    6.041015] lwipc: [  757       net-config] wake-up, event=<null>, ret=4
+<1>[    6.044671] ESTART: 3.76944 [0.00630] - 	E_Comp_Canvas Init Done
+<1>[    6.044824] ESTART: 3.76962 [0.00018] - 	E_Input Init
+<3>[    6.059274] usb 3-1: usbcore: [SDU]: [announce_device:2555]: New USB device found, idVendor=05e3, idProduct=0608, bcdDevice=77.64
+<3>[    6.059308] usb 3-1: usbcore: [SDU]: [announce_device:2560]: New USB device strings: Mfr=0, Product=1, SerialNumber=0
+<3>[    6.059345] usb 3-1: usbcore: [SDU]: [show_string:2544]: Product: USB2.0 Hub
+<4>[    6.060324] usb 3-1: USB Config ================> 1
+<6>[    6.060739] hub 3-1:1.0: USB hub found
+<6>[    6.061015] hub 3-1:1.0: 4 ports detected
+<1>[    6.088098] ESTART: 3.81287 [0.04325] - 	E_Input Init Done
+<1>[    6.088139] ESTART: 3.81294 [0.00006] - 	E_Seat Init
+<1>[    6.088158] ESTART: 3.81296 [0.00002] - 	E_Seat Init Done
+dmesg: write error
+
+### Retained warning context
+warnings_in_retained_ring 0
+
+# Step A boot. Follow-up snapshot at 785.24 s
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+785.24 2592.51
+4609
+4	4	1	5
+dmesg -r covered the retained 178.325138–785.661151 s ring.
+/dev/kmsg: 4,096 records, 179.197165–452.424285 s, nonblocking and capped.
+dmesg -r: 0 retained matches
+/dev/kmsg: 0 retained matches
+
+### /proc/modules
+tztv_tuner_drv_atsc 139264 0 - Live 0xbee82000 (PO)
+ndp_demod 536576 3 ndp_extin, Live 0xbedf6000 (O)
+ndp_sbm 65536 4 ndp_tsd,ndp_codec, Live 0xbeddd000 (O)
+tztv_audio_amp 2449408 2 - Live 0xbeb7e000 (O)
+tztv_audio_amp_api 12288 1 tztv_audio_amp, Live 0xbeb78000 (O)
+ndp_video 2891776 6 ndp_drm,ndp_hdmi,ndp_extin,ndp_pq,ndp_codec, Live 0xbe8b1000 (O)
+ndp_alsa 2371584 21 - Live 0xbe665000 (O)
+
+### lsmod
+tztv_tuner_drv_atsc   139264  0
+ndp_demod             536576  3 ndp_extin
+ndp_sbm                65536  4 ndp_tsd,ndp_codec
+tztv_audio_amp       2449408  2
+tztv_audio_amp_api     12288  1 tztv_audio_amp
+ndp_video            2891776  6 ndp_hdmi,ndp_pq,ndp_extin,ndp_codec,ndp_drm
+ndp_alsa             2371584  21
+
+# Earlier independent 0014 boot 2: d0501088-b6a4-4b8c-be52-4344f2fae575
+# Recorded module ranges preceding the warning
+[    3.467198] Modules linked in:
+[    3.467201]  tztv_tuner_drv_atsc(PO)(0xbee6f000-0xbee91000) 139264 	0xbee86000 0xbee6f000
+[    3.467214]  ndp_demod(O)(0xbede3000-0xbee88000) 675840 		0xbee15000 0xbede3000
+[    3.467225]  ndp_sbm(O)(0xbedca000-0xbee7f000) 741376 		0xbedd2000 0xbedca000
+[    3.467235]  tztv_audio_amp(O+)(0xbeb6b000-0xbee79000) 3203072 	0xbebac000 0xbeb6b000
+[    3.467246]  ndp_video(O)(0xbe8a0000-0xbee70000) 6094848 		0xbea60000 0xbe8a0000
+[    3.467257]  tztv_audio_amp_api(O)(0xbe5d8000-0xbebab000) 6107136 	0xbe5d9000 0xbe5d8000
+[    3.467268]  kantsu2e_tcon(O)(0xbe88b000-0xbee70000) 6180864 	0xbe894000 0xbe88b000
+[    3.467279]  kantsu2e_frc(O)(0xbe879000-0xbee6f000) 6250496 		0xbe882000 0xbe879000
+[    3.467289]  ndp_alsa(O)(0xbe62d000-0xbee66000) 8622080 		0xbe7bb000 0xbe62d000
+[    3.467300]  temperature_sensor(O)(0xbe61a000-0xbee5d000) 8663040 	0xbe61d000 0xbe61a000
+[    3.467311]  tztv_frc_tcon(O)(0xbe5f7000-0xbee54000) 8769536 	0xbe605000 0xbe5f7000
+[    3.467321]  tztv_frc_tcon_api(O)(0xbe5da000-0xbee51000) 8876032 	0xbe5eb000 0xbe5da000
+[    3.467332]  ndp_khdmi(O)(0xbe4e5000-0xbee48000) 9842688 		0xbe549000 0xbe4e5000
+[    3.467343]  ndp_led(O)(0xbe4cc000-0xbee3f000) 9908224 		0xbe4d7000 0xbe4cc000
+[    3.467354]  ndp_logo(O)(0xbe352000-0xbecc9000) 9924608 		0xbe354000 0xbe352000
+[    3.467364]  ndp_tcon(O)(0xbe470000-0xbee32000) 10231808 		0xbe494000 0xbe470000
+[    3.467375]  ndp_gfx(O)(0xbe41b000-0xbee27000) 10534912 		0xbe44d000 0xbe41b000
+[    3.467385]  mali_kbase(O)(0xbe3a2000-0xbee1d000) 10989568 		0xbe3f6000 0xbe3a3000
+[    3.467396]  tzdev(O)(0xbe376000-0xbee13000) 11128832 		0xbe385000 0xbe377000
+[    3.467407]  tztv_battery(O)(0xbe367000-0xbee0a000) 11153408 		0xbe36a000 0xbe367000
+[    3.467417]  system_drv(O)(0xbe358000-0xbee01000) 11177984 		0xbe35b000 0xbe358000
+
+# First warning header, then the first Call trace and the next 30 lines verbatim
+[    3.467582] WARNING: CPU: 3 PID: 484 at kernel/module/main.c:1247 0xc00a9824
+[    3.467613] Call trace:
+[    3.467619] Function entered at [<c07dadb8>] from [<c07f6548>]
+[    3.467626] Function entered at [<c07f6528>] from [<c07f651c>]
+[    3.467634]  r10:00000000 r4:c08b470c
+[    3.467638] Function entered at [<c07f64c8>] from [<c07f6560>]
+[    3.467646]  r5:c08db029 r4:00000009
+[    3.467651] Function entered at [<c07f654c>] from [<c07dbc70>]
+[    3.467658] Function entered at [<c07dbbd0>] from [<c07dbdd0>]
+[    3.467668]  r10:0026cda4 r9:000004df r8:c08db029 r7:00000009 r6:c00a9824 r5:c4a1d500
+[    3.467674]  r4:00000000
+[    3.467678] Function entered at [<c07dbd2c>] from [<c00a9824>]
+[    3.467689]  r10:bef13980 r9:fffff000 r8:ed309ea0 r7:ef18da76 r6:ed309f38 r5:bef13980
+[    3.467695]  r4:00000000
+[    3.467699] Function entered at [<c00a95c4>] from [<c00a8520>]
+[    3.467710]  r10:bef13980 r9:fffff000 r8:ed309f38 r7:fffffffe r6:ef185444 r5:000006ce
+[    3.467716]  r4:ef1916a8
+[    3.467720] Function entered at [<c00a71a4>] from [<c00a6828>]
+[    3.467730]  r10:ed309f14 r9:00000000 r8:00000000 r7:c48459c1 r6:b47439ac r5:00000000
+[    3.467736]  r4:c48459c0
+[    3.468357] WARNING: CPU: 3 PID: 484 at kernel/module/main.c:1247 0xc00a9824
+[    3.468366] CPU: 3 UID: 0 PID: 484 Comm: fastinit Tainted: PWO 6.12.60 #1 preempt_count : 0x2
+[    3.468378] Tainted: [P]=PROPRIETARY_MODULE, [W]=WARN, [O]=OOT_MODULE
+[    3.468383] Hardware name: Novatek Cortex-A53
+[    3.468388] Call trace:
+[    3.468394] Function entered at [<c07dadb8>] from [<c07f6548>]
+[    3.468401] Function entered at [<c07f6528>] from [<c07f651c>]
+[    3.468409]  r10:00000000 r4:c08b470c
+[    3.468414] Function entered at [<c07f64c8>] from [<c07f6560>]
+[    3.468422]  r5:c08db029 r4:00000009
+[    3.468426] Function entered at [<c07f654c>] from [<c07dbc70>]
+[    3.468433] Function entered at [<c07dbbd0>] from [<c07dbdd0>]
