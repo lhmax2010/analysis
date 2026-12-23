@@ -323,3 +323,15 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Next q89 (read-only): P4 llvm-mlgo-compiler-stack source + the 1216.5 rpm (Requires, ELF interpreter/NEEDED) to
   decide how to put it into base A (OBS package from P4 source; OBS write needs approval), then a local GBS test of
   tztv-kernel @14565580 on base A + that rpm before the OBS write.
+
+## 17. Base question (12-22 19:00, user: "switch back to HQ's base URL?")
+- Facts (GCC line PM_STATE sections 13-15): HQ 10.1 base 20261215.2 (BBS, P4 BASE2027_Prj) = source of our OBS sync;
+  it has llvm-mlgo-compiler, c-ares 1.34.3 etc., but LLVM 19.1.4. HQ 1216.4/1216.5 have LLVM 22.1.8 and
+  llvm-mlgo-compiler, but 9 libraries rolled back to 20261022.1 versions (c-ares 1.21.0 ...). GCC -Os 20261219.1 was
+  built on 1215.2. Earlier user decision: llvm-mlgo-compiler NOT added to our OBS.
+- 1215.2 for all images: no (our LLVM kernel would be built by clang 19). 1216.5 for all four images: kernel side OK
+  (LLVM kernel built there, 37/37 .ko identical), but vd-net-config @14578444 fails with c-ares 1.21.0; product CL
+  @14400830 (old c-ares API) probably builds there (unverified -> local GBS test).
+- Proposal to user: all four benchmark images on HQ 1216.5 (same base, = final delivery base, no OBS write), A stays our
+  own track. Mixed bases ((1)/(2) on HQ, (3)/(4) on A) rejected: 9 userland libraries + qemu would differ.
+- 0014 difference table corrected (A vs 1215.2 differ in LLVM/qemu/mlgo/clang-contrib/gcc-contrib, not in c-ares etc.).

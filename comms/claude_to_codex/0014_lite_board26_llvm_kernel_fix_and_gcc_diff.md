@@ -36,7 +36,7 @@ reply `comms/codex_to_claude/0014_reply.md` (short: table + links to the files).
 ## What differs between the two images (known from the manifests; use it for goal 2)
 | Item | GCC -Os 20261219.1 | LLVM-kernel image (3)/(4) |
 |---|---|---|
-| Base | HQ tizen-10.1-base 20261215.2 | our tizen-10.0-base-dev-llvm 20261221.2 (c-ares 1.34.3, krb5 1.22.3, libgcrypt 1.12.4, libgpg-error 1.61, libxcrypt 4.5.2, libcap 2.78, nss 3.132, openssl3 3.0.23, openssl1.1 1.1.1zj, qemu 9.2.3; base packages -Os in both) |
+| Base | HQ tizen-10.1-base 20261215.2 (BBS) | our tizen-10.0-base-dev-llvm 20261221.2 = the 1215.2 sources synced into our OBS (same 444 source packages, same c-ares/krb5/openssl versions, both -Os). Differences: LLVM 19.1.4 (1215.2) vs 22.1.8 (A); qemu 9.2.3 in A; llvm-mlgo-compiler only in 1215.2; clang-contrib only in A; gcc-contrib wrapper fix in A |
 | Kernel image | HQ clang 20.0.0git (BUILD.hooks.sh clang-mlgo) + GNU ld 2.43 | clang 22.1.8 + LLD + MLGO (our shelve 14582983) |
 | Kernel modules | GCC 14.2 | clang 22.1.8 (31 module shelves; (4) has 4 recommended shelves instead) |
 | vd_kernel-interfaces | product CL 14377831 | 14544867 + shelve 14585308 |
