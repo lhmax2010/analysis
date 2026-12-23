@@ -560,3 +560,19 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   ActiveEnter-InactiveExit. iptables isolation PASS (SDB exception for 192.168.107.10:26101 first). YouTube deep link
   does not select the clip -> remote needed. Exec signing = built-in SFD/UEP (security/sfd), no exemption found.
   PipelineTV core again (tuner still old). Board still .config-less (/proc/config.gz absent).
+
+## 28. q107 (verified 12-23 06:02 PST): why clang modules are bigger (tztv-media-kantsu2e-pq-tv-perf, 1 .ko)
+- Same kbuild flags in (1)/(3) kernel-devel (arch/arm/Makefile: -funwind-tables only if CONFIG_ARM_UNWIND; -O2).
+- Relocations: GCC 14.2 uses literal pools (rel.text ABS32 29115, MOVW/MOVT 0); clang 22 uses movw/movt pairs
+  (MOVW_ABS_NC 58546 + MOVT_ABS 58536, ABS32 1938) -> ~+90k REL entries (x8 B) = the .rel.text growth; each address
+  use = 2 instructions (part of .text +).
+- Symbols: clang keeps .L.str.N / .L__FUNCTION__.* / .Lswitch.table.* as LOCAL OBJECT symbols (17180 vs 4137;
+  name bytes 265332 vs 70282): consistent with movw/movt relocations having to reference the symbol (REL, addend in the
+  instruction) instead of section+offset (mechanism = explanation, not separately verified). GCC has more $a/$d mapping
+  symbols (literal pools).
+- .ARM.exidx: clang emits it (25,696 B + same-size .rel) although ARM_UNWIND is off (frame-pointer unwinder); GCC none.
+  SHF_ALLOC -> loaded with the module but unused by the frame-pointer unwinder (to verify on board: module section sizes).
+- Candidates for the recommended set (to measure, not decided): (R-a) clang modules/kernel without unwind tables when
+  !ARM_UNWIND (-fno-unwind-tables -fno-asynchronous-unwind-tables): saves loaded memory, no functional change expected;
+  (R-b) -mno-movt (literal pools like GCC): smaller .text/.rel/.symtab, possible perf cost -> benchmark.
+- User question 06:02: do .ko get MLGO? -> q108 (kernel-devel Makefile/auto.conf + real .o.cmd of local module builds).
