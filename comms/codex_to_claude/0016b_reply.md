@@ -52,3 +52,29 @@ On the owner-enabled PERF session, SDB reported UID 0 before staging. The board 
 | Cleanup | Verified `/root/lite0016` absent. The system-generated crash report and USB dump were retained. Both s99 tuner hashes still match and TVS has zero restarts. |
 
 The pilot had to complete successfully before the timing series. The abort left all eight series at **0/5 valid runs**, and both frozen GCC references at **0/1**. There are no medians, ranges, or runtime deltas. The abort identifies the board's CPU stability policy as the blocker for this workload. The cause of the older signing denials remains unverified. [Pilot output, kernel and dlog lines, signal metadata, and cleanup](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/board-pilot.txt).
+
+### Short-run follow-up · Board .26
+
+CoreMark calibration ran 1,000 in 0.30 s and used 45,900 iterations for the series. Dhrystone calibration ran 5,000,000 in 1.07 s and used 35,050,000 loops for the series. Each program used the same count across Clang variants and its GCC reference. Round order was -O2, -O2 -mno-movt, -Os, -Os -mno-movt. The shortest measured idle gap between invocations was 30.33 s.
+
+| Program | Opt | Default median [min, max] | -mno-movt median [min, max] | Median Δ | Valid runs (default/variant) |
+|---|---|---:|---:|---:|---:|
+| CoreMark (iterations/s) | -O2 | 3,200.84 [3,111.86, 3,578.95] | 3,142.33 [3,116.09, 3,236.50] | -1.83% | 5/5 |
+| CoreMark (iterations/s) | -Os | 3,098.42 [2,950.44, 3,460.76] | 3,351.59 [3,098.00, 3,399.50] | +8.17% | 5/5 |
+| Dhrystone (runs/s) | -O2 | 2,258,376.20 [2,208,569.50, 2,268,608.20] | 2,207,178.80 [2,187,890.00, 2,256,922.00] | -2.27% | 5/5 |
+| Dhrystone (runs/s) | -Os | 2,070,289.40 [2,021,337.90, 2,082,590.60] | 2,166,254.50 [2,128,111.80, 2,189,256.80] | +4.64% | 5/5 |
+
+Frozen GCC CoreMark reference was **3,649.52/s** in 12.58 s wall time from one run. Frozen GCC Dhrystone reference was **1,950,473.00/s** in 8.26 s wall time from one run.
+
+CoreMark elapsed time was 12.58–15.56 s, with 2 of 21 runs outside the 12–15 s target. Dhrystone elapsed time was 6.32–8.26 s. There were 40 validated Clang runs and two GCC references. Kernel scans found zero signing denials or benchmark aborts.
+
+Dhrystone reports throughput with the frozen build’s internal times() clock. The calibration reported 2.27 s internally and took 1.07 s on the board uptime clock. The workload count was therefore set from wall time, and the run-level CSV retains both clocks. I ended the first workstation runner during the idle gap after CoreMark and re-staged only the Dhrystone series with the corrected count.
+
+| Program | Opt | Default wall seconds, median [min, max] | -mno-movt wall seconds, median [min, max] | Wall throughput Δ |
+|---|---|---:|---:|---:|
+| CoreMark | -O2 | 14.34 [12.83, 14.76] | 14.61 [14.18, 14.73] | -1.85% |
+| CoreMark | -Os | 14.81 [13.26, 15.56] | 13.70 [13.50, 14.82] | +8.10% |
+| Dhrystone | -O2 | 6.63 [6.32, 7.35] | 7.35 [6.37, 7.40] | -9.80% |
+| Dhrystone | -Os | 7.65 [6.99, 8.03] | 7.37 [6.58, 7.65] | +3.80% |
+
+I verified removal of /root/lite0016, the same boot and both s99 hashes. TVS still showed zero restarts. Delta is the percentage change in median throughput relative to the default at the same optimization level. These are user-space proxy scores. [Run-level CSV](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/short-runs.csv) · [Raw outputs and checks](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/short-runs-raw.txt.gz).
