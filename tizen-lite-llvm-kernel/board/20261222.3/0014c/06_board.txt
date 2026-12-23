@@ -1,0 +1,135 @@
+$ id -u; cat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release; uname -r
+5001
+b69d2d4a-5ba4-4918-a04e-8f8285045d04
+2114.14 7163.78
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+6.12.60
+
+$ stat -c "%s bytes %y %n" /opt/etc/HyperUART_IP_Addr; od -An -tx1 /opt/etc/HyperUART_IP_Addr; buxton2ctl get system db/sdk/develop/mode
+3 bytes 2026-12-23 03:16:44.580010781 -0800 /opt/etc/HyperUART_IP_Addr
+ 31 00 00
+[system] db/sdk/develop/mode = Int32: 1
+
+$ /sbin/ip -br link; /sbin/ip -br addr
+lo               UNKNOWN        <MAC> <LOOPBACK,UP,LOWER_UP>
+eth0             UP             <MAC> <BROADCAST,MULTICAST,DYNAMIC,UP,LOWER_UP>
+wlan0            DOWN           <MAC> <BROADCAST,MULTICAST>
+p2p0             DORMANT        <MAC> <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP>
+huart0           DOWN           <MAC> <BROADCAST,MULTICAST>
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.108.26/24 <link-local>/64
+wlan0            DOWN
+p2p0             DORMANT        <link-local>/64
+huart0           DOWN
+
+$ readlink -f /sys/class/net/huart0/device/driver; cat /sys/class/net/huart0/device/../idVendor /sys/class/net/huart0/device/../idProduct; for f in operstate flags statistics/rx_packets statistics/tx_packets; do printf "%s " "$f"; cat /sys/class/net/huart0/$f; done; /sbin/ip -4 route show dev huart0; /sbin/ip -6 route show dev huart0
+/sys/bus/usb/drivers/asix
+0b95
+772a
+operstate down
+flags 0x1002
+statistics/rx_packets 0
+statistics/tx_packets 0
+
+$ systemctl list-units --all --no-pager --no-legend | grep -iE "uart|sdbd" | tr -s " "
+sys-devices-platform-fc1a0000.ehci-usb3-3\x2d1-3\x2d1.3-3\x2d1.3:1.0-net-huart0.device loaded active plugged AX88_772
+sys-devices-platform-fd090000.uart-fd090000.uart:0-fd090000.uart:0.0-tty-ttyS1.device loaded active plugged /sys/devices/platform/fd090000.uart/fd090000.uart:0/fd090000.uart:0.0/tty/ttyS1
+sys-devices-platform-fd099000.uart-fd099000.uart:0-fd099000.uart:0.0-tty-ttyS0.device loaded active plugged /sys/devices/platform/fd099000.uart/fd099000.uart:0/fd099000.uart:0.0/tty/ttyS0
+sys-subsystem-net-devices-huart0.device loaded active plugged AX88_772
+sdbd.service loaded active running sdbd
+sdbd_tcp.socket loaded active running sdbd: TCP socket
+
+$ systemctl list-unit-files --no-pager --no-legend | grep -iE "uart|sdbd" | tr -s " "
+sdbd.service static
+sdbd.socket static
+sdbd_tcp.socket disabled
+
+$ systemctl show -p Id -p LoadState -p ActiveState -p SubState -p MainPID -p ActiveEnterTimestampMonotonic sys-subsystem-net-devices-huart0.device sdbd.service sdbd_tcp.socket target_view.socket target_view.service
+Id=sys-subsystem-net-devices-huart0.device
+LoadState=loaded
+ActiveState=active
+SubState=plugged
+ActiveEnterTimestampMonotonic=12558007
+
+MainPID=1495
+Id=sdbd.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+ActiveEnterTimestampMonotonic=18722478
+
+Id=sdbd_tcp.socket
+LoadState=loaded
+ActiveState=active
+SubState=running
+ActiveEnterTimestampMonotonic=9695516
+
+Id=target_view.socket
+LoadState=loaded
+ActiveState=active
+SubState=listening
+ActiveEnterTimestampMonotonic=12506074
+
+MainPID=0
+Id=target_view.service
+LoadState=loaded
+ActiveState=inactive
+SubState=dead
+ActiveEnterTimestampMonotonic=0
+
+$ ps -e -o pid,comm | grep -iE "huart|hyperuart|sdbd_start|sdbd" || echo "No matching comm visible to owner"
+No matching comm visible to owner
+
+$ journalctl -b --no-pager 2>&1 | grep -iE "huart|hyperuart|sdbd_start|no journal|no entries|permission" | tail -40
+No journal files were found.
+-- No entries --
+
+$ dlogutil -d -v threadtime 2>/dev/null | grep -iE "huart[0-9]|HyperUART|sdbd_start" | grep -ivE "sdbd_plugin|secure_log" | tail -20 | cut -c1-240
+
+$ grep -n -i huart /prd/usr/lib/udev/rules.d/61-persistent-usbnet.rules; sha256sum /prd/etc/HyperUART/*.sh
+1:KERNEL=="huart0" ACTION=="add" RUN+="/prd/etc/HyperUART/sdbd_start.sh &"
+8841ad87d3678ed723eea38c5197b61b8d0dd77e298cd0fc0519515f26e50cf3  /prd/etc/HyperUART/huart0_ipsetting.sh
+53ee560af4d1892cd4c53caf6c5038a4dbf2b1666a9ee7ff8815669e8d404bc5  /prd/etc/HyperUART/huart_lib.sh
+195359baebd7b9f1a45028e2a987a1f363350b7a8fba3b678a73b1b5f37b7f6c  /prd/etc/HyperUART/sdbd_start.sh
+
+$ cat -n /prd/etc/HyperUART/sdbd_start.sh | sed -n '1,10p;19,27p'; cat -n /prd/etc/HyperUART/huart_lib.sh | sed -n '11,15p;30,32p;49,51p'
+     1	#!/bin/sh
+     2
+     3	sdbd_start_time=20
+     4	source /prd/etc/HyperUART/huart_lib.sh
+     5
+     6	get_huart_num
+     7	get_sdb_mode
+     8	if [ $sdb_mode == "1" ]; then
+     9		exit 0
+    10	fi
+    19	elif [ $huart_num -ge "-1" -a $huart_num -lt "11" ]; then
+    20	  check_huart0_intf
+    21	  if [ $sdb_mode == "0" -o $sdb_mode == "2" ]; then
+    22	    buxton2ctl set-int32 system db/sdk/develop/mode 2 get-write-priv
+    23	    huart_ipsetting
+    24	    sdb_ipsetting
+    25	  fi
+    26	  start_sdbd
+    27	  exit 0
+    11	function get_huart_num() {
+    12	  huart_file=/opt/etc/HyperUART_IP_Addr
+    13	  huart_num=`sed 'r' $huart_file`
+    14	  HyperUart_NUM=$huart_num
+    15	}
+    30	  #sdbd mode 0, 2: HyperUART
+    31	  val=$(buxton2ctl get system db/sdk/develop/mode)
+    32	  sdb_mode=${val##* }
+    49	function huart_ipsetting() {
+    50	  if [ $HyperUart_NUM == "1"  -o  $HyperUart_NUM == "6" ]; then
+    51	    /sbin/ifconfig huart0 192.168.250.250 netmask 255.255.255.0;
+
+$ cat /proc/sys/kernel/random/boot_id /proc/uptime; /sbin/ip -br addr show dev huart0; od -An -tx1 /opt/etc/HyperUART_IP_Addr; id -u
+b69d2d4a-5ba4-4918-a04e-8f8285045d04
+2133.77 7212.72
+huart0           DOWN
+ 31 00 00
+5001
