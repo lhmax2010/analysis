@@ -455,3 +455,6 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - s97 HEAD=14425620: license GPL x9, merge OK, tuner_atsc compiled (no DTMB error), but ISDB Silabs_L0_Connection.c:90
   `i2c` undeclared: my rule-based ucBuffer resize hit a function without an `i2c` variable (in @14425620 the buffer sits in
   another function than in base). q100 (read-only, sha ae2ce784f311) prints that function to pick the right size expression.
+- q100 (verified, @14425620): EU L0_WriteBytes(L0_Context* i2c, ...) still has ucBuffer[1000] (resize correct there); ISDB
+  and ATSC have their only ucBuffer[1000] in SEMCO_LPT_ReadI2C (line 90, no i2c; ATSC builds fine with it unchanged); the
+  ISDB L0_WriteBytes buffer was already changed by HQ. s97 rule now resizes only inside L0_WriteBytes (sha de7b1434ec9f).
