@@ -477,3 +477,11 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   Kernel size, static: q101 (sha 0e0eb7124c81) per image: perf/release uImage+zImage size, System.map sections
   (text/rodata/data/init/bss/span) from tztv-kernel-devel, perf modules count/file/loaded bytes. Runtime part (dmesg
   "Memory:" line, meminfo, lsmod sizes, vmalloc, slab) and idle vd_memps (drop_caches, fixed uptime, 3 boots x 5) go to 0015.
+- User decisions 12-23 04:37: images for the benchmark = (1) GCC -Os, (2) O2, (3) LLVM like-for-like only (recommended set
+  only as a proposal in the report); user flashes .26 per image and does OOBE by hand, then says ready; benchmark programs
+  are our choice (open source); TPT is measured by HQ engineers (HyperUART is for TPT, ignore it); boot time =
+  systemd-analyze; YouTube 4K procedure is ours (user arranges an account if needed); Codex controls the network; if the
+  PipelineTV coredump affects the measurement, wait for the fixed tuner and rebuild each image.
+- Claude's assessment: it affects (abort + crash-worker dump + tvs-daemon restart at ~38 s in the boot window, ATV start
+  depends on source state so it may differ between images) -> rebuild (1)(2)(3) with tztv-tuner @14425620 (+ new shelve for
+  (3)) after 0014d. Request 0015 written (prep + dry run now, per-image blocks A-G).
