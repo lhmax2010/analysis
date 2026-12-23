@@ -503,3 +503,16 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - vermagic printed as "`, perf SMP preempt mod_unload ARMv7 p2v8`" (kernel-release part empty with the local d3 kernel-devel) -> UNVERIFIED vs the board; Codex must compare with modinfo of the shipped .ko before insmod.
 - Old shelve 14585305 superseded by 14596646 (both TEST-ONLY, not submitted).
 - Next: s98 (GCC rpm vs b297 kernel for (1)/(2), clang rpm vs b946 kernel for (3)); shortened 0014d on the current (3) board with the s97 rpm.
+
+## 23. q101 kernel size (verified, 12-23 05:23 PST; bytes from the QB packages)
+| image | banner | perf uImage | perf zImage | release uImage | release zImage | perf .ko (174) file KB | alloc KB |
+|---|---|---|---|---|---|---|---|
+| (1) GCC -Os b297 | clang 20 (6a84af70) + GNU ld 2.43 | 11456964 | 5325384 | 11086048 | 5160152 | 33765 | 22779 |
+| (2) O2 b301 | same | 11456964 | 5325384 | 11086048 | 5160152 | 33765 | 22779 |
+| (3) LLVM b946 | clang 22.1.8 + LLD 22.1.8 (MLGO) | 11118716 | 5242392 | 10756128 | 5078344 | 37910 | 22795 |
+| (4) b955 | same as (3) | 11118716 | 5242392 | 10756128 | 5078344 | 37911 | 22796 |
+| prod 1117.2 | clang 20 + GNU ld | 11423500 | 5305888 | 11052476 | 5137656 | 33741 | 22763 |
+- (3) vs (1): perf uImage -338248 B (-2.95%), zImage -82992 B (-1.56%); release uImage -329920 B (-2.98%), zImage -81808 B (-1.59%); .ko alloc +16 KB (+0.07%), .ko file +4145 KB (non-alloc sections, not loaded).
+- (1) == (2): kernel not affected by build.conf (verified identical sizes).
+- Section columns empty: q101 found no System.map (reason unverified). Runtime split -> board /proc/iomem + dmesg Memory: line (block A).
+- uImage ~2x zImage: uImage likely wraps the uncompressed Image (UNVERIFIED).
