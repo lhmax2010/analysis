@@ -401,3 +401,16 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   (from the first -Os QB list); many other Lite packages come from the Lite branch `[Pre2026]/[26_Tizen_Lite_Prj]/.../1GUHD`.
   q94 (sha 814e9103a60c): newest HQ PRECEDENCE Lite snapshots + 1117.2 + our b946: tuner rpm VCS (path@CL), module
   licenses, load simulation; P4 tztv-tuner history after 14379278, Lite-branch path, MODULE_LICENSE per CL.
+
+## 20. q94 (verified 12-22 23:00): ROOT CAUSE = our tztv-tuner CL is old (license fixed by HQ later)
+- PRECEDENCE has only one Lite snapshot (20261117.2) -> it is not HQ's newest GCC image.
+- 1117.2 and our (3) ship tztv-tuner 0.0.08 from MAIN tztv-tuner @14379278 (vbs 20261022). In that CL
+  tuner_{atsc,eu,isdb,ww}/tztv_tuner_api_common.c = MODULE_LICENSE("Proprietary") (-> tztv_tuner_drv_* modules) while
+  tztv_tuner_init.c = "GPL" and uses GPL-only kernel symbols -> the GPL tuner module can never load (GCC: 1254 + 18
+  GPL denied; clang: 57/48 x 1247). At P4 head ALL tztv_tuner_api_common.c are MODULE_LICENSE("GPL") -> loads.
+  No Lite-branch tztv-tuner exists. 12+ MAIN INT changes since (newest 14577234, 12-17).
+- So: no tuner on ALL our images ((1)-(4)) and on GCC -Os 1219.1 (same pinned line) -> ATV assert in PipelineTV when ATV
+  starts. Not LLVM. HQ's current GCC image uses a newer tztv-tuner. q95 (sha 5847c32b6280): license-change CL,
+  spec/BuildRequires diff, files changed. Then update tztv-tuner in all manifests (Lite rule: latest CL).
+- Wider lesson: every package-only line pinned from the first -Os QB list and the 1117.2 product snapshot is a month old;
+  other coredumps may have the same cause (to check after the tuner fix).
