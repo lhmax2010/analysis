@@ -1,0 +1,41 @@
+# 0016 · KantSU2e Lite .26 · LLVM 20261222.3
+
+## A · Before s99
+
+DRYRUN 1 was `b69d2d4a`. DRYRUN 2 **is** the current boot `fa38fef9` at 4930–4943 s. Two unique study boots, one PipelineTV abort each. No new boot for A/B. Developer mode 1, taint 4609, driver only, no DVB frontend. [Evidence directory](../../tizen-lite-llvm-kernel/board/20261222.3/0016/)
+
+| Retained event (PST) | PID/TID | First signal in boot | PC | GCC 1219.1 |
+|---|---|---|---|---|
+| Dec 22 21:12:47 PipelineTV | 622/2051 | 39.457 s ABRT | 0xb4a3a6dc | same assertion |
+| Dec 23 03:03:19 TIFSDaemon | 759/759 | 21071.000 s SEGV | 0xb5824c4a | process present, no matching crash |
+| 03:17:53 PipelineTV | 539/2046 | 37.984 s ABRT | 0xb49a26dc | same signal, stack unavailable |
+| 04:51:21 PipelineTV (1) | 665/2340 | 39.925 s ABRT | 0xb4a2b6dc | same signal, stack unavailable |
+| 05:45:12 PipelineTV (2) | 628/2414 | 38.969 s ABRT | 0xb49906dc | same assertion |
+
+Five internal reports, one current loose USB core (2414, counted once). The current core maps to libc-2.40+0x7e6dc. Dtvlog shows `tvp_common_stream.cpp:303 → _TVPTCAssert → tv_stream_create → TCPipelineATV::m_ActiveSeperatePipeline → Activate`. [GCC 645/1993](../../tizen-lite-llvm-kernel/board/ref_gcc_os_20261219.1/r88c/usb/Dtvlog.tvs-daemon.1993_perf.txt) matches at ~2796 s, without proof of the same tuner inputs. GCC also has an account-extra-s abort, absent here.
+
+USB `crash.7z` belongs to **20261212.1**. Bash SIGABRT in launch_splash.s ×4, non_boost_launc ×2, privilege-check ×8, first epoch-clock offsets 45/46/51 s respectively. All PCs map to libc+0x7e6dc. No corresponding GCC dump. U for each historical group, no originating assertion or reliable boot binding. See A-cores.csv for individual PCs, IDs and hashes. A-receipts.txt includes internal reports and the signal records. No extra matches in the two requested /opt globs, systemd coredump store or retained dlog. No raw cores committed.
+
+## A.2–3 and B · Failed services and every positive restart count
+
+F = failed at the final snapshot, dash = absent from that failed list. Numbers are cumulative NRestarts. Times in seconds on boot 2. Single exits use monotonic status, ≤ marks an observation bound. A-systemd.csv includes early snapshots too. Counts of failed units went 6→8 (1) and 5→7→8 (2).
+
+| Unit | DRYRUN 1 end | 2 end | 2 late | First evidence / exit | GCC comparison and classification |
+|---|---|---|---|---|---|
+| kzram | F | F | F | 9.413, 255 | P same. Script targets missing kzram0, only zram0 active |
+| bpftool | F | F | F | 11.242, 1 | P same irq_storm exit. BTF/bpffs absent, specific failing call unverified |
+| buds-conn-manager | F | F | F | 13.851, 1 | P same executable and exit. Bluetooth inactive, causal link unverified |
+| ses-usb-installer@sda1 | F | F | F | activation 17.674, failed by early A, latest 4781.228, 81 | P same. No ses_tpk directory, script line 35 |
+| aifw-data-manager | F/5 | F/5 | F/5 | by 24.624, 203/EXEC | P same. RPM verification reports missing daemon, .bak remains |
+| sshd | 1 | 1 | 1 | inactive 34.008, active 34.130 | U, GCC listener present, restart unrecorded. Earlier LLVM boot exited 255, missing initial stderr here |
+| vdca-update | F | F | F | 35.680, 1 | P same. Missing empVDCA.img takes line 190 |
+| aaa_tvs_deamon | 1 | 1 | 1 | ABRT 38.969, active 67.234 | PipelineTV above, outside B. GCC crash verified, automatic restart count unknown |
+| security-emdaemon | F | F | F | failed 109.333, post 23 | P same. emdev and sleep succeeded, devices present, missing daemon diagnostic for 23 |
+| app2sd-server | F | – | F | 4660.026, KILL | U, no GCC failure found. Kernel records 2386→2386. Trigger missing |
+| com.samsung.tv.context-aware-service | 50 | 10 | 242 | 1 by early A on both, recurring 255 | U, GCC target present, launcher retries unknown. APP_WAKE/START timeout, missing target stack |
+
+P identifies the shared product symptom. It does not prove identical internals. **No non-tuner K demonstrated.** TIFSDaemon is U for the internal fault. My earlier [0014c diagnostic](0014c_reply.md) used unverified numeric Factory IDs during that SEGV. It recovered once. No recurrence or Factory calls here.
+
+[Detailed observations](../../tizen-lite-llvm-kernel/board/20261222.3/0016/B-observations.txt) and [commands and dependencies](../../tizen-lite-llvm-kernel/board/20261222.3/0016/B-units.txt). [GCC service status](../../tizen-lite-llvm-kernel/board/ref_gcc_os_20261219.1/r88/05_failed_units.txt) matches all seven P exit codes, including the post step. Both r88c system-state logs show sshd and context-aware processes without matched restart counters. No journal files. Early dlog had rolled over. No service restarts requested.
+
+The context counter kept rising to 246 at 5013 s. AMD reports a nonresponding PID 573 while its threads remain present. The D-Bus launcher exits 255 after 10 s and systemd retries after 10 s. This counts launch attempts, not hundreds of verified application crashes. app2sd survived its ignored dm-mod pre-step, ran ~20.4 s and signalled itself. Its binary has a 20 s GLib timer and a SIGTERM handler raising 9. The initial signal or timer path is unverified. No OOM witness.

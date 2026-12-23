@@ -1,0 +1,125 @@
+[A-id]
+fa38fef9-6743-4505-ae17-ef736a5796d6
+4930.21 17412.96
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+[system] db/sdk/develop/mode = Int32: 1
+4609
+Wed Dec 23 15:06:23 UTC 2026
+Linux version 6.12.60 (abuild@A1105DJG) (clang version 22.1.8, LLD 22.1.8) #1 SMP PREEMPT Mon Dec 21 18:49:20 UTC 2026
+
+[A-usb]
+/dev/sda1 /opt/media/USBDriveA1 vfat
+1797275014 6775384 /opt/media/USBDriveA1/crash.7z
+1798033516 542260 /opt/media/USBDriveA1/log_dump.PipelineTV(628).2414.tar.gz
+1798033518 262144 /opt/media/USBDriveA1/Dtvlog.tvs-daemon.2414_perf.txt
+1798033518 2091707 /opt/media/USBDriveA1/Coredump.tvs-daemon.PipelineTV.2414.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+-rwxrwxrwx 1 root priv_externalstorage 6775384 Dec 14 11:03 /opt/media/USBDriveA1/crash.7z
+absent /opt/usr/share/crash*
+absent /opt/var/log/*crash*
+
+[A-report]
+/opt/share/crash/report/PipelineTV_20261222211248.cs
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3
+Process Name: tvs-daemon
+PID: 622
+TID: 2051
+Signal: 6
+Date: 2026-12-22 21:12:47-0800
+/opt/share/crash/report/PipelineTV_20261223031753.cs
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3
+Process Name: tvs-daemon
+PID: 539
+TID: 2046
+Signal: 6
+Date: 2026-12-23 03:17:53-0800
+/opt/share/crash/report/PipelineTV_20261223045121.cs
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3
+Process Name: tvs-daemon
+PID: 665
+TID: 2340
+Signal: 6
+Date: 2026-12-23 04:51:21-0800
+/opt/share/crash/report/PipelineTV_20261223054513.cs
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3
+Process Name: tvs-daemon
+PID: 628
+TID: 2414
+Signal: 6
+Date: 2026-12-23 05:45:12-0800
+/opt/share/crash/report/TIFSDaemon_20261223030319.cs
+Build-Number: TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3
+Process Name: TIFSDaemon
+PID: 759
+TID: 759
+Signal: 11
+Date: 2026-12-23 03:03:19-0800
+
+[B-extra-crash]
+/opt/share/crash/dump/PipelineTV_539_20261223031753/dump_systemstate_20261223031753.log
+[   37.983821] deliver signal SIG : 6, PipelineTV(2046), tvs-daemon(539), print_deliver_signal
+[   38.007093] [kpi_fault_info] [k] 0 -> p:0xb49a26dc l:0xb49a26d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:512
+/opt/share/crash/dump/PipelineTV_628_20261223054513/dump_systemstate_20261223054513.log
+[   38.968930] deliver signal SIG : 6, PipelineTV(2414), tvs-daemon(628), print_deliver_signal
+[   38.993169] [kpi_fault_info] [k] 0 -> p:0xb49906dc l:0xb49906d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:614
+/opt/share/crash/dump/PipelineTV_665_20261223045121/dump_systemstate_20261223045121.log
+[   39.924629] deliver signal SIG : 6, PipelineTV(2340), tvs-daemon(665), print_deliver_signal
+[   39.947338] [kpi_fault_info] [k] 0 -> p:0xb4a2b6dc l:0xb4a2b6d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:660
+/opt/share/crash/dump/TIFSDaemon_759_20261223030319/dump_systemstate_20261223030319.log
+[21071.000269] deliver signal SIG : 11, TIFSDaemon(759), print_deliver_signal
+[21071.014766] [kpi_fault_info] [k] 1 -> p:0xb5824c4a l:0x00000001 th:TIFSDaemon pro:TIFSDaemon ty:SIGSEGV pgid:759
+NRestarts=0
+ExecStart={ path=/usr/bin/TIFSDaemon ; argv[]=/usr/bin/TIFSDaemon ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:06 PST] ; stop_time=[n/a] ; pid=841 ; code=(null) ; status=0/0 }
+Id=org.tizen.tv.factory-service.service
+Requires=dbus.service system.slice
+Wants=
+After=dbus.service system.slice factory-init.path
+
+[A-failed]
+aifw-data-manager.service      loaded failed failed Data Manager Daemon
+app2sd-server.service          loaded failed failed app2sd server
+bpftool.service                loaded failed failed Ebpf based IRQ Storm Detection
+buds-conn-manager.service      loaded failed failed Service file of buds-conn-manager daemon
+kzram.service                  loaded failed failed Load KZRAM module
+security-emdaemon.service      loaded failed failed Start the TrustZone Engineering Mode daemon
+ses-usb-installer@sda1.service loaded failed failed Tizen SES usb installer
+vdca-update.service            loaded failed failed Check emp update of vdca.pem
+
+[A-modules]
+tztv_tuner_drv_atsc 139264 0 - Live 0xbee6a000 (PO)
+ls: cannot access /dev/dvb/adapter*/frontend*: No such file or directory
+4942.57 17443.53
+
+[A-dlog]
+
+[A-journal]
+No journal files were found.
+-- No entries --
+
+[A-end]
+fa38fef9-6743-4505-ae17-ef736a5796d6
+4943.07 17444.78
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+
+[Dtvlog.tvs-daemon.2414_perf.txt]
+Assertion failed: /home/abuild/rpmbuild/BUILD/libtv-player-9.0.0/src/player/tvp_common_stream.cpp (303) - 0
+Debug information:
+Posix Thread ID: 0xab78f440
+Linux Thread ID:       2414 (PipelineTV)
+Callstack:
+/usr/lib/libtv_player.so.0(_Z12_TVPTCAssertPKcS0_m+0x1f) [0xb41cd59c]
+/usr/lib/libtv_player.so.0(_Z16tv_stream_createPv12TvStreamTypePKcPFvS_14TVCallbackTypeS_S_EPii+0x44d) [0xb41e4aa6]
+/usr/lib/libtvs-live.so(_ZN13TCPipelineATV24m_ActiveSeperatePipelineEyi+0x229) [0xb5690dde]
+/usr/lib/libtvs-live.so(_ZN13TCPipelineATV8ActivateEyiPv+0x8d) [0xb5691c2a]
+/usr/lib/libtvs-live.so(_ZN12TCPipelineTV13t_SetPipelineERK13TCServiceDatab+0x2239) [0xb56d2306]
+/usr/lib/libtvs-live.so(_ZN12TCPipelineTV12t_SetServiceER13TCServiceDatabb+0x41b) [0xb56bbd68]
+[2-38.9689] deliver signal SIG : 6, PipelineTV(2414), tvs-daemon(628), print_deliver_signal
+[2-38.9931] [kpi_fault_info] [k] 0 -> p:0xb49906dc l:0xb49906d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:614
+[0014a/A_dmesg_30_45.txt]
+[   39.457486] deliver signal SIG : 6, PipelineTV(2051), tvs-daemon(622), print_deliver_signal
+[   39.478251] [kpi_fault_info] [k] 0 -> p:0xb4a3a6dc l:0xb4a3a6d0 th:PipelineTV pro:tvs-daemon ty:SIGABRT pgid:619

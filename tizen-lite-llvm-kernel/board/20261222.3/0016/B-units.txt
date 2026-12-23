@@ -1,0 +1,246 @@
+Restart=on-failure
+RestartUSec=1s
+Result=success
+NRestarts=1
+ExecMainExitTimestampMonotonic=0
+ExecMainCode=0
+ExecMainStatus=0
+ExecStart={ path=/usr/bin/tvs-daemon.sh ; argv[]=/usr/bin/tvs-daemon.sh ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:45:19 PST] ; stop_time=[Wed 2026-12-23 05:45:19 PST] ; pid=3460 ; code=exited ; status=0 }
+Id=aaa_tvs_deamon.service
+Requires=system.slice
+Wants=
+After=system.slice
+Description=Start the TV service daemon
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/aaa_tvs_deamon.service
+ActiveEnterTimestampMonotonic=67234076
+InactiveEnterTimestampMonotonic=66505747
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=always
+RestartUSec=0
+Result=exit-code
+NRestarts=5
+ExecMainExitTimestampMonotonic=24624072
+ExecMainCode=1
+ExecMainStatus=203
+ExecStart={ path=/usr/bin/aifw-data-managerd ; argv[]=/usr/bin/aifw-data-managerd ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:44:37 PST] ; stop_time=[Wed 2026-12-23 05:44:37 PST] ; pid=1822 ; code=exited ; status=203 }
+Id=aifw-data-manager.service
+Requires=sysinit.target system.slice
+Wants=
+After=sysinit.target basic.target system.slice
+Description=Data Manager Daemon
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/aifw-data-manager.service
+ActiveEnterTimestampMonotonic=24428220
+InactiveEnterTimestampMonotonic=24629370
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=signal
+NRestarts=0
+ExecMainExitTimestampMonotonic=4660039795
+ExecMainCode=2
+ExecMainStatus=9
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/md/dm-mod.ko ; ignore_errors=yes ; start_time=[Wed 2026-12-23 07:01:32 PST] ; stop_time=[Wed 2026-12-23 07:01:32 PST] ; pid=2378 ; code=exited ; status=1 }
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/md/dm-crypt.ko ; ignore_errors=yes ; start_time=[Wed 2026-12-23 07:01:32 PST] ; stop_time=[Wed 2026-12-23 07:01:32 PST] ; pid=2384 ; code=exited ; status=0 }
+ExecStart={ path=/bin/app2sd-server ; argv[]=/bin/app2sd-server ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:01:32 PST] ; stop_time=[Wed 2026-12-23 07:01:53 PST] ; pid=2386 ; code=killed ; status=9/KILL }
+Id=app2sd-server.service
+Requires=sysinit.target system.slice
+Wants=
+After=org.tizen.app2sd.busname sysinit.target basic.target dbus.socket system.slice
+Description=app2sd server
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/app2sd-server.service
+ActiveEnterTimestampMonotonic=4639605992
+InactiveEnterTimestampMonotonic=4660040311
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+NRestarts=0
+ExecMainExitTimestampMonotonic=11241747
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart={ path=/usr/bin/irq_storm ; argv[]=/usr/bin/irq_storm ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:44:23 PST] ; stop_time=[Wed 2026-12-23 05:44:24 PST] ; pid=1134 ; code=exited ; status=1 }
+Id=bpftool.service
+Requires=sysinit.target system.slice
+Wants=
+After=sysinit.target basic.target system.slice
+Description=Ebpf based IRQ Storm Detection
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/bpftool.service
+ActiveEnterTimestampMonotonic=10595862
+InactiveEnterTimestampMonotonic=11246704
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+NRestarts=0
+ExecMainExitTimestampMonotonic=13851035
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart={ path=/usr/apps/buds-conn-manager/bin/buds-conn-manager ; argv[]=/usr/apps/buds-conn-manager/bin/buds-conn-manager ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:44:25 PST] ; stop_time=[Wed 2026-12-23 05:44:27 PST] ; pid=1231 ; code=exited ; status=1 }
+Id=buds-conn-manager.service
+Requires=system.slice
+Wants=
+After=vconf-setup.service system.slice
+Description=Service file of buds-conn-manager daemon
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/buds-conn-manager.service
+ActiveEnterTimestampMonotonic=12111166
+InactiveEnterTimestampMonotonic=13851665
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=always
+RestartUSec=10s
+Result=success
+NRestarts=244
+ExecMainExitTimestampMonotonic=0
+ExecMainCode=0
+ExecMainStatus=0
+ExecStart={ path=/usr/bin/app_launcher ; argv[]=/usr/bin/app_launcher -s com.samsung.tv.context-aware-service ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:06:48 PST] ; stop_time=[n/a] ; pid=3098 ; code=(null) ; status=0/0 }
+Id=com.samsung.tv.context-aware-service.service
+Requires=common-daemon-basic-monitor.service sysinit.target system.slice
+Wants=
+After=dbus.service common-daemon-basic-monitor.service sysinit.target basic.target org.tizen.tv.contextaware2.busname dbus.socket system.slice com.samsung.tv.context-aware-service.path
+Description=context-aware-service
+LoadState=loaded
+ActiveState=activating
+SubState=start
+FragmentPath=/usr/lib/systemd/system/com.samsung.tv.context-aware-service.service
+ActiveEnterTimestampMonotonic=2728251720
+InactiveEnterTimestampMonotonic=4955757105
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+NRestarts=0
+ExecMainExitTimestampMonotonic=9413496
+ExecMainCode=1
+ExecMainStatus=255
+ExecStart={ path=/usr/bin/kzram.sh ; argv[]=/usr/bin/kzram.sh ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:05 PST] ; stop_time=[Wed 2026-12-23 05:44:22 PST] ; pid=743 ; code=exited ; status=255 }
+Id=kzram.service
+Requires=system.slice
+Wants=
+After=system.slice
+Description=Load KZRAM module
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/kzram.service
+ActiveEnterTimestampMonotonic=0
+InactiveEnterTimestampMonotonic=9414075
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+NRestarts=0
+ExecMainExitTimestampMonotonic=109080877
+ExecMainCode=1
+ExecMainStatus=0
+ExecStartPre={ path=/sbin/insmod ; argv[]=/sbin/insmod /lib/modules/linux/kernel/drivers/misc/tzdev/emdev.ko ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:07 PST] ; stop_time=[Wed 1969-12-31 16:00:07 PST] ; pid=930 ; code=exited ; status=0 }
+ExecStart={ path=/usr/bin/sleep ; argv[]=/usr/bin/sleep 100 ; ignore_errors=no ; start_time=[Wed 1969-12-31 16:00:07 PST] ; stop_time=[Wed 2026-12-23 05:46:02 PST] ; pid=937 ; code=exited ; status=0 }
+ExecStartPost={ path=/usr/bin/EMdaemon ; argv[]=/usr/bin/EMdaemon ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:46:02 PST] ; stop_time=[Wed 2026-12-23 05:46:02 PST] ; pid=3847 ; code=exited ; status=23 }
+Id=security-emdaemon.service
+Requires=security-tzdaemon.service system.slice
+Wants=
+After=security-tzdaemon.service secure-clock.service system.slice
+Description=Start the TrustZone Engineering Mode daemon
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/security-emdaemon.service
+ActiveEnterTimestampMonotonic=0
+InactiveEnterTimestampMonotonic=109332561
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+NRestarts=0
+ExecMainExitTimestampMonotonic=4781228387
+ExecMainCode=1
+ExecMainStatus=81
+ExecStart={ path=/usr/bin/ses-usb-installer.sh ; argv[]=/usr/bin/ses-usb-installer.sh sda1 ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:03:53 PST] ; stop_time=[Wed 2026-12-23 07:03:54 PST] ; pid=2565 ; code=exited ; status=81 }
+Id=ses-usb-installer@sda1.service
+Requires=sysinit.target system-ses\x2dusb\x2dinstaller.slice
+Wants=
+After=sysinit.target basic.target system-ses\x2dusb\x2dinstaller.slice
+Description=Tizen SES usb installer
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/ses-usb-installer@.service
+ActiveEnterTimestampMonotonic=4780136810
+InactiveEnterTimestampMonotonic=4781229104
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=always
+RestartUSec=100ms
+Result=success
+NRestarts=1
+ExecMainExitTimestampMonotonic=0
+ExecMainCode=0
+ExecMainStatus=0
+ExecStartPre={ path=/usr/sbin/sshd-gen-keys-start ; argv[]=/usr/sbin/sshd-gen-keys-start ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:44:47 PST] ; stop_time=[Wed 2026-12-23 05:44:47 PST] ; pid=2354 ; code=exited ; status=0 }
+ExecStart={ path=/usr/sbin/sshd ; argv[]=/usr/sbin/sshd -D $SSHD_OPTS ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:44:47 PST] ; stop_time=[n/a] ; pid=2364 ; code=(null) ; status=0/0 }
+Id=sshd.service
+Requires=sysinit.target system.slice
+Wants=
+After=syslog.target network.target sysinit.target basic.target system.slice
+Description=OpenSSH Daemon
+LoadState=loaded
+ActiveState=active
+SubState=running
+FragmentPath=/usr/lib/systemd/system/sshd.service
+ActiveEnterTimestampMonotonic=34129755
+InactiveEnterTimestampMonotonic=34007964
+ConditionResult=yes
+StartLimitBurst=5
+
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+NRestarts=0
+ExecMainExitTimestampMonotonic=35679942
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart={ path=/usr/apps/ca-manager/update_emp_vdca.sh ; argv[]=/usr/apps/ca-manager/update_emp_vdca.sh ; ignore_errors=no ; start_time=[Wed 2026-12-23 05:44:48 PST] ; stop_time=[Wed 2026-12-23 05:44:48 PST] ; pid=2389 ; code=exited ; status=1 }
+Id=vdca-update.service
+Requires=sysinit.target system.slice
+Wants=
+After=sysinit.target basic.target system.slice
+Description=Check emp update of vdca.pem
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+FragmentPath=/usr/lib/systemd/system/vdca-update.service
+ActiveEnterTimestampMonotonic=0
+InactiveEnterTimestampMonotonic=35680591
+ConditionResult=yes
+StartLimitBurst=5

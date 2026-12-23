@@ -1,0 +1,161 @@
+[B-time]
+5013.33 17674.73
+Type=dbus
+RestartUSec=10s
+TimeoutStartUSec=1min 30s
+MainPID=0
+BusName=org.tizen.tv.contextaware2
+Result=exit-code
+NRestarts=246
+ExecStart={ path=/usr/bin/app_launcher ; argv[]=/usr/bin/app_launcher -s com.samsung.tv.context-aware-service ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:07:29 PST] ; stop_time=[Wed 2026-12-23 07:07:39 PST] ; pid=3449 ; code=exited ; status=255 }
+Id=com.samsung.tv.context-aware-service.service
+SubState=auto-restart
+ 573 context-aware-s
+2364 sshd
+5013.47 17675.05
+
+[B-app2sd]
+[ 4660.026081] send signal SIG : 9, app2sd-server(2386)->app2sd-server(2386) handler:00000000 send_signal_ratelimited
+Type=dbus
+TimeoutStopUSec=1min 30s
+Result=signal
+ExecMainCode=2
+ExecMainStatus=9
+ExecStart={ path=/bin/app2sd-server ; argv[]=/bin/app2sd-server ; ignore_errors=no ; start_time=[Wed 2026-12-23 07:01:32 PST] ; stop_time=[Wed 2026-12-23 07:01:53 PST] ; pid=2386 ; code=killed ; status=9/KILL }
+ActiveEnterTimestampMonotonic=4639605992
+5013.86 17676.05
+
+[B-artifact]
+ls: cannot access /opt/usr/apps/appbinarymanager/default/empVDCA.img: No such file or directory
+ls: cannot access /sys/kernel/btf: No such file or directory
+ls: cannot access /dev/kzram0: No such file or directory
+ls: cannot access /opt/media/USBDriveA1/ses_tpk: No such file or directory
+drwxrwxr-x 1 root users 0 Dec 21 12:41 /opt/usr/apps/appbinarymanager/default
+ls: cannot access /sys/kernel/tracing/events/irq: No such file or directory
+drwxr-xr-x 1 root root 0 Dec 23 07:09 /sys/kernel/debug/tracing/events/irq
+ActiveState=inactive
+SubState=dead
+5144.73 18115.12
+
+[B-files]
+ls: cannot access /usr/bin/aifw-data-managerd: No such file or directory
+aifw-data-manager-1.0.1-0.armv7l
+-rwxr-xr-x 1 root root 30280 Dec 21 17:21 /usr/bin/irq_storm
+vd_memps-0.3.5-1.armv7l
+-rwxr-xr-x 1 root root 63536 Dec 21 17:21 /usr/apps/buds-conn-manager/bin/buds-conn-manager
+buds-conn-manager-1.0-0.armv7l
+-rwxr-xr-x 1 root root 207 Dec 16 02:19 /usr/bin/kzram.sh
+kzram-perf-1-2.1.armv7l
+-r-x------ 1 root root 59332 Dec 21 17:21 /usr/bin/EMdaemon
+EngineeringMode-1.0-1.armv7l
+-rwxr-xr-x 1 root root 6638 Dec 21 09:57 /usr/bin/ses-usb-installer.sh
+ses-common-4.0.26-1.armv7l
+-rwx------ 1 root root 5499 Dec 21 10:26 /usr/apps/ca-manager/update_emp_vdca.sh
+ca-manager-1.0.4-0.armv7l
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	524892		201068		-2
+lrwxrwxrwx 1 root root 0 Dec 23 05:45 /sys/block/zram0 -> ../devices/virtual/block/zram0
+emdev 12288 0 - Live 0xbe31f000 (O)
+tzdev 139264 11 ecryptfs,emdev, Live 0xbe41f000 (O)
+4968.28 17523.86
+
+[B-files2]
+/opt/etc/crash-init.conf
+/opt/media/USBDriveA1/crash.7z
+/opt/media/USBDriveA1/Coredump.tvs-daemon.PipelineTV.2414.__TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261222.3__T-KSU2EJAKUC-0101_perf.gz
+/opt/share/crash
+/opt/var/lib/systemd/coredump
+Result=success
+Id=common-daemon-basic-monitor.service
+ActiveState=active
+SubState=running
+
+Result=success
+Id=org.tizen.tv.contextaware2.busname
+ActiveState=inactive
+SubState=dead
+5049.51 17796.74
+
+ls: cannot access /dev/kzram*: No such file or directory
+ls: cannot access /sys/block/kzram*: No such file or directory
+ls: cannot access /opt/media/USBDriveA1/ses_tpk: No such file or directory
+ls: cannot access /sys/kernel/btf/vmlinux: No such file or directory
+ls: cannot access /sys/fs/bpf: No such file or directory
+ls: cannot access /usr/apps/ca-manager/*log*: No such file or directory
+ls: cannot access /opt/usr/share/crash*: No such file or directory
+ls: cannot access /opt/var/log/*crash*: No such file or directory
+ls: cannot access /run/log/journal: No such file or directory
+-rwxr-xr-x 1 root root            56494 Dec 21 15:58 /usr/bin/aifw-data-managerd.bak
+missing     /usr/bin/aifw-data-managerd
+crw------- 1 root root 10, 272 Dec 23 05:44 /dev/emdev
+crw------- 1 root root 10, 265 Dec 23 05:44 /dev/tzdev
+[kzram]
+     1	#!/bin/sh
+     2
+     3	/usr/bin/echo 1 > /sys/block/kzram0/reset
+     4	/usr/bin/echo 'lz4' > /sys/block/kzram0/comp_algorithm
+     5	/usr/bin/echo "20M" > /sys/block/kzram0/disksize
+     6	/sbin/mkswap /dev/kzram0
+     7	/sbin/swapon /dev/kzram0
+[ses]
+    29
+    30	            ses_usb_path="$mount_path/ses_tpk"
+    31	            if [ -d "$ses_usb_path" ]; then
+    32	                break
+    33	            else
+    34	                # logging "SES path not found, exit"
+    35	                exit 81
+    36	            fi
+[vdca]
+     5	emp_file=/opt/usr/apps/appbinarymanager/default/empVDCA.img
+   189	if [ ! -e "$emp_file" ]; then
+   190		exit 1
+   191	fi
+[context dlog]
+12-31 17:24:06.808-0800 E/AMD     (P  624, T  624): app_request.cc: AppRequestTimeoutHandler(59) > Application is Not Responding. pid(573), cmd(APP_START[0])
+12-31 17:24:17.062-0800 I/AMD     (P  624, T  624): amd_api_app_request_broker.cc: amd_app_request_broker_send(352) > timeout: 10000ms
+12-31 17:24:22.063-0800 E/AMD     (P  624, T  624): app_request.cc: AppRequestTimeoutHandler(59) > Application is Not Responding. pid(573), cmd(APP_WAKE[58])
+12-31 17:24:22.063-0800 W/AMD_SHM (P  624, T  624): amd_anr_monitor.cc: OnTimedOut(242) > ANR. app: com.samsung.tv.context-aware-service(573), cmd: 0
+12-31 17:24:27.063-0800 E/AMD     (P  624, T  624): app_request.cc: AppRequestTimeoutHandler(59) > Application is Not Responding. pid(573), cmd(APP_START[0])
+12-31 17:24:37.307-0800 I/AMD     (P  624, T  624): amd_api_app_request_broker.cc: amd_app_request_broker_send(352) > timeout: 10000ms
+[sshd, separate 0014a boot 0893c57d-6e4f-48d0-b4d4-638670efa6e6]
+12-31 16:00:32.173-0800 I/SYSTEMD (P    1, T    1): unit.c: unit_log_process_exit(6038) > sshd.service: Main process exited, code=exited, status=255/EXCEPTION
+12-31 16:00:32.279-0800 I/SYSTEMD (P    1, T    1): service.c: service_enter_restart(2322) > sshd.service: Scheduled restart job, restart counter is at 1.
+[app2sd-server, SHA-256 b03fb01abfb3daa583f0f724e87609bcdd1f38e95268a61989ad607ab9b0c558, objdump -d]
+   151a0:	e353000f 	cmp	r3, #15
+   151a4:	1a000012 	bne	151f4 <_start@@Base+0x12564>
+   151a8:	e59f3050 	ldr	r3, [pc, #80]	@ 15200 <_start@@Base+0x12570>
+   151ac:	e08f3003 	add	r3, pc, r3
+   151b0:	e2833049 	add	r3, r3, #73	@ 0x49
+   151b4:	e3a02033 	mov	r2, #51	@ 0x33
+   151b8:	e58d2008 	str	r2, [sp, #8]
+   151bc:	e59f2040 	ldr	r2, [pc, #64]	@ 15204 <_start@@Base+0x12574>
+   151c0:	e08f2002 	add	r2, pc, r2
+   151c4:	e58d2004 	str	r2, [sp, #4]
+   151c8:	e58d3000 	str	r3, [sp]
+   151cc:	e59f3034 	ldr	r3, [pc, #52]	@ 15208 <_start@@Base+0x12578>
+   151d0:	e08f3003 	add	r3, pc, r3
+   151d4:	e59f2030 	ldr	r2, [pc, #48]	@ 1520c <_start@@Base+0x1257c>
+   151d8:	e08f2002 	add	r2, pc, r2
+   151dc:	e3a01006 	mov	r1, #6
+   151e0:	e3a00000 	mov	r0, #0
+   151e4:	ebffb4f8 	bl	25cc <__dlog_print@plt>
+   151e8:	e3a00009 	mov	r0, #9
+   151ec:	ebffb5b6 	bl	28cc <raise@plt>
+   153e0:	ebffb479 	bl	25cc <__dlog_print@plt>
+   153e4:	e59f3088 	ldr	r3, [pc, #136]	@ 15474 <_start@@Base+0x127e4>
+   153e8:	e08f3003 	add	r3, pc, r3
+   153ec:	e5933000 	ldr	r3, [r3]
+   153f0:	e1a00003 	mov	r0, r3
+   153f4:	ebffb552 	bl	2944 <g_main_loop_quit@plt>
+   153f8:	e3a03000 	mov	r3, #0
+   153fc:	ea000014 	b	15454 <_start@@Base+0x127c4>
+   17f80:	e1a00003 	mov	r0, r3
+   17f84:	ebffa9de 	bl	2704 <g_source_remove@plt>
+   17f88:	e3a02000 	mov	r2, #0
+   17f8c:	e59f30fc 	ldr	r3, [pc, #252]	@ 18090 <_start@@Base+0x15400>
+   17f90:	e08f3003 	add	r3, pc, r3
+   17f94:	e1a01003 	mov	r1, r3
+   17f98:	e3a00014 	mov	r0, #20
+   17f9c:	ebffaab9 	bl	2a88 <g_timeout_add_seconds@plt>
+   18090:	ffffd3e8 			@ <UNDEFINED> instruction: 0xffffd3e8
