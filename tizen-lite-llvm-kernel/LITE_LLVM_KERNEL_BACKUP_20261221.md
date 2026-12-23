@@ -602,3 +602,17 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   UNWINDER_FRAME_POINTER (b946 .config) so module exidx is only read with CONFIG_ARM_UNWIND (source check of
   arch/arm/kernel/module.c + vmlinux.lds.h still to do); userspace coredumps untouched. Board check before proposing:
   WARN/oops backtrace through a clang module function still symbolized.
+
+## 31. s99 run 1 + q112 (12-23 06:29 PST)
+- s99 step 1 VERIFIED: s98 L vermagic ", perf ..." != shipped b946 "14565580, perf ..." (s98 L also used a wrong
+  kernel-devel) -> rebuild. Builds G+L GBS_EXIT 0 in 6 min, but s99 looked in local/repos/lite/ while the fresh conf's
+  profile is s99 -> local/repos/s99/. Fix: s99b (path glob local/repos/*/armv7l, sha 6e9c6ab198b3); confirm rpms first.
+- Shipped tztv-tuner-perf (@14379278) %pre: rm -rf /lib/modules/linux/kernel/*tuner*.ko; %post: mv -f
+  .../kernel/perf/tztv_tuner-a... -> boot paths are made by the rpm scriptlets (rpm -Uvh does place them).
+- q112 .config diff (perf/release, b297 GCC-side vs b946): only compiler/tool capability lines + MLGO/MLGO_INLINER/
+  MLGO_REGALLOC; no feature enabled only for clang. Makefile diff: LLVM ?= 1, LLVM_IAS ?= 1, MLGO block only.
+- q112 all 294 .ko of 47 installed packages: CLANG-ONLY = .ARM.exidx.* (+.rel); .ARM.exidx 416,496 vs 16 B (GCC 1 asm
+  file). Loaded (SHF_ALLOC) total GCC 30,712,609 vs clang 30,761,353 = +48,744 B; exidx (A) = 435,008 B -> without
+  exidx clang modules load ~386 KB LESS than GCC. Flash-only growth: .rel.text +2.6 MB, .strtab +2.37 MB (movw/movt + .L
+  symbols), .rel.ARM.exidx +435 KB. GCC-ONLY sections: none (nothing GCC has is missing).
+- kernel-devel ships seret vmlinux + debug/release vmlinux.tgz (not perf) on both sides.
