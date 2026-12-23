@@ -452,3 +452,6 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   our tree: tddrv_tuner.c:300 `TUNER_S_DTMB_R842` undeclared (tddrv_tuner.c changed by 14518993 after the license fix) ->
   head needs a newer header from another package (probably vd_kernel-interfaces, to check). Plan: use the minimal CL
   14425620 (license fix itself) instead of head: HEAD=14425620 bash s97.sh (s97 now takes HEAD from env, sha b2b6267a61df).
+- s97 HEAD=14425620: license GPL x9, merge OK, tuner_atsc compiled (no DTMB error), but ISDB Silabs_L0_Connection.c:90
+  `i2c` undeclared: my rule-based ucBuffer resize hit a function without an `i2c` variable (in @14425620 the buffer sits in
+  another function than in base). q100 (read-only, sha ae2ce784f311) prints that function to pick the right size expression.
