@@ -458,3 +458,18 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - q100 (verified, @14425620): EU L0_WriteBytes(L0_Context* i2c, ...) still has ucBuffer[1000] (resize correct there); ISDB
   and ATSC have their only ucBuffer[1000] in SEMCO_LPT_ReadI2C (line 90, no i2c; ATSC builds fine with it unchanged); the
   ISDB L0_WriteBytes buffer was already changed by HQ. s97 rule now resizes only inside L0_WriteBytes (sha de7b1434ec9f).
+
+## 21. Benchmark images and HQ report format (12-23 04:30)
+- QB (user, verified reports 2243/2243 OK, 0 errors), all product snapshot 1117.2:
+  | (1) GCC -Os | 20261223.1 | b297/19730297 host 168.219.236.31 | base HQ 1216.5 | build.conf @14518614 |
+  | (2) O2      | 20261223.2 | b301/19730301 host 168.219.236.22 | base HQ 1216.5 | build.conf @14404267 |
+  | (3) LLVM    | 20261222.3 | b946/19714946 host 168.219.246.225 | base A 20261221.2 | @14518614 |
+  | (4) LLVM rec (presumed) | 20261222.2 | b955/19714955 host 168.219.236.22 | base A | @14518614 |
+  All four still carry tztv-tuner @14379278 (tuner module cannot load, PipelineTV abort when ATV starts).
+- HQ format (3 Confluence pages from the user): ROUND2 (BUILD/IMAGES repo table: product snapshot, Cosmos build, base repo,
+  project config, toolchain, model/buildtype; limitations; YouTube 4K memory; Boot time systemd-analyze; Benchmark
+  Whetstone/Dhrystone/Coremark; TPT cold boot avg), "[TV1GB] O2 vs Os runtime memory (PSS, code mapping)" (vd_memps -v at
+  uptime 6 min, smaps_rollup every 30 s uptime 233-594 s 13 samples, app state aligned netflix/home-mainhub, smaps once,
+  per-process PSS, enlightenment detail, history, limits), "why .text shrinks but PSS does not" (mapping size vs resident
+  pages per file class). HQ limits to avoid: different boot procedure, 1 boot per image, different days, smaps at
+  different uptimes, different build dates.
