@@ -64,7 +64,9 @@ def youtube(b):
             root(False)
             try:
                 reply = b.capture('F-launch', 'app_launcher -s '+YOUTUBE, 40)
-                launched = not reply.startswith('ERROR ')
+                launched = 'successfully launched pid' in reply
+                if not launched:
+                    b.issue('launcher success unverified')
             finally:
                 root(True)
         b.log('F launcher returned')
@@ -105,7 +107,11 @@ def youtube(b):
                 b.capture('F-terminate', 'app_launcher -t '+YOUTUBE, 40)
             finally:
                 root(True)
+        if launched:
+            time.sleep(3)
         b.capture('F-after', 'ps -e -o pid,comm | grep -Ei "cobalt|youtube" || true')
+        if launched and (b.out/'F-after.txt').read_text().strip():
+            b.issue('check Cobalt exit')
         b.log('F complete')
 
 
@@ -128,10 +134,14 @@ def check(b):
     b.versions('G')
 
     def rows(name):
-        return sorted((b.out/(name+'.txt')).read_text().splitlines())
+        return sorted(x.rstrip() for x in (b.out/(name+'.txt')).read_text().splitlines())
 
     for kind in ('usb','system','user','rpm','failed'):
         src = 'before-usb' if kind == 'usb' else 'A-'+kind
+        if any(line.startswith('ERROR ') for key in (src,'G-'+kind) for line in rows(key)):
+            b.issue(kind+' comparison unavailable')
+            b.save('G-diff-'+kind, 'Unavailable, see raw capture status.\n')
+            continue
         changes = list(difflib.unified_diff(rows(src), rows('G-'+kind), src, 'G-'+kind, n=0, lineterm=''))
         b.save('G-diff-'+kind, '\n'.join(changes))
         if changes:

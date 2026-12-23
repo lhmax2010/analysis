@@ -153,7 +153,7 @@ class Export:
             drop, sample = [float(x.split()[0]) for x in path.read_text().splitlines()]
             target = float(label[1:])
             if label[0] == 'F':
-                target += float(find(r'reference_uptime=([0-9.]+)',self.read('F-start')))
+                target = round(target + float(find(r'reference_uptime=([0-9.]+)',self.read('F-start'))), 3)
             times.append([label,target,drop,sample,round(sample-target,3)])
             if label == 'C360':
                 continue
@@ -161,6 +161,8 @@ class Export:
             sizes = dict(re.findall(r'(?m)^(\w+):\s+(\d+) kB',txt))
             zram = txt.splitlines()[-1].split()
             rows.append([label,sample,*[sizes.get(k,'NA') for k in MEM],*zram[:3]])
+        times.sort(key=lambda r:r[1])
+        rows.sort(key=lambda r:r[1])
         self.table('timing',['sample','target_s','drop_s','post_wait_s','offset_s'], times)
         self.table('memory',['sample','uptime_s',*[k+'_KiB' for k in MEM],
                              'zram_orig_B','zram_compr_B','zram_mem_B'],rows)

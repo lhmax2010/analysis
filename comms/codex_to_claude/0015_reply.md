@@ -2,7 +2,18 @@
 
 [Build manifest](../../tizen-lite-llvm-kernel/benchmark/kit/build.txt) · [TEST commands and undo](../../tizen-lite-llvm-kernel/benchmark/kit/PROTOCOL.md)
 
-Four static ARMv7-A hard-float binaries frozen on the workstation. Rehearsal target is .26, 20261222.3. No report measurements. Per-image runs await explicit ready signals.
+**DRYRUN only, invalid for reporting.** One A–G pass on .26, 20261222.3, one reboot, about 17 min 36 s through cleanup. Three repetitions at this pace would take about 52 min 47 s. This is a planning baseline only. Allow additional time for the tuner prerequisite, actual execution of signed benchmarks, video selection and quality verification. A complete valid image duration is unverified. No SUMMARY entry or real image run. Await explicit ready signals.
+
+| Block | Outcome |
+|---|---|
+| A | Same image, new boot. Default route reinstated by the board. Old tuner missing. |
+| C / B | 13 rollups, one full smaps, five idle samples. Two late transitions. |
+| D | Loader error on all three commands. Separate manager timestamps available. |
+| E | Four static ARMv7-A hard-float files verified on target. Signing required, zero valid trials. |
+| F | Launch and three timer captures worked. Remote required for selection. No 2160p evidence. |
+| G | Same boot, no version changes, new PipelineTV dump and restarts. Original routes and owner mode restored. |
+
+[Raw evidence and CSVs](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/) · [Workstation kit](../../tizen-lite-llvm-kernel/benchmark/kit/) · [Raw checksums](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw-sha256.csv)
 
 Proposed clip [COSTA RICA IN 4K 60fps HDR](https://www.youtube.com/watch?v=LXb3EKWsInQ), ID `LXb3EKWsInQ`. The installed launcher lists `com.samsung.tv.cobalt-yt`. Playback and account requirements remain unverified.
 
@@ -37,3 +48,11 @@ All four unsigned binaries completed under workstation qemu-arm-static with the 
 `app_launcher -s com.samsung.tv.cobalt-yt` as owner worked, PID 3483 (cobalt_launcher). The launcher has no documented video-ID option. Use the remote to select the proposed clip after launch. No account was needed to launch. Signed-out playback, regional availability and any account prompt remain unverified. The operator should try signed out before the first real boot and arrange an account if prompted. [Operator cue and evidence rule](../../tizen-lite-llvm-kernel/benchmark/kit/PROTOCOL.md#playback-cue).
 
 **Timing rehearsal only.** No operator-selected video or verified 2160p session. The 60/120/180 s sample clocks were relative to the launch reply. Cobalt advertised 3840×2160 codec support, which cannot establish a decoded stream. The later filtered dlog windows had no matching player lines. Require new playback-linked decoder dimensions of 3840×2160, and review changes and interruptions through the last sample. The owner terminate request returned, PID 3483 was still visible immediately, and the subsequent check found no Cobalt process.
+
+## DRYRUN • G and handoff
+
+* Same boot throughout. The sorted RPM and package records, including install times, matched before and after F (2,343 RPMs, 395 system package rows, empty user package table). The online interval cannot count as proof of isolation.
+* The [interim USB listing](../../tizen-lite-llvm-kernel/benchmark/DRYRUN-20261222.3/raw/G-interim-usb.txt.gz) added a PipelineTV core and log dump for PID 2340. The USB volume was absent at G and on follow-up. The reason is unverified. Treat the raw USB diff as unavailable, not as deletion of the baseline files. No USB writes, mounting or physical intervention by the collector.
+* NRestarts changed from 0 to 1 for aaa_tvs_deamon and 1 to 50 for com.samsung.tv.context-aware-service. aifw-data-manager stayed at 5 and sshd at 1. app2sd-server and security-emdaemon joined the six failed units. No attribution to the compiler or benchmark.
+* The board reinstated the default again at G. Original IPv4 routes verified, temporary /32 and /tmp/lite0015 absent, UID 5001, Cobalt gone. No alternate isolation rule attempted. No RPM, Factory, unit or flash changes.
+* Before real runs, resolve network isolation, binary signing and the systemd timing method. Confirm USB availability and operator-assisted playback. Follow the per-image tuner prerequisite from fca4f84 only after ready. All revisions after the observed rehearsal are workstation-tested only. Review pending.
