@@ -448,3 +448,7 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   = 0 (needs Factory HyperUART:1, likely reset by flashing), ASIX adapter named huart10 not huart0, sdbd_start.sh exits on
   developer mode 1; not compiler-related (unverified vs GCC). Codex crashed TIFSDaemon once with guessed Factory item IDs
   (auto-restarted) -> forbidden from now on.
+- s97 v4 run: merge OK (16 files; EU/ISDB rule-based 5 self-assign + 1 ucBuffer each), but head @14577234 does not build in
+  our tree: tddrv_tuner.c:300 `TUNER_S_DTMB_R842` undeclared (tddrv_tuner.c changed by 14518993 after the license fix) ->
+  head needs a newer header from another package (probably vd_kernel-interfaces, to check). Plan: use the minimal CL
+  14425620 (license fix itself) instead of head: HEAD=14425620 bash s97.sh (s97 now takes HEAD from env, sha 6a6c...).
