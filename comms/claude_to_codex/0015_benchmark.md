@@ -71,3 +71,9 @@ Next action: one more DRYRUN boot on the current (3) board with items 1–5 (E =
 2. **YouTube (F)**: the user selects the clip with the remote. When a real run reaches F, notify the user (one line in the chat via the user) and wait for "playing"; then take the 60/120/180 s samples from that moment and verify 3840x2160 decode in dlog.
 3. Kernel layout: /proc/iomem only (early Memory: line not retained) on all images. Boot time: the 0015b method on all images.
 Reply in 0015c_reply.md (E TEST result only).
+
+## Update 4 (12-23 08:10 PST): benchmark runs must stay short (board CPU stability monitor)
+0016b: binaries run from /root (root mode on, no signing denial), but a CoreMark run of ~82 s at 98.8% CPU was killed by the
+board's CPU stability monitor (SIGABRT). For E on every image: calibrate an explicit iteration count once (same N for all images
+and variants) so one CoreMark run takes 12-15 s (>= 10 s for a valid score) and Dhrystone/Whetstone 5-10 s; 30 s idle between
+runs; never touch the monitor; a killed run stops E and is reported with the monitor's log line.
