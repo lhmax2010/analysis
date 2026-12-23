@@ -1,0 +1,100 @@
+Factory_Part1.dat and TIFSDaemon SHA-256 verified against the live files below.
+Factory data, file offsets of labels and keys:
+0x20764 Serial Log On/Off 0x207b4 db/factory/FC_STORE_LEVEL_FIXED/SERIAL_LOG_ON_OFF
+0x25510 Serial Log 0x25560 db/factory/FC_STORE_LEVEL_FIXED/SERIAL_LOG
+0x25674 HyperUART 0x256c4 db/factory/FC_STORE_LEVEL_FIXED/HYPERUART
+
+TIFSDaemon dynamic symbols:
+00094dec 00000118 T FCControlItemExecution::m_ExecuteHyperUart(int, int)
+000942ec 00000088 T FCControlItemExecution::m_UpdateDlogConfig(int, int)
+00094f04 0000007c T FCControlItemExecution::t_ExecuteHyperUart(int, int&)
+00094374 00000050 T FCControlItemExecution::t_ExecuteSerialLog(int, int&)
+
+TIFSDaemon strings (virtual addresses, .rodata VA minus file offset = 0x10000):
+0xbf584 %d
+0xd79f8 %s: %s(%d) > hyperUart : %d
+
+0xd7a18 m_ExecuteHyperUart
+0xd7a2c /opt/etc/HyperUART_IP_Addr
+0xd7a48 %s: %s(%d) > Failed to open [%s]
+
+0xd7a6c %s: %s(%d) > Failed to write[%s]
+
+0xd7a90 %s: %s(%d) > Inside ID_HYPER_UART
+
+0xd7ab4 t_ExecuteHyperUart
+
+Call targets, resolved via ARM PLT entry, GOT slot, readelf -Wr:
+0x3af48 0xf6434 __snprintf_chk@GLIBC_2.4
+0x3a71c 0xf6184 FCUtil::Open(char const*, int)
+0x3a4a8 0xf60b4 write@GLIBC_2.4
+0x3a9d0 0xf6268 close@GLIBC_2.4
+0x3a5f0 0xf6120 FCFactoryDataManager::GetFactoryUID(unsigned int, int*, int, int)
+
+Selected instructions from the two HyperUART handlers:
+00094dec <FCControlItemExecution::m_ExecuteHyperUart(int, int)>:
+   94e2e: f24f 5684    	movw	r6, #0xf584
+   94e32: f2c0 060b    	movt	r6, #0xb
+   94e36: 9302         	str	r3, [sp, #0x8]
+   94e38: 9701         	str	r7, [sp, #0x4]
+   94e3a: f647 13f8    	movw	r3, #0x79f8
+   94e3e: f2c0 030d    	movt	r3, #0xd
+   94e42: f647 282c    	movw	r8, #0x7a2c
+   94e46: f2c0 080d    	movt	r8, #0xd
+   94e4a: f7a6 eac0    	blx	0x3b3cc <.plt+0x1138>   @ imm = #-0x59a80
+   94e4e: 2303         	movs	r3, #0x3
+   94e50: 2201         	movs	r2, #0x1
+   94e52: 4619         	mov	r1, r3
+   94e54: a804         	add	r0, sp, #0x10
+   94e56: 9501         	str	r5, [sp, #0x4]
+   94e58: 9600         	str	r6, [sp]
+   94e5a: f7a6 e876    	blx	0x3af48 <.plt+0xcb4>    @ imm = #-0x59f14
+   94e5e: 4640         	mov	r0, r8
+   94e60: f241 0101    	movw	r1, #0x1001
+   94e64: f7a5 ec5a    	blx	0x3a71c <.plt+0x488>    @ imm = #-0x5a74c
+   94e68: 1c43         	adds	r3, r0, #0x1
+   94e6a: d031         	beq	0x94ed0 <FCControlItemExecution::m_ExecuteHyperUart(int, int)+0xe4> @ imm = #0x62
+   94e6c: a904         	add	r1, sp, #0x10
+   94e6e: 2203         	movs	r2, #0x3
+   94e70: 4606         	mov	r6, r0
+   94e72: f7a5 eb1a    	blx	0x3a4a8 <.plt+0x214>    @ imm = #-0x5a9cc
+   94e76: 2800         	cmp	r0, #0x0
+   94e78: db12         	blt	0x94ea0 <FCControlItemExecution::m_ExecuteHyperUart(int, int)+0xb4> @ imm = #0x24
+   94e7a: 4630         	mov	r0, r6
+   94e7c: f7a5 eda8    	blx	0x3a9d0 <.plt+0x73c>    @ imm = #-0x5a4b0
+   94e80: 462a         	mov	r2, r5
+   94e82: 4651         	mov	r1, r10
+   94e84: 4648         	mov	r0, r9
+   94e86: f7ff fa31    	bl	0x942ec <FCControlItemExecution::m_UpdateDlogConfig(int, int)> @ imm = #-0xb9e
+00094f04 <FCControlItemExecution::t_ExecuteHyperUart(int, int&)>:
+   94f4e: 68e0         	ldr	r0, [r4, #0xc]
+   94f50: f240 21bb    	movw	r1, #0x2bb
+   94f54: f7a5 eb4c    	blx	0x3a5f0 <.plt+0x35c>    @ imm = #-0x5a968
+   94f58: 9a04         	ldr	r2, [sp, #0x10]
+   94f5a: 6829         	ldr	r1, [r5]
+   94f5c: 4620         	mov	r0, r4
+   94f5e: f7ff ff45    	bl	0x94dec <FCControlItemExecution::m_ExecuteHyperUart(int, int)> @ imm = #-0x176
+
+Factory VCS from rpm -q on .26:
+org.tizen.factory 14215802
+factory-service vbs-factory-service-20261028.130624-0-14398207
+factory-data vbs-factory-data-20261028.130624-0-14398207
+
+Read-only Factory keys and process identity (excerpt):
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+21011.72 74239.23
+### Factory key reads
+0
+Get: Layer 'system' Key 'db/factory/FC_STORE_LEVEL_FIXED/HYPERUART': Required key not available
+Error: Get: Layer 'system' Key 'db/factory/FC_STORE_LEVEL_FIXED/HYPERUART': Required key not available
+Get: Layer 'system' Key 'db/factory/FC_STORE_LEVEL_FIXED/SERIAL_LOG_ON_OFF': Required key not available
+Error: Get: Layer 'system' Key 'db/factory/FC_STORE_LEVEL_FIXED/SERIAL_LOG_ON_OFF': Required key not available
+Get: Layer 'system' Key 'db/factory/FC_STORE_LEVEL_FIXED/SERIAL_LOG': Required key not available
+Error: Get: Layer 'system' Key 'db/factory/FC_STORE_LEVEL_FIXED/SERIAL_LOG': Required key not available
+TIFSDaemon
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+-rwxr-xr-x 1 root root 2 Dec 21 10:31 /opt/etc/HyperUART_IP_Addr
+23399a45a686ea9a689af51f94a7f0b336f9009313b4019b79eec2c2f58e0a28  /usr/bin/TIFSDaemon
+c3f586c03831840e25c2ff77288068e36ada6c6f8f7a2783281a185d7fb9a560  /factory_peq/factory-data/Factory_Part1.dat
+0

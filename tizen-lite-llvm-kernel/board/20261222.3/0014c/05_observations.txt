@@ -1,0 +1,83 @@
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20971.00 74103.80
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+2 bytes 2026-12-21 10:31:15.000000000 -0800 /opt/etc/HyperUART_IP_Addr
+ 30 0a
+0
+[system] db/sdk/develop/mode = Int32: 1
+eth0  huart10  lo  p2p0  wlan0
+ls: cannot access /sys/class/net/huart0: No such file or directory
+down
+/sys/bus/usb/drivers/asix
+0
+0
+MainPID=759
+Id=org.tizen.tv.factory-service.service
+ActiveState=active
+SubState=running
+
+MainPID=1136
+Id=sdbd.service
+ActiveState=active
+SubState=running
+
+Id=target_view.socket
+ActiveState=active
+SubState=listening
+
+MainPID=0
+Id=target_view.service
+ActiveState=inactive
+SubState=dead
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+20971.39 74104.81
+### Relevant processes
+ 198 Dl   kfactoryd
+ 278 D    DRV_DBG_UART
+ 759 Ssl  TIFSDaemon
+1136 Ssl  sdbd
+### Processes holding serial TTYs
+### Serial counters
+serinfo:1.0 driver revision:
+0: uart:16550A mmio:0xFD099000 irq:36 tx:57700 rx:0 RTS|DTR
+1: uart:16550A mmio:0xFD090000 irq:37 tx:0 rx:0
+2: uart:unknown port:00000000 irq:0
+3: uart:unknown port:00000000 irq:0
+### Network read checks
+huart0: error fetching interface information: Device not found
+cat: /sys/class/net/huart0/operstate: No such file or directory
+### TMT related system unit names
+  sys-devices-platform-fc1a0000.ehci-usb3-3\x2d1-3\x2d1.3-3\x2d1.3:1.0-net-huart10.device                              loaded    active     plugged      AX88_772
+  sys-subsystem-net-devices-huart10.device                                                                             loaded    active     plugged      AX88_772
+  target_view.service                                                                                                  loaded    inactive   dead         TargetView
+  target_view.socket                                                                                                   loaded    active     listening    TargetView Socket
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+
+### Service incident during investigation, selected kernel lines
+[0-21071.0147] [kpi_fault_info] [k] 1 -> p:0xb5824c4a l:0x00000001 th:TIFSDaemon pro:TIFSDaemon ty:SIGSEGV pgid:759
+[0-21071.0156] [Extended-Mincore] do_minimal_core called for signal 11 and comm TIFSDaemon and group_leader_comm TIFSDaemon
+
+### After automatic restart, same boot. Selector and SDK mode after log hash
+0893c57d-6e4f-48d0-b4d4-638670efa6e6
+21117.84 74602.10
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612220925
+MainPID=1309
+Result=success
+NRestarts=1
+ActiveState=active
+SubState=running
+873a18cf13902943da18dede99a3ee87d960cd141b15a03306b024b321fdf18f  /opt/media/USBDriveA1/Dtvlog.TIFSDaemon.759_perf.txt
+0
+[system] db/sdk/develop/mode = Int32: 1
+eth0  huart10  lo  p2p0  wlan0
+2 bytes 2026-12-21 10:31:15.000000000 -0800 /opt/etc/HyperUART_IP_Addr
+down
+5001
+0893c57d-6e4f-48d0-b4d4-638670efa6e6

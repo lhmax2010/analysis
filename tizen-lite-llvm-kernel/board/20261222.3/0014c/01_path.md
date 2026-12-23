@@ -7,6 +7,8 @@ sdb -s 192.168.108.26:26101 root on
 sdb -s 192.168.108.26:26101 root off
 ```
 
+The [Visual TMT guide follow-up](05_visual_tmt.md) identifies the Factory key, the handler and the observed selector value.
+
 ## Startup and configuration
 
 **On this image HyperUART uses USB Ethernet.** The live AX88772A (USB 0b95:772a) binds to `asix` and appears as `huart10`, down. The startup scripts look for `huart0`. The board has two separate 16550A ports on the platform `of_serial` driver, with console output on ttyS0. The HyperUART scripts do not open these TTYs.
