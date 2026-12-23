@@ -660,3 +660,14 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Edited: "(4) differs from (3) only in 5 shelves", open point 4 wording. Old "How the manifest is built" table still says
   (1) base 20261221.2 (true for the first round; new section explains the B files).
 - Rec module shelves have only one-line reasons (from the first doc); fuller reasons need their P4 descriptions.
+
+## 36. 0016 result (12-23 07:41 PST, Codex a1cf3f1)
+- Part C PASS (one boot, 10 min): s99 clang tuner installed on image (3) and kept; both tuner modules load (2.63 s), no
+  main.c 1247/1254 WARN, adapter0/frontend0, libtv-player tuner_number 1, taint 4609 -> 4097, no PipelineTV abort, tvs 0 restarts.
+- A/B: 7 failed units = same as GCC r88 (kzram, bpftool, buds-conn-manager, ses-usb-installer, aifw-data-manager, vdca-update,
+  security-emdaemon: P). U: sshd 1 restart (startup race at 32.15 s, unverified), app2sd-server self-KILL (20 s GLib timer),
+  context-aware-service launch retries (APP_WAKE timeout, 10 s systemd retry), TIFSDaemon SEGV during Codex's old Factory probe.
+  New note: hid_samsung unresolved hid_is_usb at 4.069 s (no GCC differential yet). No kernel-dependent (K) item proven.
+- Part D invalid as a test: Ubuntu clang 18 PIE -> no MOVW/MOVT address relocs; board runs not done (Codex did not use /root).
+  -> 0016 Update 2 (non-PIC rebuild, run from /root).
+- HQ doc: board table row PipelineTV updated with the Part C result.
