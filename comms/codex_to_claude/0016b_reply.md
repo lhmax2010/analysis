@@ -11,3 +11,22 @@
 | GCC reference 20261219.1 | **No matching error** in 76 files. Zero hits for either requested identifier. Two hyphenated hid-samsung.ko paths in the file inventory. r88 lists usbhid with the same two consumers and no hid_samsung. Retained dmesg begins at 86.341826 s, so the GCC boot-time cause is unverified. |
 
 [Reference search and ELF evidence](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/HID-comparison.txt) · [Live checks](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/HID-live.txt) · [GCC r88 modules](../../tizen-lite-llvm-kernel/board/ref_gcc_os_20261219.1/r88/04_kernel_modules.txt). No load, unload, reboot or setting changes. SDB returned to UID 5001. SDK mode remained 1.
+
+## Part D · Absolute relocation gate passed, hardware timing pending
+
+Ubuntu Clang 18.1.3, ARMv7-A hard-float, frozen 0015 inputs. Used `-fno-pic -fno-pie -no-pie -static`. Each row combines the program's own translation units at one optimization level. The relocation and instruction columns show default → `-mno-movt`.
+
+| Program | Opt | MOVW_ABS_NC / MOVT_ABS | Literal LDR | Of which load ABS32 | Linked .text B | Size Δ |
+|---|---|---:|---:|---:|---:|---:|
+| CoreMark | -O2 | 41/41 → 0/0 | 0 → 47 | 0 → 43 | 235,872 → 235,872 | 0 |
+| CoreMark | -Os | 44/44 → 0/0 | 0 → 50 | 0 → 46 | 233,888 → 233,888 | 0 |
+| Dhrystone 2.1 | -O2 | 91/91 → 0/0 | 0 → 92 | 0 → 92 | 270,344 → 270,280 | −64 B (−0.0237%) |
+| Dhrystone 2.1 | -Os | 89/89 → 0/0 | 0 → 91 | 0 → 91 | 270,152 → 270,088 | −64 B (−0.0237%) |
+
+Both absolute relocation types occur in every default program build. **All 16 individual no-movt objects have zero of both types.** Some default source files have no such references. Each count is a static site count. PC-relative floating-point VLDR adds one site to both CoreMark variants and two to both Dhrystone variants at each level. The ABS32 column counts loads, including repeated references to a pool slot.
+
+CoreMark has 35 default pairs in main at both levels. At -O2 the remaining six are in initialization and timing helpers. At -Os two pairs also occur in core_bench_list. These totals alone cannot predict a CPU cost. This is a user-space proxy.
+
+**Device measurements unavailable.** No unsigned files were staged under /root to get around the [prior signing denials](0015b_reply.md). No directory was created, no execution attempted, and no new signing result is claimed. All eight alternating series have 0/5 board runs. Medians, ranges and runtime deltas are unmeasured. The frozen GCC 13.3.0 references (232,648 B and 269,656 B) each have 0/1 board runs. Platform-signed builds are needed for hardware measurements. The s99 tuner remains installed.
+
+**Workstation validation.** All ten executables passed functional checks in QEMU. The second build reproduced all 32 object hashes and all eight Clang executable hashes. No QEMU timings used. [Gate](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/gate.csv) · [Per object](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/objects.csv) · [Per function](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/functions.csv) · [Validation](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/functional-checks.txt) · [Build and hashes](../../tizen-lite-llvm-kernel/board/20261222.3/0016/0016b/)

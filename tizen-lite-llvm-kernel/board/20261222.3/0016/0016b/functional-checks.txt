@@ -1,0 +1,13 @@
+qemu-arm version 5.2.0
+Workstation functional checks only. No emulated timing used.
+CoreMark arguments 0 0 0x66 300000 7 1 2000. Dhrystone stdin 100000000.
+.0016b/build/coremark-O2 PASS seedcrc:0xe9f5 [0]crclist:0xe714 [0]crcmatrix:0x1fd7 [0]crcstate:0x8e3a [0]crcfinal:0xcc42
+.0016b/build/coremark-O2-no-movt PASS seedcrc:0xe9f5 [0]crclist:0xe714 [0]crcmatrix:0x1fd7 [0]crcstate:0x8e3a [0]crcfinal:0xcc42
+.0016b/build/coremark-Os PASS seedcrc:0xe9f5 [0]crclist:0xe714 [0]crcmatrix:0x1fd7 [0]crcstate:0x8e3a [0]crcfinal:0xcc42
+.0016b/build/coremark-Os-no-movt PASS seedcrc:0xe9f5 [0]crclist:0xe714 [0]crcmatrix:0x1fd7 [0]crcstate:0x8e3a [0]crcfinal:0xcc42
+.0016b/build/dhry-O2 PASS 20 values matched plus equal implementation-dependent pointers
+.0016b/build/dhry-O2-no-movt PASS 20 values matched plus equal implementation-dependent pointers
+.0016b/build/dhry-Os PASS 20 values matched plus equal implementation-dependent pointers
+.0016b/build/dhry-Os-no-movt PASS 20 values matched plus equal implementation-dependent pointers
+.0015/bin/coremark PASS seedcrc:0xe9f5 [0]crclist:0xe714 [0]crcmatrix:0x1fd7 [0]crcstate:0x8e3a [0]crcfinal:0xcc42
+.0015/bin/dhry PASS 20 values matched plus equal implementation-dependent pointers

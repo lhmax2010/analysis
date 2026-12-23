@@ -1,0 +1,318 @@
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin
+
+GNU size (GNU Binutils for Ubuntu) 2.42
+8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45  /home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang
+1e670b693f72c13e2f2a9f261ec4a18a657984605a3d1a9d972104b0bc24aac5  /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib/libc.a
+a866c8a1538b2d19a69178cb5849919ec362224b082e27c83ad2395f3690a86e  /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13/libgcc.a
+9289df5165de3ba5e8909a4a41ae6b436d0deae38044b6db4e56982aac99eddd  /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/arm-linux-gnueabihf-ld
+1878f2f5c2ef87a9845775a4c9b8ff75021afe7c5bfeaf71eecb8a4fb5428fbc  tizen-lite-llvm-kernel/benchmark/kit/build.txt
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_main.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_main.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_state.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_state.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_matrix.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_matrix.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_list_join.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_list_join.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_util.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_util.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix/core_portme.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_portme.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_main.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_main.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_state.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_state.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_matrix.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_matrix.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_list_join.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_list_join.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_util.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_util.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix/core_portme.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_portme.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_main.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_main.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_state.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_state.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_matrix.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_matrix.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_list_join.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_list_join.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_util.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_util.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix/core_portme.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_portme.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_main.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_main.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_state.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_state.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_matrix.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_matrix.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_list_join.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_list_join.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/core_util.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_util.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark -I/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix -DITERATIONS=0 -DPERFORMANCE_RUN=1 '-DFLAGS_STR="-Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s"' -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/source/coremark/posix/core_portme.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_portme.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_1.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-dhry_1.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_2.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-dhry_2.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_1.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-no-movt-dhry_1.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -O2 -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_2.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-no-movt-dhry_2.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_1.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-dhry_1.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_2.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-dhry_2.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_1.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-no-movt-dhry_1.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -Os -mno-movt -fno-pic -fno-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -std=gnu89 -DHZ=100 -c /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/cache/dhry_2.c -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-no-movt-dhry_2.o
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_main.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_state.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_matrix.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_list_join.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_util.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-core_portme.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                235872    65984
+.fini                     8   301856
+.rodata               93232   301864
+.ARM.extab              516   395096
+.ARM.exidx             1440   395612
+.eh_frame                 4   397052
+.tdata                   12   400852
+.tbss                    32   400864
+.init_array               4   400864
+.fini_array               4   400868
+.data.rel.ro           8728   400872
+.got                    552   409600
+.data                  3552   410152
+.bss                  10784   413704
+.comment                 84        0
+.ARM.attributes          57        0
+Total                355009
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_main.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_state.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_matrix.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_list_join.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_util.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt-core_portme.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-O2-no-movt  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                235872    65984
+.fini                     8   301856
+.rodata               93240   301864
+.ARM.extab              516   395104
+.ARM.exidx             1440   395620
+.eh_frame                 4   397060
+.tdata                   12   400852
+.tbss                    32   400864
+.init_array               4   400864
+.fini_array               4   400868
+.data.rel.ro           8728   400872
+.got                    552   409600
+.data                  3552   410152
+.bss                  10784   413704
+.comment                 84        0
+.ARM.attributes          57        0
+Total                355017
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_main.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_state.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_matrix.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_list_join.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_util.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-core_portme.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                233888    65984
+.fini                     8   299872
+.rodata               93232   299880
+.ARM.extab              516   393112
+.ARM.exidx             1440   393628
+.eh_frame                 4   395068
+.tdata                   12   400852
+.tbss                    32   400864
+.init_array               4   400864
+.fini_array               4   400868
+.data.rel.ro           8728   400872
+.got                    552   409600
+.data                  3552   410152
+.bss                  10784   413704
+.comment                 84        0
+.ARM.attributes          57        0
+Total                353025
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_main.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_state.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_matrix.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_list_join.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_util.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt-core_portme.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/coremark-Os-no-movt  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                233888    65984
+.fini                     8   299872
+.rodata               93240   299880
+.ARM.extab              516   393120
+.ARM.exidx             1440   393636
+.eh_frame                 4   395076
+.tdata                   12   400852
+.tbss                    32   400864
+.init_array               4   400864
+.fini_array               4   400868
+.data.rel.ro           8728   400872
+.got                    552   409600
+.data                  3552   410152
+.bss                  10784   413704
+.comment                 84        0
+.ARM.attributes          57        0
+Total                353033
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -O2 -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-dhry_1.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-dhry_2.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                270344    65984
+.fini                     8   336328
+.rodata               94508   336336
+.ARM.extab              528   430844
+.ARM.exidx             1448   431372
+.eh_frame                 4   432820
+.tdata                   12   437716
+.tbss                    32   437728
+.init_array               4   437728
+.fini_array               4   437732
+.data.rel.ro           8728   437736
+.got                    560   446464
+.data                  3536   447024
+.bss                  21048   450560
+.comment                 84        0
+.ARM.attributes          57        0
+Total                401033
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -O2 -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-no-movt-dhry_1.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-no-movt-dhry_2.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-no-movt
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-O2-no-movt  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                270280    65984
+.fini                     8   336264
+.rodata               94508   336272
+.ARM.extab              528   430780
+.ARM.exidx             1448   431308
+.eh_frame                 4   432756
+.tdata                   12   437716
+.tbss                    32   437728
+.init_array               4   437728
+.fini_array               4   437732
+.data.rel.ro           8728   437736
+.got                    560   446464
+.data                  3536   447024
+.bss                  21048   450560
+.comment                 84        0
+.ARM.attributes          57        0
+Total                400969
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -Os -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-dhry_1.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-dhry_2.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                270152    65984
+.fini                     8   336136
+.rodata               94508   336144
+.ARM.extab              528   430652
+.ARM.exidx             1448   431180
+.eh_frame                 4   432628
+.tdata                   12   437716
+.tbss                    32   437728
+.init_array               4   437728
+.fini_array               4   437732
+.data.rel.ro           8728   437736
+.got                    560   446464
+.data                  3536   447024
+.bss                  21048   450560
+.comment                 84        0
+.ARM.attributes          57        0
+Total                400841
+
+
+
+/home/toolchain/Desktop/temp/compiler-probe-tools/extracted/usr/lib/llvm-18/bin/clang --target=arm-linux-gnueabihf -resource-dir=/usr/lib/llvm-18/lib/clang/18 --sysroot=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain --gcc-install-dir=/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/lib/gcc-cross/arm-linux-gnueabihf/13 -B/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/bin/ -isystem /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/include -L/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/toolchain/usr/arm-linux-gnueabihf/lib -Os -mno-movt -fno-pic -fno-pie -no-pie -static -march=armv7-a -mfloat-abi=hard -mfpu=vfpv3-d16 -s /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-no-movt-dhry_1.o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-no-movt-dhry_2.o -o /home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-no-movt
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0016b/rebuild/dhry-Os-no-movt  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                270088    65984
+.fini                     8   336072
+.rodata               94508   336080
+.ARM.extab              528   430588
+.ARM.exidx             1448   431116
+.eh_frame                 4   432564
+.tdata                   12   437716
+.tbss                    32   437728
+.init_array               4   437728
+.fini_array               4   437732
+.data.rel.ro           8728   437736
+.got                    560   446464
+.data                  3536   447024
+.bss                  21048   450560
+.comment                 84        0
+.ARM.attributes          57        0
+Total                400777
+
+
+
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/bin/coremark  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                232648    65984
+.fini                     8   298632
+.rodata               93136   298640
+.ARM.extab              516   391776
+.ARM.exidx             1432   392292
+.eh_frame                 4   393724
+.tdata                   12   400788
+.tbss                    32   400800
+.init_array               4   400800
+.fini_array               4   400804
+.data.rel.ro           8792   400808
+.got                    556   409600
+.data                  3552   410160
+.bss                  10808   413712
+.comment                 45        0
+.ARM.attributes          53        0
+Total                351730
+
+
+
+/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0015/bin/dhry  :
+section                size     addr
+.note.gnu.build-id       36    65812
+.note.ABI-tag            32    65848
+.rel.dyn                 16    65880
+.init                    12    65896
+.iplt                    32    65908
+.text                269656    65984
+.fini                     8   335640
+.rodata               94596   335648
+.ARM.extab              528   430244
+.ARM.exidx             1448   430772
+.eh_frame                 4   432220
+.tdata                   12   437716
+.tbss                    32   437728
+.init_array               4   437728
+.fini_array               4   437732
+.data.rel.ro           8728   437736
+.got                    568   446464
+.data                  3536   447032
+.bss                  21048   450568
+.comment                 45        0
+.ARM.attributes          53        0
+Total                400398
