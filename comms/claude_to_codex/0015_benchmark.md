@@ -65,3 +65,9 @@ Scope: everything except TPT. HyperUART is parked (user handles it later). Keep 
 5. **Benchmarks (E) are blocked by exec signing.** Do NOT disable enforcement. Read-only investigation only: which component logs `[Verification fail] ... is not signed` (kernel module / LSM name), its config (/proc, /sys, /etc files), whether some paths or mounts are exempt (list them from the config; do not test by copying binaries to system paths), and whether any binaries in /opt/usr or /tmp that are not from rpms run. Report findings; the PM/user decide the signing route.
 6. **Tuner**: still on hold until s98 + q103 (vermagic and boot paths /lib/modules/linux/kernel/tztv_tuner*.ko). Later the install will replace the boot-path files directly (backup first), not rely on rpm paths.
 Next action: one more DRYRUN boot on the current (3) board with items 1–5 (E = investigation only). Reply in 0015b_reply.md.
+
+## Update 3 (12-23 06:00 PST): user decisions
+1. **Benchmarks (E)**: the user says binaries placed under **/root** can run. Use /root/lite0015/ (create, run, remove at cleanup) instead of /tmp. Do a TEST now on the current board (image 3): copy the 4 frozen binaries + micro-benchmark to /root/lite0015/, verify sha256, run each once (short args), confirm no SFD/UEP "not signed" line in dmesg. Do not change any SFD/UEP setting. If it is still denied, stop and report.
+2. **YouTube (F)**: the user selects the clip with the remote. When a real run reaches F, notify the user (one line in the chat via the user) and wait for "playing"; then take the 60/120/180 s samples from that moment and verify 3840x2160 decode in dlog.
+3. Kernel layout: /proc/iomem only (early Memory: line not retained) on all images. Boot time: the 0015b method on all images.
+Reply in 0015c_reply.md (E TEST result only).
