@@ -1,0 +1,54 @@
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x6.sh | cut -c1-12   # expect ee1b40629830
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x6.sh 2>&1 | tee /tmp/x6.out
+ee1b40629830
+== 10.1-base snapshots (23): ... 20261117.2 20261118.1 20261123.1 20261126.1 20261130.2 20261208.3 20261211.3 20261214.2
+   -- 20261208.3
+      armv7l: clang-19.1.4-1.1  clang-accel-armv7l-0.4-1.1  clang-accel-x86_64-armv7l-0.4-1.1  llvm-19.1.4-1.1  llvm-mlgo-compiler-20.0.0-1.1  qemu-accel-armv7l-0.4-1.1  qemu-accel-x86_64-armv7l-0.4-1.1
+      files clang-accel-armv7l: /emul/usr/bin/clang-19
+      files clang-accel-x86_64-armv7l: /emul/usr/bin/clang-19
+      x86_64: clang-19.1.4-1.2  llvm-19.1.4-1.2  llvm-mlgo-compiler-20.0.0-1.1
+      builddata: build.xml buildlogs/ current.link ee91ec98ec7c5fc58e095649874e6776805c257ffe3dc6fdcca43c7354c146ce-build.conf manifest/
+      build.xml: 14 lines; llvm/qemu-accel: -
+   -- 20261211.3
+      armv7l: clang-19.1.4-1.1  clang-accel-armv7l-0.4-1.1  clang-accel-x86_64-armv7l-0.4-1.1  llvm-19.1.4-1.1  llvm-mlgo-compiler-20.0.0-1.1  qemu-accel-armv7l-0.4-1.1  qemu-accel-x86_64-armv7l-0.4-1.1
+      files clang-accel-armv7l: /emul/usr/bin/clang-19
+      files clang-accel-x86_64-armv7l: /emul/usr/bin/clang-19
+      x86_64: clang-19.1.4-1.2  llvm-19.1.4-1.2  llvm-mlgo-compiler-20.0.0-1.1
+      builddata: build.xml buildlogs/ current.link ee91ec98ec7c5fc58e095649874e6776805c257ffe3dc6fdcca43c7354c146ce-build.conf manifest/
+      build.xml: 14 lines; llvm/qemu-accel: -
+   -- 20261214.2
+      armv7l: clang-19.1.4-1.2  clang-accel-armv7l-0.4-1.2  clang-accel-x86_64-armv7l-0.4-1.2  llvm-19.1.4-1.2  llvm-mlgo-compiler-20.0.0-1.2  qemu-accel-armv7l-0.4-1.2  qemu-accel-x86_64-armv7l-0.4-1.2
+      files clang-accel-armv7l: /emul/usr/bin/clang-19
+      files clang-accel-x86_64-armv7l: /emul/usr/bin/clang-19
+      x86_64: clang-19.1.4-1.3  llvm-19.1.4-1.3  llvm-mlgo-compiler-20.0.0-1.2
+      builddata: build.xml buildlogs/ current.link ee91ec98ec7c5fc58e095649874e6776805c257ffe3dc6fdcca43c7354c146ce-build.conf manifest/
+      build.xml: 14 lines; llvm/qemu-accel: -
+== neon snapshots (24): ... 20261117.2 20261119.1 20261123.1 20261126.1 20261130.2 20261208.2 20261211.3 20261214.2
+   -- 20261214.2
+      armv7l: clang-19.1.4-1.2  clang-accel-armv7l-0.4-1.2  clang-accel-x86_64-armv7l-0.4-1.2  llvm-19.1.4-1.2  llvm-mlgo-compiler-20.0.0-1.2  qemu-accel-armv7l-0.4-1.2  qemu-accel-x86_64-armv7l-0.4-1.2
+      files clang-accel-armv7l: /emul/usr/bin/clang-19
+      files clang-accel-x86_64-armv7l: /emul/usr/bin/clang-19
+      x86_64: clang-19.1.4-1.3  llvm-19.1.4-1.3  llvm-mlgo-compiler-20.0.0-1.2
+      builddata: build.xml buildlogs/ current.link ee91ec98ec7c5fc58e095649874e6776805c257ffe3dc6fdcca43c7354c146ce-build.conf manifest/
+      build.xml: 14 lines; llvm/qemu-accel: -
+== source versions: neon 20261119.1 (X24UL base) vs our OBS base, armv7l
+   our snapshot 20261222.3; neon sources 441, ours 441
+   same version 436, different version 4, only neon 1, only ours 1
+   different: krb5(1.22.1|1.22.3) llvm(19.1.4|22.1.8) nss(3.109|3.132) qemu-linux-user(5.2.0|9.2.3)
+   only neon: llvm-mlgo-compiler
+   only ours: clang-contrib
+== Neon projects on our OBS
+   -- Tizen:10.0:Base:Neon: <title/> <person userid="Admin" role="bugowner"/> <person userid="chan.h.lee" role="bugowner"/> <person userid="chungki0201.woo" role="bugowner"/> <person userid="engr.kin" role="bugowner"/> <person userid="hariom1.p" role="bugowner"/> <person userid="samjy.kim" role="bugowner"/> <person userid="Admin" role="maintainer"/> <person userid="chan.h.lee" role="maintainer"/> <person userid="chungki0201.
+      packages: 446; llvm Version: Version:   19.1.4 ; last change of llvm: r3 | samjy.kim | 2025-09-30 04:57:53 | a422183a6377b30b1727e99d270018a1 | 19.1.4 | rq773
+      prjconf neon/fpu/opt lines: Optflags: armv7l %{__global_cflags} --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb|Optflags: armv7hl %{__global_cflags} --param=ssp-buffer-size=4 -mcpu=cortex-a53 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=hard -mthumb -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb|Optflags: aarch64 %{__global_cflags} -felim
+   -- Tizen:10.0:Base:Neon:Clone: <title/> <person userid="Admin" role="bugowner"/> <person userid="chan.h.lee" role="bugowner"/> <person userid="chungki0201.woo" role="bugowner"/> <person userid="engr.kin" role="bugowner"/> <person userid="hariom1.p" role="bugowner"/> <person userid="samjy.kim" role="bugowner"/> <person userid="Admin" role="maintainer"/> <person userid="chan.h.lee" role="maintainer"/> <person userid="chungki0201.
+      packages: 444; llvm Version: Version:   19.1.4 ; last change of llvm: r1 | Admin | 2025-06-16 00:51:24 | a7a50222e24bc13acf29a3438382d7b5 | 19.1.4 |
+      prjconf neon/fpu/opt lines: Optflags: armv7l %{__global_cflags} --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb|Optflags: armv7hl %{__global_cflags} --param=ssp-buffer-size=4 -mcpu=cortex-a53 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=hard -mthumb -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb|Optflags: aarch64 %{__global_cflags} -felim
+   -- Tizen:10.0:Base:Neon:build: <title>Tizen:10.0:Base:Neon:build</title> <person userid="Admin" role="bugowner"/> <person userid="boolwhee" role="bugowner"/> <person userid="Admin" role="maintainer"/> <person userid="boolwhee" role="maintainer"/> <person userid="deokyang.jin" role="maintainer"/> <repository name="standard"> <path project="Tizen:10.0:Base:Neon" repository="standard"/>
+      packages: 1; llvm Version:  ; last change of llvm:
+      prjconf neon/fpu/opt lines:
+   -- TIZEN:9.0:Base:Neon: <title/> <person userid="Admin" role="bugowner"/> <person userid="Admin" role="maintainer"/>
+      packages: 445; llvm Version: Version:   17.0.6 ; last change of llvm: r1 | Admin | 2025-06-14 06:05:37 | 1c825e1acea938cf389d4d7af9345b2b | 17.0.6 |
+      prjconf neon/fpu/opt lines:
+   -- ours Tizen:10.0:Base:Dev:LLVM prjconf neon/fpu/opt lines: Optflags: armv7l %{__global_cflags} --param=ssp-buffer-size=4 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=softfp -mthumb -Wp,-D__SOFTFP__ -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb|Optflags: armv7hl %{__global_cflags} --param=ssp-buffer-size=4 -mcpu=cortex-a53 -mtune=cortex-a53 -march=armv8-a+crc -mlittle-endian -mfpu=neon-vfpv4 -mfloat-abi=hard -mthumb -Wl,-O1 -Wl,--hash-style=gnu -Wa,-mimplicit-it=thumb|Optflags: aarch64 %{__global_cflags} -felim
+X6_DONE
