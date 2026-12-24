@@ -1,0 +1,106 @@
+94268d1cb1a2
+== neon clang-accel-x86_64-armv7l: armv7l/clang-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm
+   Requires: /bin/sh rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+   scripts: postinstall scriptlet (using /bin/sh): | /sbin/ldconfig | #CLANG_POSTIN# |
+   files (109): /emul /emul/usr /emul/usr/bin /emul/usr/bin/armv7l-tizen-linux-gnueabi-clang /emul/usr/bin/armv7l-tizen-linux-gnueabi-clang++ /emul/usr/bin/clang /emul/usr/bin/clang++ /emul/usr/bin/clang-19 /emul/usr/bin/clang-apply-replacements /emul/usr/bin/clang-change-namespace /emul/usr/bin/clang-check /emul/usr/bin/clang-cl /emul/usr/bin/clang-cpp /emul/usr/bin/clang-doc /emul/usr/bin/clang-extdef-mapping /emul/usr/bin/clang-format /emul/usr/bin/clang-include-cleaner /emul/usr/bin/clang-include-fixer /emul/usr/bin/clang-installapi /emul/usr/bin/clang-linker-wrapper /emul/usr/bin/clang-move /emul/usr/bin/clang-nvlink-wrapper /emul/usr/bin/clang-offload-bundler /emul/usr/bin/clang-offload-packager /emul/usr/bin/clang-pseudo
+   /emul/usr/bin/clang -> expected signatusomeone else is building the indfailed getting buffer for modulefailed writing i  Base source loocation offset:   Base identifie  Number of idenof identifiers:   Base macro ID:  Number
+   /emul/usr/bin/clang-19 -> expected signatusomeone else is building the indfailed getting buffer for modulefailed writing i  Base source loocation offset:   Base identifie  Number of idenof identifiers:   Base macro ID:  Number
+== baseA clang-accel-x86_64-armv7l: armv7l/clang-accel-x86_64-armv7l-0.4-2.9.armv7l.rpm
+   Requires: /bin/sh /bin/sh rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PartialHardlinkSets) <= 4.0.4-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+   scripts: postinstall scriptlet (using /bin/sh): | /sbin/ldconfig | mkdir -p /usr/lib/bfd-plugins && ln -sf /emul/usr/lib64/LLVMgold.so /usr/lib/bfd-plugins/LLVMgold.so | preuninstall scriptlet (using /bin/sh): | rm -f /usr/lib/bfd-plugins/LLVMgold.so |
+   files (115): /emul /emul/usr /emul/usr/bin /emul/usr/bin/armv7l-tizen-linux-gnueabi-clang /emul/usr/bin/armv7l-tizen-linux-gnueabi-clang++ /emul/usr/bin/clang /emul/usr/bin/clang++ /emul/usr/bin/clang-22 /emul/usr/bin/clang-apply-replacements /emul/usr/bin/clang-change-namespace /emul/usr/bin/clang-check /emul/usr/bin/clang-cl /emul/usr/bin/clang-cpp /emul/usr/bin/clang-doc /emul/usr/bin/clang-extdef-mapping /emul/usr/bin/clang-format /emul/usr/bin/clang-include-cleaner /emul/usr/bin/clang-include-fixer /emul/usr/bin/clang-installapi /emul/usr/bin/clang-linker-wrapper /emul/usr/bin/clang-move /emul/usr/bin/clang-nvlink-wrapper /emul/usr/bin/clang-offload-bundler /emul/usr/bin/clang-offload-packager /emul/usr/bin/clang-query
+   /emul/usr/bin/clang -> clang version 19.1.7 (/home/runner/work/llvm-project/llvm-project/clang cd708029e0b2869e80abe31ddb175f7c35361f90)
+   /emul/usr/bin/clang-22 -> clang version 19.1.7 (/home/runner/work/llvm-project/llvm-project/clang cd708029e0b2869e80abe31ddb175f7c35361f90)
+== 3a BASE2027 qemu-accel spec @13584803
+   -- //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel/packaging/qemu-accel-aarch64.spec
+      37:Name:           qemu-accel
+      41:BuildRequires:  gcc-%{cross}
+      42:BuildRequires:  binutils-%{cross}
+      43:BuildRequires:  gcc-fortran
+      44:#BuildRequires:  expect
+      45:BuildRequires:  fdupes
+      46:BuildRequires:  gettext-runtime
+      47:BuildRequires:  gettext-tools
+      48:BuildRequires:  m4
+      50:BuildRequires:  vim
+      51:BuildRequires:  patchelf
+      52:BuildRequires:  elfutils
+      53:BuildRequires:  libxslt-tools
+      54:BuildRequires:  cmake
+      55:BuildRequires:  gawk
+      56:BuildRequires:  libstdc++
+      57:BuildRequires:  python libpython
+      58:BuildRequires:  python-xml
+      59:BuildRequires:  python-magic
+      60:BuildRequires:  python-rpm
+      61:BuildRequires:  python-ply
+      62:BuildRequires:  file
+      63:BuildRequires:  libasan
+      65:BuildRequires:  liblsan
+      67:BuildRequires:  icecream
+   -- //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel/packaging/qemu-accel-armv7l.spec
+      37:Name:           qemu-accel
+      41:BuildRequires:  gcc-%{cross}
+      42:BuildRequires:  binutils-%{cross}
+      43:BuildRequires:  gcc-fortran
+      44:#BuildRequires:  expect
+      45:BuildRequires:  fdupes
+      46:BuildRequires:  gettext-runtime
+      47:BuildRequires:  gettext-tools
+      48:BuildRequires:  m4
+      50:BuildRequires:  vim
+      51:BuildRequires:  patchelf
+      52:BuildRequires:  elfutils
+      53:BuildRequires:  libxslt-tools
+      54:BuildRequires:  cmake
+      55:BuildRequires:  gawk
+      56:BuildRequires:  libstdc++
+      57:BuildRequires:  python libpython
+      58:BuildRequires:  python-xml
+      59:BuildRequires:  python-magic
+      60:BuildRequires:  python-rpm
+      61:BuildRequires:  python-ply
+      62:BuildRequires:  file
+      63:BuildRequires:  libasan
+      65:BuildRequires:  liblsan
+      67:BuildRequires:  icecream
+   -- //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel/packaging/qemu-accel-riscv64.spec
+      37:Name:           qemu-accel
+      41:BuildRequires:  gcc-%{cross}
+      42:BuildRequires:  binutils-%{cross}
+      43:BuildRequires:  gcc-fortran
+      44:#BuildRequires:  expect
+      45:BuildRequires:  fdupes
+      46:BuildRequires:  gettext-runtime
+      47:BuildRequires:  gettext-tools
+      48:BuildRequires:  m4
+      50:BuildRequires:  vim
+      51:BuildRequires:  patchelf
+      52:BuildRequires:  elfutils
+      53:BuildRequires:  libxslt-tools
+      54:BuildRequires:  cmake
+      55:BuildRequires:  gawk
+      56:BuildRequires:  libstdc++
+      57:BuildRequires:  python libpython
+      58:BuildRequires:  python-xml
+      59:BuildRequires:  python-magic
+      60:BuildRequires:  python-rpm
+      61:BuildRequires:  python-ply
+      62:BuildRequires:  file
+      63:BuildRequires:  libasan
+      65:BuildRequires:  liblsan
+      67:BuildRequires:  icecream
+== 3b llvm-22 spec @14598561: packages
+   52:Name:      llvm
+   111:%package devel
+   119:%package static-devel
+   127:%package -n libllvm
+   133:%package -n clang
+   147:%package -n clang-devel
+   155:%package -n lldb
+   165:%package -n lldb-devel
+   172:%package -n compiler-rt
+   178:%package -n libomp
+   184:%package -n libomp-devel
+   190:%package -n python-clang
+X4_DONE
