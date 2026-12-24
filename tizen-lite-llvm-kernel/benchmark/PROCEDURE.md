@@ -40,6 +40,17 @@ The board-side snippets below are sent through `sdb -s "$serial" shell` by the c
 
 In A and at both ends of each 60 s P2 window, collect `aul_window get_focused_pid`, its focused PID's `/proc/<pid>/comm`, `app_launcher -S` for the app ID and the first focused/visible entries from `aul_window foreach_window_stack`. Check video-decoder device opens with read-only `fuser /dev/videoN` and look for recent VDEC, video-plane and player events in dmesg and dlog. An open device alone cannot establish active decode. In A, use two `bms-service` CPU readings five seconds apart. Use the 60-second P2 readings for the streaming gate. On the first boot with the P2 windows recorded, a rate above 10% of one core in either window stops the board before its next boot. On later boots that rate invalidates the individual capture. Keep the receipts and skip E on a failed P1, failed P2 or a stopped streaming gate. The first-boot gate records a hold if bms-service CPU cannot be established.
 
+## Update 10 HDMI1 qualification
+
+Use the separately approved board-specific Update 10 command once before this cohort. Complete the read-only source, foreground, decoder and ten-second bms-service checks, then verify HDMI1 survives one unmeasured warm reboot. Stop on that board if it returns to another source. The exact command and result belong in the board reply. The measured collector checks `buxton2ctl get memory memory/eden/source/current_source` and `buxton2ctl get memory memory/system/source_type` in A and at both P2 endpoints. It records a missing key or tool alongside the read-only window and video evidence.
+
+After the persistence gate passes, use the fixed collector with the source gate and a separate output directory. Use the same serial parameter. The measured collector performs no key injection.
+
+```sh
+PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u7.py" \
+  --serial "$serial" --ready-hdmi1 --output-dir .r3/hdmi1
+```
+
 ## C, P2 and B
 
 Before every memory reading the collector records uptime, runs `echo 3 > /proc/sys/vm/drop_caches && sleep 5`, and records uptime again. The second uptime is the sample clock. Store actual times and flag delays. A flagged clock remains reviewable when the actual sample is inside the required C or B uptime window and the cache wait is at least 4.95 seconds.
