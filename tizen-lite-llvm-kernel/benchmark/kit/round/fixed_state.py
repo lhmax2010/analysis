@@ -94,15 +94,16 @@ def evaluate_p1(raw):
     return passed, uptime, method, faults, elapsed
 
 
-def p1(run, stage):
+def p1(run, stage, enforce=True):
     raw = sh(P1_READ)
     run.save(stage + '-P1-raw', raw)
     passed, uptime, method, faults, elapsed = evaluate_p1(raw)
     run.save(stage + '-P1', f'{"PASS" if passed else "FAIL"}\nuptime_s={uptime:.2f}\n'
              f'method={method}\nfault_count={faults}\n'
              + ''.join(f'pid={pid} elapsed_s={age:.2f}\n' for pid, age in elapsed))
-    if not passed:
+    if enforce and not passed:
         raise RuntimeError(stage + ' P1 failed: missing, recently restarted or faulted bt-service')
+    return passed
 
 
 def parse_p2(raw):
@@ -187,12 +188,22 @@ def evaluate_p2(first, last, boot_id):
     return not failed, '\n'.join(lines) + '\n'
 
 
-def p2(run, stage, start=None):
+def bms_cpu(summary):
+    row = next((line for line in summary.splitlines() if line.startswith('bms-service |')), '')
+    match = re.search(r'([0-9.]+)% of one core', row)
+    if match:
+        return float(match[1])
+    return 0.0 if 't0=absent | t1=absent' in row else None
+
+
+def p2(run, stage, start=None, observe_tv=None, enforce=True):
     if start is not None:
         run.wait(start)
     t_start = time.monotonic()
     first = sh(P2_READ, 25)
     run.save(stage + '-P2-t0', first)
+    if observe_tv:
+        observe_tv(run, stage + '-P2-t0')
     time.sleep(max(0, 60 - (time.monotonic() - t_start)))
     last = sh(P2_READ, 25)
     run.save(stage + '-P2-t1', last)
@@ -204,5 +215,8 @@ def p2(run, stage, start=None):
             okay = False
             summary = 'FAIL\n' + summary.split('\n', 1)[1] + f'P2 started outside the {start:.0f} s slot\n'
     run.save(stage + '-P2', summary)
-    if not okay:
+    if observe_tv:
+        observe_tv(run, stage + '-P2-t1')
+    if enforce and not okay:
         raise RuntimeError(stage + ' P2 failed; inspect the exact window and background CPU receipt')
+    return okay, bms_cpu(summary)

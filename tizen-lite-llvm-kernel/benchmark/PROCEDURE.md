@@ -2,7 +2,7 @@
 
 Use this procedure for KantSU2e and X24UL on the TV lab LAN. Update 7 applies from the next boot. The earlier R2 boots used the same timed A–G collection with the R2 counts 56,000 / 33,190,000 / 144,300 in their receipts and without P1/P2. Their workstation collector is preserved byte for byte at `c2046a5`.
 
-The board owner completes OOBE, confirms the intended image, and leaves the same input selected with no signal and no TV Plus or live TV. Keep the TV untouched through A–E. Use the remote for F after the collector cue. The procedures create receipts on the workstation. The only system actions during a run are the authorized warm reboot, SDB root restoration, temporary OUTPUT rules, cache drops and the owned benchmark files. Keep developer mode 1 and leave signing, the CPU stability monitor, Factory settings and package state as set by the owner.
+The board owner completes OOBE and confirms the intended image. For R3, Update 8b uses UserGuide opened by the owner before the round. Record the image's own foreground state after reboot. Keep the TV untouched through A–E. The no-signal input rule still applies to the earlier Update 7 path. Use the remote for F after the collector cue. The procedures create receipts on the workstation. The only system actions during a run are the authorized warm reboot, SDB root restoration, temporary OUTPUT rules, cache drops and the owned benchmark files. Keep developer mode 1 and leave signing, the CPU stability monitor, Factory settings and package state as set by the owner.
 
 ## Workstation commands
 
@@ -12,10 +12,10 @@ Run from the analysis checkout. Use Python 3.10 or newer and the standard SDB cl
 kit=tizen-lite-llvm-kernel/benchmark/kit
 serial=192.168.108.25:26101
 PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u7.py" \
-  --serial "$serial" --ready-no-signal
+  --serial "$serial" --ready-userguide --output-dir .r3
 ```
 
-Use `192.168.108.26:26101` for the other KantSU2e or `192.168.108.13:26101` for X24UL. The default capture root is `.r2/u7/<serial-with-underscore>/<BUILD_ID>`. Keep one root per cohort and retain all attempts there. The command runs one warm boot and records failed attempts. Repeat only with the owner’s stated ready/no-signal condition, to a maximum of five attempts or three valid timed boots per image. Each boot needs its own playback confirmation if the remote is available. A pending F call is tied to its boot ID.
+Use `192.168.108.26:26101` for the other KantSU2e or `192.168.108.13:26101` for X24UL. The R3 command writes under `.r3/<serial-with-underscore>/<BUILD_ID>`. Use `--ready-no-signal` and the default output path for the earlier Update 7 condition. Keep one root per cohort and retain all attempts there. The command runs one warm boot and records failed attempts. Repeat only under the same owner-approved TV condition, to a maximum of five attempts or three valid timed boots per image. Each boot needs its own playback confirmation if the remote is available. A pending F call is tied to its boot ID.
 
 The board-side snippets below are sent through `sdb -s "$serial" shell` by the collector. The transport wraps their output in gzip with a return-status marker. The commands are listed for review and troubleshooting. Run the collector once per planned attempt.
 
@@ -35,6 +35,10 @@ The board-side snippets below are sent through `sdb -s "$serial" shell` by the c
    Require a successful SDB reply and a nonzero exception counter before the DROP. Use the IPv6 rule only if ip6tables exists. Run `ping -c 2 -W 1 1.1.1.1` and check that the IPv4 DROP counted packets. Keep the original chain and default route intact. If isolation is rejected, roll back only these additions and flag the boot. Coordinate a common online condition across images with the PM before proceeding.
 5. Record DTS model/chip, `/proc/device-tree/{model,compatible}`, LVDS status and mode, eMMC name and SHA-256 of its CID and any readable serial. Check the expected hardware for the authorized target. For the two KantSU2e boards require the model and 807,608 KiB MemTotal match. Capture `lsmod`, `ls -ln /dev/dvb/adapter0/frontend0`, `systemctl --failed --no-pager --no-legend`, and `systemctl show '*.service' -p Id -p NRestarts --no-pager`. Read module hashes and vermagic from `/lib/modules/linux/kernel/tztv_tuner*.ko` and the tuner/kernel `rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n'` data. For KantSU2e require both fixed modules, frontend0, tuner VCS 14425620 and zero PipelineTV aborts. Verify the expected module section policy for the image as part of image preflight.
 6. Record package versions and install times as in G. For P1 record `cat /proc/uptime; ps -o pid,etimes,comm -p $(pidof bt-service); dmesg | grep -c 'kpi_fault_info.*bt-service'`. If pidof/etimes cannot supply elapsed time, scan the exact `bt-service` comm via `/proc/<pid>/stat`. Compute elapsed as uptime minus starttime divided by CLK_TCK. The shell and evaluator in [fixed_state.py](kit/round/fixed_state.py) record the method, PID, age and fault count. PASS requires a process started within 120 seconds of boot and zero matching faults.
+
+## Update 8b TV receipts
+
+In A and at both ends of each 60 s P2 window, collect `aul_window get_focused_pid`, its focused PID's `/proc/<pid>/comm`, `app_launcher -S` for the app ID and the first focused/visible entries from `aul_window foreach_window_stack`. Check video-decoder device opens with read-only `fuser /dev/videoN` and look for recent VDEC, video-plane and player events in dmesg and dlog. An open device alone cannot establish active decode. In A, use two `bms-service` CPU readings five seconds apart. Use the 60-second P2 readings for the streaming gate. A rate above 10% of one core in either window stops the board before its next boot. Keep the receipts and skip E on a failed P1, failed P2 or a stopped streaming gate. The first-boot gate records a hold if bms-service CPU cannot be established.
 
 ## C, P2 and B
 
@@ -90,7 +94,7 @@ After the timed capture, tell the owner F is ready. The owner selects `LXb3EKWsI
 
 ```sh
 PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u7.py" \
-  --serial "$serial" --playing
+  --serial "$serial" --playing --output-dir .r3
 ```
 
 [attended-f.py](kit/round/attended-f.py) anchors at confirmation uptime. It takes cache-dropped `vd_memps` and meminfo at +60/+120/+180 s, with a separate cache drop for the first verbose sample. Use `dlogutil -d -b main -v threadtime -t 15000 '*:V'` and its system-buffer counterpart, plus filtered video input and frame dimensions from dmesg. Review recent decoder evidence at all samples and flag any memory clock slip, downshift or continuity gap. A 3840×2160 output geometry by itself cannot prove the source. If the owner is unavailable or 2160p cannot be verified, keep F pending or record it as unverified. After F reapply isolation for the package/dump comparison, then restore the original rules again.

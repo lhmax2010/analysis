@@ -1,0 +1,127 @@
+"""Read-only TV focus, decoder evidence and bms-service CPU."""
+import re
+import time
+
+from collect import sh
+
+READ = r"""
+printf 'BOOT|'; cat /proc/sys/kernel/random/boot_id || exit 1
+printf 'UPTIME|'; cat /proc/uptime || exit 1
+read up rest </proc/uptime
+if command -v aul_window >/dev/null; then
+    result="$(aul_window get_focused_pid 2>&1)"
+    printf '%s\n' "$result"
+    pid="$(printf '%s\n' "$result" | sed -n 's/^\[get_focused_pid\] result: \([0-9][0-9]*\)$/\1/p' | head -n 1)"
+    if test -n "$pid" && test "$pid" -gt 0; then
+        printf 'FOCUS_PID|%s\n' "$pid"
+        if test -r "/proc/$pid/comm"; then printf 'FOCUS_COMM|'; cat "/proc/$pid/comm"; fi
+        if command -v app_launcher >/dev/null; then
+            app_launcher -S 2>/dev/null | awk -v id="($pid)" '$NF==id {print "FOCUS_APP|"$1}'
+        fi
+    fi
+    aul_window foreach_window_stack 2>/dev/null |
+        awk '/Process ID:|Visibility:|Is Focused:/ {print "WINDOW|"$0; if (++n==24) exit}'
+fi
+for node in /sys/class/video4linux/video*; do
+    test -r "$node/name" || continue
+    IFS= read -r name < "$node/name"
+    case "$name" in *-mfc-dec*|*vdec*) printf 'VDEC_NODE|/dev/%s|%s\n' "${node##*/}" "$name";; esac
+done
+if command -v fuser >/dev/null; then
+    for node in /sys/class/video4linux/video*; do
+        test -r "$node/name" || continue
+        IFS= read -r name < "$node/name"
+        case "$name" in
+            *-mfc-dec*|*vdec*)
+                users="$(fuser "/dev/${node##*/}" 2>/dev/null)"
+                rc=$?
+                printf 'VDEC_OPENS|/dev/%s|%s|%s\n' "${node##*/}" "$rc" "$users";;
+        esac
+    done
+else
+    echo 'VDEC_OPENS_UNAVAILABLE|fuser'
+fi
+if kernel="$(dmesg)"; then
+    echo 'VDEC_DMESG|read'
+    printf '%s\n' "$kernel" |
+        awk -v up="$up" 'match($0,/^\[[[:space:]]*[0-9]+\.[0-9]+\]/) {
+            t=substr($0,RSTART+1,RLENGTH-2)+0
+            if (up-t<=65 && t<=up+5) print
+        }' |
+        grep -Ei 'SOC_VDEC.*(DecodeFrame|video_info|rc!|stream.?on|stream.?off)|SOC_DRM_VIDEO.*(cur_frame|InHRes)' |
+        grep -Eiv 'https?://|token|cookie|authorization|account|secure_log' | cut -c1-320 |
+        tail -25 | sed 's/^/KERNEL_VIDEO|/'
+else
+    echo 'VDEC_DMESG|unavailable'
+fi
+if command -v dlogutil >/dev/null; then
+    for buf in main system; do
+        dlogutil -d -b "$buf" -v threadtime --start-from='now - 65' --end-to=now '*:V' 2>/dev/null |
+            grep -Ei '(bms-service|tv.?plus|slive|player|vdec|decoder).*(stream|video.?size|resolution|buffer|playing|playback)' |
+            grep -Eiv 'https?://|token|cookie|authorization|account|secure_log' | cut -c1-320 |
+            tail -20 | sed 's/^/PLAYER_LOG|/'
+    done
+fi
+true
+"""
+
+BMS_READ = r"""
+printf 'BOOT|'; cat /proc/sys/kernel/random/boot_id || exit 1
+printf 'UPTIME|'; cat /proc/uptime || exit 1
+printf 'HZ|'; getconf CLK_TCK || exit 1
+for pid in $(pidof bms-service 2>/dev/null); do
+    if IFS= read -r entry 2>/dev/null < "/proc/$pid/stat"; then
+        printf 'STAT|%s\n' "$entry"
+    fi
+done
+true
+"""
+
+
+def read_state(run, label):
+    data = sh(READ, 20)
+    run.save(label + '-TV', data)
+    if f'BOOT|{run.boot}' not in data.splitlines():
+        raise ValueError('TV evidence came from a different boot')
+    apps = [line.split('|', 1)[1] for line in data.splitlines() if line.startswith('FOCUS_APP|')]
+    if apps:
+        focus = ', '.join(apps)
+    else:
+        focus = next((line.split('|', 1)[1] for line in data.splitlines() if line.startswith('FOCUS_COMM|')),
+                     'unverified')
+    opened = any(re.match(r'VDEC_OPENS\|[^|]+\|0\|', line) for line in data.splitlines())
+    readable = any(re.match(r'VDEC_OPENS\|[^|]+\|[01]\|', line) for line in data.splitlines())
+    decoder = ('recent frame/decoder events' if 'KERNEL_VIDEO|' in data else
+               'no recent frame/decoder events' if 'VDEC_DMESG|read' in data else
+               'kernel video log unavailable')
+    clients = ('decoder device open' if opened else
+               'no decoder device open observed' if readable else 'decoder device opens unverified')
+    log = 'recent player events retained' if 'PLAYER_LOG|' in data else 'no matching recent player events'
+    run.save(label + '-TV-summary', f'foreground={focus}\nvideo={decoder}; {clients}\nplayer={log}\n')
+
+
+def measure_a(run, parse_proc):
+    read_state(run, 'A')
+    first = sh(BMS_READ, 10)
+    time.sleep(5)
+    last = sh(BMS_READ, 10)
+    for label, data in [('t0', first), ('t1', last)]:
+        run.save('A-bms-' + label, data)
+        if f'BOOT|{run.boot}' not in data.splitlines():
+            raise ValueError('A CPU probe changed boot')
+    secs = [float(re.search(r'(?m)^UPTIME\|([\d.]+)', raw)[1]) for raw in (first, last)]
+    hz = [int(re.search(r'(?m)^HZ\|(\d+)', raw)[1]) for raw in (first, last)]
+    samples = [{(p.pid, p.start): p.ticks for p in
+                (parse_proc(line[5:]) for line in raw.splitlines() if line.startswith('STAT|'))}
+               for raw in (first, last)]
+    if secs[1] <= secs[0] or hz[0] != hz[1] or hz[1] < 1:
+        raise ValueError('A CPU probe clocks are inconsistent')
+    before, after = samples
+    if before.keys() == after.keys():
+        delta = sum(after[pid] - before[pid] for pid in before)
+        value = f'{100 * delta / hz[1] / (secs[1] - secs[0]):.3f}%'
+        if not before:
+            value += ' (absent at endpoints)'
+    else:
+        value = 'unverified (PID set changed)'
+    run.save('A-bms', f't0={secs[0]:.2f} t1={secs[1]:.2f}\nbms-service={value}\n')

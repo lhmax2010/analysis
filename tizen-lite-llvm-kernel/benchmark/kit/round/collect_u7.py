@@ -9,9 +9,10 @@ import subprocess
 import sys
 
 import collect as c
-from fixed_state import p1, p2
+from fixed_state import Proc, p1, p2
 from r1 import Run, DEV, g, has_pipeline_abort
 from r1e import run_bench
+from tv_state import measure_a, read_state
 
 COUNTS = {'coremark': 56000, 'dhry': 33190000, 'whet': 144300}
 REVIEW = {'failed unit list changed', 'service restart counters increased; review G-nonzero'}
@@ -43,16 +44,32 @@ class FixedStateRun(Run):
 def measure(run):
     run.reboot()
     run.identity()
-    p1(run, 'A')
+    r3 = run.args.ready_userguide
+    if r3:
+        measure_a(run, Proc.parse)
+    first_p1 = p1(run, 'A', enforce=not r3)
+    observer = read_state if r3 else None
     with ThreadPoolExecutor(max_workers=1) as pool:
-        run.memory_cpu = pool.submit(p2, run, 'B', 540)
+        run.memory_cpu = pool.submit(p2, run, 'B', 540, observer, not r3)
         try:
             run.idle()
         finally:
             # Cancel if still queued. On transport loss, wait for the read-only probe to exit.
             run.memory_cpu.cancel()
-    p1(run, 'E')
-    p2(run, 'E')
+    second_p1 = p1(run, 'E', enforce=not r3)
+    second_p2 = p2(run, 'E', observe_tv=observer, enforce=not r3)
+    if r3:
+        first_p2 = run.memory_cpu.result()
+        rates = [first_p2[1], second_p2[1]]
+        high = any(rate is not None and rate > 10 for rate in rates)
+        status = 'STOP: bms-service exceeded 10% of one core' if high else (
+            'HOLD: bms-service CPU is unverified' if None in rates else 'PASS: no bms-service CPU above 10% observed')
+        run.save('R3-stream-gate', status + '\n' + f'B={rates[0]} E={rates[1]}\n')
+        if high or None in rates or not all((first_p1, second_p1, first_p2[0], second_p2[0])):
+            g(run)
+            if high or None in rates:
+                raise RuntimeError(status)
+            raise RuntimeError('P1 or P2 failed; E skipped')
     # Never begin a suite that could extend past A–E's 45-minute deadline.
     if run.state()[1] + 600 >= 2700:
         raise RuntimeError('insufficient time to finish E by uptime 45 min')
@@ -84,6 +101,8 @@ def connect(args):
     build = matches[0]
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', build):
         raise RuntimeError('Unexpected BUILD_ID format')
+    if args.expected_build is not None and args.expected_build != build:
+        raise RuntimeError(f'Expected {args.expected_build}, found {build}')
     args.build = build
     if c.sh('id -u; buxton2ctl get system db/sdk/develop/mode').splitlines()[-1] != DEV:
         raise RuntimeError('Board is not in the expected SDK developer mode')
@@ -95,9 +114,11 @@ def main():
     parser.add_argument('--serial', required=True)
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument('--ready-no-signal', action='store_true', help='Owner confirmed OOBE and matching no-signal input')
+    stage.add_argument('--ready-userguide', action='store_true', help='Owner opened UserGuide before R3 and left source unchanged')
     stage.add_argument('--playing', action='store_true', help='Owner confirmed playback at 2160p on the current boot')
     parser.add_argument('--output-dir', type=Path, default=Path('.r2/u7'))
     parser.add_argument('--bin-dir', type=Path, default=Path('.0015/bin'))
+    parser.add_argument('--expected-build', help='Require this BUILD_ID before issuing a reboot')
     args = parser.parse_args()
     boot, uptime = connect(args)
     folder = args.output_dir / args.serial.replace(':', '_') / args.build
@@ -123,6 +144,11 @@ def main():
     attempts = sorted(folder.glob('attempt-*'))
     if len(attempts) >= 5 or sum((p/'completed.txt').exists() for p in attempts) >= 3:
         raise RuntimeError('Stop: reached five attempts or three valid timed boots for this image')
+    if args.ready_userguide:
+        for prior in attempts:
+            receipt = prior/'R3-stream-gate.txt'
+            if receipt.exists() and receipt.read_text().startswith(('STOP', 'HOLD')):
+                raise RuntimeError(f'Update 8b stream gate has stopped this board: {receipt}')
     counts = folder/'counts.json'
     count_text = json.dumps(COUNTS, sort_keys=True) + '\n'
     if counts.exists() and counts.read_text() != count_text:
@@ -131,7 +157,10 @@ def main():
     args.counts = str(counts)
     args.out = str(folder / f'attempt-{len(attempts)+1:02d}')
     run = FixedStateRun(args)
-    run.save('before-operator', 'Operator confirmed initial setup and the unchanged no-signal input.\n')
+    if args.ready_userguide:
+        run.save('before-operator', 'Operator opened UserGuide before R3. Subsequent foreground state is observed without app or source actions.\n')
+    else:
+        run.save('before-operator', 'Operator confirmed initial setup and the unchanged no-signal input.\n')
     passed = False
     try:
         measure(run)
