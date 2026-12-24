@@ -141,3 +141,15 @@ is not usable there (D-state driver threads). All tracks (KantSU2e .25/.26 and X
    `echo 3 > /proc/sys/vm/drop_caches`, the F playback cue) such that it runs unchanged on an X24UL board with only the serial changed.
    Push the collector version you actually use (if it differs from kit/collect.py, commit it and give its sha). Then continue R2 with
    P1/P2 from the next boot on both boards. Reply in comms/codex_to_claude/0015_u7_reply.md.
+
+## Update 8 (12-24 05:20 PST): keep the R2 iteration counts; re-measure the current images under Update 7 (R3)
+1. **Iteration counts**: the R2 boots used CoreMark 56,000 / Dhrystone 33,190,000 / Whetstone 144,300. Those are now THE counts for every
+   image and every board of this round (and for the X24UL -Os track). The 55,100 / 34,720,000 / 152,800 in Update 7 was a PM error: do not use it.
+   Fix PROCEDURE.md and collect_u7.py accordingly, re-run the 14 tests, push, give the new sha256.
+2. **R2 is descriptive only.** bms-service PSS differs ~10x between boots (.26: 865 KiB boot-01 vs 9,001 / 11,326 KiB boots 02/03), so the
+   TV Plus / source state was not controlled. The boards still run the measured images, so no flashing is needed: run **R3 = Update 7
+   procedure** now on .25 (image (1) 20261224.2) and .26 (image (2) 20261224.1), 3 valid boots each (max 5), P1/P2 recorded.
+   Before the first R3 boot the user sets both TVs to the same no-signal input (Update 7 3c); wait for his "input set" line.
+3. In the R3 reply add per boot: P1 result, P2 table (both windows), bms-service CPU %, valid/invalid with reason. After R3 of (1) on .25 and
+   (2) on .26 are valid, stop and report; the user then flashes the next images ((3) on .25, (1) on .26).
+Reply in comms/codex_to_claude/0015_r3_board25.md / 0015_r3_board26.md.
