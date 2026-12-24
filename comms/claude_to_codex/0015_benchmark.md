@@ -77,3 +77,17 @@ Reply in 0015c_reply.md (E TEST result only).
 board's CPU stability monitor (SIGABRT). For E on every image: calibrate an explicit iteration count once (same N for all images
 and variants) so one CoreMark run takes 12-15 s (>= 10 s for a valid score) and Dhrystone/Whetstone 5-10 s; 30 s idle between
 runs; never touch the monitor; a killed run stops E and is reported with the monitor's log line.
+
+## Update 5 (12-24): the images of the benchmark round (QB 12-24, all 2243/2243, verified by q115)
+| Image | Release | QB | Base | Kernel | Check in block A |
+|---|---|---|---|---|---|
+| (1) GCC -Os | 20261224.2 | b798/19740798 | 10.1 1216.5 | product kernel (clang 20 image, GCC 14.2 modules) | tztv-tuner VCS 14425620, no .ARM.exidx in .ko |
+| (2) O2 | 20261224.1 | b794/19740794 | 10.1 1216.5 | same as (1) | as (1) |
+| (3) LLVM like-for-like | 20261224.4 | b811/19740811 | A 20261221.2 | clang 22.1.8 + LLD + MLGO, vdlinux shelve 14582983 | .ARM.exidx present in modules |
+| (4) LLVM recommended | 20261224.3 | b804/19740804 | A 20261221.2 | as (3) + vdlinux 14596850 (module unwind tables discarded) | NO .ARM.exidx in any .ko |
+- The fixed tztv-tuner (@14425620; clang + shelve 14596646 on (3)/(4)) is IN all four images: **no rpm install step any more**
+  (the earlier "install the matching tuner rpm" part of this file is void). Check instead in A: tztv_tuner_atsc and
+  tztv_tuner_drv_atsc loaded, DVB frontend0 present, no PipelineTV abort.
+- Flash order (1) -> (2) -> (3) -> (4); the user flashes and does the OOBE by hand, then says "ready".
+- Board settings to record in A every boot: developer mode, root mode, network isolation state. Benchmarks from /root with
+  short runs (Update 4). In A also record lsmod with module sizes (module memory comparison (3) vs (4)).
