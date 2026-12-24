@@ -91,3 +91,22 @@ runs; never touch the monitor; a killed run stops E and is reported with the mon
 - Flash order (1) -> (2) -> (3) -> (4); the user flashes and does the OOBE by hand, then says "ready".
 - Board settings to record in A every boot: developer mode, root mode, network isolation state. Benchmarks from /root with
   short runs (Update 4). In A also record lsmod with module sizes (module memory comparison (3) vs (4)).
+
+## Update 6 (12-24 07:12 KST / 12-23 23:12 PST): GO - two boards
+| Board | Image now | Next images (user flashes) |
+|---|---|---|
+| 192.168.108.25 | (1) GCC -Os 20261224.2 | (3) LLVM like-for-like 20261224.4, then (4) LLVM recommended 20261224.3 |
+| 192.168.108.26 | (2) O2 20261224.1 | (1) GCC -Os 20261224.2 again (cross-board reference) |
+Why: the main comparisons (1)-(3) and (3)-(4) stay on ONE board (.25); (1)-(2) is made on .26; (1) on both boards measures the
+board-to-board offset. Never compare numbers across boards except through that (1)/(1) pair.
+1. Block A on each board first, and record board identity: model, chip, RAM (MemTotal, dmesg Memory: line if kept), panel/resolution,
+   eMMC id (/sys/block/mmcblk0/device/cid or name), serial if readable, root mode, developer mode, image version
+   (/etc/info.ini or version.dat), kernel banner, tztv-tuner checks of Update 5. If .25 is not a KantSU2e board or its RAM differs
+   from .26, STOP and report before any measurement.
+2. Then the 3 boots per image of this file (blocks C, B, D, E, G) on both boards in parallel; E from /root with short runs
+   (Update 4, same N on all images), 30 s gaps; the benchmark binaries are the frozen 0015 kit (identical on all images).
+3. Block F (YouTube 4K) needs the user's remote: when a board reaches F, write one line in the reply file and tell the user
+   in your chat summary; do F for both boards together when he is there. Do not wait idle: continue the other blocks.
+4. Network isolation by iptables as in 0015b (re-insert after every boot), lsmod with sizes in A.
+Reply per board: comms/codex_to_claude/0015_r1_board25.md and 0015_r1_board26.md (raw under
+tizen-lite-llvm-kernel/benchmark/20261224/<image>/<board>/). Push after each completed boot.
