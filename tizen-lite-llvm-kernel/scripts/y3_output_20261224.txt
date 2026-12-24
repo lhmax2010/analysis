@@ -1,0 +1,52 @@
+sha256sum /home1/chengkai/vd_tree/llvmk/y3.py | cut -c1-12   # expect 4e453d0c02af
+python3 /home1/chengkai/vd_tree/llvmk/y3.py 2>&1 | tee /tmp/y3.out
+4e453d0c02af
+== 47 source packages with .ko in X24UL 1223.7 (src | .ko count | depot path@CL | how matched)
+EngineeringMode-driver  3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SECURITY/Security/EngineeringMode-driver/...@14488042       dir
+SZDrv   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/VDLinux_Module/SZDrv/...@14488042   dir
+SZDrv_core      3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/VDLinux_Module/SZDrv_core/...@14488042      dir
+bluetooth_modules       18      //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bt/modules-bt/...@14587772 vcs //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[I
+dlog-tv 4       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSTEM/System-fw/dlog-tv/...@14488042       dir
+exfat   6       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/VDLinux_Module/exfat/...@14488042   dir
+feature-config-driver   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/FEATURECONFIG/Feature-config/feature-config-driver/...@14488042     dir
+lwipc-modules   4       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSTEM/System-fw/lwipc-modules/...@14488042 dir
+performeter     1       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSTEM/Bootservice/performeter/...@14488042 dir
+pms_prd 3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSTEM/AT-HUB/pms_prd/...@14488042  dir
+sim-module      10      //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SECURITY/Security/sim-module/...@14577135   dir
+smart-deadlock-module   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/CSP/smart-deadlock-module/...@14488042      dir
+tee_test_suite  2       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SECURITY/secureos/tee-test/...@14524101     vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+trustzone-drivers       8       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SECURITY/secureos/trustzone-drivers/...@14488042    dir
+tztv-adnc       15      //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-adnc/...@14488042 dir
+tztv-audio-amp  7       //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-audio-amp/...@14582110   dir
+tztv-bootmode   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/bm/common/drivers/tztv-bootmode/...@14488042   dir
+tztv-eeprom     3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-eeprom/...@14488042       dir
+tztv-ethernet-switch    9       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-ethernet-switch/...@14488042      dir
+tztv-frc-tcon   15      //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-frc-tcon/...@14571799    dir
+tztv-hdmi-sw    9       //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-hdmi-sw/...@14567395     dir
+tztv-jackident  3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-jackident/...@14517737    dir
+tztv-kernel     391     //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux/...@14571061    vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-kfactory   4       //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-kfactory/...@14579699    dir
+tztv-media-mtk-alsa-tv  3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_alsa_mtk/...@14573863 vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-cec-tv   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_cec_mtk/...@14488042  vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-codec-tv 3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_codec_mtk/...@14573863        vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-core-tv  60      //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_core_mtk/...@14573863 vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-demod-tv 3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_demod_mtk/...@14547329        vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-drm-tv   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_drm_mtk/...@14568321  vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-extin-tv 3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_extin_mtk/...@14547329        vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-gpu-tv   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_gpu_mtk/...@14532526  vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-hdcp-tv  6       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_hdcp_mtk/...@14488042 vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-klog-tv  3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/ms_klog_mtk/...@14573863  vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-logo-tv  3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_logo_mtk/...@14573863 vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-mem-tv   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_mem_mtk/...@14488042  vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-misc-tv  3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_misc_mtk/...@14488042 vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-pq-tv    3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_pq_mtk/...@14552393   vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-media-mtk-tsd-tv   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SOC_VENDOR/MediaTek/device-drivers/tztv-media-mtk/mdp_tsd_mtk/...@14552393  vcs //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODU
+tztv-micom      3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-micom/...@14573362        dir
+tztv-proidiom   3       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-proidiom/...@14488042     dir
+tztv-system     3       //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-system/...@14566496      dir
+tztv-tuner      19      //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-tuner/...@14575229       dir
+wifi-driver-rtl8852du   6       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-driver-rtl8852du/...@14572148     dir
+wifi-drivers-LIC        6       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-drivers-LIC/...@14548549  dir
+wifi-drivers-MTK        18      //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-drivers-MTK/...@14557059  dir
+wifi-drivers-RTK        6       //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-drivers-RTK/...@14488042  dir
+Y3_DONE
