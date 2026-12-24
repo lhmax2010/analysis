@@ -703,3 +703,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - -mno-movt board proxy (0016b 477b6a0, non-PIC, 5 runs each, 30 s gaps): CoreMark -O2 -1.83% (ranges overlap), -Os +8.17%;
   Dhrystone -O2 -2.27% (wall -9.80%), -Os +4.64%. GCC frozen ref CoreMark 3,649.52/s, Dhrystone 1,950,473/s.
   Kernel is -O2 (CC_OPTIMIZE_FOR_PERFORMANCE) -> no gain, possible loss -> NOT in the recommended set; evaluated-and-rejected.
+- q115 (verified 12-23 22:13 PST): b798 1224.2 = (1) GCC -Os, b794 1224.1 = (2) O2 (kernel-devel gcc 14.2, no exidx),
+  b811 1224.4 = (3) like-for-like (clang 22.1.8 MLGO; exidx in 228/230 tztv-kernel-perf .ko = 149,936 B, pq-tv 25,696 B,
+  tuner 6,488 B), b804 1224.3 = (4) recommended (module.lds.h discard rule shipped; 0 exidx in tztv-kernel-perf, pq-tv
+  AND tuner -> works for external modules too; scripts/module.lds itself is not shipped, generated at module build).
+  All four: tztv-tuner VCS 14425620, vermagic "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ".
+- User 22:13: -mno-movt goes into the report as written (not in current set; conditional with kernel -Os), together with
+  the benchmark update.
