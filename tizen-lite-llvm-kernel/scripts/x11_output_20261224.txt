@@ -1,0 +1,73 @@
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x11.sh | cut -c1-12   # expect cba4db46f2f2
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x11.sh 2>&1 | tee /tmp/x11.out
+cba4db46f2f2
+== 1 gcc-contrib: ours vs //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/gcc-contrib @14301745
+   P4 latest: Change 14301745 on 2026/10/01 by shivang.sh@DEV-Shivang-sharma '[*KONA_ID]RQ261001-00471 [Requi'|Change 13642057 on 2026/05/04 by chan.h.lee@DEV-LINUX-99SERVER-chan.h.lee '[*KONA_ID]RQ260504-00150 gcc-co'|Change 13584803 on 2026/03/30 by seadmin@ADM-TIZEN-BRANCH 'Create BASE2027_Prj Snapshot : '|
+   HQ files 20, ours 22; differing:
+      gcc-contrib.changes                HQ MISSING      ours a7e14f384bb3
+      gcc-contrib.spec                   HQ f219e98739a5 ours 43f1b2f47d6d
+      _perforceinfo                      HQ MISSING      ours 829c620f3c55
+   -- diff gcc-contrib.spec (HQ < / ours >):
+      > VCS:            //TIZEN/[MAIN]/[BASE2026_Prj]/[INT]/VD_PKGS/gcc-contrib#vbs-gcc-contrib-20250714.182846-0-12989403
+== 2 our OBS gcc-contrib history and r5 -> r6 change
+   ----------------------------------------------------------------------------
+   r6 | prj_admin | 2026-12-21 09:11:13 | 6d35897e189040546868761544a4307e | 14.2.0 |
+
+   gcc-contrib: restore the GCC_LIBSUBDIR placeholder in gcc-force-options and gcc-force-options-only
+
+   r5 (10.1 sync) took both files from the tizen-10.1-base-standard_20261215.2 src.rpm. That src.rpm was written
+   after %install had run sed -i on %{SOURCE15}/%{SOURCE33}, so it carries the x86_64 path
+   /usr/lib64/gcc/x86_64-tizen-linux-gnu/14.2.0 instead of the placeholder. On armv7l collect2 was then not
+   wrapped, -Wl,--tizen-no-force-options reached ld, and org.tizen.tv.swu-trustzone failed with
+   'ld: unrecognized option --tizen-no-force-options' (4 Cosmos builds on base 20261219.1).
+   Both files are now identical to r4. Verified with local GBS on 20261219.1: gcc-warning-build-env gets
+   /usr/lib/gcc/armv7l-tizen-linux-gnueabi/14.2.0, and swu-trustzone @14397299 builds.
+
+   ----------------------------------------------------------------------------
+   r5 | prj_admin | 2026-12-16 03:53:53 | 20b3fb408fabd8de750749e266fce6f5 | 14.2.0 |
+
+   10.1 sync: gcc-contrib-14.2.0-1.1 from tizen-10.1-base-standard_20261215.2 src.rpm (phase 1, GCC base)
+
+   ----------------------------------------------------------------------------
+   r4 | prj_admin | 2026-11-04 12:58:53 | 829a542862137385c1f4cb23bae36e41 | 14.2.0 |
+
+   gcc-contrib: __spec_build_pre calls lto_build again, and LTO objects are fat (-ffat-lto-objects)
+
+   The build section of the GCC Base tizen_macros calls lto_build, which appends -flto to CFLAGS, CXXFLAGS and FFLAGS when build.conf sets _with_lto_full_build (or lists the package in lto_pkgs), except the packages in lto_
+
+   Every package that gets -flto also gets -ffat-lto-objects. A clang link passes the LTO plugin to ld only when -flto is on the link command itself, unlike gcc, which always passes its plugin. Without fat objects these lin
+
+   Build time, measured with gbs in the same build roots (openusd, from %prep to the end of the build): clang -flto 334 s, clang -flto -ffat-lto-objects 370 s, gcc with LTO 367 s, clang without LTO 127 s. For enlightenment
+
+   Checked by expanding __spec_build_pre in a Clang build root: -flto and -ffat-lto-objects for a normal package with clang and with gcc, nothing for a package in lto_uncompatible_pkgs. PLEASE CHECK
+   Index: gcc-force-options
+   ===================================================================
+   --- gcc-force-options (revision 5)
+   +++ gcc-force-options (revision 6)
+   @@ -127,7 +127,7 @@
+
+    GCC_REG_EXTRA='collect2'
+
+   -find -L /usr/lib64/gcc/x86_64-tizen-linux-gnu/14.2.0 -type f -a -perm -a=x -name "$GCC_REG_EXTRA" | while read tool; do
+   +find -L GCC_LIBSUBDIR -type f -a -perm -a=x -name "$GCC_REG_EXTRA" | while read tool; do
+        mv $tool $tool-real
+        cp $LD_TMP $tool
+    done
+   Index: gcc-force-options-only
+   ===================================================================
+   --- gcc-force-options-only (revision 5)
+   +++ gcc-force-options-only (revision 6)
+   @@ -194,7 +194,7 @@
+
+    GCC_REG_EXTRA='collect2'
+
+   -find -L /usr/lib64/gcc/x86_64-tizen-linux-gnu/14.2.0 -type f -a -perm -a=x -name "$GCC_REG_EXTRA" | while read tool; do
+   +find -L GCC_LIBSUBDIR -type f -a -perm -a=x -name "$GCC_REG_EXTRA" | while read tool; do
+        mv $tool $tool-real
+        cp $LD_TMP $tool
+    done
+== 3 clang-contrib binaries (ours 20261222.3)
+   binary clang-force-options.armv7l
+   cc__clang-force-options: /usr/bin/clang-force-options /usr/bin/clang-unforce-options /usr/lib/rpm/macros.clang_force
+      requires: /bin/bash /bin/sh /bin/sh rpm
+X11_DONE
