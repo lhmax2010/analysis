@@ -226,3 +226,14 @@ New fixed-state rule (replaces Update 7 3c / 8b for the TV state), identical for
    If sdb connects too late or the switch fails, the boot is invalid (kept, reported); the next boot follows the same rule.
 3. No other key, app start/stop or setting change. Record the rule and its commands in PROCEDURE.md (portable: code and device looked up per boot).
 4. Go: run R3 now on .25 (image (1)) and .26 (image (2)), 3 valid boots each, max 5, with collector 2279918. Stop after both are valid and report.
+
+## Update 12 (12-24 06:40 PST): P1 basis, and the X24UL netflix-app rule (from the X24UL track's verified r130 on .13)
+1. P1 (all boards): the dmesg ring is short on these images (on .13 a count of 3 at 180 s was 0 at 540 s in the same boot), so the
+   kpi_fault_info / RT-throttling counts only cover the last minutes. P1 PASS = bt-service etimes within 120 s of uptime (primary).
+   Keep the dmesg counts as supplementary records, and in A also record `journalctl -b -k | grep -c kpi_fault_info` if journal has kernel
+   lines (state which source you used). Update PROCEDURE.md.
+2. X24UL only (applies when the .13 round starts, not now): the preloaded netflix-app (HQ prebuilt app, invisible) uses 48-62% of one core
+   on HDMI1 with Internet on. In the first .13 boot check it under the OUTPUT DROP rule. If it still exceeds 10%:
+   netflix-app alone is exempt from the 10% rule on X24UL; record its CPU and thread names in every P2 window; it must be present in every
+   compared boot (boots without it are reported separately); report its CPU per image. Every other process keeps the 10% rule.
+3. The HDMI1 injection at the end of A (Update 11) is confirmed by the X24UL track: HDMI1 does not survive a reboot on .13 either.
