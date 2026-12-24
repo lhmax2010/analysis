@@ -136,7 +136,7 @@ def select_hdmi1(run):
 def measure(run):
     run.reboot()
     run.identity()
-    first_p1 = p1(run, 'A', enforce=False)
+    first_p1 = p1(run, 'A', enforce=False, require_fault_free=False, journal=True)
     select_hdmi1(run)
     with ThreadPoolExecutor(max_workers=1) as pool:
         run.memory_cpu = pool.submit(p2, run, 'B', 540, read_state, False)
@@ -144,7 +144,7 @@ def measure(run):
             run.idle()
         finally:
             run.memory_cpu.cancel()
-    second_p1 = p1(run, 'E', enforce=False)
+    second_p1 = p1(run, 'E', enforce=False, require_fault_free=False)
     second_p2 = p2(run, 'E', observe_tv=read_state, enforce=False)
     first_p2 = run.memory_cpu.result()
     rates = [first_p2[1], second_p2[1]]

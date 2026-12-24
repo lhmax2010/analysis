@@ -30,6 +30,15 @@ class Checks(unittest.TestCase):
         self.assertFalse(evaluate_p1(raw.replace('FAULTS|0','FAULTS|1') + stat(200, 'bt-service'))[0])
         self.assertFalse(evaluate_p1(raw)[0])
 
+    def test_update_12_preserves_faults_but_passes_on_age(self):
+        raw = '580.0 0\n100\nFAULTS|3\nMETHOD|ps etimes\n200 500 bt-service\n'
+        result = evaluate_p1(raw, require_fault_free=False)
+        self.assertTrue(result[0])
+        self.assertEqual(result[3], 3)
+        self.assertFalse(evaluate_p1(raw)[0])
+        self.assertFalse(evaluate_p1(raw.replace('500 bt-service', '400 bt-service'), require_fault_free=False)[0])
+        self.assertTrue(evaluate_p1(raw.replace('FAULTS|3','FAULTS|unavailable'), require_fault_free=False)[0])
+
     def test_cpu_threshold_kernel_exclusion_and_pid_reuse(self):
         old = snapshot(540, stat(21, 'bms-service', 0), stat(2, 'kworker', 0, flags=0x200000),
                        stat(90, 'sh'), stat(91, 'awk', ppid=90), stat(66, 'old', 1000))

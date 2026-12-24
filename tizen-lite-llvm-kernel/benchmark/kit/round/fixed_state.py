@@ -1,6 +1,7 @@
 """Read-only Update 7 process and CPU checks."""
 from dataclasses import dataclass
 import re
+import subprocess
 import time
 
 from collect import sh
@@ -9,8 +10,13 @@ TRACKED = ('netflix-app', 'UnifiedPlayer.dll', 'bms-service', 'primevideo')
 P1_READ = r"""
 cat /proc/uptime || exit 1
 getconf CLK_TCK || exit 1
-kernel_log="$(dmesg)" || exit 1
-printf 'FAULTS|%s\n' "$(printf '%s\n' "$kernel_log" | grep -c 'kpi_fault_info.*bt-service')"
+if kernel_log="$(dmesg 2>/dev/null)"; then
+    printf 'FAULTS|%s\n' "$(printf '%s\n' "$kernel_log" | grep -c 'kpi_fault_info.*bt-service')"
+    printf 'KPI_TOTAL|%s\n' "$(printf '%s\n' "$kernel_log" | grep -c 'kpi_fault_info')"
+    printf 'RT_THROTTLE|%s\n' "$(printf '%s\n' "$kernel_log" | grep -Eic 'RT throttling')"
+else
+    printf 'FAULTS|unavailable\nKPI_TOTAL|unavailable\nRT_THROTTLE|unavailable\n'
+fi
 pids="$(pidof bt-service 2>/dev/null)"
 if test -n "$pids" && result="$(ps -o pid,etimes,comm -p $pids 2>/dev/null)" &&
    printf '%s\n' "$result" | grep -Eq '^[[:space:]]*[0-9]+[[:space:]]+[0-9]+[[:space:]]+bt-service$'; then
@@ -21,6 +27,21 @@ else
         IFS= read -r entry < "$file" 2>/dev/null || continue
         case "$entry" in *' (bt-service) '*) printf 'STAT|%s\n' "$entry";; esac
     done
+fi
+true
+"""
+P1_JOURNAL = r"""
+if entry="$(journalctl -b -k --no-pager -o short-monotonic 2>&1)"; then
+    rows="$(printf '%s\n' "$entry" | grep -E '^\[[[:space:]]*[0-9]+\.[0-9]+\]')"
+    if test -n "$rows"; then
+        printf 'source=kernel journal for current boot\n'
+        printf 'kernel_lines=%s\n' "$(printf '%s\n' "$rows" | wc -l)"
+        printf 'kpi_fault_info_count=%s\n' "$(printf '%s\n' "$rows" | grep -c 'kpi_fault_info')"
+    else
+        printf 'source=kernel journal unavailable (no kernel lines)\n'
+    fi
+else
+    printf 'source=kernel journal query failed\n'
 fi
 true
 """
@@ -73,11 +94,12 @@ class Proc:
                    int(fields[11]) + int(fields[12]), int(fields[19]))
 
 
-def evaluate_p1(raw):
+def evaluate_p1(raw, require_fault_free=True):
     lines = raw.splitlines()
     uptime = float(lines[0].split()[0])
     tick_hz = int(lines[1])
-    faults = int(next(x.split('|')[1] for x in lines if x.startswith('FAULTS|')))
+    fault_text = next(x.split('|')[1] for x in lines if x.startswith('FAULTS|'))
+    faults = int(fault_text) if fault_text.isdigit() else None
     method = next(x.split('|')[1] for x in lines if x.startswith('METHOD|'))
     elapsed = []
     if method == 'ps etimes':
@@ -90,17 +112,26 @@ def evaluate_p1(raw):
             if line.startswith('STAT|'):
                 proc = Proc.parse(line[5:])
                 elapsed.append((proc.pid, uptime - proc.start / tick_hz))
-    passed = faults == 0 and bool(elapsed) and all(0 <= uptime - e <= 120 for _, e in elapsed)
+    passed = bool(elapsed) and all(0 <= uptime - e <= 120 for _, e in elapsed)
+    if require_fault_free:
+        passed = passed and faults == 0
     return passed, uptime, method, faults, elapsed
 
 
-def p1(run, stage, enforce=True):
+def p1(run, stage, enforce=True, require_fault_free=True, journal=False):
     raw = sh(P1_READ)
     run.save(stage + '-P1-raw', raw)
-    passed, uptime, method, faults, elapsed = evaluate_p1(raw)
+    passed, uptime, method, faults, elapsed = evaluate_p1(raw, require_fault_free)
     run.save(stage + '-P1', f'{"PASS" if passed else "FAIL"}\nuptime_s={uptime:.2f}\n'
-             f'method={method}\nfault_count={faults}\n'
+             f'method={method}\nfault_count={faults if faults is not None else "unavailable"}\n'
+             f'fault_source=current dmesg ring\nfault_count_is_gate={str(require_fault_free).lower()}\n'
              + ''.join(f'pid={pid} elapsed_s={age:.2f}\n' for pid, age in elapsed))
+    if journal:
+        try:
+            result = sh(P1_JOURNAL, 5)
+        except (RuntimeError, subprocess.TimeoutExpired) as error:
+            result = f'source=kernel journal unavailable ({type(error).__name__})\n'
+        run.save(stage + '-P1-journal', result)
     if enforce and not passed:
         raise RuntimeError(stage + ' P1 failed: missing, recently restarted or faulted bt-service')
     return passed
