@@ -1,7 +1,7 @@
 #!/bin/bash
 # x14 (sudo; changes only the failed s102c build root): find ALL kernel compile errors at once.
 # In the build root kept by the failed s102c, run the same in-tree kernel make (LLVM=1 LLVM_IAS=1, .config of X24UL debug already there)
-# with -k as the build user, and list every error (file:line + message) and the error count per file. Output stays on the server.
+# with -k as the build user (numeric uid:gid from the root's passwd), and list every error (file:line + message) and the error count per file. Output stays on the server.
 set -u
 [ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || { echo "STOP: not the LLVM Native Server"; exit 1; }
 ROOT=/home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel
@@ -10,7 +10,8 @@ sudo test -f $R$K/.config || { echo "STOP: no configured kernel tree in $R$K"; e
 echo "W $W  config: $(sudo grep -E '^CONFIG_(CC_VERSION_TEXT|MLGO)=' $R$K/.config | tr '\n' ' ')"
 for m in proc sys dev dev/pts; do mountpoint -q $R/$m || sudo mount --bind /$m $R/$m; done
 T0=$(date +%s)
-sudo chroot $R /bin/su abuild -s /bin/bash -c "cd $K && env LLVM=1 LLVM_IAS=1 make -k -j\$(nproc) > /tmp/x14_make.log 2>&1; echo \$? > /tmp/x14_rc"
+UG=$(sudo awk -F: '$1=="abuild"{print $3":"$4}' $R/etc/passwd); [ -n "$UG" ] || UG=0:0; echo "   build user uid:gid $UG"
+sudo chroot --userspec=$UG $R /bin/bash -c "export HOME=/home/abuild; cd $K && env LLVM=1 LLVM_IAS=1 make -k -j$(nproc) > /tmp/x14_make.log 2>&1; echo \$? > /tmp/x14_rc"
 for m in dev/pts dev sys proc; do mountpoint -q $R/$m && sudo umount $R/$m; done
 L=$R/tmp/x14_make.log; echo "make -k exit $(sudo cat $R/tmp/x14_rc)  minutes $(( ($(date +%s)-T0)/60 ))  log $L"
 echo "== errors per file"
