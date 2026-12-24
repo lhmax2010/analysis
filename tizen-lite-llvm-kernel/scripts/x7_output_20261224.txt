@@ -1,0 +1,90 @@
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x7.sh | cut -c1-12   # expect 607b9a36cfc1
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x7.sh "http://repos.vd.sec.samsung.net/bbs/tizen-rsa/tizen-10.1-base/standard/tizen-10.1-base-standard_20261223.5/" 2>&1 | tee /tmp/x7.out
+607b9a36cfc1
+== 1 ours http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261222.3/
+   armv7l: clang-22.1.8-19.2  clang-accel-armv7l-0.4-2.11  clang-accel-x86_64-armv7l-0.4-2.11  llvm-22.1.8-19.2  qemu-accel-armv7l-0.4-2.11  qemu-accel-x86_64-armv7l-0.4-2.11
+   x86_64: clang-22.1.8-19.2  llvm-22.1.8-19.2
+== 1 arg http://repos.vd.sec.samsung.net/bbs/tizen-rsa/tizen-10.1-base/standard/tizen-10.1-base-standard_20261223.5/
+   armv7l: clang-22.1.8-1.2  clang-accel-armv7l-0.4-1.1  clang-accel-x86_64-armv7l-0.4-1.1  llvm-22.1.8-1.2  llvm-mlgo-compiler-20.0.0-1.1  qemu-accel-armv7l-0.4-1.1  qemu-accel-x86_64-armv7l-0.4-1.1
+   x86_64: clang-22.1.8-1.2  llvm-22.1.8-1.2  llvm-mlgo-compiler-20.0.0-1.1
+== 2 neon 20261119.1 builddata/manifest: rpm_without_git.txt tizen-10.1-base-neon-standard_20261119.1_aarch64.xml tizen-10.1-base-neon-standard_20261119.1_armv7l.xml tizen-10.1-base-neon-standard_20261119.1_riscv64.xml tizen-10.1-base-neon-standard_20261119.1_x86_64.xml
+   rpm_without_git.txt (139 lines):
+      qemu-accel-x86_64-riscv64-0.4-1.1.riscv64.rpm
+      qemu-accel-riscv64-0.4-1.1.riscv64.rpm
+      qemu-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm
+      qemu-accel-aarch64-0.4-1.1.aarch64.rpm
+      qemu-accel-0.4-1.1.x86_64.rpm
+   tizen-10.1-base-neon-standard_20261119.1_aarch64.xml (435 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261118.214617-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261118.214848-0-13695542"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" revision="vbs-llvm-20261118.215023-0-13584803"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261118.215041-0-14060195"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="dabd9fc20d24ee70d1a6acf7fb5b6f32d3e3f66a"/>
+   tizen-10.1-base-neon-standard_20261119.1_armv7l.xml (438 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261118.214617-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261118.214848-0-13695542"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" revision="vbs-llvm-20261118.215023-0-13584803"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261118.215041-0-14060195"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel" revision="vbs-qemu-accel-20261118.215121-0-13584803"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="dabd9fc20d24ee70d1a6acf7fb5b6f32d3e3f66a"/>
+   tizen-10.1-base-neon-standard_20261119.1_riscv64.xml (428 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261118.214617-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261118.214848-0-13695542"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" revision="vbs-llvm-20261118.215023-0-13584803"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261118.215041-0-14060195"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="dabd9fc20d24ee70d1a6acf7fb5b6f32d3e3f66a"/>
+   tizen-10.1-base-neon-standard_20261119.1_x86_64.xml (431 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261118.214617-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261118.214848-0-13695542"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm" revision="vbs-llvm-20261118.215023-0-13584803"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261118.215041-0-14060195"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="eb5e64646e9955c2166aaf46d9d1a2b6e480ad6d"/>
+== 2 arg builddata/manifest: rpm_without_git.txt tizen-10.1-base-standard_20261223.5_aarch64.xml tizen-10.1-base-standard_20261223.5_armv7l.xml tizen-10.1-base-standard_20261223.5_riscv64.xml tizen-10.1-base-standard_20261223.5_x86_64.xml
+   rpm_without_git.txt (160 lines):
+      qemu-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm
+      qemu-accel-aarch64-0.4-1.1.aarch64.rpm
+      qemu-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm
+      qemu-accel-armv7l-0.4-1.1.armv7l.rpm
+      qemu-accel-0.4-1.1.x86_64.rpm
+   tizen-10.1-base-standard_20261223.5_aarch64.xml (436 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261222.190504-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261222.190729-0-14462835"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" revision="vbs-llvm-22-20261222.190905-0-14540048"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261222.190919-0-14452615"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="dabd9fc20d24ee70d1a6acf7fb5b6f32d3e3f66a"/>
+   tizen-10.1-base-standard_20261223.5_armv7l.xml (436 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261222.190504-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261222.190729-0-14462835"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" revision="vbs-llvm-22-20261222.190905-0-14540048"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261222.190919-0-14452615"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="dabd9fc20d24ee70d1a6acf7fb5b6f32d3e3f66a"/>
+   tizen-10.1-base-standard_20261223.5_riscv64.xml (428 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261222.190504-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261222.190729-0-14462835"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" revision="vbs-llvm-22-20261222.190905-0-14540048"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261222.190919-0-14452615"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/qemu-accel" revision="vbs-qemu-accel-20261222.190956-0-13584803"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="dabd9fc20d24ee70d1a6acf7fb5b6f32d3e3f66a"/>
+   tizen-10.1-base-standard_20261223.5_x86_64.xml (431 lines):
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/llvm-mlgo-compiler-stack" revision="vbs-llvm-mlgo-compiler-stack-20261222.190504-0-14
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/krb5" revision="vbs-krb5-20261222.190729-0-14462835"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22" revision="vbs-llvm-22-20261222.190905-0-14540048"/>
+      <project name="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" path="//TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/nss" revision="vbs-nss-20261222.190919-0-14452615"/>
+      <project name="platform/upstream/qemu" path="platform/upstream/qemu" revision="eb5e64646e9955c2166aaf46d9d1a2b6e480ad6d"/>
+== 1b arg clang-accel-x86_64-armv7l contents
+   run clang --version: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x7.sh: line 53: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x7-A4lG/acc_arg/emul/usr/bin/clang: cannot execute: required file not found
+   run clang-22 --version: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x7.sh: line 53: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x7-A4lG/acc_arg/emul/usr/bin/clang-22: cannot execute: required file not found
+   .comment of clang-NN (the compiler that BUILT it): clang version 19.1.7 (/home/runner/work/llvm-project/llvm-project/clang cd708029e0b2869e80abe31ddb175f7c35361f90)|GCC: (Tizen GCC 14.2.0 20240801 1.14) 14.2.0|GCC: (Tizen GCC 14.2.0 20240801 1.15) 14.2.0|
+== 1b ours clang-accel-x86_64-armv7l contents
+   run clang --version: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x7.sh: line 53: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x7-A4lG/acc_ours/emul/usr/bin/clang: cannot execute: required file not found
+   run clang-22 --version: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x7.sh: line 53: /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x7-A4lG/acc_ours/emul/usr/bin/clang-22: cannot execute: required file not found
+   .comment of clang-NN (the compiler that BUILT it): clang version 19.1.7 (/home/runner/work/llvm-project/llvm-project/clang cd708029e0b2869e80abe31ddb175f7c35361f90)|GCC: (Tizen GCC 14.2.0 20240801 2.19) 14.2.0|GCC: (Tizen GCC 14.2.0 20240801 2.20) 14.2.0|
+== 3 our OBS: history of the packages that differ from neon
+   krb5: r2 | prj_admin | 2026-12-16 03:57:45 | 703abd67c8429a74b2c036292d02832f | 1.22.3 | |r1 | Admin | 2026-08-19 03:21:01 | 9e995fb870ab66f7544e791007c0d993 | 1.21.3 | |
+   nss: r2 | prj_admin | 2026-12-16 07:04:41 | 77599fdbbef4d0efe90f01aeeacbae8d | 3.132 | |r1 | Admin | 2026-08-19 03:21:36 | 84dd1050436204c2e26beab25c079e01 | 3.109 | |
+   qemu-linux-user:
+   qemu:
+   llvm: r20 | prj_admin | 2026-12-22 08:17:57 | e0af31dda14bf54b2d97e412ef726515 | 22.1.8 | |r19 | prj_admin | 2026-12-22 08:11:59 | ac3e78612f76fc81b2a1bb028800bc56 | 22.1.8 | |
+   clang-contrib: r1 | prj_admin | 2026-10-06 12:03:25 | f24e1037a739d18117143007e7f4874b | 1.0.0 | |
+   neon-side mlgo compiler package on our OBS:
+X7_DONE
