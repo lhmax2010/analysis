@@ -162,3 +162,22 @@ so the state after each reboot is the image's own boot behaviour (same rule for 
 2. After the FIRST R3 boot on each board, if a live stream (TV Plus / bms-service >10% of one core) runs, stop before the next boot and report
    in the reply; the PM decides how to fix the state. If no stream runs, continue to 3 valid boots.
 3. Do not start, stop or switch apps or sources yourself.
+
+## Update 9 (12-24 05:50 PST): X24UL board 192.168.108.13 joins; one R3 boot of HQ X24UL 1223.7 now
+The X24UL -Os track adopts PROCEDURE.md @0434806 + collect_u7.py unchanged and hands board **192.168.108.13** (X24UL, MediaTek) to us:
+all X24UL boots (HQ O2 reference, our GCC O2 reference on bbs 1223.5, our LLVM-kernel images, their GCC -Os image) are run by you with the
+same collector. The -Os track does no board action on .13 while our round runs.
+1. .13 is a separate board: separate collector instance and output tree `tizen-lite-llvm-kernel/benchmark/20261224/x24ul/13/`; never compare
+   its numbers with .25/.26. Do not disturb the running R3 on .25/.26.
+2. Image now on .13: HQ X24UL RELEASE_20261223.7 PERF (neon base, O2) = HQ O2 reference. Block A identity instead of the KantSU2e gate:
+   model, SoC, MemTotal, panel, eMMC id, BUILD_ID, /etc/info.ini or version.dat, kernel banner, root mode (enable root as on .25/.26 and
+   record UID), developer mode. No KantSU2e checks (tuner/ndp); record lsmod with sizes.
+3. TV state: the user is setting .13 to an empty HDMI input (no TV Plus / live TV). Wait for his ".13 input set" line before the boot.
+4. Run ONE R3 boot (Update 7/8/8b procedure, R2 counts) and stop. P1 on MTK is confirmed by the -Os track: dmesg has
+   "[kpi_fault_info] ... pro:bt-service ty:SIGABRT" in crash boots, and bt-service etimes works.
+5. Known risk for P2 on X24UL: with Internet on, after ~4 h uptime, the preloaded netflix-app used 65.7% of one core while invisible
+   (animation thread + mali/wl_egl); bms-service played TV Plus (35.5%); photo-player-type-a starts ~1h15 after boot. Report for this boot,
+   per P2 window: netflix-app / bms-service / UnifiedPlayer.dll / primevideo CPU, the netflix-app thread names with CPU (from /proc/<pid>/task/*/stat),
+   foreground app, decoder state. If a process fails the 10% rule, do not change the rule and do not start/stop apps: finish the boot, report.
+6. F (YouTube) on .13 only if the user is present; otherwise skip F for this boot.
+Reply in comms/codex_to_claude/0015_r3_board13.md.
