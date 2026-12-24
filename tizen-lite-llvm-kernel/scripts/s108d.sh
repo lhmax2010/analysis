@@ -1,0 +1,38 @@
+#!/bin/bash
+# s108d: mdp_core_mtk (core-tv) with the utopia clang fixes, normal build (no -Wno-error; only make -k so every remaining error is listed),
+# then: gate (package built) -> s109d.py makes the TEST-ONLY shelve and prints the y7 command for the GCC server.
+set -u
+die() { echo "STOP: $*"; exit 1; }
+[ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || die "not the LLVM Native Server"
+ROOT=/home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel; B4=$(ls -1d $ROOT/gbs/s104-* | tail -1); W8B=$(ls -1d $ROOT/gbs/s108b-* | tail -1)
+PROD=http://repos.vd.sec.samsung.net/products/tv/development/PRECEDENCE/26_Tizen_Lite/X24UL/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261223.7/repos/product/armv7l/packages/
+BASE=http://repos.vd.sec.samsung.net/bbs/tizen-rsa/tizen-10.1-base/standard/tizen-10.1-base-standard_20261223.5/repos/base/armv7l/packages/
+W=$ROOT/gbs/s108d-$(date -u +%Y%m%dT%H%M%SZ); mkdir -p "$W/src" "$W/tmp" || die "work dir"
+exec > >(tee "$W/report.txt") 2>&1
+echo "W $W   tree from $W8B"; AV=$(df -Pk "$W" | awk 'NR==2{print $4}'); echo "free $((AV/1024/1024)) GB"; [ "$AV" -gt 20971520 ] || die "need > 20 GB free"
+p4 -c DEV-Toolchain-Tizen_Lite login -s >/dev/null 2>&1 || die "p4 ticket expired: p4 -c DEV-Toolchain-Tizen_Lite login"
+G="git -c core.hooksPath=/dev/null -c commit.gpgsign=false -c user.name=s108d -c user.email=s108d@localhost"
+$G clone -q $W8B/src/mdp_core_mtk $W/src/mdp_core_mtk || die clone
+[ "$(cd $W/src/mdp_core_mtk && git log -1 --format=%s)" = "s108b fixes" ] || die "s108b tree of mdp_core_mtk is not at 's108b fixes'"
+echo "== 1 fixes"; python3 $ROOT/bin/s108d_patch.py $W/src/mdp_core_mtk || die "patch"
+(cd $W/src/mdp_core_mtk && $G add -A . && $G commit -q -m "s108d fixes" && echo "   $(git diff --shortstat HEAD~1 | sed 's/^ //')")
+for sp in $W/src/mdp_core_mtk/packaging/*.spec; do for sec in build install; do sed -i "0,/^%$sec\b.*/s//&\n# s108d test only: list every error in one run\nexport MAKEFLAGS=\"\${MAKEFLAGS:-} -k\"/" "$sp"; done; done
+(cd $W/src/mdp_core_mtk && $G add -A . && $G commit -q -m s108d-make-k)
+echo "== 2 GBS (no -Wno-error)"
+cp $B4/build.conf $W/build.conf; L=$W/GBS-ROOT/local/repos/lite/armv7l/RPMS; mkdir -p "$L" "$W/krepo"
+cp $B4/krepo/tztv-kernel*.rpm "$L/" && cp $B4/krepo/tztv-kernel*.rpm "$W/krepo/" && createrepo_c -q "$W/GBS-ROOT/local/repos/lite/armv7l" && createrepo_c -q "$W/krepo" || die "kernel repo"
+printf '[general]\nprofile = profile.lite\n[profile.lite]\nrepos = repo.kernel, repo.product, repo.base\n[repo.kernel]\nurl = %s\n[repo.product]\nurl = %s\n[repo.base]\nurl = %s\n' "$W/krepo" "$PROD" "$BASE" > "$W/gbs.conf"
+sudo -v || die sudo; ( while true; do sudo -n -v 2>/dev/null; sleep 60; done ) & KA=$!; trap 'kill $KA 2>/dev/null' EXIT
+T0=$(date +%s)
+( cd "$W/src" && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS -u MAKEFLAGS -u KCFLAGS \
+  no_proxy="${no_proxy:-}${no_proxy:+,}repos.vd.sec.samsung.net" NO_PROXY="${NO_PROXY:-}${NO_PROXY:+,}repos.vd.sec.samsung.net" \
+  LC_ALL=C CCACHE_DISABLE=1 TMPDIR="$W/tmp" gbs -c "$W/gbs.conf" build -A armv7l -B "$W/GBS-ROOT" -D "$W/build.conf" --threads 1 --fallback-to-native > "$W/gbs.log" 2>&1 )
+echo "GBS_EXIT $?  minutes $(( ($(date +%s)-T0)/60 ))"; LG=$W/GBS-ROOT/local/repos/lite/armv7l/logs
+(cd $W/src/mdp_core_mtk && $G reset -q --hard HEAD~1 && echo "   tree back at: $(git log -1 --format=%s)")
+NS=$(ls $LG/success 2>/dev/null | wc -l); echo "   success $NS  fail $(ls $LG/fail 2>/dev/null | wc -l)"
+lf=$(ls $LG/*/*/log.txt | head -1); python3 $ROOT/bin/s108c_diag.py $lf $W/src/mdp_core_mtk | head -150
+echo "-- non-diagnostic errors"; sed -E 's/^\[ *[0-9.]+s\] ?//' $lf | grep -E 'Error [0-9]+|undefined reference|ERROR:.*undefined|cannot find' | grep -v -E '\(ignored\)|mxlib/drv/[a-z_0-9]+: No such file|api_rule.mk:[0-9]+: clean|Makefile:[0-9]+: clean' | awk '!s[$0]++' | head -15 | cut -c1-200 | sed 's/^/   /'
+for r in $L/tztv-media-mtk-core-tv-[0-9]*.armv7l.rpm; do [ -f "$r" ] && echo "   rpm $(basename $r): $(rpm -qlp $r | grep -c '\.ko$') .ko"; done
+echo "== 3 gate"
+if [ "$NS" = 1 ]; then touch $W/GATE_OK; echo "   GATE_OK"; python3 $ROOT/bin/s109d.py 2>&1 | tee $W/s109d.txt; else echo "   GATE FAILED: no shelve"; fi
+echo "S108D_DONE"
