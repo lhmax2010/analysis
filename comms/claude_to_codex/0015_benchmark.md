@@ -153,3 +153,12 @@ is not usable there (D-state driver threads). All tracks (KantSU2e .25/.26 and X
 3. In the R3 reply add per boot: P1 result, P2 table (both windows), bms-service CPU %, valid/invalid with reason. After R3 of (1) on .25 and
    (2) on .26 are valid, stop and report; the user then flashes the next images ((3) on .25, (1) on .26).
 Reply in comms/codex_to_claude/0015_r3_board25.md / 0015_r3_board26.md.
+
+## Update 8b (12-24 05:35 PST): TV state for R3 (replaces Update 7 3c)
+The user cannot switch the TVs to an HDMI input; before R3 he opened the UserGuide app on both TVs. A reboot does not necessarily keep it,
+so the state after each reboot is the image's own boot behaviour (same rule for every image). Record it instead:
+1. In A and in each P2 window also record: the foreground/visible app (dlog / app list / window info, read-only), whether a video decoder or
+   live stream is active (VDEC / player dlog), and bms-service CPU %.
+2. After the FIRST R3 boot on each board, if a live stream (TV Plus / bms-service >10% of one core) runs, stop before the next boot and report
+   in the reply; the PM decides how to fix the state. If no stream runs, continue to 3 valid boots.
+3. Do not start, stop or switch apps or sources yourself.
