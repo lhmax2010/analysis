@@ -25,8 +25,8 @@ OURS = [  # depot dir, CL the shelve is based on, shelve CL
 for e in [x for x in os.environ.get('EXTRA', '').split(',') if x.strip()]:
     m = re.match(r'^(//.+)/\.\.\.@(\d+)$', e.strip()); m or sys.exit('STOP: bad EXTRA item %r' % e); OURS.append((m.group(1), None, int(m.group(2))))
 # expected source md5s: the -Os track announces them; O2_MD5= / OS_MD5= override the defaults below
-JOBS = [('X24UL_O2_bbs1223_QB.txt', os.environ.get('O2_MD5', '6650917049885101b1ded71457d20b9f'), 'X24UL_O2_LLVMK_bbs1223_QB.txt', 'O2'),
-        ('X24UL_Os_QB.txt', os.environ.get('OS_MD5', 'f2f38f442ea55690dc355577f27b8c41'), 'X24UL_Os_LLVMK_bbs1223_QB.txt', '-Os')]
+JOBS = [('X24UL_O2_bbs1223_QB.txt', os.environ.get('O2_MD5', '991ad6b49b0d06a792cb99d124fc0500'), 'X24UL_O2_LLVMK_bbs1223_QB.txt', 'O2'),
+        ('X24UL_Os_QB.txt', os.environ.get('OS_MD5', 'c72b5170e95f04d016fcf48870b19e60'), 'X24UL_Os_LLVMK_bbs1223_QB.txt', '-Os')]
 fp = lambda t: hashlib.md5(''.join(l + '\n' for l in t.split('\n') if re.search(r'/...@', l)).encode()).hexdigest()
 for src, want, dst, lev in JOBS:
     S, T = os.path.join(D, src), os.path.join(D, dst); s = open(S).read(); L = s.split('\n'); fm = hashlib.md5(s.encode()).hexdigest()
