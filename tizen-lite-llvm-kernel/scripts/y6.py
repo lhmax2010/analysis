@@ -4,7 +4,7 @@
 #   X24UL_Os_QB.txt          (fix set v1)  + our shelves -> X24UL_Os_LLVMK_bbs1223_QB.txt
 # Our shelves: X24UL kernel 14600285 + 19 module/extra shelves (s103/s105b/s107). Checks per target: source md5 as announced, the package
 # line of every shelved path exists with the CL our shelve was made on, no second shelve on the same path (one shelve per path in QB),
-# depot lines unchanged. Extra shelves found later: EXTRA="path/...@CL,..." (same checks). Refuses to overwrite.
+# depot lines unchanged. Extra shelves found later: EXTRA="path/...@CL,..." (same checks). Refuses to overwrite unless FORCE=1 (backup kept).
 import os, re, sys, socket, hashlib
 if socket.gethostname() != 'riscv-Alienware-Aurora-R16': sys.exit('STOP: not the GCC Native Server')
 D = '/home1/chengkai/vd_tree/qb_manifest'
@@ -30,7 +30,9 @@ for src, want, dst, lev in JOBS:
     S, T = os.path.join(D, src), os.path.join(D, dst); s = open(S).read(); L = s.split('\n'); fm = hashlib.md5(s.encode()).hexdigest()
     print('== %s (md5 %s) -> %s' % (src, fm, dst))
     if fm != want: print('   STOP: md5 is not the announced %s, nothing written for this one' % want); continue
-    if os.path.exists(T): print('   STOP: %s exists, nothing written' % dst); continue
+    if os.path.exists(T):
+        if os.environ.get('FORCE') != '1': print('   STOP: %s exists, nothing written (FORCE=1 regenerates it, old file kept as .bak-y6-<time>)' % dst); continue
+        import shutil, time; b = T + '.bak-y6-' + time.strftime('%Y%m%dT%H%M%S'); shutil.copy2(T, b); print('   old file backed up: %s' % os.path.basename(b))
     i0 = L.index('PACKAGE LIST:'); i1 = L.index('SHELVE LIST:'); i2 = next(i for i in range(i1, len(L)) if L[i].startswith('rpm Add & Delete'))
     pkg = {l.split('/...@')[0]: int(l.split('/...@')[1]) for l in L[i0 + 1:i1] if '/...@' in l}
     shl = [l.strip() for l in L[i1 + 1:i2] if '/...@' in l]; sdirs = {l.split('/...@')[0] for l in shl}
