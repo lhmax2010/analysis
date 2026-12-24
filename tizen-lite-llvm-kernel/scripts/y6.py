@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # y6 (GCC server; creates 2 NEW files, changes nothing else): the X24UL LLVM-kernel manifests on bbs 1223.5 =
-#   X24UL_O2_bbs1223_QB.txt (fix set v1)  + our shelves -> X24UL_O2_LLVMK_bbs1223_QB.txt
-#   X24UL_Os_QB.txt          (fix set v1)  + our shelves -> X24UL_Os_LLVMK_bbs1223_QB.txt
+#   X24UL_O2_bbs1223_QB.txt (fix set: 14600265) + our shelves -> X24UL_O2_LLVMK_bbs1223_QB.txt
+#   X24UL_Os_QB.txt          (fix set: 14600265) + our shelves -> X24UL_Os_LLVMK_bbs1223_QB.txt
 # Our shelves: X24UL kernel 14600285 + 19 module/extra shelves (s103/s105b/s107). Checks per target: source md5 as announced, the package
 # line of every shelved path exists with the CL our shelve was made on, no second shelve on the same path (one shelve per path in QB),
 # depot lines unchanged. Extra shelves found later: EXTRA="path/...@CL,..." (same checks). Refuses to overwrite unless FORCE=1 (backup kept).
@@ -23,8 +23,8 @@ OURS = [  # depot dir, CL the shelve is based on, shelve CL
  (T2 + 'VDLINUX/CSP/vd_memps', 14488042, 14600291)]
 for e in [x for x in os.environ.get('EXTRA', '').split(',') if x.strip()]:
     m = re.match(r'^(//.+)/\.\.\.@(\d+)$', e.strip()); m or sys.exit('STOP: bad EXTRA item %r' % e); OURS.append((m.group(1), None, int(m.group(2))))
-JOBS = [('X24UL_O2_bbs1223_QB.txt', 'ce431e893c0346dd654273799fb29c15', 'X24UL_O2_LLVMK_bbs1223_QB.txt', 'O2'),
-        ('X24UL_Os_QB.txt', 'a9a2dc11aa38e5e2ea1064e506bd3c6f', 'X24UL_Os_LLVMK_bbs1223_QB.txt', '-Os')]
+JOBS = [('X24UL_O2_bbs1223_QB.txt', '8f9593b44b8c437bb7aa362397103b38', 'X24UL_O2_LLVMK_bbs1223_QB.txt', 'O2'),
+        ('X24UL_Os_QB.txt', '487b038e148dfdb9ca4ab399450473eb', 'X24UL_Os_LLVMK_bbs1223_QB.txt', '-Os')]
 fp = lambda t: hashlib.md5(''.join(l + '\n' for l in t.split('\n') if re.search(r'/...@', l)).encode()).hexdigest()
 for src, want, dst, lev in JOBS:
     S, T = os.path.join(D, src), os.path.join(D, dst); s = open(S).read(); L = s.split('\n'); fm = hashlib.md5(s.encode()).hexdigest()
@@ -47,7 +47,7 @@ for src, want, dst, lev in JOBS:
     N = L[:last + 1] + add + L[last + 1:]
     hdr = ['# LLVM kernel (%s): clang 22.1.8 + LLD + MLGO from the bbs 1223.5 base, our X24UL kernel shelve 14600285 (recommended set:' % lev,
            '#   no unwind tables in modules; MTK sysfs fixes) + %d module/extra shelves (KantSU2e recommended fixes ported, optimal fixes).' % (len(OURS) - 1),
-           '#   Base for this file: %s md5 %s (fix set v1).' % (src, fm)]
+           '#   Base for this file: %s md5 %s (fix set: 14600265).' % (src, fm)]
     j = next(i for i, l in enumerate(N) if not l.startswith('#')); N = N[:j] + hdr + N[j:]; n = '\n'.join(N)
     if fp(n) == fp(s): print('   STOP: shelve lines not detected by the fingerprint, nothing written'); continue
     open(T, 'w').write(n)
