@@ -104,7 +104,8 @@ def connect(args):
     if args.expected_build is not None and args.expected_build != build:
         raise RuntimeError(f'Expected {args.expected_build}, found {build}')
     args.build = build
-    if c.sh('id -u; buxton2ctl get system db/sdk/develop/mode').splitlines()[-1] != DEV:
+    mode = c.sh('buxton2ctl get system db/sdk/develop/mode').strip()
+    if mode not in {DEV, '[system] db/sdk/develop/mode = ' + DEV}:
         raise RuntimeError('Board is not in the expected SDK developer mode')
     return raw.splitlines()[0], float(raw.splitlines()[1].split()[0])
 
