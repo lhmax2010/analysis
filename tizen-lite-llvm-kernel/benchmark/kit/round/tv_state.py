@@ -4,7 +4,7 @@ import time
 
 from collect import sh
 
-READ = r"""
+FOCUS = r"""
 printf 'BOOT|'; cat /proc/sys/kernel/random/boot_id || exit 1
 printf 'UPTIME|'; cat /proc/uptime || exit 1
 read up rest </proc/uptime
@@ -22,6 +22,10 @@ if command -v aul_window >/dev/null; then
     aul_window foreach_window_stack 2>/dev/null |
         awk '/Process ID:|Visibility:|Is Focused:/ {print "WINDOW|"$0; if (++n==24) exit}'
 fi
+true
+"""
+
+DEVICES = r"""
 for node in /sys/class/video4linux/video*; do
     test -r "$node/name" || continue
     IFS= read -r name < "$node/name"
@@ -41,6 +45,11 @@ if command -v fuser >/dev/null; then
 else
     echo 'VDEC_OPENS_UNAVAILABLE|fuser'
 fi
+true
+"""
+
+VIDEO_LOG = r"""
+read up rest </proc/uptime
 if kernel="$(dmesg)"; then
     echo 'VDEC_DMESG|read'
     printf '%s\n' "$kernel" |
@@ -54,6 +63,10 @@ if kernel="$(dmesg)"; then
 else
     echo 'VDEC_DMESG|unavailable'
 fi
+true
+"""
+
+PLAYER_LOG = r"""
 if command -v dlogutil >/dev/null; then
     for buf in main system; do
         dlogutil -d -b "$buf" -v threadtime --start-from='now - 65' --end-to=now '*:V' 2>/dev/null |
@@ -79,9 +92,11 @@ true
 
 
 def read_state(run, label):
-    data = sh(READ, 20)
+    data = '\n'.join(sh(probe, 15) for probe in (FOCUS, DEVICES, VIDEO_LOG, PLAYER_LOG))
+    final_boot = sh('cat /proc/sys/kernel/random/boot_id', 5).strip()
+    data += f'\nEND_BOOT|{final_boot}\n'
     run.save(label + '-TV', data)
-    if f'BOOT|{run.boot}' not in data.splitlines():
+    if final_boot != run.boot or f'BOOT|{run.boot}' not in data.splitlines():
         raise ValueError('TV evidence came from a different boot')
     apps = [line.split('|', 1)[1] for line in data.splitlines() if line.startswith('FOCUS_APP|')]
     if apps:
@@ -107,7 +122,7 @@ def measure_a(run, parse_proc):
     last = sh(BMS_READ, 10)
     for label, data in [('t0', first), ('t1', last)]:
         run.save('A-bms-' + label, data)
-        if f'BOOT|{run.boot}' not in data.splitlines():
+        if final_boot != run.boot or f'BOOT|{run.boot}' not in data.splitlines():
             raise ValueError('A CPU probe changed boot')
     secs = [float(re.search(r'(?m)^UPTIME\|([\d.]+)', raw)[1]) for raw in (first, last)]
     hz = [int(re.search(r'(?m)^HZ\|(\d+)', raw)[1]) for raw in (first, last)]
