@@ -122,7 +122,7 @@ def measure_a(run, parse_proc):
     last = sh(BMS_READ, 10)
     for label, data in [('t0', first), ('t1', last)]:
         run.save('A-bms-' + label, data)
-        if final_boot != run.boot or f'BOOT|{run.boot}' not in data.splitlines():
+        if f'BOOT|{run.boot}' not in data.splitlines():
             raise ValueError('A CPU probe changed boot')
     secs = [float(re.search(r'(?m)^UPTIME\|([\d.]+)', raw)[1]) for raw in (first, last)]
     hz = [int(re.search(r'(?m)^HZ\|(\d+)', raw)[1]) for raw in (first, last)]

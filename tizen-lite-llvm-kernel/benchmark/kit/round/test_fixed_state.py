@@ -1,6 +1,8 @@
 import unittest
+from unittest.mock import Mock, patch
 
-from fixed_state import evaluate_p1, evaluate_p2
+from fixed_state import Proc, evaluate_p1, evaluate_p2
+from tv_state import measure_a
 
 
 def stat(pid, comm, cpu=0, start=100, ppid=1, flags=0):
@@ -50,6 +52,18 @@ class Checks(unittest.TestCase):
             evaluate_p2(old,new.replace('BOOT|boot','BOOT|new'),'boot')
         with self.assertRaisesRegex(ValueError,'duration'):
             evaluate_p2(old,new.replace('UPTIME|600','UPTIME|610'),'boot')
+
+
+    def test_a_bms_probe_preserves_boot_and_reports_delta(self):
+        run = Mock(boot='test-boot')
+        a = 'BOOT|test-boot\nUPTIME|130.00 0\nHZ|100\n' + stat(55, 'bms-service', 30)
+        z = 'BOOT|test-boot\nUPTIME|135.00 0\nHZ|100\n' + stat(55, 'bms-service', 80)
+        with patch('tv_state.read_state'), patch('tv_state.time.sleep'), patch('tv_state.sh', side_effect=[a, z]):
+            measure_a(run, Proc.parse)
+        run.save.assert_any_call('A-bms', 't0=130.00 t1=135.00\nbms-service=10.000%\n')
+        with patch('tv_state.read_state'), patch('tv_state.time.sleep'), patch('tv_state.sh', side_effect=[a, z.replace('test-boot', 'other')]):
+            with self.assertRaisesRegex(ValueError, 'changed boot'):
+                measure_a(run, Proc.parse)
 
 
 if __name__ == '__main__':
