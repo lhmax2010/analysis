@@ -1,0 +1,47 @@
+936c20770e91
+W /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/s103-20261224T135040Z
+   OK   SZDrv_core             KantSU2e 14585295 (2 files) -> X24UL @14488042: copy:2 merge:0 add:0 -> shelve 14600226
+   OK   dlog-tv                KantSU2e 14585277 (2 files) -> X24UL @14488042: copy:2 merge:0 add:0 -> shelve 14600227
+   OK   modules-bt             KantSU2e 14585279 (7 files) -> X24UL @14587772: copy:6 merge:1 add:0 -> shelve 14600228
+   SKIP sim-module             KantSU2e 14585293 (5 files) -> X24UL @14577135: copy:3 merge:1 add:0
+        src/SIM_CA/SIM_Module/sim_module.c: merge 2 conflict(s)
+   OK   smart-deadlock-module  KantSU2e 14585294 (2 files) -> X24UL @14488042: copy:0 merge:2 add:0 -> shelve 14600229
+   OK   trustzone-drivers      KantSU2e 14585296 (3 files) -> X24UL @14488042: copy:1 merge:2 add:0 -> shelve 14600230
+   OK   tztv-adnc              KantSU2e 14585297 (2 files) -> X24UL @14488042: copy:2 merge:0 add:0 -> shelve 14600231
+   OK   tztv-audio-amp         KantSU2e 14585298 (3 files) -> X24UL @14582110: copy:1 merge:2 add:0 -> shelve 14600232
+   SKIP tztv-ethernet-switch   KantSU2e 14585299 (2 files) -> X24UL @14488042: copy:0 merge:1 add:0
+        drivers/rtl8304mb/SDK/rtl8309n_asicdrv.c: merge 4 conflict(s)
+   OK   tztv-frc-tcon          KantSU2e 14585301 (2 files) -> X24UL @14571799: copy:2 merge:0 add:0 -> shelve 14600233
+   OK   tztv-hdmi-sw           KantSU2e 14585302 (10 files) -> X24UL @14567395: copy:8 merge:2 add:0 -> shelve 14600234
+   OK   tztv-jackident         KantSU2e 14585303 (1 files) -> X24UL @14517737: copy:1 merge:0 add:0 -> shelve 14600235
+   OK   tztv-micom             KantSU2e 14585304 (2 files) -> X24UL @14573362: copy:1 merge:1 add:0 -> shelve 14600237
+   OK   tztv-tuner             KantSU2e 14596646 (16 files) -> X24UL @14575229: copy:9 merge:7 add:0 -> shelve 14600239
+   OK   wifi-driver-rtl8852du  KantSU2e 14585309 (10 files) -> X24UL @14572148: copy:7 merge:3 add:0 -> shelve 14600240
+   OK   wifi-drivers-MTK       KantSU2e 14585310 (22 files) -> X24UL @14557059: copy:20 merge:2 add:0 -> shelve 14600241
+   OK   wifi-drivers-RTK       KantSU2e 14585311 (3 files) -> X24UL @14488042: copy:3 merge:0 add:0 -> shelve 14600243
+== summary
+   SZDrv_core             shelved   14600226 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/VDLinux_Module/SZDrv_core/...@14488042
+   dlog-tv                shelved   14600227 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSTEM/System-fw/dlog-tv/...@14488042
+   modules-bt             shelved   14600228 //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bt/modules-bt/...@14587772
+   sim-module             conflict  - //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SECURITY/Security/sim-module/...@14577135
+   smart-deadlock-module  shelved   14600229 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/CSP/smart-deadlock-module/...@14488042
+   trustzone-drivers      shelved   14600230 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SECURITY/secureos/trustzone-drivers/...@14488042
+   tztv-adnc              shelved   14600231 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-adnc/...@14488042
+   tztv-audio-amp         shelved   14600232 //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-audio-amp/...@14582110
+   tztv-ethernet-switch   conflict  - //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-ethernet-switch/...@14488042
+   tztv-frc-tcon          shelved   14600233 //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-frc-tcon/...@14571799
+   tztv-hdmi-sw           shelved   14600234 //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-hdmi-sw/...@14567395
+   tztv-jackident         shelved   14600235 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-jackident/...@14517737
+   tztv-micom             shelved   14600237 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-micom/...@14573362
+   tztv-tuner             shelved   14600239 //TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSPLATFORM/Sysplatform/peri-drivers/tztv-tuner/...@14575229
+   wifi-driver-rtl8852du  shelved   14600240 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-driver-rtl8852du/...@14572148
+   wifi-drivers-MTK       shelved   14600241 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-drivers-MTK/...@14557059
+   wifi-drivers-RTK       shelved   14600243 //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/wifi/wifi-drivers-RTK/...@14488042
+== no KantSU2e fix (local GBS in s104 decides): EngineeringMode-driver SZDrv exfat feature-config-driver lwipc-modules performeter pms_prd tee-test (tee_test_suite) tztv-bootmode tztv-eeprom tztv-kfactory tztv-proidiom tztv-system wifi-drivers-LIC tztv-media-mtk/mdp_alsa_mtk tztv-media-mtk/mdp_cec_mtk tztv-media-mtk/mdp_codec_mtk tztv-media-mtk/mdp_core_mtk tztv-media-mtk/mdp_demod_mtk tztv-media-mtk/mdp_drm_mtk tztv-media-mtk/mdp_extin_mtk tztv-media-mtk/mdp_gpu_mtk tztv-media-mtk/mdp_hdcp_mtk tztv-media-mtk/ms_klog_mtk tztv-media-mtk/mdp_logo_mtk tztv-media-mtk/mdp_mem_mtk tztv-media-mtk/mdp_misc_mtk tztv-media-mtk/mdp_pq_mtk tztv-media-mtk/mdp_tsd_mtk
+S103_DONE
+S102BEOF
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/s102b.sh | cut -c1-12   # expect f125b14e2407
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/s102b.sh
+f125b14e2407
+W /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/s102b-20261224T134433Z
+== 2 sources: vdlinux @14571061 + shelve 14599434, build.conf
