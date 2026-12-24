@@ -710,3 +710,18 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   All four: tztv-tuner VCS 14425620, vermagic "14565580, perf SMP preempt mod_unload ARMv7 p2v8 ".
 - User 22:13: -mno-movt goes into the report as written (not in current set; conditional with kernel -Os), together with
   the benchmark update.
+
+## 39. NEW PRIORITY 12-24 (from the GCC -Os session prompt): X24UL O2 image with the LLVM kernel (HQ release target)
+- Owner: this session. First QB wanted within ~7 h (from 12-24 00:41 PST).
+- GCC O2 manifest (GCC server): /home1/chengkai/vd_tree/qb_manifest/X24UL_O2_QB.txt, 2232 depot lines,
+  fingerprint (grep "/...@" | md5sum) e6c6346071b986237e8c6c6503c205d6. Base tizen-10.1-base-neon 20261119.1 (-O2, llvm 19.1.4 +
+  llvm-mlgo-compiler 20.0.0), product X24UL RELEASE_20261223.7, conf TIZEN_X24UL_build.conf@14565651 (O2), kernel
+  //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux/...@14571061 (MediaTek defconfig),
+  plus llvm-22 //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22/...@14540048 (to be moved to the CL with HQ-merged
+  Multi-Select MLGO). Shelve list empty. Full QB.
+- Tasks: port kernel shelve to X24UL vdlinux @14571061 + X24UL defconfig; kernel by clang 22.1.8 llvm-22 MLGO (not
+  llvm-mlgo-compiler 20); local GBS (neon 1119.1 + X24UL 1223.7 + X24UL conf): llvm-22 + kernel + module packages, vermagic;
+  new manifest X24UL_O2_LLVMK_QB.txt next to it, audit, fingerprint, QB.
+- Board .13 runs HQ X24UL 1223.7 (bt-service abort loop, no network) = pre-existing, not ours.
+- x1 recon (sha 6142cfa7ac22): llvm-22 CLs/MLGO, X24UL defconfigs/spec, 26 shelve files KantSU2e vs X24UL, module packages.
+- KantSU2e benchmark round paused on .25/.26 waiting for the user's approval for Codex to restore sdb root after reboots.
