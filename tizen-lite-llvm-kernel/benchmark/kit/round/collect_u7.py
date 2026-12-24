@@ -12,7 +12,7 @@ import collect as c
 from fixed_state import Proc, p1, p2
 from r1 import Run, DEV, g, has_pipeline_abort
 from r1e import run_bench
-from tv_state import measure_a, read_state
+from tv_state import SOURCE_READ, is_hdmi1, measure_a, read_state
 
 COUNTS = {'coremark': 56000, 'dhry': 33190000, 'whet': 144300}
 REVIEW = {'failed unit list changed', 'service restart counters increased; review G-nonzero'}
@@ -22,7 +22,7 @@ def review_only(run, issue):
     if issue in REVIEW:
         return True
     timing = re.fullmatch(r'([CB])(\d+) timing', issue)
-    if not run.args.ready_userguide or not timing:
+    if not (run.args.ready_userguide or getattr(run.args, "ready_hdmi1", False)) or not timing:
         return False
     phase, label = timing[1], timing[0].split()[0]
     clock = run.out / (label + '-clock.txt')
@@ -62,7 +62,7 @@ class FixedStateRun(Run):
 def measure(run):
     run.reboot()
     run.identity()
-    r3 = run.args.ready_userguide
+    r3 = run.args.ready_userguide or run.args.ready_hdmi1
     if r3:
         measure_a(run, Proc.parse)
     first_p1 = p1(run, 'A', enforce=not r3)
@@ -140,6 +140,7 @@ def main():
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument('--ready-no-signal', action='store_true', help='Owner confirmed OOBE and matching no-signal input')
     stage.add_argument('--ready-userguide', action='store_true', help='Owner opened UserGuide before R3 and left source unchanged')
+    stage.add_argument('--ready-hdmi1', action='store_true', help='HDMI1 passed the approved unmeasured persistence check')
     stage.add_argument('--playing', action='store_true', help='Owner confirmed playback at 2160p on the current boot')
     parser.add_argument('--output-dir', type=Path, default=Path('.r2/u7'))
     parser.add_argument('--bin-dir', type=Path, default=Path('.0015/bin'))
@@ -169,7 +170,9 @@ def main():
     attempts = sorted(folder.glob('attempt-*'))
     if len(attempts) >= 5 or sum((p/'completed.txt').exists() for p in attempts) >= 3:
         raise RuntimeError('Stop: reached five attempts or three valid timed boots for this image')
-    if args.ready_userguide:
+    if args.ready_hdmi1 and not is_hdmi1(c.sh(SOURCE_READ)):
+        raise RuntimeError('Board is not verified on HDMI1 before reboot')
+    if args.ready_userguide or args.ready_hdmi1:
         args.first_r3_gate = not any((prior/'R3-stream-gate.txt').exists() for prior in attempts)
         for prior in attempts:
             receipt = prior/'R3-stream-gate.txt'
@@ -183,7 +186,9 @@ def main():
     args.counts = str(counts)
     args.out = str(folder / f'attempt-{len(attempts)+1:02d}')
     run = FixedStateRun(args)
-    if args.ready_userguide:
+    if args.ready_hdmi1:
+        run.save('before-operator', 'HDMI1 was verified on the unmeasured warm reboot. No app or source actions during the measurement cohort.\n')
+    elif args.ready_userguide:
         run.save('before-operator', 'Operator opened UserGuide before R3. Subsequent foreground state is observed without app or source actions.\n')
     else:
         run.save('before-operator', 'Operator confirmed initial setup and the unchanged no-signal input.\n')

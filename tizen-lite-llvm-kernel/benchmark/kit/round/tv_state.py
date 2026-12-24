@@ -4,6 +4,31 @@ import time
 
 from collect import sh
 
+SOURCE_READ = r"""
+current="$(buxton2ctl get memory memory/eden/source/current_source 2>&1)"
+rc=$?
+printf 'CURRENT_SOURCE_RC|%s\nCURRENT_SOURCE|%s\n' "$rc" "$current"
+source_type="$(buxton2ctl get memory memory/system/source_type 2>&1)"
+rc=$?
+printf 'SOURCE_TYPE_RC|%s\nSOURCE_TYPE|%s\n' "$rc" "$source_type"
+true
+"""
+
+
+def source_value(data, label):
+    raw = next((line.split('|', 1)[1] for line in data.splitlines() if line.startswith(label+'|')), '')
+    rc = next((line.split('|', 1)[1] for line in data.splitlines() if line.startswith(label+'_RC|')), '')
+    if rc != '0' or not raw:
+        return 'unavailable' + (': ' + raw if raw else '')
+    return raw.rsplit(' = ', 1)[-1]
+
+
+def is_hdmi1(data):
+    return bool(re.search(r'\bSOURCE_TYPE_HDMI1\b', source_value(data, 'CURRENT_SOURCE'))) and (
+        'CURRENT_SOURCE_RC|0' in data.splitlines()
+    )
+
+
 FOCUS = r"""
 printf 'BOOT|'; cat /proc/sys/kernel/random/boot_id || exit 1
 printf 'UPTIME|'; cat /proc/uptime || exit 1
@@ -92,7 +117,7 @@ true
 
 
 def read_state(run, label):
-    data = '\n'.join(sh(probe, 15) for probe in (FOCUS, DEVICES, VIDEO_LOG, PLAYER_LOG))
+    data = '\n'.join(sh(probe, 15) for probe in (SOURCE_READ, FOCUS, DEVICES, VIDEO_LOG, PLAYER_LOG))
     final_boot = sh('cat /proc/sys/kernel/random/boot_id', 5).strip()
     data += f'\nEND_BOOT|{final_boot}\n'
     run.save(label + '-TV', data)
@@ -112,7 +137,12 @@ def read_state(run, label):
     clients = ('decoder device open' if opened else
                'no decoder device open observed' if readable else 'decoder device opens unverified')
     log = 'recent player events retained' if 'PLAYER_LOG|' in data else 'no matching recent player events'
-    run.save(label + '-TV-summary', f'foreground={focus}\nvideo={decoder}; {clients}\nplayer={log}\n')
+    current = source_value(data, 'CURRENT_SOURCE')
+    system = source_value(data, 'SOURCE_TYPE')
+    run.save(label + '-TV-summary', f'foreground={focus}\nvideo={decoder}; {clients}\nplayer={log}\n'
+             f'current_source={current}\nsource_type={system}\n')
+    if getattr(getattr(run, 'args', None), 'ready_hdmi1', False) and not is_hdmi1(data):
+        raise RuntimeError(label + ' did not verify HDMI1; see source and window receipts')
 
 
 def measure_a(run, parse_proc):

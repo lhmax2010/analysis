@@ -2,7 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from fixed_state import Proc, evaluate_p1, evaluate_p2
-from tv_state import measure_a
+from tv_state import is_hdmi1, measure_a, source_value
 
 
 def stat(pid, comm, cpu=0, start=100, ppid=1, flags=0):
@@ -64,6 +64,14 @@ class Checks(unittest.TestCase):
         with patch('tv_state.read_state'), patch('tv_state.time.sleep'), patch('tv_state.sh', side_effect=[a, z.replace('test-boot', 'other')]):
             with self.assertRaisesRegex(ValueError, 'changed boot'):
                 measure_a(run, Proc.parse)
+
+
+    def test_source_gate_requires_successful_current_source_query(self):
+        self.assertTrue(is_hdmi1('CURRENT_SOURCE_RC|0\nCURRENT_SOURCE|[memory] memory/eden/source/current_source = String: SOURCE_TYPE_HDMI1\n'))
+        self.assertFalse(is_hdmi1('CURRENT_SOURCE_RC|1\nCURRENT_SOURCE|error SOURCE_TYPE_HDMI1'))
+        self.assertFalse(is_hdmi1('SOURCE_TYPE_RC|0\nSOURCE_TYPE|SOURCE_TYPE_HDMI1'))
+        self.assertEqual(source_value('CURRENT_SOURCE_RC|1\nCURRENT_SOURCE|missing key', 'CURRENT_SOURCE'),
+                         'unavailable: missing key')
 
 
 if __name__ == '__main__':
