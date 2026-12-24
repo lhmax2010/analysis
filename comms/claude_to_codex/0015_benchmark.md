@@ -197,3 +197,21 @@ changed (root mode, iptables) and report it in your R3 reply.
    each board, switch the source to HDMI1 (no signal) by injecting the discrete key XF86DiscretHDMI1 into the remote-control input device,
    verify current_source = SOURCE_TYPE_HDMI1, bms-service ~0 CPU and no decoder, then warm reboot and record whether HDMI1 survived the reboot.
    Never inject keys during a measured boot. If HDMI1 does not survive a reboot, stop and report.
+
+## Update 10 GO (12-24 06:10 PST): switch .25 and .26 to HDMI1 (no signal) by key injection, before R3 boots only
+Method from the X24UL track (used on .13, MTK, verified there; Novatek values may differ, so derive them on each board):
+1. Key code: `sdb -s <serial> shell "enlightenment_info -keymap 2>&1 | grep -E 'XF86DiscretHDMI1|XF86DiscretSourceTV'"`;
+   evdev code = X keycode - 8 (on .13: 371 -> 363 = 0x16b; SourceTV 384 -> 376). Record the line.
+2. Device: `for d in /sys/class/input/event*; do echo $d "$(cat $d/device/name)" KEY=$(cat $d/device/capabilities/key); done`.
+   KEY is hex words, rightmost = word 0, 32 bits per word on armv7l; code C supported if bit (C mod 32) of word (C div 32) is 1.
+   Prefer the IR remote device (name contains "rc device" on .13); look the event number up again every time. Record the device and bitmap check.
+3. As root, one press + release (16-byte input_event, 32-bit: 8 zero bytes time, u16 type=1, u16 code little endian, s32 value; then 16 zero
+   bytes = EV_SYN), e.g. for code 363 on event1:
+   printf '\000\000\000\000\000\000\000\000\001\000\153\001\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > /dev/input/eventN; sleep 0.2;
+   printf '\000\000\000\000\000\000\000\000\001\000\153\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > /dev/input/eventN
+   (code bytes = low, high in octal for YOUR code). Inject nothing else.
+4. After ~15 s record `buxton2ctl get memory memory/eden/source/current_source; buxton2ctl get memory memory/system/source_type`, foreground app,
+   bms-service CPU over 10 s, decoder state. Required: current_source SOURCE_TYPE_HDMI1, bms-service ~0, no decoder.
+5. Then one warm reboot (not measured) and record the same after boot: does HDMI1 survive? If yes on a board, start its R3 boots (fixed collector).
+   If not, stop on that board and report (do not inject during or between measured boots without a new PM decision).
+6. Undo, if ever needed: the same method with XF86DiscretSourceTV. Write every command and output into the R3 reply.
