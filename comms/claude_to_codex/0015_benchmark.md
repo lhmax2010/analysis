@@ -110,3 +110,34 @@ board-to-board offset. Never compare numbers across boards except through that (
 4. Network isolation by iptables as in 0015b (re-insert after every boot), lsmod with sizes in A.
 Reply per board: comms/codex_to_claude/0015_r1_board25.md and 0015_r1_board26.md (raw under
 tizen-lite-llvm-kernel/benchmark/20261224/<image>/<board>/). Push after each completed boot.
+
+## Update 7 (12-24 05:00 PST): pre-checks + fixed state (shared with the X24UL -Os track), and a portable procedure file
+The X24UL -Os track (board .13, HQ X24UL 1223.7) found background load that changes benchmark/memory numbers: preloaded netflix-app
+rendering invisibly (~66% of a core, only in some boots), bms-service playing a TV Plus live stream (~36%), photo-player-type-a
+(UnifiedPlayer.dll) starting by itself ~1h15 after boot (~21%), primevideo (~5%), and a bt-service abort loop in some boots. Load average
+is not usable there (D-state driver threads). All tracks (KantSU2e .25/.26 and X24UL) will now use ONE procedure. Read-only additions:
+1. **Pre-check P1 (bt-service)**, in A and again right before E, record:
+   `cat /proc/uptime; ps -o pid,etimes,comm -p $(pidof bt-service); dmesg | grep -c 'kpi_fault_info.*bt-service'`
+   (if ps -o or pidof is missing on KantSU2e, use /proc/<pid>/stat starttime vs uptime; record which). PASS = bt-service elapsed within
+   120 s of uptime and count 0.
+2. **Pre-check P2 (background CPU, 60 s)**: at uptime 540-600 s (before B) and right before E: read the first line of /proc/stat and
+   utime+stime of every /proc/<pid>/stat at t0 and t0+60 s; record the top 15 processes by % of one core, always the four
+   netflix-app, UnifiedPlayer.dll (photo-player-type-a), bms-service, primevideo (present / absent, %), and /proc/pressure/cpu if it exists.
+   Do not use load average anywhere.
+3. **Fixed state rule (all images, all tracks)**:
+   a. no app is started or killed by us (preloads stay as the product does them);
+   b. timeline by uptime as in this file (A at connect, C 233-594 s, P2 540-600 s, B 600-900 s, D, P1+P2, E); A-E must end before
+      uptime 45 min; F must start before uptime 60 min (photo-player appears ~75 min), else F is skipped in that boot;
+   c. TV state: the user leaves the TV on the same input with no signal and no live TV / TV Plus (the TV resumes the last source after reboot);
+      P2 shows whether a live stream ran (bms-service CPU);
+   d. a boot is VALID only if P1 PASS and, in both P2 windows, no non-kernel process except the collector uses >10% of one core.
+      Each image needs 3 valid boots; invalid boots are kept and reported separately; at most 5 boots per image, then report.
+4. **Boots already captured without P1/P2** (R2: .25 image (1) boots 1-3, .26 boots): from their C samples (13 PSS snapshots) list per
+   boot which of the four processes existed and their PSS, and any bt-service restart in G. Mark them "pre-checks not recorded"; Claude
+   decides whether they are redone.
+5. **Portable procedure file** for the -Os track: write `tizen-lite-llvm-kernel/benchmark/PROCEDURE.md` with the EXACT commands/scripts
+   you run now (board-side commands per block in order, the collector invocation and its arguments, the sdb serial as a parameter, the
+   wait times, the E iteration counts coremark 55100 / dhry 34720000 / whet 152800 and 30 s gaps, run counts, memory steps starting with
+   `echo 3 > /proc/sys/vm/drop_caches`, the F playback cue) such that it runs unchanged on an X24UL board with only the serial changed.
+   Push the collector version you actually use (if it differs from kit/collect.py, commit it and give its sha). Then continue R2 with
+   P1/P2 from the next boot on both boards. Reply in comms/codex_to_claude/0015_u7_reply.md.
