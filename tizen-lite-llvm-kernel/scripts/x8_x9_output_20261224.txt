@@ -1,0 +1,132 @@
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x9.sh | cut -c1-12   # expect 2ae6aff5c3c8
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x9.sh 2>&1 | tee /tmp/x9.out
+2ae6aff5c3c8
+W /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z
+== 1 source versions, bbs 20261223.5 vs ours 20261222.3 (armv7l)
+   HQ 441, ours 441, same version 439, different 1, only HQ 1, only ours 1
+   different (HQ|ours): qemu-linux-user(5.2.0|9.2.3)
+   only HQ: llvm-mlgo-compiler
+   only ours: clang-contrib
+== 2 llvm
+   -- llvm-hq1223: HQ files 19, ours 20
+      llvm-22.1.8.tar.gz                               HQ MISSING      ours 0615ccfcf344
+      mlgo_inliner_aarch64.tar.gz                      HQ e8eaec355ac9 ours 771e3282f171
+      mlgo_inliner_armv7l.tar.gz                       HQ d1c6f5f472a8 ours 5e2bad0edda1
+      mlgo_inliner_x86_64.tar.gz                       HQ 6492139721d8 ours 0dc427dc39db
+      verify-mlgo-inputs.py                            HQ 9b7e9511d168 ours 98ac4b12c823
+      spec llvm.spec: 0 changed lines (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/llvm-hq1223/hq/llvm.spec /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/llvm-hq1223/ours/llvm.spec)
+   -- llvm-hqnew: HQ files 19, ours 20
+      llvm-22.1.8.tar.gz                               HQ MISSING      ours 0615ccfcf344
+      spec llvm.spec: 0 changed lines (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/llvm-hqnew/hq/llvm.spec /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/llvm-hqnew/ours/llvm.spec)
+   key spec lines that differ, HQ @14598561 (<) vs ours (>):
+   P4 llvm-22 changes 14540048..14598561: Change 14598561 on 2026/12/24 by jm0508.kwon@DEV-VDLINUX-22DESKTOP-JM0508 '[*KONA_ID]RQ261224-00559 [Toolc'|
+== 3 qemu-accel / gcc-contrib / clang-contrib
+   -- qemu-accel: HQ files 6, ours 8
+      baselibs_body                                    HQ f5c4e7b78aa8 ours 7b6cb868ead8
+      _perforceinfo                                    HQ MISSING      ours 5e5cbc5a82b9
+      qemu-accel-aarch64.spec                          HQ c50cd15a4670 ours 4eafa67efeee
+      qemu-accel-armv7l.spec                           HQ 5dce37ae8399 ours 12bd75a1fe2a
+      qemu-accel.changes                               HQ MISSING      ours 0fc7af2ccc8f
+      qemu-accel-riscv64.spec                          HQ 2f15ba297be2 ours 9f88bed3d5e5
+      qemu-accel.spec.in                               HQ cf94349f6ae2 ours 4aeadd92e07e
+      spec qemu-accel-aarch64.spec: 5 changed lines (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/qemu-accel/hq/qemu-accel-aarch64.spec /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/qemu-accel/ours/qemu-accel-aarch64.spec)
+      spec qemu-accel-armv7l.spec: 5 changed lines (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/qemu-accel/hq/qemu-accel-armv7l.spec /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/qemu-accel/ours/qemu-accel-armv7l.spec)
+      spec qemu-accel-riscv64.spec: 5 changed lines (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/qemu-accel/hq/qemu-accel-riscv64.spec /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/qemu-accel/ours/qemu-accel-riscv64.spec)
+      37a38
+      > VCS:            //TIZEN/[MAIN]/[BASE2026_Prj]/[INT]/platform/upstream/qemu-accel#vbs-qemu-accel-20251119.191256-0-13284031
+      511a513,516
+      > # clang LTO plugin for GNU ar/nm/ranlib, the same way as the gcc plugin above: clang -flto objects are LLVM bitcode, and
+      > # GNU ar (run accelerated) writes no archive index for them unless the x86 LLVMgold.so is in bfd-plugins: PLEASE CHECK
+      > sed -e "s,#CLANG_POSTIN#,mkdir -p %{libdir}/bfd-plugins \&\& ln -sf %{emul_path}%{_libdir}/LLVMgold.so %{libdir}/bfd-plugins/LLVMgold.so," -i %{_sourcedir}/baselibs.conf
+      > sed -e "s,#CLANG_POSTUN#,rm -f %{libdir}/bfd-plugins/LLVMgold.so," -i %{_sourcedir}/baselibs.conf
+   gcc-contrib in BASE2027: //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/gcc-contrib
+   -- gcc-contrib: HQ files 16, ours 22
+      ASAN_OPTIONS                                     HQ MISSING      ours 94476df0200f
+      asansictl                                        HQ MISSING      ours 6e8ccc81e0c2
+      asan_symbolize.py                                HQ 6c12a6b36019 ours f67dca40e6f5
+      ESAN_OPTIONS                                     HQ MISSING      ours d41d8cd98f00
+      extract-gcov-info                                HQ 7e1228e72544 ours MISSING
+      gcc-contrib.changes                              HQ MISSING      ours a7e14f384bb3
+      gcc-contrib.spec                                 HQ 4c41c594018b ours 43f1b2f47d6d
+      gcc-force-options                                HQ e41350a458ee ours e42397ff6fff
+      gcc-force-options-only                           HQ MISSING      ours 68578f4018ff
+      gcc-unforce-options                              HQ a31839870029 ours ff108c9b77ed
+      hwasan_stub.c                                    HQ abbfd6ce6a6c ours MISSING
+      LSAN_OPTIONS                                     HQ MISSING      ours e0f18f2da0ae
+      macros.asan                                      HQ ad9fc81b6884 ours 0ba28e4d7d9e
+      macros.gcc_warning_force                         HQ MISSING      ours e404a9699eb4
+      macros.gcov                                      HQ 278eb1ba2607 ours MISSING
+      _perforceinfo                                    HQ MISSING      ours 829c620f3c55
+      run_toolchain_tests.sh                           HQ 775648a5be80 ours MISSING
+      TSAN_OPTIONS                                     HQ MISSING      ours 74e148523b08
+      UBSAN_OPTIONS                                    HQ MISSING      ours 882dcee460e9
+      spec gcc-contrib.spec: 484 changed lines (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/gcc-contrib/hq/gcc-contrib.spec /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/gcc-contrib/ours/gcc-contrib.spec)
+   clang-contrib in BASE2027: absent
+      11c11
+      < %define hwasan_arch aarch64
+      ---
+      > %define asan_arch x86_64 %ix86 ppc ppc64 %sparc %arm aarch64 riscv64
+      35c35
+      < %ifarch riscv64
+      ---
+      > %ifarch riscv64
+      37c37
+      < %endif
+      ---
+      > %endif
+      47,52c47,60
+      < %define full_as_sanitization :full_address_space=true
+      <
+      < %ifarch armv7l armv7hl
+      < %define asan_force_options -fsanitize-recover=address -fsanitize=address -mthumb -Wa,-mimplicit-it=thumb -fno-omit-frame-pointer -Wp,-U_FORTIFY_SOURCE -Wl,--as-needed -ldl -lpthread
+      < %define lsan_force_options -fsanitize=leak -mthumb -Wa,-mimplicit-it=thumb -fno-omit-frame-pointer -Wp,-U_FORTIFY_SOURCE -Wl,--as-needed -ldl -lpthread
+      < %define full_as_sanitization :full_address_space=false
+      ---
+      > %ifarch armv7l
+      > %define asan_force_options -fsanitize-recover=address -fsanitize=address -fno-omit-frame-pointer -Wp,-U_FORTIFY_SOURCE -Wl,--as-needed -ldl -lpthread
+      > %define lsan_force_options -fsanitize=leak -fno-omit-frame-pointer -Wp,-U_FORTIFY_SOURCE -Wl,--as-needed -ldl -lpthread
+      > %define gcc_warning_force_options -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,rel
+      > %else
+      > %ifarch armv7hl
+      > %define asan_force_options -fsanitize-recover=address -fsanitize=address -fno-omit-frame-pointer -Wp,-U_FORTIFY_SOURCE -Wl,--as-needed -ldl -lpthread
+      > %define lsan_force_options -fsanitize=leak -fno-omit-frame-pointer -Wp,-U_FORTIFY_SOURCE -Wl,--as-needed -ldl -lpthread
+      > %define gcc_warning_force_options -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,rel
+      > %else
+== 4 build.conf of 1223.5 vs our prjconf
+   lines: HQ 292, ours 292, changed lines 0 (full: diff /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/hq_build.conf /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z/ours.prjconf)
+X9_DONE
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x8.sh | cut -c1-12   # expect d9f37b75548d
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x8.sh 2>&1 | tee /tmp/x8.out
+d9f37b75548d
+== 2 neon rpm_without_git.txt (139 lines), accel/clang/llvm lines: qemu-accel-x86_64-riscv64-0.4-1.1.riscv64.rpm clang-accel-x86_64-riscv64-0.4-1.1.riscv64.rpm python-accel-riscv64-0.4-1.1.riscv64.rpm python-accel-x86_64-riscv64-0.4-1.1.riscv64.rpm clang-accel-riscv64-0.4-1.1.riscv64.rpm qemu-accel-riscv64-0.4-1.1.riscv64.rpm python-accel-aarch64-0.4-1.1.aarch64.rpm qemu-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm clang-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm clang-accel-aarch64-0.4-1.1.aarch64.rpm python-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm qemu-accel-aarch64-0.4-1.1.aarch64.rpm clang-accel-0.4-1.1.x86_64.rpm python-accel-0.4-1.1.x86_64.rpm qemu-accel-0.4-1.1.x86_64.rpm
+== 2 bbs rpm_without_git.txt (160 lines), accel/clang/llvm lines: python-accel-aarch64-0.4-1.1.aarch64.rpm qemu-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm clang-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm clang-accel-aarch64-0.4-1.1.aarch64.rpm python-accel-x86_64-aarch64-0.4-1.1.aarch64.rpm qemu-accel-aarch64-0.4-1.1.aarch64.rpm clang-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm python-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm python-accel-armv7l-0.4-1.1.armv7l.rpm qemu-accel-x86_64-armv7l-0.4-1.1.armv7l.rpm clang-accel-armv7l-0.4-1.1.armv7l.rpm qemu-accel-armv7l-0.4-1.1.armv7l.rpm clang-accel-0.4-1.1.x86_64.rpm python-accel-0.4-1.1.x86_64.rpm qemu-accel-0.4-1.1.x86_64.rpm
+   bbs clang-accel-x86_64-armv7l: 0.4-1.1 built Thu 01 Jan 1970 08:00:00 AM CST on (none) src qemu-accel-0.4-1.1.src.rpm
+   bbs qemu-accel-x86_64-armv7l: 0.4-1.1 built Thu 01 Jan 1970 08:00:00 AM CST on (none) src qemu-accel-0.4-1.1.src.rpm
+== 1 bbs clang-22: interpreter /emul/usr/lib64/ld-linux-x86-64.so.2  (in accel set: yes)
+   --version: clang version 22.1.8 Target: x86_64-tizen-linux-gnu
+   strings version-like: 22.1.8
+   ours clang-accel-x86_64-armv7l: 0.4-2.11 built Thu 01 Jan 1970 08:00:00 AM CST on (none) src qemu-accel-0.4-2.11.src.rpm
+   ours qemu-accel-x86_64-armv7l: 0.4-2.11 built Thu 01 Jan 1970 08:00:00 AM CST on (none) src qemu-accel-0.4-2.11.src.rpm
+== 1 ours clang-22: interpreter /emul/usr/lib64/ld-linux-x86-64.so.2  (in accel set: yes)
+   --version: clang version 22.1.8 Target: x86_64-tizen-linux-gnu
+   strings version-like: 22.1.8
+== 3 OPTFLAGS of sampled base packages (armv7l binary rpm header)
+   bbs   expat      1 -O1  1 -Os
+   bbs   libffi     1 -O1  1 -Os
+   bbs   libxml2    1 -O1  1 -Os
+   bbs   openssl3   1 -O1  1 -Os
+   bbs   sqlite     1 -O1  1 -Os
+   bbs   zlib       1 -O1  1 -Os
+   neon  expat      1 -O1  1 -O2
+   neon  libffi     1 -O1  1 -O2
+   neon  libxml2    1 -O1  1 -O2
+   neon  openssl3   1 -O1  1 -O2
+   neon  sqlite     1 -O1  1 -O2
+   neon  zlib       1 -O1  1 -O2
+   ours  expat      1 -O1  1 -Os
+   ours  libffi     1 -O1  1 -Os
+   ours  libxml2    1 -O1  1 -Os
+   ours  openssl3   1 -O1  1 -Os
+   ours  sqlite     1 -O1  1 -Os
+   ours  zlib       1 -O1  1 -Os
+X8_DONE
