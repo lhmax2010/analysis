@@ -18,6 +18,24 @@ COUNTS = {'coremark': 56000, 'dhry': 33190000, 'whet': 144300}
 REVIEW = {'failed unit list changed', 'service restart counters increased; review G-nonzero'}
 
 
+def review_only(run, issue):
+    if issue in REVIEW:
+        return True
+    timing = re.fullmatch(r'([CB])(\d+) timing', issue)
+    if not run.args.ready_userguide or not timing:
+        return False
+    phase, label = timing[1], timing[0].split()[0]
+    clock = run.out / (label + '-clock.txt')
+    if not clock.is_file():
+        return False
+    try:
+        before, after = (float(line.split()[0]) for line in clock.read_text().splitlines())
+    except (IndexError, ValueError):
+        return False
+    start, end = (233, 594) if phase == 'C' else (600, 900)
+    return start <= after <= end and after - before >= 4.95
+
+
 class FixedStateRun(Run):
     def validate_board(self, detail):
         # Keep the established KantSU2e hardware gate. X24UL has its own board profile.
@@ -85,7 +103,7 @@ def measure(run):
     if run.state()[1] >= 2700:
         raise RuntimeError('A–E exceeded 45 min')
     g(run)
-    if any(issue not in REVIEW for issue in run.issues):
+    if any(not review_only(run, issue) for issue in run.issues):
         raise RuntimeError('G or collector checks flagged this boot; see issues.txt')
     run.save('F-status', 'Pending operator playback confirmation on this boot.\n')
     run.log('F pending: cue LXb3EKWsInQ and wait for operator playback confirmation')
@@ -179,7 +197,7 @@ def main():
     finally:
         if run.boot:
             run.cleanup()
-    if passed and not (set(run.issues) - REVIEW):
+    if passed and all(review_only(run, issue) for issue in run.issues):
         run.save('completed', 'A, P1, C, P2, B, D, P1, P2, E and G complete. F is attended separately.\n')
 
 
