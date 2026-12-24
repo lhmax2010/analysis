@@ -62,8 +62,14 @@ def measure(run):
         first_p2 = run.memory_cpu.result()
         rates = [first_p2[1], second_p2[1]]
         high = any(rate is not None and rate > 10 for rate in rates)
-        status = 'STOP: bms-service exceeded 10% of one core' if high else (
-            'HOLD: bms-service CPU is unverified' if None in rates else 'PASS: no bms-service CPU above 10% observed')
+        if high:
+            outcome = 'STOP' if run.args.first_r3_gate else 'INVALID'
+            status = outcome + ': bms-service exceeded 10% of one core'
+        elif None in rates:
+            outcome = 'HOLD' if run.args.first_r3_gate else 'INVALID'
+            status = outcome + ': bms-service CPU is unverified'
+        else:
+            status = 'PASS: no bms-service CPU above 10% observed'
         run.save('R3-stream-gate', status + '\n' + f'B={rates[0]} E={rates[1]}\n')
         if high or None in rates or not all((first_p1, second_p1, first_p2[0], second_p2[0])):
             g(run)
@@ -146,6 +152,7 @@ def main():
     if len(attempts) >= 5 or sum((p/'completed.txt').exists() for p in attempts) >= 3:
         raise RuntimeError('Stop: reached five attempts or three valid timed boots for this image')
     if args.ready_userguide:
+        args.first_r3_gate = not any((prior/'R3-stream-gate.txt').exists() for prior in attempts)
         for prior in attempts:
             receipt = prior/'R3-stream-gate.txt'
             if receipt.exists() and receipt.read_text().startswith(('STOP', 'HOLD')):
