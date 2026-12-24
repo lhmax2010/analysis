@@ -7,7 +7,7 @@ D = '/home1/chengkai/vd_tree/qb_manifest'; SRC = os.path.join(D, 'X24UL_O2_QB.tx
 NEW = 'http://repos.vd.sec.samsung.net/bbs/tizen-rsa/tizen-10.1-base/standard/tizen-10.1-base-standard_20261223.5/'
 if os.path.exists(DST): sys.exit('STOP: %s exists, NOTHING WRITTEN' % DST)
 s = open(SRC).read(); L = s.split('\n')
-fp = lambda t: hashlib.md5(''.join(l + '\n' for l in t.split('\n') if '/...@' in l).encode()).hexdigest()
+fp = lambda t: hashlib.md5(''.join(l + '\n' for l in t.split('\n') if re.search(r'/...@', l)).encode()).hexdigest()
 if fp(s) != 'e6c6346071b986237e8c6c6503c205d6': sys.exit('STOP: X24UL_O2_QB.txt depot fingerprint %s != e6c63460... (file changed?), NOTHING WRITTEN' % fp(s))
 hdr = [i for i, l in enumerate(L) if l.strip().lower().startswith('base url')]
 if len(hdr) != 1: sys.exit('STOP: %d "Base URL" headers, NOTHING WRITTEN' % len(hdr))
@@ -20,5 +20,5 @@ if fp(n) != fp(s): sys.exit('STOP: depot lines changed, NOTHING WRITTEN')
 open(DST, 'w').write(n)
 print('== %s created from %s' % (os.path.basename(DST), os.path.basename(SRC)))
 print('   diff:'); [print('      ' + d) for d in difflib.unified_diff(s.split('\n'), n.split('\n'), lineterm='', n=0) if not d.startswith(('---', '+++'))]
-print('   depot fingerprint (grep "/...@" | md5sum): %s (unchanged)   file md5 %s   depot lines %d' % (fp(n), hashlib.md5(n.encode()).hexdigest(), sum('/...@' in l for l in L)))
+print('   depot fingerprint (grep "/...@" | md5sum): %s (unchanged)   file md5 %s   depot lines %d' % (fp(n), hashlib.md5(n.encode()).hexdigest(), sum(bool(re.search(r'/...@', l)) for l in L)))
 print('Y2_DONE')
