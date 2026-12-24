@@ -737,3 +737,10 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - x3 (sha fe38b81d7666): RISK: neon base has llvm 19.1.4; clang-accel (qemu-accel) in neon packs clang 19 -> the kernel may be
   compiled by clang 19 / without MLGO even with llvm-22 in the product. Check toolchain rpms + accel packages in BASE2027.
 - User 01:22: KantSU2e round r1 (.25 (1), .26 (2)) is VOID: the TV initial setup was not done -> redo after the user's ready.
+- s101 DONE (12-24 01:38 PST): X24UL kernel shelve **14599434** (TEST-ONLY) on
+  //TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux @14571061: 26 files
+  (22 copied from 14596850, vmalloc.c merged 0 conflicts, X24UL_{debug,perf,release}_defconfig +CONFIG_MLGO=y).
+- x3 (verified): our spec BuildRequires clang, llvm, clang-accel-armv7l-cross-arm (build.conf substitutes
+  clang-accel-%{build_hostarch}-armv7l). neon 1119.1 has clang/llvm 19.1.4, clang-accel(-x86_64)-armv7l 0.4-1.1,
+  qemu-accel(-x86_64)-armv7l 0.4-1.1, llvm-mlgo-compiler 20.0.0; X24UL 1223.7 product has none of them.
+  BASE2027 qemu-accel exists (only the branch-create CL 13584803). RISK: accel = clang 19 -> x4 (sha 94268d1cb1a2).
