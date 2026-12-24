@@ -725,3 +725,15 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
 - Board .13 runs HQ X24UL 1223.7 (bt-service abort loop, no network) = pre-existing, not ours.
 - x1 recon (sha 6142cfa7ac22): llvm-22 CLs/MLGO, X24UL defconfigs/spec, 26 shelve files KantSU2e vs X24UL, module packages.
 - KantSU2e benchmark round paused on .25/.26 waiting for the user's approval for Codex to restore sdb root after reboots.
+- x1/x2 (verified 12-24 01:22 PST): llvm-22 14598561 (12-24, jm0508.kwon, RQ261224-00559 "Applying custom train model to
+  BASE2027_Prj": mlgo_inliner_{armv7l,aarch64,x86_64}.tar.gz #2 + verify-mlgo-inputs.py; spec unchanged; macros
+  mlgo_custom_inliner/regalloc/sr_runtime = 1 already at 14540048) -> use 14598561.
+  X24UL vdlinux @14571061 (new branch, #1 files): X24UL_{debug,perf,release}_defconfig (+ X24UL-LICENSING_*, tinykernel);
+  BUILD.hooks.sh already lists X24UL for the clang-mlgo hook; spec BuildRequires llvm-mlgo-compiler.
+  Of our 26 shelve files, 22 identical KantSU2e@14565580 vs X24UL@14571061; DIFF: KANTSU2E_*_defconfig x3, mm/vmalloc.c
+  (X24UL raw_smp_processor_id -> smp_processor_id hunks; ours: va = NULL at 5789 -> independent). Our defconfig change = +CONFIG_MLGO=y only.
+- s101 (sha 9ae9320006dc): X24UL kernel shelve (22 copied + vmalloc merge + X24UL_{debug,perf,release}_defconfig +CONFIG_MLGO=y);
+  revert -k after shelving (lesson of s100).
+- x3 (sha fe38b81d7666): RISK: neon base has llvm 19.1.4; clang-accel (qemu-accel) in neon packs clang 19 -> the kernel may be
+  compiled by clang 19 / without MLGO even with llvm-22 in the product. Check toolchain rpms + accel packages in BASE2027.
+- User 01:22: KantSU2e round r1 (.25 (1), .26 (2)) is VOID: the TV initial setup was not done -> redo after the user's ready.
