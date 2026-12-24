@@ -237,3 +237,7 @@ New fixed-state rule (replaces Update 7 3c / 8b for the TV state), identical for
    netflix-app alone is exempt from the 10% rule on X24UL; record its CPU and thread names in every P2 window; it must be present in every
    compared boot (boots without it are reported separately); report its CPU per image. Every other process keeps the 10% rule.
 3. The HDMI1 injection at the end of A (Update 11) is confirmed by the X24UL track: HDMI1 does not survive a reboot on .13 either.
+
+## Note (12-24 07:45 PST): user decision on TV Plus
+"TV Plus autoplay stays" means the IMAGE keeps the feature (product requirement); the measurement rule stays as in Update 11:
+inject HDMI1 at the end of block A in every boot, the image is not changed. Nothing to change in R3.
