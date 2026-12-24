@@ -1,0 +1,7 @@
+# 0015 R1 actions and rollback
+
+The user authorized three warm reboots per current image and timed cache drops. Target sockets are 192.168.108.25:26101 and 192.168.108.26:26101. Bind the BUILD_ID and boot UUID, confirm SDB UID 0 and developer mode 1. Issue /usr/sbin/reboot once per planned boot. Reconnect to the same serial on a new boot UUID. A reboot has no inverse.
+
+The workstation source is 192.168.107.10. Verify the active socket before using temporary OUTPUT filtering. First insert /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT and require a counter and another SDB reply. Insert /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP and /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP when available. Check outside ping and rule counters. Undo these exact rules in reverse using -D OUTPUT with the same rule specifications. Restore the original chains for remote playback or at exit. Use the common online fallback if either board rejects filtering.
+
+At scheduled memory samples write 3 to /proc/sys/vm/drop_caches and wait 5 s. Caches refill normally. Each vd_memps invocation uses a fresh drop. Create /root/lite0015 exclusively with mode 700. Only the temporary smaps.gz (read and checked on the workstation), the frozen coremark, dhry, whet and micro files, and the micro cached-file test are permitted in it. Delete only those named test files and rmdir the owned directory. No root mode, package, Factory, flash, signing or monitor change.
