@@ -186,3 +186,14 @@ Reply in comms/codex_to_claude/0015_r3_board13.md.
 Do NOT connect to or run anything on 192.168.108.13. The board stays with the GCC -Os track for their GCC work until our X24UL images
 are built; the PM will tell you when .13 is ours. Continue only the R3 on .25/.26. If you already touched .13, stop, restore what you
 changed (root mode, iptables) and report it in your R3 reply.
+
+## Update 10 (12-24 06:05 PST): R3 attempt-01 on both boards = collector bug; fix the TV source with HDMI1 (pending user approval)
+1. Both attempt-01 are invalid by "name 'final_boot' is not defined" (collector). Fix it, add a unit test for that path, push, give sha256.
+2. After reboot the UserGuide state did not survive: .25 came up in org.tizen.tv-viewer, .26 in TV Plus (HEPsqFNie0.tvplusstandalone,
+   decoder device open). So the TV state must be fixed at the source level.
+3. Read-only addition in A and in each P2 window: `buxton2ctl get memory memory/eden/source/current_source` (record output; if the key or the
+   tool does not exist on KantSU2e, record that and the read-only alternative you used).
+4. ONLY after the PM's go in the prompt (it needs the user's approval and the exact command from the X24UL track): before the next R3 boot on
+   each board, switch the source to HDMI1 (no signal) by injecting the discrete key XF86DiscretHDMI1 into the remote-control input device,
+   verify current_source = SOURCE_TYPE_HDMI1, bms-service ~0 CPU and no decoder, then warm reboot and record whether HDMI1 survived the reboot.
+   Never inject keys during a measured boot. If HDMI1 does not survive a reboot, stop and report.
