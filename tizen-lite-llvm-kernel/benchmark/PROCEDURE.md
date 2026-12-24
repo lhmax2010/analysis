@@ -40,16 +40,27 @@ The board-side snippets below are sent through `sdb -s "$serial" shell` by the c
 
 In A and at both ends of each 60 s P2 window, collect `aul_window get_focused_pid`, its focused PID's `/proc/<pid>/comm`, `app_launcher -S` for the app ID and the first focused/visible entries from `aul_window foreach_window_stack`. Check video-decoder device opens with read-only `fuser /dev/videoN` and look for recent VDEC, video-plane and player events in dmesg and dlog. An open device alone cannot establish active decode. In A, use two `bms-service` CPU readings five seconds apart. Use the 60-second P2 readings for the streaming gate. On the first boot with the P2 windows recorded, a rate above 10% of one core in either window stops the board before its next boot. On later boots that rate invalidates the individual capture. Keep the receipts and skip E on a failed P1, failed P2 or a stopped streaming gate. The first-boot gate records a hold if bms-service CPU cannot be established.
 
-## Update 10 HDMI1 qualification
+## Update 11 measured-boot HDMI1 rule
 
-Use the separately approved board-specific Update 10 command once before this cohort. Complete the read-only source, foreground, decoder and ten-second bms-service checks, then verify HDMI1 survives one unmeasured warm reboot. Stop on that board if it returns to another source. The exact command and result belong in the board reply. The measured collector checks `buxton2ctl get memory memory/eden/source/current_source` and `buxton2ctl get memory memory/system/source_type` in A and at both P2 endpoints. It records a missing key or tool alongside the read-only window and video evidence.
+HDMI1 did not survive the Update 10 persistence reboot. For Update 11, use the pinned `collect_u7.py` at SHA-256 `227991854f3be1b284f603153359c0bff9f69e4e3a1164710bc40bb34d35e452` through [collect_u11.py](kit/round/collect_u11.py). The wrapper performs one authorized HDMI1 selection at the end of A on every measured boot. It then uses the same frozen kit and C, B, D, E and G collection. Read-only TV and source observations continue at both endpoints of each P2 window. The pre-reboot source may be TV.
 
-After the persistence gate passes, use the fixed collector with the source gate and a separate output directory. Use the same serial parameter. The measured collector performs no key injection.
+From the same lab checkout, set the serial and verify the expected BUILD_ID for the selected image. The syntax is the same for each board. A run uses one new warm boot and writes the `.r3/u11/<serial>/<BUILD_ID>/attempt-NN` receipts. Keep all attempts in that cohort. Stop at three valid or five attempted boots.
 
 ```sh
-PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u7.py" \
-  --serial "$serial" --ready-hdmi1 --output-dir .r3/hdmi1
+PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" \
+  --serial "$serial" --expected-build "$build_id"
 ```
+
+After the A reads and early P1, derive the discrete key and the input device on the current boot with these read-only commands.
+
+```sh
+enlightenment_info -keymap 2>&1 | grep -E 'XF86DiscretHDMI1|XF86DiscretSourceTV'
+for d in /sys/class/input/event*; do echo "$d" "$(cat "$d/device/name")" KEY=$(cat "$d/device/capabilities/key"); done
+```
+
+The evdev code is X keycode minus 8. Read the key bitmap as 32-bit words from the right. Select a device that supports bit `code % 32` in word `code // 32`, preferring the identified IR receiver. Verify UID 0, the 32-bit ABI, the boot ID and the device name and character node. Read `/proc/uptime` on the board immediately before writing. When that uptime is below 200 s, write one 16-byte input_event with type 1, the derived code and value 1, followed by a zeroed 16-byte EV_SYN. Wait 0.2 s and write the same pair with key value 0. The script uses the exact `printf` octal form from Update 10 GO, with the low/high bytes of the current boot's code. It saves the command, board uptime, bitmap and completion receipt. A failed or uncertain write is not replayed on the same boot.
+
+Wait 15 seconds. Record `buxton2ctl get memory memory/eden/source/current_source` and `buxton2ctl get memory memory/system/source_type`, the app with focus, recent decoder/player evidence and decoder device opens. Measure `bms-service` CPU from two `/proc/<pid>/stat` reads about 10 seconds apart on the same boot. Confirm `SOURCE_TYPE_HDMI1` again before C, at board uptime below 233 s. Stop the attempt if the code/device is ambiguous, the injection is late, or the source cannot be verified. The 10%-of-one-core P2 threshold and both P1 checks still apply to every boot. Preserve failed attempts separately. Use no other key, app launch/stop or source change.
 
 ## C, P2 and B
 
