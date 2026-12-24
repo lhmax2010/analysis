@@ -57,12 +57,12 @@ systemctl list-units --all --plain --no-pager --no-legend | awk '{print $1}'
 
 Repeat P1 and a full 60 s P2 before E. A–E must end before uptime 45 min. A failed P1 or a non-kernel, non-collector process exceeding 10% of one core in either P2 window disqualifies the boot. Keep the diagnostics. The collector excludes kernel threads by task flags and its SDB sampler/transport by process ancestry. It records unseen deltas for processes that exited as a sampling limitation.
 
-E pushes `coremark`, `dhry`, `whet`, and `micro` from the frozen kit only into the owned directory and verifies the SHA-256 on both sides. From `/root/lite0015`, use these exact counts for Update 7.
+E pushes `coremark`, `dhry`, `whet`, and `micro` from the frozen kit only into the owned directory and verifies the SHA-256 on both sides. From `/root/lite0015`, use the fixed R2 counts confirmed by Update 8.
 
 ```sh
-./coremark 0x0 0x0 0x66 55100 7 1 2000
-printf '34720000\n' | ./dhry
-./whet 152800
+./coremark 0x0 0x0 0x66 56000 7 1 2000
+printf '33190000\n' | ./dhry
+./whet 144300
 ./micro
 ```
 

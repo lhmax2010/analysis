@@ -13,7 +13,7 @@ from fixed_state import p1, p2
 from r1 import Run, DEV, g, has_pipeline_abort
 from r1e import run_bench
 
-COUNTS = {'coremark': 55100, 'dhry': 34720000, 'whet': 152800}
+COUNTS = {'coremark': 56000, 'dhry': 33190000, 'whet': 144300}
 REVIEW = {'failed unit list changed', 'service restart counters increased; review G-nonzero'}
 
 
