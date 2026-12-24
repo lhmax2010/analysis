@@ -691,3 +691,15 @@ after a stability check. (1) must be fixed first: it is the only same-base basel
   (fastboot-resource 14332740): bt.insmod list has hid-samsung.ko (line 398) before gamepad.insmod with usbhid.ko (line 410);
   insmod = no dependency resolution -> fix belongs in fastboot-resource list order (product, same on GCC).
 - Next: q115 = newer CLs per package after these CLs (INT/Lite) with descriptions + keyword hits.
+
+## 38. 12-24 round QBs done (user 12-23 21:21 PST), all 2243/2243
+| QB | Release | Base | build.conf | Expected image |
+|---|---|---|---|---|
+| b794/19740794 @168.219.236.249 | 20261224.1 | 10.1 1216.5 | @14404267 | (2) O2 |
+| b798/19740798 @168.219.236.23 | 20261224.2 | 10.1 1216.5 | @14518614 | (1) GCC -Os |
+| b804/19740804 @168.219.236.22 | 20261224.3 | A 20261221.2 | @14518614 | (3) or (4) -> q115 |
+| b811/19740811 @168.219.236.31 | 20261224.4 | A 20261221.2 | @14518614 | (3) or (4) -> q115 |
+- q115 (sha cdb076d41862): vdlinux VCS, .config, module.lds discard, tuner VCS/exidx/vermagic, exidx counts, PERF tar.gz.
+- -mno-movt board proxy (0016b 477b6a0, non-PIC, 5 runs each, 30 s gaps): CoreMark -O2 -1.83% (ranges overlap), -Os +8.17%;
+  Dhrystone -O2 -2.27% (wall -9.80%), -Os +4.64%. GCC frozen ref CoreMark 3,649.52/s, Dhrystone 1,950,473/s.
+  Kernel is -O2 (CC_OPTIMIZE_FOR_PERFORMANCE) -> no gain, possible loss -> NOT in the recommended set; evaluated-and-rejected.
