@@ -1,0 +1,73 @@
+sha256sum /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x10.sh | cut -c1-12   # expect c9237b151234
+bash /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/bin/x10.sh 2>&1 | tee /tmp/x10.out
+c9237b151234
+x9 dir /home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs/x9-20261224T131259Z
+== 1 gcc-contrib
+   P4 BASE2027 gcc-contrib latest: Change 13695518 on 2026/06/02 by vd_tizen_autosync@DEV-AutoSync-loPOsX '[*GIT_SYNCED]      Merge branch'|
+   ours (OBS) log: r6 | prj_admin | 2026-12-21 09:11:13 | 6d35897e189040546868761544a4307e | 14.2.0 | |r5 (10.1 sync) took both files from the tizen-10.1-base-standard_20261215.2 src.rpm. That src.rpm wa|r5 | prj_admin | 2026-12-16 03:53:53 | 20b3fb408fabd8de750749e266fce6f5 | 14.2.0 | |
+   our VCS line: VCS:           //TIZEN/[MAIN]/[BASE2026_Prj]/[INT]/VD_PKGS/gcc-contrib#vbs-gcc-contrib-20250714.182846-0-12989403
+   diff lines (HQ head < / ours >) about build flags, clang, toolchain:
+      > %define gcc_warning_force_options -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,rel
+      > %define gcc_warning_force_options -O2 -g2 -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong -Wformat-security -Wformat -fmessage-length=0 -Wno-implicit-fallthrough -Wl,-z,rel
+      > %define gcc_warning_force_options -O2 -g2 -pipe -Wall -Wformat-security -Wformat -Wno-implicit-fallthrough -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wmissing-field-initial
+      > %define gcc_warning_force_options -O2 -g2 -pipe -Wall -Wformat-security -Wformat -Wno-implicit-fallthrough -Wshadow -fno-common -fsigned-char -Wclobbered -Wcast-function-type -Wmissing-field-initial
+      < Source24: macros.gcc_warning
+      < Source29: run_toolchain_tests.sh
+      > Source29: macros.gcc_warning
+      > Source32: macros.gcc_warning_force
+      > /usr/bin/gcc-force-options-only %gcc_warning_force_options
+      < %%gcc_unforce_options %%{lua: rpm.define("asan_unforced 1"); print("/usr/bin/gcc-unforce-options")}
+      < %%gcc_force_options /usr/bin/gcc-force-options
+      < %%gcc_force_default_options %%gcc_force_options %%asan_force_options -fno-common
+      <   %%gcc_unforce_options \\
+      <   %%gcc_force_options %%asan_force_options -fcommon
+      > %%gcc_warning_force_options %{gcc_warning_force_options}
+      > %%gcc_unforce_options %%{lua: rpm.define("gcc_warning_unforced 1"); print("/usr/bin/gcc-unforce-options")}
+      > %%gcc_warning_options /usr/bin/gcc-force-options-only
+      > %%gcc_warning_default_options %%gcc_warning_options %%gcc_warning_force_options
+      > #  %%gcc_unforce_options \\
+      > #  %%gcc_force_options %%asan_force_options -fcommon
+      > cat %{_rpmconfigdir}/macros.gcc_warning_force >> %{_rpmconfigdir}/tizen_macros
+      > sed -e '\|^\# /etc/rpm/macros.gcc_warning_force$|,\|^\# /etc/rpm/macros.gcc_warning_force ends here|d' -i /usr/lib/rpm/tizen_macros
+      < %%gcc_unforce_options %%{lua: rpm.define("hwasan_unforced 1"); print("/usr/bin/gcc-unforce-options")}
+      > %%gcc_unforce_options %%{lua: rpm.define("asan_unforced 1"); print("/usr/bin/gcc-unforce-options")}
+      < %%gcc_force_default_options %%gcc_force_options %%hwasan_force_options -fno-common
+      > %%gcc_force_default_options %%gcc_force_options %%asan_force_options -fno-common
+      <   %%gcc_force_options %%hwasan_force_options -fcommon
+      >   %%gcc_force_options %%asan_force_options -fcommon
+      < %%gcc_unforce_options /usr/bin/gcc-unforce-options
+      < %%gcc_force_options /usr/bin/gcc-force-options
+      < %%gcc_force_default_options %%gcc_force_options %%gcov_force_options
+      < cat %{_rpmconfigdir}/macros.gcc_warning >> %{_rpmconfigdir}/tizen_macros
+      > #cat %{_rpmconfigdir}/macros.gcc_warning >> %{_rpmconfigdir}/tizen_macros
+      < %package -n toolchain-testing-tool
+      < Summary:    Toolchain testing script
+      < %description -n toolchain-testing-tool
+      < Toolchain testing script
+      > sed -e 's|GCC_LIBSUBDIR|%{libsubdir}|' -i %{SOURCE33}
+      > %{_rpmconfigdir}/macros.gcc_warning_force
+      < %{_rpmconfigdir}/macros.gcc_warning
+== 2 clang-contrib and clang config files
+   1223.5 manifest: //TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/VD_PKGS/gcc-contrib @ vbs-gcc-contrib-20261222.190443-0-14301745
+   hq__clang cfg files: /usr/bin/clang++.cfg /usr/bin/clang.cfg /usr/lib/clang/22/include/cuda_wrappers/bits/c++config.h /usr/lib/clang/22/include/pconfigintrin.h
+      /usr/bin/clang++.cfg: -target armv7l-tizen-linux-gnueabi -resource-dir /usr/lib/clang/22 -D_FILE_OFFSET_BITS=64
+      /usr/bin/clang.cfg: -target armv7l-tizen-linux-gnueabi -resource-dir /usr/lib/clang/22 -D_FILE_OFFSET_BITS=64
+      /usr/lib/clang/22/include/cuda_wrappers/bits/c++config.h: // libstdc++ uses the non-constexpr function std::__glibcxx_assert_fail() // to trigger compilation errors when the __glibcxx_assert(cond) macro // is used in a constexpr context. // Compilation fails when using code from the libstdc++ (such as std::array) on // device code, since these assertions i
+      /usr/lib/clang/22/include/pconfigintrin.h: /*===---- pconfigintrin.h - X86 platform configuration ---------------------===  *  * Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.  * See https://llvm.org/LICENSE.txt for license information.  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception  *  *===--------
+   ours__clang cfg files: /usr/bin/clang++.cfg /usr/bin/clang.cfg /usr/lib/clang/22/include/cuda_wrappers/bits/c++config.h /usr/lib/clang/22/include/pconfigintrin.h
+      /usr/bin/clang++.cfg: -target armv7l-tizen-linux-gnueabi -resource-dir /usr/lib/clang/22 -D_FILE_OFFSET_BITS=64
+      /usr/bin/clang.cfg: -target armv7l-tizen-linux-gnueabi -resource-dir /usr/lib/clang/22 -D_FILE_OFFSET_BITS=64
+      /usr/lib/clang/22/include/cuda_wrappers/bits/c++config.h: // libstdc++ uses the non-constexpr function std::__glibcxx_assert_fail() // to trigger compilation errors when the __glibcxx_assert(cond) macro // is used in a constexpr context. // Compilation fails when using code from the libstdc++ (such as std::array) on // device code, since these assertions i
+      /usr/lib/clang/22/include/pconfigintrin.h: /*===---- pconfigintrin.h - X86 platform configuration ---------------------===  *  * Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.  * See https://llvm.org/LICENSE.txt for license information.  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception  *  *===--------
+   gcc-contrib wrapper scripts with clang/set_build_flags lines (rpm content):
+      hq files: (contains no files)
+      ours files: (contains no files)
+== 3 qemu-accel non-spec diffs
+   baselibs_body:
+      >   postun "#CLANG_POSTUN#"
+   qemu-accel.spec.in:
+      > # clang LTO plugin for GNU ar/nm/ranlib, the same way as the gcc plugin above: clang -flto objects are LLVM bitcode, and
+      > # GNU ar (run accelerated) writes no archive index for them unless the x86 LLVMgold.so is in bfd-plugins: PLEASE CHECK
+      > sed -e "s,#CLANG_POSTIN#,mkdir -p %{libdir}/bfd-plugins \&\& ln -sf %{emul_path}%{_libdir}/LLVMgold.so %{libdir}/bfd-plugins/LLVMgold.so," -i %{_sourcedir}/baselibs.conf
+      > sed -e "s,#CLANG_POSTUN#,rm -f %{libdir}/bfd-plugins/LLVMgold.so," -i %{_sourcedir}/baselibs.conf
+X10_DONE
