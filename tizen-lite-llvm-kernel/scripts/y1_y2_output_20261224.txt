@@ -1,0 +1,166 @@
+chengkai@risc-v-Alienware-Aurora-R16:~$ [ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || { echo "STOP: not the LLVM Native Server"; false; } && \
+pgrep -af 'gbs.*gbs/s102-' ; mount | grep -F '/gbs/s102-' | awk '{print $3}' | sort -r | xargs -r -n1 sudo umount -l; \
+echo "remaining s102 mounts: $(mount | grep -c -F '/gbs/s102-')   remaining s102 gbs processes: $(pgrep -fc 'gbs.*gbs/s102-')"
+remaining s102 mounts: 0   remaining s102 gbs processes: 0
+chengkai@risc-v-Alienware-Aurora-R16:~$
+sha256sum /home1/chengkai/vd_tree/llvmk/y1.sh /home1/chengkai/vd_tree/llvmk/y2.py | cut -c1-12   # expect b4f274965547 / 452324d69fc3
+{ bash /home1/chengkai/vd_tree/llvmk/y1.sh; python3 /home1/chengkai/vd_tree/llvmk/y2.py; } 2>&1 | tee /tmp/y12.out
+b4f274965547
+452324d69fc3
+==== X24UL_O2_QB.txt  lines 2296  md5 713dd3e4af16
+-- non-depot lines (section headers, URLs, ks, conf, shelves):
+1:# QB manifest: Tizen Lite X24UL (HQ release target, 1GB UHD), O2, FULL build = HQ RELEASE_20261223.7 setup (neon base, X24UL conf @14565651)
+2:# + llvm-22 @14540048 (LLVM 22.1.8) for the LLVM kernel; rpm Add & Delete empty (same image content as HQ)
+3:# PACKAGE LIST = every source package of X24UL RELEASE_20261223.7 at its rpm VCS path@CL; LLVM = 22.1.8 (ours)
+4:# Copy each block into the matching QB field. Lines starting with # are notes, do not copy them.
+5:
+6:Base URL:
+7:http://repos.vd.sec.samsung.net/base/tizen-10.1-base-neon/standard/tizen-10.1-base-neon-standard_20261119.1/
+8:
+9:Product Repos:
+10:http://repos.vd.sec.samsung.net/products/tv/development/PRECEDENCE/26_Tizen_Lite/X24UL/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261223.7/
+11:
+12:BUILD CONF:
+14:
+15:PACKAGE LIST:
+2248:
+2249:SHELVE LIST:
+2250:
+2251:rpm Add & Delete (ks, Image):
+2252:-canalysis-service
+2253:-org.tizen.contents-recognition-service
+2254:-org.tizen.mbr-app
+2255:-org.tizen.mbr-daemon
+2256:-org.tizen.device-detector-service
+2257:-com.samsung.tv.qse-daemon
+2258:-sensord
+2259:-sensor-test
+2260:-sensor-hal-tv
+2261:-sensor-hal-accelerometer
+2262:-sensor-hal-motion-sensor
+2263:-aifw-data-manager
+2264:-org.tizen.voice-app
+2265:-org.tizen.voice-client
+2266:-native-aibixbyviewer
+2267:-native-aibixbyviewer-theme-resource
+2268:-launchpad-loader
+2269:-dotnet-loader
+2270:-wrtjs
+2271:-app-defined-loader
+2272:-ssc-service
+2273:-capi-minimusicplayer-tv
+2274:multiprofile-service
+2275:com.samsung.tv.multiprofile-ui
+2276:com.samsung.tv.multiprofile-coba
+2277:capi-multiprofile-tv
+2278:csapi-tv-service-multiprofile
+2279:-org.tizen.acm-watcher
+2280:-acm-core-impl-sec
+2281:-org.tizen.acm-service
+2282:-org.tizen.acm-service-lib
+2283:-ppi-acm-core
+2284:-acm-core
+2285:-acm-modules
+2286:-acm-modules-perf
+2287:-acm-modules-release
+2288:-user-presence
+2289:-webapi-googlecast-plugin
+2290:-lib-googlecast-platform-tvr
+2291:-samsunghealth-service-tv
+2292:-webapi-samsunghealth-pepper-plugin
+2293:-capi-minimusicplayer-tv
+2294:-com.samsung.tv.coba.musicplayer.native
+2295:-amd-mod-input
+2296:# 2026-12-24: rpm Add & Delete = HQ X24UL RELEASE_20261223.7 QB (b595/19728595), 44 entries
+-- depot lines with vdlinux / llvm / qemu-accel / '@=' / shelve-like:
+2059://TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux/...@14571061
+2062://TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/usb/vdlinux-usb-modules/...@14488042
+2124://TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/VDLINUX/VDLinux_Module/vdlinuxmodule/...@14488042
+2247://TIZEN/[MAIN]/[BASE2027_Prj]/[INT]/platform/upstream/llvm-22/...@14540048
+-- depot line count: 2233
+==== KantSU2e_Os_LLVMKernelRec_A_Full_QB.txt  lines 175  md5 ce24cf445eb5
+-- non-depot lines (section headers, URLs, ks, conf, shelves):
+1:# QB manifest: Tizen Lite KantSU2e, global GCC -Os, FULL build (updated 2026-12-15)
+2:# Copy each block into the matching QB field. Lines starting with # are notes, do not copy them.
+3:
+4:Base URL:
+5:http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261221.2/
+6:
+7:Product Repos:
+8:http://repos.vd.sec.samsung.net/products/tv/development/PRECEDENCE/26_Tizen_Lite/KantSU2e/TIZEN-26-Tizen-Lite-KantSU2e-RELEASE_20261117.2/
+9:
+10:BUILD CONF:
+12:
+13:PACKAGE LIST:
+108:
+109:SHELVE LIST:
+155:
+156:rpm Add & Delete (ks, Image):
+157:-canalysis-service
+158:-org.tizen.contents-recognition-service
+159:-org.tizen.mbr-app
+160:-org.tizen.mbr-daemon
+161:-org.tizen.device-detector-service
+162:-com.samsung.tv.qse-daemon
+163:playready
+164:playready-test
+165:playready-key
+166:-sensord
+167:-sensor-test
+168:-sensor-hal-tv
+169:-sensor-hal-accelerometer
+170:-sensor-hal-motion-sensor
+171:
+172:# Changes vs the QB that failed on capi-system-info (b559/19653559):
+173:#   PACKAGE LIST + system-info FET/COSMOS @14554474 (last line)
+174:#   SHELVE LIST  + 14570240 (capi-system-info -Os format-truncation fix, not submitted)
+175:# Each new -Os build failure: add its package + fix shelve here and keep this file as the single source.
+-- depot lines with vdlinux / llvm / qemu-accel / '@=' / shelve-like:
+54://TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux/...@14565580
+123://TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux/...@14596850
+-- depot line count: 140
+==== lines of (3) KantSU2e_Os_LLVMKernel_A_Full_QB.txt that are not in (1) KantSU2e_Os_GCCKernel_B_Full_QB.txt (vdlinux + module shelves + extras)
+> http://repos.vd.sec.samsung.net/obs220/tizen-rsa/tizen-10.0-base-dev-llvm/standard/tizen-10.0-base-dev-llvm-standard_20261221.2/
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PLATFORM/CONNECTIVITY/ConnectivityMw/connection/vd-net-config/...@14578444
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/CONNECTIVITY/Acm/acm-modules/...@14585276
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SECURITY/secureos/trustzone-drivers/...@14585296
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SECURITY/Security/securezone/ecryptfs/...@14585278
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SECURITY/Security/sim-module/...@14585293
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_demod_kantsu2e/...@14585282
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_gfx_kantsu2e/...@14585284
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_hdmi_kantsu2e/...@14585286
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_khdmi_kantsu2e/...@14585288
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_led_kantsu2e/...@14585289
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_pq_kantsu2e/...@14585290
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bsp/vdlinux/...@14582983
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/bt/modules-bt/...@14585279
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/wifi/wifi-driver-rtl8852du/...@14585309
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/wifi/wifi-drivers-MTK/...@14585310
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSARCH/Sysarch/wifi/wifi-drivers-RTK/...@14585311
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-adnc/...@14585297
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-audio-amp/...@14585298
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-ethernet-switch/...@14585299
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-frc-tcon/...@14585301
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-hdmi-sw/...@14585302
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-jackident/...@14585303
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-micom/...@14585304
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/tztv-tuner/...@14596646
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/vd_kernel-interfaces/...@14544867
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSPLATFORM/Sysplatform/peri-drivers/vd_kernel-interfaces/...@14585308
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/SYSTEM/System-fw/dlog-tv/...@14585277
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/VDLINUX/CSP/smart-deadlock-module/...@14585294
+> //TIZEN/[MAIN]/[TIZENPROD_Prj]/[INT]/PRODUCT/VDLINUX/VDLinux_Module/SZDrv_core/...@14585295
+> //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_alsa_kantsu2e/...@14585280
+> //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_codec_kantsu2e/...@14585281
+> //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_drm_kantsu2e/...@14585283
+> //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_preinit_kantsu2e/...@14585291
+> //TIZEN/[Pre2026]/[26_Tizen_Lite_Prj]/[DEV]/[TIZENPROD]/1GUHD/PRODUCT/SOC_VENDOR/Novatek/device-drivers/tztv-media-kantsu2e/ndp_video_kantsu2e/...@14585292
+Y1_DONE
+   note: header comment line 1 still says: # QB manifest: Tizen Lite X24UL (HQ release target, 1GB UHD), O2, FULL build = HQ RELEASE_20261223.7 setup (neon base, X24UL conf @14565651)
+== X24UL_O2_bbs1223_QB.txt created from X24UL_O2_QB.txt
+   diff:
+      @@ -7 +7 @@
+      -http://repos.vd.sec.samsung.net/base/tizen-10.1-base-neon/standard/tizen-10.1-base-neon-standard_20261119.1/
+      +http://repos.vd.sec.samsung.net/bbs/tizen-rsa/tizen-10.1-base/standard/tizen-10.1-base-standard_20261223.5/
+   depot fingerprint (grep "/...@" | md5sum): e6c6346071b986237e8c6c6503c205d6 (unchanged)   file md5 de79c849e0c8de0676fd8424b77078f3   depot lines 2232
+Y2_DONE
