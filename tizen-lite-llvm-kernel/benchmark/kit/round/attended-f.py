@@ -11,7 +11,7 @@ from r1 import Run, signed_boot, DUMPS, SAFE_USB, PIPELINE, FAILED, RESTART
 PLAYER=r"""
 for buf in main system; do
     printf '\n--- dlog %s ---\n' "$buf"
-    dlogutil -d -b "$buf" -v threadtime -t 15000 2>/dev/null |
+    dlogutil -d -b "$buf" -v threadtime -t 15000 '*:V' 2>/dev/null |
     grep -Ei '3840.{0,24}2160|2160.{0,24}3840|(player|vdec|videodec|decoder|cobalt|gstreamer|gst-).*(resolution|video.?size|width|height|playing|playback|buffer)' |
     grep -Eiv 'sdbd|https?://|token|cookie|authorization|account|secure_log' | cut -c1-350 | tail -110
 done
@@ -20,14 +20,17 @@ dmesg | grep -Ei '(decoder|vdec|v4l2|video).*(3840|2160|resolution)' |
 grep -Eiv 'https?://|token|cookie|authorization|account|secure_log' | cut -c1-350 | tail -55
 true"""
 APP="ps -e -o pid,comm | grep -Ei 'cobalt|youtube' || true"
-board,build,boot,source,previous=sys.argv[1:]
+target,build,boot,source,previous=sys.argv[1:]
 prev=Path(previous)
-c.SERIAL='192.168.108.'+board+':26101'
+c.SERIAL=target if ':' in target else '192.168.108.'+target+':26101'
+board=c.SERIAL.split(':')[0].rsplit('.', 1)[1]
 c.SDB=['sdb','-s',c.SERIAL]
 b=Run(Namespace(board=board,build=build,out=source))
 b.boot=boot
 signed_boot(b)
 t0=b.state()[1]
+if t0>=3600:
+    raise RuntimeError('F skipped: playback confirmed at or after uptime 60 min')
 b.save('F-start',f'remote LXb3EKWsInQ reference_uptime={t0}\nboot_id={boot}\n')
 b.capture('F-net','/sbin/ip -4 route; /sbin/ip -6 route show default; /sbin/iptables -S OUTPUT; /sbin/ip6tables -S OUTPUT; true')
 b.capture('F-player-early',PLAYER,35)
@@ -66,4 +69,3 @@ finally:
     b.cleanup()
 b.save('F-status','Attended playback samples collected. Confirm the playback decoder and continuity before scoring.\n')
 b.log('F samples and post-playback G saved')
-

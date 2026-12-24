@@ -1,0 +1,150 @@
+"""One Update 7 attempt or one attended playback capture on the current boot."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import ipaddress
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+import collect as c
+from fixed_state import p1, p2
+from r1 import Run, DEV, g, has_pipeline_abort
+from r1e import run_bench
+
+COUNTS = {'coremark': 55100, 'dhry': 34720000, 'whet': 152800}
+REVIEW = {'failed unit list changed', 'service restart counters increased; review G-nonzero'}
+
+
+class FixedStateRun(Run):
+    def validate_board(self, detail):
+        # Keep the established KantSU2e hardware gate. X24UL has its own board profile.
+        self.kantsu2e = 'kantsu2e' in detail.lower()
+        if self.args.board in ('25', '26'):
+            super().validate_board(detail)
+        elif not re.search(r'MemTotal:\s+[1-9]\d* kB', detail):
+            raise RuntimeError('platform MemTotal unavailable')
+
+    def validate_tuner(self, mods, front, tuner, pipeline):
+        if any(data.startswith('ERROR ') for data in (mods, front, tuner, pipeline)):
+            raise RuntimeError('A tuner or service status could not be sampled')
+        if self.kantsu2e:
+            super().validate_tuner(mods, front, tuner, pipeline)
+        elif has_pipeline_abort(pipeline):
+            raise RuntimeError('PipelineTV abort on the current boot')
+
+    def snapshot(self, label, want_vd=None):
+        if label == 'B600':
+            self.memory_cpu.result()
+        super().snapshot(label, want_vd)
+
+
+def measure(run):
+    run.reboot()
+    run.identity()
+    p1(run, 'A')
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        run.memory_cpu = pool.submit(p2, run, 'B', 540)
+        try:
+            run.idle()
+        finally:
+            # Cancel if still queued. On transport loss, wait for the read-only probe to exit.
+            run.memory_cpu.cancel()
+    p1(run, 'E')
+    p2(run, 'E')
+    # Never begin a suite that could extend past A–E's 45-minute deadline.
+    if run.state()[1] + 600 >= 2700:
+        raise RuntimeError('insufficient time to finish E by uptime 45 min')
+    run_bench(run)
+    if (run.out/'E-stop.txt').exists():
+        raise RuntimeError('E stopped; see the benchmark and security receipts')
+    if run.state()[1] >= 2700:
+        raise RuntimeError('A–E exceeded 45 min')
+    g(run)
+    if any(issue not in REVIEW for issue in run.issues):
+        raise RuntimeError('G or collector checks flagged this boot; see issues.txt')
+    run.save('F-status', 'Pending operator playback confirmation on this boot.\n')
+    run.log('F pending: cue LXb3EKWsInQ and wait for operator playback confirmation')
+
+
+def connect(args):
+    address, sep, port = args.serial.partition(':')
+    address = ipaddress.IPv4Address(address)
+    if not sep or port != '26101' or address not in ipaddress.ip_network('192.168.108.0/24'):
+        raise ValueError('Use the board IPv4 SDB serial on the reviewed TV lab subnet, port 26101')
+    args.board = str(address).split('.')[-1]
+    c.SERIAL = args.serial
+    c.SDB = ['sdb', '-s', c.SERIAL]
+    c.local(['sdb', 'connect', c.SERIAL], 15)
+    raw = c.sh(c.ID)
+    matches = re.findall(r'(?m)^BUILD_ID=(\S+)$', raw)
+    if len(matches) != 1:
+        raise RuntimeError('BUILD_ID could not be pinned')
+    build = matches[0]
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', build):
+        raise RuntimeError('Unexpected BUILD_ID format')
+    args.build = build
+    if c.sh('id -u; buxton2ctl get system db/sdk/develop/mode').splitlines()[-1] != DEV:
+        raise RuntimeError('Board is not in the expected SDK developer mode')
+    return raw.splitlines()[0], float(raw.splitlines()[1].split()[0])
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--serial', required=True)
+    stage = parser.add_mutually_exclusive_group(required=True)
+    stage.add_argument('--ready-no-signal', action='store_true', help='Owner confirmed OOBE and matching no-signal input')
+    stage.add_argument('--playing', action='store_true', help='Owner confirmed playback at 2160p on the current boot')
+    parser.add_argument('--output-dir', type=Path, default=Path('.r2/u7'))
+    parser.add_argument('--bin-dir', type=Path, default=Path('.0015/bin'))
+    args = parser.parse_args()
+    boot, uptime = connect(args)
+    folder = args.output_dir / args.serial.replace(':', '_') / args.build
+    args.tuner_hash = ()
+    args.image = args.build
+    args.peers = [args.board]
+    args.group = str(folder)
+    if args.playing:
+        if uptime >= 3600:
+            raise RuntimeError('F skipped: playback confirmation arrived at or after uptime 60 min')
+        candidates = [p for p in folder.glob('attempt-*')
+                      if (p/'completed.txt').exists() and
+                      (p/'A-id.txt').read_text().splitlines()[0] == boot]
+        if len(candidates) != 1:
+            raise RuntimeError('Current boot does not match exactly one valid timed capture')
+        src = candidates[0]
+        result = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('attended-f.py')),
+                                 args.serial, args.build, boot, str(src/'playback'), str(src)], check=False)
+        if result.returncode:
+            raise RuntimeError('Attended F failed; inspect the playback receipts')
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    attempts = sorted(folder.glob('attempt-*'))
+    if len(attempts) >= 5 or sum((p/'completed.txt').exists() for p in attempts) >= 3:
+        raise RuntimeError('Stop: reached five attempts or three valid timed boots for this image')
+    counts = folder/'counts.json'
+    count_text = json.dumps(COUNTS, sort_keys=True) + '\n'
+    if counts.exists() and counts.read_text() != count_text:
+        raise RuntimeError('Unexpected fixed count receipt')
+    counts.write_text(count_text)
+    args.counts = str(counts)
+    args.out = str(folder / f'attempt-{len(attempts)+1:02d}')
+    run = FixedStateRun(args)
+    run.save('before-operator', 'Operator confirmed initial setup and the unchanged no-signal input.\n')
+    passed = False
+    try:
+        measure(run)
+        passed = True
+    except Exception as error:
+        run.issue(str(error))
+        raise
+    finally:
+        if run.boot:
+            run.cleanup()
+    if passed and not (set(run.issues) - REVIEW):
+        run.save('completed', 'A, P1, C, P2, B, D, P1, P2, E and G complete. F is attended separately.\n')
+
+
+if __name__ == '__main__':
+    main()

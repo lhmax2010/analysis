@@ -196,8 +196,7 @@ sha256sum /sys/block/mmcblk0/device/cid
 for p in /proc/device-tree/serial-number /sys/devices/soc0/serial_number; do if test -r "$p"; then sha256sum "$p"; else echo "serial absent $p"; fi; done
 grep '^MemTotal:' /proc/meminfo
 true""")
-        if 'kantsu2e' not in detail.lower() or f'{RAM} kB' not in detail:
-            raise RuntimeError('Board model or MemTotal changed')
+        self.validate_board(detail)
         self.versions('A')
         self.wait(95)
         self.capture('A-failed',FAILED)
@@ -210,6 +209,14 @@ true""")
         self.capture('A-usb',SAFE_USB)
         self.capture('A-dumps',DUMPS)
         pipeline=self.capture('A-tv',PIPELINE)
+        self.validate_tuner(mods, front, tuner, pipeline)
+        self.log('A tuner passed at %.2f s'%self.state()[1])
+
+    def validate_board(self, detail):
+        if 'kantsu2e' not in detail.lower() or f'{RAM} kB' not in detail:
+            raise RuntimeError('Board model or MemTotal changed')
+
+    def validate_tuner(self, mods, front, tuner, pipeline):
         if (any(not re.search(r'(?m)^'+name+r'\s',mods) for name in ('tztv_tuner_drv_atsc','tztv_tuner_atsc'))
                 or '/dev/dvb/adapter0/frontend0' not in front
                 or 'NRestarts=0' not in pipeline or 'ActiveState=active' not in pipeline
@@ -218,7 +225,6 @@ true""")
         for digest in self.args.tuner_hash:
             if digest not in tuner:
                 raise RuntimeError('Tuner digest differs from preflight section check')
-        self.log('A tuner passed at %.2f s'%self.state()[1])
 
     def open_dir(self):
         signed_boot(self)
@@ -413,4 +419,3 @@ def main():
             b.cleanup()
 if __name__=='__main__':
     main()
-

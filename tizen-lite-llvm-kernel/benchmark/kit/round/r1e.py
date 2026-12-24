@@ -28,7 +28,7 @@ class Suite:
         pins={t.split()[1]:t.split()[0] for t in (KIT/'build.txt').read_text().splitlines()
               if re.match(r'^[a-f0-9]{64} ',t)}
         for name in NAMES:
-            src=Path('.0015/bin')/name
+            src=Path(getattr(self.b.args, 'bin_dir', '.0015/bin'))/name
             if hashlib.sha256(src.read_bytes()).hexdigest()!=pins[name]:
                 raise RuntimeError('frozen workstation digest mismatch '+name)
             dst=TARGET+'/'+name
@@ -46,7 +46,7 @@ class Suite:
         cmd={'coremark':f'./coremark 0x0 0x0 0x66 {n} 7 1 2000','dhry':f'printf "%s\\n" {n} | ./dhry',
              'whet':f'./whet {n}','micro':'./micro'}[name]
         s=sh(f'cd {TARGET} || exit 89; read begin idle </proc/uptime; '+cmd+
-             '; rc=$?; read end idle </proc/uptime; printf "\\nBENCH_CLOCK=%s %s %s\\n" "$begin" "$end" "$rc"; cat /proc/loadavg',140)
+             '; rc=$?; read end idle </proc/uptime; printf "\\nBENCH_CLOCK=%s %s %s\\n" "$begin" "$end" "$rc"',140)
         self.last_end=time.monotonic()
         self.b.save(label,s)
         clock=re.search(r'(?m)^BENCH_CLOCK=([\d.]+) ([\d.]+) (\d+)$',s)
@@ -174,4 +174,3 @@ def run_bench(b):
         b.save('E-stop',str(e)+'\n')
     finally:
         suite.save()
-
