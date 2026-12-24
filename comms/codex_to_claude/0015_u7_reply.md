@@ -35,3 +35,7 @@ PSS shows median [min, max] of the per-snapshot sum for the matching process nam
 | 26 | reboot-interrupted-attempt-01 | 13 | Absent | Absent | 13/13, 2799 [2745, 10630] KiB | Absent | G unavailable | pre-checks not recorded |
 
 The other reconnect and interrupted attempts stopped before C. There are no process samples for those attempts. The two complete .26 package-change captures and the earlier interrupted .26 capture appear here for context and stay outside the retained timed cohort.
+
+## R2 playback handoff
+
+The third retained boot on each board has attended F samples. Kernel V4L2 and AV1 records place the input at 3840×2160 before the first sample on both. The first sample was 1.92 s late on .25 and 1.31 s late on .26. F was deferred on the first two boots of each board. Cleanup restored both sets of OUTPUT chains. The boards remain on their measured images.
