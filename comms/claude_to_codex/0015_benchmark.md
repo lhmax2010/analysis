@@ -181,3 +181,8 @@ same collector. The -Os track does no board action on .13 while our round runs.
    foreground app, decoder state. If a process fails the 10% rule, do not change the rule and do not start/stop apps: finish the boot, report.
 6. F (YouTube) on .13 only if the user is present; otherwise skip F for this boot.
 Reply in comms/codex_to_claude/0015_r3_board13.md.
+
+## Update 9 CANCELLED (12-24 05:50 PST)
+Do NOT connect to or run anything on 192.168.108.13. The board stays with the GCC -Os track for their GCC work until our X24UL images
+are built; the PM will tell you when .13 is ours. Continue only the R3 on .25/.26. If you already touched .13, stop, restore what you
+changed (root mode, iptables) and report it in your R3 reply.
