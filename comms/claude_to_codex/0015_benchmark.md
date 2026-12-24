@@ -215,3 +215,14 @@ Method from the X24UL track (used on .13, MTK, verified there; Novatek values ma
 5. Then one warm reboot (not measured) and record the same after boot: does HDMI1 survive? If yes on a board, start its R3 boots (fixed collector).
    If not, stop on that board and report (do not inject during or between measured boots without a new PM decision).
 6. Undo, if ever needed: the same method with XF86DiscretSourceTV. Write every command and output into the R3 reply.
+
+## Update 11 (12-24 06:25 PST): HDMI1 does not survive a reboot -> inject it in every boot, at the end of block A (all images, all boards)
+Result of Update 10 GO: the injection works (HDMI1, bms-service ~idle, no decoder) but both boards come back in SOURCE_TYPE_TV after reboot.
+New fixed-state rule (replaces Update 7 3c / 8b for the TV state), identical for every image and board, X24UL included later:
+1. At the end of block A of EVERY measured boot (after the A reads, before C at uptime 233 s): look up the XF86DiscretHDMI1 code and the
+   remote device again, inject one press + release exactly as in Update 10 GO, wait 15 s, record current_source/source_type, foreground app,
+   bms-service CPU over 10 s, decoder state, and the uptime of the injection.
+2. The boot is valid only if: current_source = SOURCE_TYPE_HDMI1 before C starts, the injection uptime is < 200 s, and P1/P2 pass as before.
+   If sdb connects too late or the switch fails, the boot is invalid (kept, reported); the next boot follows the same rule.
+3. No other key, app start/stop or setting change. Record the rule and its commands in PROCEDURE.md (portable: code and device looked up per boot).
+4. Go: run R3 now on .25 (image (1)) and .26 (image (2)), 3 valid boots each, max 5, with collector 2279918. Stop after both are valid and report.
