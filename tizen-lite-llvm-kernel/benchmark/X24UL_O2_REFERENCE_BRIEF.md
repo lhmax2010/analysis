@@ -39,3 +39,15 @@ BUILD_ID of the cohort. F (YouTube 4K) only in a separate attended boot if the u
 P1 table, both P2 windows (netflix-app / bms-service / UnifiedPlayer.dll / primevideo CPU + top 15, netflix-app threads), source/injection
 record, systemd finish, idle Mem Used (5 samples), vd_memps TOTAL row, kernel runtime memory (/proc/iomem, lsmod sizes, MemTotal),
 benchmark tables (median of 3 + micro x5), G findings, valid/invalid reason, collector sha and commit of the kit used.
+
+## 6. Decisions on the -Os track's kit notes (2026-12-24 19:50 PST)
+1. netflix-app: run attempt-01 with the pinned kit unchanged. If under OUTPUT DROP netflix-app is the ONLY non-kernel, non-collector process
+   above 10% in P2, apply Update 12.2 by a minimal kit change: an option `--p2-exempt netflix-app` (default off) in the P2 gate of
+   fixed_state.py; nothing else in the measurement changes; record netflix-app CPU and thread names in both P2 windows AND during E
+   (it loads one core while the benchmarks run); unit test for the option; new SHA-256 pinned and written in the report. Use that kit
+   version with the option for EVERY X24UL image on .13 (O2 reference, GCC -Os, LLVMK) so they stay comparable. KantSU2e runs (.25/.26)
+   keep collector 2279918 without the option. Send the kit diff to the LLVM PM. If any other process is above 10%: stop and report.
+2. Workstation and binaries: run from the workstation 192.168.107.10 (the SDB peer the kit and its iptables/route rules expect). If your
+   Codex is on another machine, stop and report its IP; do not edit the hard-coded address. The 4 frozen binaries (coremark, dhry, whet,
+   micro) must match the SHA-256 pins in kit/build.txt exactly: copy them from the LLVM line's checkout `.0015/bin` on that workstation,
+   or rebuild them with the pinned compiler and flags in kit/build.txt; verify all 4 hashes; any mismatch = stop and report.
