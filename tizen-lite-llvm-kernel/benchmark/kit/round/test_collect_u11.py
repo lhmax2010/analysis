@@ -1,13 +1,41 @@
 import re
+from pathlib import Path
 import struct
 import subprocess
+import tempfile
+from types import SimpleNamespace
 import unittest
 
-from collect_u11 import bms_rate, event_bytes, hdmi_command, hdmi_plan
+from collect_u11 import bms_rate, check_system_ram, event_bytes, hdmi_command, hdmi_plan
+from r1 import Run
 from test_fixed_state import stat
 
 
 class Update11(unittest.TestCase):
+    def test_kantsu2e_memtotal_by_kernel(self):
+        product = 'KantSU2e\nMemTotal:        807608 kB\n'
+        llvm = product.replace('807608', '807924')
+        legacy = SimpleNamespace(args=SimpleNamespace())
+        r3b = SimpleNamespace(args=SimpleNamespace(expected_memtotal=807924))
+        Run.validate_board(legacy, product)
+        Run.validate_board(r3b, llvm)
+        for run, incorrect in ((legacy, llvm), (r3b, product), (r3b, llvm.replace('KantSU2e', 'X24UL'))):
+            with self.assertRaisesRegex(RuntimeError, 'MemTotal gate failed'):
+                Run.validate_board(run, incorrect)
+
+    def test_first_boot_compares_only_system_ram(self):
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            baseline = out / 'r3.txt'
+            baseline.write_text('03000000-35913fff : System RAM\n03000000-0384e000 : Kernel code\n')
+            current = out / 'A-iomem.txt'
+            current.write_text('03000000-35913fff : System RAM\n03000000-03801000 : Kernel code\n')
+            run = SimpleNamespace(out=out, save=lambda key, text: (out / (key + '.txt')).write_text(text))
+            check_system_ram(run, baseline)
+            current.write_text('03000000-35912fff : System RAM\n')
+            with self.assertRaisesRegex(RuntimeError, 'System RAM gate failed'):
+                check_system_ram(run, baseline)
+
     def test_derives_ir_device_from_bitmap(self):
         keymap = '    371 XF86DiscretHDMI1 1009007b 0\n384 XF86DiscretSourceTV 10090088 0\n'
         mask = '800' + ' 0' * 11

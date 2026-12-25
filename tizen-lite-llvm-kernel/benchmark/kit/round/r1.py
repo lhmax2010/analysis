@@ -213,8 +213,9 @@ true""")
         self.log('A tuner passed at %.2f s'%self.state()[1])
 
     def validate_board(self, detail):
-        if 'kantsu2e' not in detail.lower() or f'{RAM} kB' not in detail:
-            raise RuntimeError('Board model or MemTotal changed')
+        expected = getattr(self.args, 'expected_memtotal', RAM)
+        if 'kantsu2e' not in detail.lower() or not re.search(rf'(?m)^MemTotal:\s+{expected} kB\s*$', detail):
+            raise RuntimeError(f'Board model or MemTotal gate failed (expected {expected} kB)')
 
     def validate_tuner(self, mods, front, tuner, pipeline):
         if (any(not re.search(r'(?m)^'+name+r'\s',mods) for name in ('tztv_tuner_drv_atsc','tztv_tuner_atsc'))

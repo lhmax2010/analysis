@@ -1,18 +1,20 @@
 """Update 11 measured-boot entry point using the pinned 0015 collector."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import gzip
 import hashlib
 import json
 from pathlib import Path
 import re
 import shlex
 import struct
+import subprocess
 import time
 
 import collect as c
 import collect_u7 as u7
 from fixed_state import Proc, p1, p2
-from r1 import g
+from r1 import RAM, g
 from r1e import run_bench
 from tv_state import BMS_READ, SOURCE_READ, is_hdmi1, read_state
 
@@ -20,6 +22,59 @@ BASE_SHA256 = '227991854f3be1b284f603153359c0bff9f69e4e3a1164710bc40bb34d35e452'
 KEYMAP = "enlightenment_info -keymap 2>&1 | grep -E 'XF86DiscretHDMI1|XF86DiscretSourceTV'"
 DEVICES = ('for d in /sys/class/input/event*; do '
            'echo "$d" "$(cat "$d/device/name")" KEY=$(cat "$d/device/capabilities/key"); done')
+SIM_DIR = '/zone/securezone/rootfs/usr/apps/sim'
+
+
+def system_ram(text):
+    return sorted(re.findall(r'(?m)^\s*([0-9a-f]+-[0-9a-f]+)\s*:\s*System RAM\s*$', text))
+
+
+def check_system_ram(run, reference):
+    read = (gzip.decompress(reference.read_bytes()).decode() if reference.suffix == '.gz'
+            else reference.read_text())
+    expected = system_ram(read)
+    actual = system_ram((run.out / 'A-iomem.txt').read_text())
+    passed = bool(expected and expected == actual)
+    run.save('A-System-RAM', f'expected={",".join(expected)}\nactual={",".join(actual)}\n'
+             f'reference={reference}\nresult={"PASS" if passed else "FAIL"}\n')
+    if not passed:
+        raise RuntimeError('System RAM gate failed')
+
+
+def check_sim_sections(run):
+    receipt = probe(run, 'A-sim-runtime', f"""set -e
+id -u
+awk '$1=="sim" {{print; found=1}} END {{exit !found}}' /proc/modules
+ls -a /sys/module/sim/sections 2>&1 || true
+for f in {SIM_DIR}/sim_*.ko; do
+    if test -r "$f"; then printf 'SIM_FILE|%s\\n' "$f"; fi
+done
+""")
+    paths = re.findall(r'(?m)^SIM_FILE\|(' + SIM_DIR + r'/sim_(?:debug|perf|release)\.ko)$', receipt)
+    if not paths:
+        raise RuntimeError('sim exidx gate unverified: no readable module payload')
+    if 'sim_perf.ko' not in {Path(path).name for path in paths}:
+        raise RuntimeError('sim exidx gate unverified: PERF payload unreadable')
+    for remote in paths:
+        name = Path(remote).stem
+        path = run.out / (name + '.ko')
+        command = c.SDB + ['pull', remote, str(path)]
+        try:
+            run.save('A-' + name + '-transfer', '$ ' + shlex.join(command) + '\n' + c.local(command, 15))
+            table = subprocess.run(['readelf', '-SW', str(path)], check=True,
+                                   capture_output=True, text=True, timeout=5).stdout
+            run.save('A-' + name + '-sections', table)
+            run.save('A-' + name + '-sha256', hashlib.sha256(path.read_bytes()).hexdigest() + '\n')
+        finally:
+            path.unlink(missing_ok=True)
+        if re.search(r'(?m)^\s*\[\s*\d+\]\s+\.ARM\.exidx(?:\.|\s)', table):
+            raise RuntimeError(f'sim exidx gate failed: {name} has .ARM.exidx')
+        if 'section headers' not in table:
+            raise RuntimeError(f'sim exidx gate unverified: {name} section table unavailable')
+    if re.search(r'(?m)^\.ARM\.exidx(?:\.|$)', receipt):
+        raise RuntimeError('sim exidx gate failed: loaded sim exposes .ARM.exidx')
+    run.state()
+    run.save('A-sim-verdict', 'PASS: no .ARM.exidx in readable SIM payloads including sim_perf.ko.\n')
 
 
 def hdmi_plan(keymap, devices):
@@ -135,6 +190,10 @@ def select_hdmi1(run):
 
 def measure(run):
     run.reboot()
+    if run.args.r3_iomem:
+        check_system_ram(run, run.args.r3_iomem)
+    if run.args.check_sim:
+        check_sim_sections(run)
     run.identity()
     first_p1 = p1(run, 'A', enforce=False, require_fault_free=False, journal=True)
     select_hdmi1(run)
@@ -171,9 +230,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--serial', required=True)
     ap.add_argument('--expected-build', required=True)
+    ap.add_argument('--expected-memtotal', type=int, choices=(RAM, 807924), default=RAM)
+    ap.add_argument('--r3-iomem', type=Path, help='Same-board R3 iomem receipt for the first new-image boot')
+    ap.add_argument('--check-sim', action='store_true', help='Read the module section tables in the first .25 PERF boot')
     ap.add_argument('--output-dir', type=Path, default=Path('.r3/u11'))
     ap.add_argument('--bin-dir', type=Path, default=Path('.0015/bin'))
     args = ap.parse_args()
+    if args.check_sim and (args.serial != '192.168.108.25:26101' or args.expected_memtotal != 807924):
+        ap.error('--check-sim is authorized only for the .25 LLVM PERF boot')
     actual_sha = hashlib.sha256(Path(u7.__file__).read_bytes()).hexdigest()
     if actual_sha != BASE_SHA256:
         raise RuntimeError('The base collector SHA-256 does not match Update 11')
