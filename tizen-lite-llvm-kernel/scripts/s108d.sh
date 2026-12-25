@@ -39,9 +39,9 @@ K=$(mktemp -d); (cd $K && rpm2cpio $(ls $W/krepo/tztv-kernel-devel-*.rpm | head 
 NO=$( (grep -ohE 'cc-disable-warning, *[a-z0-9=-]+' $KK/Makefile $KK/scripts/Makefile.extrawarn | sed -E 's/.*, *//; s/^/-Wno-/'; grep -hE '^\s*KBUILD_CFLAGS\s*\+?=' $KK/Makefile $KK/scripts/Makefile.extrawarn | grep -oE '(^|\s)-Wno-[a-z0-9=-]+' ) | sort -u | tr '\n' ' '); rm -rf "${K:?}"
 R=""; for r in $W/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*; do sudo test -x $r/usr/bin/gcc && { R=$r; break; }; done
 RE="-Wformat-extra-args -Wformat-invalid-specifier -Wformat-zero-length -Wnonnull"; MOD="-Wformat=2 -Wstrict-aliasing=2 -Wno-format-nonliteral"; QOK=0
-if [ -n "$R" ]; then sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE $MOD 2>/dev/null > $W/tmp/q1; sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE -Wall $MOD 2>/dev/null > $W/tmp/q2
+if [ -n "$R" ]; then sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE $MOD 2>$W/tmp/q1.err > $W/tmp/q1; echo "   rc $? stderr: $(head -c 300 $W/tmp/q1.err)"; sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE -Wall $MOD 2>/dev/null > $W/tmp/q2
   [ -s $W/tmp/q1 ] && cmp -s $W/tmp/q1 $W/tmp/q2 && QOK=1; echo "   kernel seq ($(echo $NO | wc -w) -Wno-*) + pre_init flags, without vs with -Wall: $([ $QOK = 1 ] && echo IDENTICAL || echo DIFFERENT) ($(wc -l < $W/tmp/q1) lines)"; diff $W/tmp/q1 $W/tmp/q2 | head -6 | sed 's/^/   /'; else echo "   no build root with gcc"; fi
 echo "== 4 gate"
-[ $QOK = 1 ] || echo "   gcc -Q not identical"
-if [ "$NS" = 1 ] && [ $QOK = 1 ]; then touch $W/GATE_OK; echo "   GATE_OK"; python3 $ROOT/bin/s109d.py 2>&1 | tee $W/s109d.txt; else echo "   GATE FAILED: no shelve"; fi
+[ $QOK = 1 ] || echo "   gcc -Q not identical (info; the GCC proof is s111: pristine vs ours built with the product GCC kernel)"
+if [ "$NS" = 1 ]; then touch $W/GATE_OK; echo "   GATE_OK (clang build): next s111 (GCC), then s109d"; else echo "   GATE FAILED: no shelve"; fi
 echo "S108D_DONE"
