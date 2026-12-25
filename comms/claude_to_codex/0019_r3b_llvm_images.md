@@ -32,3 +32,19 @@ memory, benchmark tables, G findings, valid/invalid reason), plus the step 0 rec
 ## 5. Comparison note (for the report, nothing to do now)
 Within-board comparisons: .25 (4) vs .25 (1) from R3; .26 (3) vs .26 (2) from R3. (3) vs (4) and (1) vs (2) cross the boards and need the
 (1)/(1) pair, i.e. a later (1) round on .26 — the PM will schedule it.
+
+## Update 1 (2026-12-24 22:05 PST): MemTotal gate per kernel, then GO
+Step 0 result accepted (d7a2fa1, 44acf1f): pairing, clang/LLD 22.1.8, tuner modules, frontend0 and the exidx fingerprint are as expected.
+1. MemTotal is not a hardware constant: it is RAM minus the memory reserved at boot, which includes the kernel image (code, rodata,
+   rwdata, bss). A different kernel gives a different MemTotal on the same board. The 807,608 kB gate belongs to the product kernel of
+   images (1)/(2). New rule (both KantSU2e boards; record it in PROCEDURE.md step 5):
+   - (1) and (2): 807,608 kB. (3) and (4): 807,924 kB (both boards, both LLVM images, same kernel build). Any other value = stop.
+   - In addition, on the first boot of each new image: `/proc/iomem` "System RAM" ranges must be identical to the R3 capture of the
+     same board (same physical memory layout), and record the kernel "Memory: .../... available (... kernel code, ... rwdata, ... rodata,
+     ... init, ... bss, ... reserved ...)" line (dmesg, else `journalctl -b -k`). If it is available for both kernels, report whether the
+     316 kB is explained by the kernel image sizes; if not available, write "unverified".
+   - MemTotal is also a RESULT: report it per image in the comparison tables (it is memory the system can use).
+2. `sim` module: after `sdb root on` in the first measured boot, read its sections and complete the all-module exidx check for (4).
+3. GO: run R3b now on both boards as written in sections 3-4 (3 valid boots each, max 5, collector 2279918 with the gate value above
+   passed as the expected MemTotal; if the collector hard-codes 807,608, change only that constant into a per-image parameter, add a
+   unit test, push, give the new SHA-256, and state it in the reply).
