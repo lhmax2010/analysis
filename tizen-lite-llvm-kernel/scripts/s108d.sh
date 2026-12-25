@@ -33,6 +33,15 @@ NS=$(ls $LG/success 2>/dev/null | wc -l); echo "   success $NS  fail $(ls $LG/fa
 lf=$(ls $LG/*/*/log.txt | head -1); python3 $ROOT/bin/s108c_diag.py $lf $W/src/mdp_core_mtk | head -150
 echo "-- non-diagnostic errors"; sed -E 's/^\[ *[0-9.]+s\] ?//' $lf | grep -E 'Error [0-9]+|undefined reference|ERROR:.*undefined|cannot find' | grep -v -E '\(ignored\)|mxlib/drv/[a-z_0-9]+: No such file|api_rule.mk:[0-9]+: clean|Makefile:[0-9]+: clean' | awk '!s[$0]++' | head -15 | cut -c1-200 | sed 's/^/   /'
 for r in $L/tztv-media-mtk-core-tv-[0-9]*.armv7l.rpm; do [ -f "$r" ] && echo "   rpm $(basename $r): $(rpm -qlp $r | grep -c '\.ko$') .ko"; done
-echo "== 3 gate"
-if [ "$NS" = 1 ]; then touch $W/GATE_OK; echo "   GATE_OK"; python3 $ROOT/bin/s109d.py 2>&1 | tee $W/s109d.txt; else echo "   GATE FAILED: no shelve"; fi
+echo "== 3 gcc -Q: pre_init without its trailing -Wall, kernel's real sequence"
+echo "   other -Wall in kdriver Kbuild/Makefiles (info, unchanged):"; grep -rn --include=Kbuild --include=Makefile -E '(^|\s)-Wall(\s|$)' $W/src/mdp_core_mtk/X24UL/kdriver | grep -v '/pre_init/' | cut -c$((${#W}+19))- | head -20 | sed 's/^/     /'
+K=$(mktemp -d); (cd $K && rpm2cpio $(ls $W/krepo/tztv-kernel-devel-*.rpm | head -1) | cpio -idmu --quiet 2>/dev/null); KK=$K/usr/include/kernel_header/perf
+NO=$( (grep -ohE 'cc-disable-warning, *[a-z0-9=-]+' $KK/Makefile $KK/scripts/Makefile.extrawarn | sed -E 's/.*, *//; s/^/-Wno-/'; grep -hE '^\s*KBUILD_CFLAGS\s*\+?=' $KK/Makefile $KK/scripts/Makefile.extrawarn | grep -oE '(^|\s)-Wno-[a-z0-9=-]+' ) | sort -u | tr '\n' ' '); rm -rf "${K:?}"
+R=""; for r in $W/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*; do sudo test -x $r/usr/bin/gcc && { R=$r; break; }; done
+RE="-Wformat-extra-args -Wformat-invalid-specifier -Wformat-zero-length -Wnonnull"; MOD="-Wformat=2 -Wstrict-aliasing=2 -Wno-format-nonliteral"; QOK=0
+if [ -n "$R" ]; then sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE $MOD 2>/dev/null > $W/tmp/q1; sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE -Wall $MOD 2>/dev/null > $W/tmp/q2
+  [ -s $W/tmp/q1 ] && cmp -s $W/tmp/q1 $W/tmp/q2 && QOK=1; echo "   kernel seq ($(echo $NO | wc -w) -Wno-*) + pre_init flags, without vs with -Wall: $([ $QOK = 1 ] && echo IDENTICAL || echo DIFFERENT) ($(wc -l < $W/tmp/q1) lines)"; diff $W/tmp/q1 $W/tmp/q2 | head -6 | sed 's/^/   /'; else echo "   no build root with gcc"; fi
+echo "== 4 gate"
+[ $QOK = 1 ] || echo "   gcc -Q not identical"
+if [ "$NS" = 1 ] && [ $QOK = 1 ]; then touch $W/GATE_OK; echo "   GATE_OK"; python3 $ROOT/bin/s109d.py 2>&1 | tee $W/s109d.txt; else echo "   GATE FAILED: no shelve"; fi
 echo "S108D_DONE"
