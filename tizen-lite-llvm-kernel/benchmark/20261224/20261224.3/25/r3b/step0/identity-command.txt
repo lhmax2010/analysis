@@ -1,0 +1,28 @@
+printf '\n=== IDENTITY ===\n'
+cat /proc/sys/kernel/random/boot_id /etc/tizen-release /proc/version
+uptime
+cat /proc/uptime
+id -u
+buxton2ctl get system db/sdk/develop/mode
+printf '\n=== HARDWARE ===\n'
+tr ' ' '\n' </proc/cmdline | grep -E '^(dtsversion|bdinfo|model)='
+for p in /proc/device-tree/model /proc/device-tree/compatible /sys/block/mmcblk0/device/name /sys/class/drm/card0-LVDS-1/status /sys/class/drm/card0-LVDS-1/modes; do if test -r "$p"; then printf '%s: ' "$p"; tr '\000' ' ' <"$p"; echo; fi; done
+sha256sum /sys/block/mmcblk0/device/cid
+grep '^MemTotal:' /proc/meminfo
+printf '\n=== PACKAGE / FRONTEND / PIPELINETV ===\n'
+ls -ln /dev/dvb/adapter0/frontend0
+/usr/bin/rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE} %{VCS}\n' tztv-tuner-perf tztv-kernel-perf
+systemctl show aaa_tvs_deamon.service -p MainPID,NRestarts,ActiveState
+dlogutil -d -b main -v threadtime -t 3500 '*:V' 2>&1 | grep -Ei 'PipelineTV.*(SIGABRT|abort|dump core)|SIGABRT.*PipelineTV' | tail -20
+find /opt/share/crash/report -maxdepth 1 -type f -iname '*PipelineTV*' -exec ls -ln {} +
+printf '\n=== SETUP OBSERVATION ===\n'
+aul_window get_focused_pid
+aul_window foreach_window_stack 2>&1 | head -24
+ps -e -o pid,comm | grep -Ei 'oobe|initial.?setup|easy.?setup' || true
+printf '\n=== TOOLS ===\n'
+command -v readelf objdump od xz zstd
+ls -ld /lib/modules/linux /lib/modules/linux/kernel
+printf '\n=== LOADED MODULES ===\n'
+cat /proc/modules
+printf '\n=== END BOOT ===\n'
+cat /proc/sys/kernel/random/boot_id

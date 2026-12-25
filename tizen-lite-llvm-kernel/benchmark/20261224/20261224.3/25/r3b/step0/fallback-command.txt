@@ -1,0 +1,6 @@
+printf '=== BOOT ===\n'; cat /proc/sys/kernel/random/boot_id
+printf '\n=== MODULE FALLBACK PATHS ===\n'
+find /lib/modules/6.12.60 /usr/lib/modules /opt/lib/modules /vendor/lib/modules -type f \( -name 'sim.ko*' -o -name 'tztv_tuner*.ko*' -o -name 'mali*kbase*.ko*' -o -name 'logger.ko*' -o -name 'mt7668*.ko*' \) 2>&1
+printf '\n=== CONFIG LOOKUP ===\n'
+for f in /boot/config-* /lib/modules/6.12.60/build/.config /usr/src/linux/.config; do if test -r "$f"; then echo "$f"; grep -E '^CONFIG_(MLGO[^=]*|LD_IS_LLD|CC_VERSION_TEXT|UNWINDER[^=]*)=' "$f"; fi; done
+printf '\n=== BOOT ===\n'; cat /proc/sys/kernel/random/boot_id

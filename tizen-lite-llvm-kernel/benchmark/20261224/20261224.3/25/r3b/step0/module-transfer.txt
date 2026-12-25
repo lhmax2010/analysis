@@ -1,0 +1,604 @@
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-logitech-hidpp.ko .r3b/step0/25/modules/hid_logitech_hidpp.ko
+exit=0
+
+pulled          hid-logitech-hidpp.ko	  0%	      0KB	    0KB/s
+pulled          hid-logitech-hidpp.ko	100%	     46KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-logitech-hidpp.ko   150KB/s (47218 bytes in 0.305s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/pms-proc-entry.ko .r3b/step0/25/modules/pms_proc_entry.ko
+exit=0
+
+pulled              pms-proc-entry.ko	  0%	      0 B	    0KB/s
+pulled              pms-proc-entry.ko	100%	   6182 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/pms-proc-entry.ko   22KB/s (6182 bytes in 0.271s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/fs/ecryptfs/ecryptfs.ko .r3b/step0/25/modules/ecryptfs.ko
+exit=0
+
+pulled                    ecryptfs.ko	  0%	      0KB	    0KB/s
+pulled                    ecryptfs.ko	100%	    103KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/fs/ecryptfs/ecryptfs.ko   330KB/s (105702 bytes in 0.311s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/media/usb/uvc/uvcvideo.ko .r3b/step0/25/modules/uvcvideo.ko
+exit=0
+
+pulled                    uvcvideo.ko	  0%	      0KB	    0KB/s
+pulled                    uvcvideo.ko	100%	    122KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/media/usb/uvc/uvcvideo.ko   432KB/s (125162 bytes in 0.282s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/media/common/uvc.ko .r3b/step0/25/modules/uvc.ko
+exit=0
+
+pulled                         uvc.ko	  0%	      0 B	    0KB/s
+pulled                         uvc.ko	100%	   4738 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/media/common/uvc.ko   15KB/s (4738 bytes in 0.303s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/smart_deadlock.ko .r3b/step0/25/modules/smart_deadlock.ko
+exit=0
+
+pulled              smart_deadlock.ko	  0%	      0KB	    0KB/s
+pulled              smart_deadlock.ko	100%	     23KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/smart_deadlock.ko   86KB/s (24154 bytes in 0.273s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/input/joystick/xpad.ko .r3b/step0/25/modules/xpad.ko
+exit=0
+
+pulled                        xpad.ko	  0%	      0KB	    0KB/s
+pulled                        xpad.ko	100%	     46KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/input/joystick/xpad.ko   171KB/s (47838 bytes in 0.273s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko .r3b/step0/25/modules/emdev.ko
+exit=0
+
+pulled                       emdev.ko	  0%	      0 B	    0KB/s
+pulled                       emdev.ko	100%	   8946 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko   28KB/s (8946 bytes in 0.303s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-nintendo.ko .r3b/step0/25/modules/hid_nintendo.ko
+exit=0
+
+pulled                hid-nintendo.ko	  0%	      0KB	    0KB/s
+pulled                hid-nintendo.ko	100%	     37KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-nintendo.ko   139KB/s (38630 bytes in 0.270s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-generic.ko .r3b/step0/25/modules/hid_generic.ko
+exit=0
+
+pulled                 hid-generic.ko	  0%	      0 B	    0KB/s
+pulled                 hid-generic.ko	100%	   5526 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-generic.ko   20KB/s (5526 bytes in 0.265s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-nvidia.ko .r3b/step0/25/modules/hid_nvidia.ko
+exit=0
+
+pulled                  hid-nvidia.ko	  0%	      0KB	    0KB/s
+pulled                  hid-nvidia.ko	100%	     18KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-nvidia.ko   66KB/s (18438 bytes in 0.270s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-amazon.ko .r3b/step0/25/modules/hid_amazon.ko
+exit=0
+
+pulled                  hid-amazon.ko	  0%	      0KB	    0KB/s
+pulled                  hid-amazon.ko	100%	     17KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-amazon.ko   57KB/s (18158 bytes in 0.306s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-playstation.ko .r3b/step0/25/modules/hid_playstation.ko
+exit=0
+
+pulled             hid-playstation.ko	  0%	      0KB	    0KB/s
+pulled             hid-playstation.ko	100%	     41KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-playstation.ko   144KB/s (42130 bytes in 0.284s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-microsoft.ko .r3b/step0/25/modules/hid_microsoft.ko
+exit=0
+
+pulled               hid-microsoft.ko	  0%	      0KB	    0KB/s
+pulled               hid-microsoft.ko	100%	     20KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-microsoft.ko   74KB/s (20514 bytes in 0.267s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/hid-sony.ko .r3b/step0/25/modules/hid_sony.ko
+exit=0
+
+pulled                    hid-sony.ko	  0%	      0KB	    0KB/s
+pulled                    hid-sony.ko	100%	     25KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/hid-sony.ko   96KB/s (26202 bytes in 0.264s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/leds/led-class.ko .r3b/step0/25/modules/led_class.ko
+exit=0
+
+pulled                   led-class.ko	  0%	      0KB	    0KB/s
+pulled                   led-class.ko	100%	     14KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/leds/led-class.ko   51KB/s (14894 bytes in 0.283s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/input/ff-memless.ko .r3b/step0/25/modules/ff_memless.ko
+exit=0
+
+pulled                  ff-memless.ko	  0%	      0 B	    0KB/s
+pulled                  ff-memless.ko	100%	   9482 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/input/ff-memless.ko   34KB/s (9482 bytes in 0.267s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko .r3b/step0/25/modules/usbhid.ko
+exit=0
+
+pulled                      usbhid.ko	  0%	      0KB	    0KB/s
+pulled                      usbhid.ko	100%	     27KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko   99KB/s (28658 bytes in 0.282s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/wifi/rtl8822eu/rtl8822eu.ko .r3b/step0/25/modules/rtl8822eu.ko
+exit=0
+
+pulled                   rtl8822eu.ko	  0%	      0KB	    0KB/s
+pulled                   rtl8822eu.ko	100%	   5425KB	 8623KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/wifi/rtl8822eu/rtl8822eu.ko   5929KB/s (5556018 bytes in 0.915s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/brcm/btusb/btusb.ko .r3b/step0/25/modules/btusb.ko
+exit=0
+
+pulled                       btusb.ko	  0%	      0KB	    0KB/s
+pulled                       btusb.ko	100%	    534KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/brcm/btusb/btusb.ko   1442KB/s (547830 bytes in 0.370s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/usb/storage/usb-storage.ko .r3b/step0/25/modules/usb_storage.ko
+exit=0
+
+pulled                 usb-storage.ko	  0%	      0KB	    0KB/s
+pulled                 usb-storage.ko	100%	     98KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/usb/storage/usb-storage.ko   350KB/s (101178 bytes in 0.281s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/brcm/btpcm/btpcm.ko .r3b/step0/25/modules/btpcm.ko
+exit=0
+
+pulled                       btpcm.ko	  0%	      0KB	    0KB/s
+pulled                       btpcm.ko	100%	     69KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/brcm/btpcm/btpcm.ko   249KB/s (70906 bytes in 0.277s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/brcm/btsbc/btsbc.ko .r3b/step0/25/modules/btsbc.ko
+exit=0
+
+pulled                       btsbc.ko	  0%	      0 B	    0KB/s
+pulled                       btsbc.ko	100%	   4486 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/brcm/btsbc/btsbc.ko   16KB/s (4486 bytes in 0.268s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/usb/host/usb_enable.ko .r3b/step0/25/modules/usb_enable.ko
+exit=0
+
+pulled                  usb_enable.ko	  0%	      0KB	    0KB/s
+pulled                  usb_enable.ko	100%	     29KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/usb/host/usb_enable.ko   106KB/s (30130 bytes in 0.276s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/wifi/rtl8822eu/rtl8822eu_prealloc.ko .r3b/step0/25/modules/rtl8822eu_prealloc.ko
+exit=0
+
+pulled          rtl8822eu_prealloc.ko	  0%	      0KB	    0KB/s
+pulled          rtl8822eu_prealloc.ko	100%	     13KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/wifi/rtl8822eu/rtl8822eu_prealloc.ko   47KB/s (14106 bytes in 0.288s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/net/wireless/cfg80211.ko .r3b/step0/25/modules/cfg80211.ko
+exit=0
+
+pulled                    cfg80211.ko	  0%	      0KB	    0KB/s
+pulled                    cfg80211.ko	100%	    848KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/net/wireless/cfg80211.ko   1799KB/s (869370 bytes in 0.471s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv-jackident.ko .r3b/step0/25/modules/tztv_jackident.ko
+exit=0
+
+pulled              tztv-jackident.ko	  0%	      0KB	    0KB/s
+pulled              tztv-jackident.ko	100%	     16KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv-jackident.ko   59KB/s (16810 bytes in 0.276s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_hdmi_switch.ko .r3b/step0/25/modules/tztv_hdmi_switch.ko
+exit=0
+
+pulled            tztv_hdmi_switch.ko	  0%	      0KB	    0KB/s
+pulled            tztv_hdmi_switch.ko	100%	    143KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_hdmi_switch.ko   446KB/s (146466 bytes in 0.320s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/usb/host/ehci-hcd.ko .r3b/step0/25/modules/ehci_hcd.ko
+exit=0
+
+pulled                    ehci-hcd.ko	  0%	      0KB	    0KB/s
+pulled                    ehci-hcd.ko	100%	     70KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/usb/host/ehci-hcd.ko   230KB/s (72258 bytes in 0.306s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/usb/phy/phy-nvt-u2.ko .r3b/step0/25/modules/phy_nvt_u2.ko
+exit=0
+
+pulled                  phy-nvt-u2.ko	  0%	      0KB	    0KB/s
+pulled                  phy-nvt-u2.ko	100%	     15KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/usb/phy/phy-nvt-u2.ko   53KB/s (15466 bytes in 0.284s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko .r3b/step0/25/modules/ax88179_178a.ko
+exit=0
+
+pulled                ax88179_178a.ko	  0%	      0KB	    0KB/s
+pulled                ax88179_178a.ko	100%	     24KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko   89KB/s (25586 bytes in 0.280s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/net/usb/asix.ko .r3b/step0/25/modules/asix.ko
+exit=0
+
+pulled                        asix.ko	  0%	      0KB	    0KB/s
+pulled                        asix.ko	100%	     41KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/net/usb/asix.ko   131KB/s (42034 bytes in 0.311s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/net/phy/phylink.ko .r3b/step0/25/modules/phylink.ko
+exit=0
+
+pulled                     phylink.ko	  0%	      0KB	    0KB/s
+pulled                     phylink.ko	100%	     44KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/net/phy/phylink.ko   155KB/s (45870 bytes in 0.288s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/net/usb/usbnet.ko .r3b/step0/25/modules/usbnet.ko
+exit=0
+
+pulled                      usbnet.ko	  0%	      0KB	    0KB/s
+pulled                      usbnet.ko	100%	     44KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/net/usb/usbnet.ko   158KB/s (45474 bytes in 0.280s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/usb/core/usbcore.ko .r3b/step0/25/modules/usbcore.ko
+exit=0
+
+pulled                     usbcore.ko	  0%	      0KB	    0KB/s
+pulled                     usbcore.ko	100%	    284KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/usb/core/usbcore.ko   837KB/s (291090 bytes in 0.339s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/usb/common/usb-common.ko .r3b/step0/25/modules/usb_common.ko
+exit=0
+
+pulled                  usb-common.ko	  0%	      0KB	    0KB/s
+pulled                  usb-common.ko	100%	     19KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/usb/common/usb-common.ko   68KB/s (19930 bytes in 0.282s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_hdmi_switch_api.ko .r3b/step0/25/modules/tztv_hdmi_switch_api.ko
+exit=0
+
+pulled        tztv_hdmi_switch_api.ko	  0%	      0KB	    0KB/s
+pulled        tztv_hdmi_switch_api.ko	100%	    638KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_hdmi_switch_api.ko   1862KB/s (654314 bytes in 0.343s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_drm.ko .r3b/step0/25/modules/ndp_drm.ko
+exit=0
+
+pulled                     ndp_drm.ko	  0%	      0KB	    0KB/s
+pulled                     ndp_drm.ko	100%	    705KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_drm.ko   1953KB/s (722630 bytes in 0.361s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_hdmi.ko .r3b/step0/25/modules/ndp_hdmi.ko
+exit=0
+
+pulled                    ndp_hdmi.ko	  0%	      0KB	    0KB/s
+pulled                    ndp_hdmi.ko	100%	    145KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_hdmi.ko   513KB/s (149410 bytes in 0.284s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_misc.ko .r3b/step0/25/modules/ndp_misc.ko
+exit=0
+
+pulled                    ndp_misc.ko	  0%	      0KB	    0KB/s
+pulled                    ndp_misc.ko	100%	     44KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_misc.ko   159KB/s (45382 bytes in 0.278s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_extin.ko .r3b/step0/25/modules/ndp_extin.ko
+exit=0
+
+pulled                   ndp_extin.ko	  0%	      0KB	    0KB/s
+pulled                   ndp_extin.ko	100%	     82KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_extin.ko   260KB/s (84546 bytes in 0.316s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_pq.ko .r3b/step0/25/modules/ndp_pq.ko
+exit=0
+
+pulled                      ndp_pq.ko	  0%	      0KB	    0KB/s
+pulled                      ndp_pq.ko	100%	   5389KB	 6610KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_pq.ko   4854KB/s (5518698 bytes in 1.110s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_tsd.ko .r3b/step0/25/modules/ndp_tsd.ko
+exit=0
+
+pulled                     ndp_tsd.ko	  0%	      0KB	    0KB/s
+pulled                     ndp_tsd.ko	100%	    701KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_tsd.ko   1835KB/s (718222 bytes in 0.382s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_codec.ko .r3b/step0/25/modules/ndp_codec.ko
+exit=0
+
+pulled                   ndp_codec.ko	  0%	      0KB	    0KB/s
+pulled                   ndp_codec.ko	100%	   1380KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_codec.ko   2940KB/s (1413526 bytes in 0.469s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_tuner.ko .r3b/step0/25/modules/tztv_tuner_atsc.ko
+exit=0
+
+pulled                  tztv_tuner.ko	  0%	      0KB	    0KB/s
+pulled                  tztv_tuner.ko	100%	    412KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_tuner.ko   1086KB/s (422286 bytes in 0.379s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_tuner_drv.ko .r3b/step0/25/modules/tztv_tuner_drv_atsc.ko
+exit=0
+
+pulled              tztv_tuner_drv.ko	  0%	      0KB	    0KB/s
+pulled              tztv_tuner_drv.ko	100%	    185KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_tuner_drv.ko   549KB/s (190250 bytes in 0.337s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_demod.ko .r3b/step0/25/modules/ndp_demod.ko
+exit=0
+
+pulled                   ndp_demod.ko	  0%	      0KB	    0KB/s
+pulled                   ndp_demod.ko	100%	    798KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_demod.ko   2137KB/s (817866 bytes in 0.373s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_sbm.ko .r3b/step0/25/modules/ndp_sbm.ko
+exit=0
+
+pulled                     ndp_sbm.ko	  0%	      0KB	    0KB/s
+pulled                     ndp_sbm.ko	100%	     92KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_sbm.ko   301KB/s (94470 bytes in 0.305s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_audio_amp.ko .r3b/step0/25/modules/tztv_audio_amp.ko
+exit=0
+
+pulled              tztv_audio_amp.ko	  0%	      0KB	    0KB/s
+pulled              tztv_audio_amp.ko	100%	   2607KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_audio_amp.ko   4490KB/s (2669574 bytes in 0.580s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_audio_amp_api.ko .r3b/step0/25/modules/tztv_audio_amp_api.ko
+exit=0
+
+pulled          tztv_audio_amp_api.ko	  0%	      0 B	    0KB/s
+pulled          tztv_audio_amp_api.ko	100%	   7802 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_audio_amp_api.ko   26KB/s (7802 bytes in 0.288s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_video.ko .r3b/step0/25/modules/ndp_video.ko
+exit=0
+
+pulled                   ndp_video.ko	  0%	      0KB	    0KB/s
+pulled                   ndp_video.ko	100%	   4576KB	 7971KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_video.ko   5303KB/s (4686134 bytes in 0.862s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/kantsu2e_frc.ko .r3b/step0/25/modules/kantsu2e_frc.ko
+exit=0
+
+pulled                kantsu2e_frc.ko	  0%	      0KB	    0KB/s
+pulled                kantsu2e_frc.ko	100%	    120KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/kantsu2e_frc.ko   324KB/s (122966 bytes in 0.369s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/temperature_sensor.ko .r3b/step0/25/modules/temperature_sensor.ko
+exit=0
+
+pulled          temperature_sensor.ko	  0%	      0KB	    0KB/s
+pulled          temperature_sensor.ko	100%	     52KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/temperature_sensor.ko   171KB/s (53490 bytes in 0.304s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_alsa.ko .r3b/step0/25/modules/ndp_alsa.ko
+exit=0
+
+pulled                    ndp_alsa.ko	  0%	      0KB	    0KB/s
+pulled                    ndp_alsa.ko	100%	   3403KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_alsa.ko   4637KB/s (3485646 bytes in 0.734s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_frc_tcon.ko .r3b/step0/25/modules/tztv_frc_tcon.ko
+exit=0
+
+pulled               tztv_frc_tcon.ko	  0%	      0KB	    0KB/s
+pulled               tztv_frc_tcon.ko	100%	    189KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_frc_tcon.ko   555KB/s (193918 bytes in 0.340s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv_frc_tcon_api.ko .r3b/step0/25/modules/tztv_frc_tcon_api.ko
+exit=0
+
+pulled           tztv_frc_tcon_api.ko	  0%	      0KB	    0KB/s
+pulled           tztv_frc_tcon_api.ko	100%	    213KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv_frc_tcon_api.ko   681KB/s (218558 bytes in 0.313s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_khdmi.ko .r3b/step0/25/modules/ndp_khdmi.ko
+exit=0
+
+pulled                   ndp_khdmi.ko	  0%	      0KB	    0KB/s
+pulled                   ndp_khdmi.ko	100%	    997KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_khdmi.ko   2384KB/s (1021522 bytes in 0.418s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_led.ko .r3b/step0/25/modules/ndp_led.ko
+exit=0
+
+pulled                     ndp_led.ko	  0%	      0KB	    0KB/s
+pulled                     ndp_led.ko	100%	     94KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_led.ko   298KB/s (96590 bytes in 0.316s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_tcon.ko .r3b/step0/25/modules/ndp_tcon.ko
+exit=0
+
+pulled                    ndp_tcon.ko	  0%	      0KB	    0KB/s
+pulled                    ndp_tcon.ko	100%	    420KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_tcon.ko   1209KB/s (430614 bytes in 0.347s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv-battery.ko .r3b/step0/25/modules/tztv_battery.ko
+exit=0
+
+pulled                tztv-battery.ko	  0%	      0KB	    0KB/s
+pulled                tztv-battery.ko	100%	     40KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv-battery.ko   130KB/s (41162 bytes in 0.307s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_gfx.ko .r3b/step0/25/modules/ndp_gfx.ko
+exit=0
+
+pulled                     ndp_gfx.ko	  0%	      0KB	    0KB/s
+pulled                     ndp_gfx.ko	100%	    520KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_gfx.ko   1465KB/s (532762 bytes in 0.355s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/mali.ko .r3b/step0/25/modules/mali_kbase.ko
+exit=0
+
+pulled                        mali.ko	  0%	      0KB	    0KB/s
+pulled                        mali.ko	100%	    699KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/mali.ko   1850KB/s (715938 bytes in 0.377s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/misc/tzdev/tzdev.ko .r3b/step0/25/modules/tzdev.ko
+exit=0
+
+pulled                       tzdev.ko	  0%	      0KB	    0KB/s
+pulled                       tzdev.ko	100%	    159KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/misc/tzdev/tzdev.ko   500KB/s (163266 bytes in 0.318s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/system_drv.ko .r3b/step0/25/modules/system_drv.ko
+exit=0
+
+pulled                  system_drv.ko	  0%	      0KB	    0KB/s
+pulled                  system_drv.ko	100%	     39KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/system_drv.ko   132KB/s (40918 bytes in 0.300s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/feature-config-driver.ko .r3b/step0/25/modules/feature_config_driver.ko
+exit=0
+
+pulled       feature-config-driver.ko	  0%	      0KB	    0KB/s
+pulled       feature-config-driver.ko	100%	     10KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/feature-config-driver.ko   37KB/s (10998 bytes in 0.284s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko .r3b/step0/25/modules/videobuf2_vmalloc.ko
+exit=0
+
+pulled           videobuf2-vmalloc.ko	  0%	      0KB	    0KB/s
+pulled           videobuf2-vmalloc.ko	100%	     10KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko   35KB/s (10282 bytes in 0.284s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko .r3b/step0/25/modules/videobuf2_v4l2.ko
+exit=0
+
+pulled              videobuf2-v4l2.ko	  0%	      0KB	    0KB/s
+pulled              videobuf2-v4l2.ko	100%	     26KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko   90KB/s (27238 bytes in 0.294s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-memops.ko .r3b/step0/25/modules/videobuf2_memops.ko
+exit=0
+
+pulled            videobuf2-memops.ko	  0%	      0 B	    0KB/s
+pulled            videobuf2-memops.ko	100%	   5442 B	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-memops.ko   17KB/s (5442 bytes in 0.300s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-common.ko .r3b/step0/25/modules/videobuf2_common.ko
+exit=0
+
+pulled            videobuf2-common.ko	  0%	      0KB	    0KB/s
+pulled            videobuf2-common.ko	100%	     61KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-common.ko   195KB/s (63342 bytes in 0.316s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv-micom.ko .r3b/step0/25/modules/tztv_micom.ko
+exit=0
+
+pulled                  tztv-micom.ko	  0%	      0KB	    0KB/s
+pulled                  tztv-micom.ko	100%	    141KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv-micom.ko   455KB/s (145070 bytes in 0.310s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/tztv-eeprom.ko .r3b/step0/25/modules/tztv_eeprom.ko
+exit=0
+
+pulled                 tztv-eeprom.ko	  0%	      0KB	    0KB/s
+pulled                 tztv-eeprom.ko	100%	    111KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/tztv-eeprom.ko   341KB/s (113770 bytes in 0.325s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/soc/ndp_preinit.ko .r3b/step0/25/modules/ndp_preinit.ko
+exit=0
+
+pulled                 ndp_preinit.ko	  0%	      0KB	    0KB/s
+pulled                 ndp_preinit.ko	100%	    860KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/soc/ndp_preinit.ko   2202KB/s (881150 bytes in 0.390s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/kfactory_drv.ko .r3b/step0/25/modules/kfactory_drv.ko
+exit=0
+
+pulled                kfactory_drv.ko	  0%	      0KB	    0KB/s
+pulled                kfactory_drv.ko	100%	     37KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/kfactory_drv.ko   124KB/s (38478 bytes in 0.302s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/logger.ko .r3b/step0/25/modules/logger.ko
+exit=0
+
+pulled                      logger.ko	  0%	      0KB	    0KB/s
+pulled                      logger.ko	100%	     71KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/logger.ko   233KB/s (73306 bytes in 0.306s)
+$ sdb -s 192.168.108.25:26101 pull /lib/modules/6.12.60/kernel/lwipc.ko .r3b/step0/25/modules/lwipc.ko
+exit=0
+
+pulled                       lwipc.ko	  0%	      0KB	    0KB/s
+pulled                       lwipc.ko	100%	     13KB	    0KB/s
+1 file(s) pulled. 0 file(s) skipped.
+/lib/modules/6.12.60/kernel/lwipc.ko   47KB/s (14218 bytes in 0.291s)
+$ sdb -s 192.168.108.25:26101 shell 'cat /proc/sys/kernel/random/boot_id /proc/modules'
+exit=0
+754f9288-fc1d-4730-bd26-77a1ac561a35
+hid_logitech_hidpp 32768 0 - Live 0x00000000
+pms_proc_entry 12288 0 - Live 0x00000000 (O)
+sim 151552 0 - Live 0x00000000 (O)
+ecryptfs 65536 0 - Live 0x00000000 (O)
+uvcvideo 77824 0 - Live 0x00000000
+uvc 12288 1 uvcvideo, Live 0x00000000
+smart_deadlock 16384 55 [permanent], Live 0x00000000 (O)
+xpad 36864 0 - Live 0x00000000
+emdev 12288 0 - Live 0x00000000 (O)
+hid_nintendo 28672 0 - Live 0x00000000
+hid_generic 12288 0 - Live 0x00000000
+hid_nvidia 12288 0 - Live 0x00000000
+hid_amazon 12288 0 - Live 0x00000000
+hid_playstation 32768 0 - Live 0x00000000
+hid_microsoft 20480 0 - Live 0x00000000
+hid_sony 20480 0 - Live 0x00000000
+led_class 12288 4 xpad,hid_nintendo,hid_playstation,hid_sony, Live 0x00000000
+ff_memless 12288 5 xpad,hid_nintendo,hid_playstation,hid_microsoft,hid_sony, Live 0x00000000
+usbhid 20480 2 hid_logitech_hidpp,hid_sony, Live 0x00000000
+rtl8822eu 3502080 0 - Live 0x00000000 (O)
+btusb 446464 1 - Live 0x00000000 (O)
+usb_storage 45056 0 - Live 0x00000000
+btpcm 40960 1 btusb, Live 0x00000000 (O)
+btsbc 12288 0 - Live 0x00000000 (O)
+usb_enable 20480 0 - Live 0x00000000
+rtl8822eu_prealloc 12288 1 rtl8822eu, Live 0x00000000 (O)
+cfg80211 512000 1 rtl8822eu, Live 0x00000000
+tztv_jackident 12288 0 - Live 0x00000000 (O)
+tztv_hdmi_switch 151552 0 - Live 0x00000000 (PO)
+ehci_hcd 53248 0 - Live 0x00000000
+phy_nvt_u2 16384 3 - Live 0x00000000
+ax88179_178a 20480 0 - Live 0x00000000
+asix 28672 0 - Live 0x00000000
+phylink 28672 1 asix, Live 0x00000000
+usbnet 28672 2 ax88179_178a,asix, Live 0x00000000
+usbcore 167936 13 hid_logitech_hidpp,uvcvideo,xpad,hid_sony,usbhid,rtl8822eu,btusb,usb_storage,ehci_hcd,ax88179_178a,asix,usbnet, Live 0x00000000
+usb_common 12288 2 uvcvideo,usbcore, Live 0x00000000
+tztv_hdmi_switch_api 372736 1 tztv_hdmi_switch, Live 0x00000000 (O)
+ndp_drm 417792 41 - Live 0x00000000 (O)
+ndp_hdmi 77824 5 tztv_hdmi_switch_api, Live 0x00000000 (O)
+ndp_misc 28672 1 - Live 0x00000000 (O)
+ndp_extin 49152 0 - Live 0x00000000 (O)
+ndp_pq 3723264 18 - Live 0x00000000 (O)
+ndp_tsd 454656 2 - Live 0x00000000 (O)
+ndp_codec 962560 1 ndp_drm, Live 0x00000000 (O)
+tztv_tuner_atsc 528384 4 - Live 0x00000000 (O)
+tztv_tuner_drv_atsc 409600 1 tztv_tuner_atsc, Live 0x00000000 (O)
+ndp_demod 532480 8 ndp_extin,tztv_tuner_atsc, Live 0x00000000 (O)
+ndp_sbm 65536 6 ndp_tsd,ndp_codec, Live 0x00000000 (O)
+tztv_audio_amp 2445312 2 - Live 0x00000000 (O)
+tztv_audio_amp_api 12288 1 tztv_audio_amp, Live 0x00000000 (O)
+ndp_video 2863104 8 ndp_drm,ndp_hdmi,ndp_extin,ndp_pq,ndp_codec, Live 0x00000000 (O)
+kantsu2e_frc 69632 0 - Live 0x00000000 (O)
+temperature_sensor 40960 0 - Live 0x00000000 (O)
+ndp_alsa 2334720 22 - Live 0x00000000 (O)
+tztv_frc_tcon 102400 16 - Live 0x00000000 (O)
+tztv_frc_tcon_api 102400 64 kantsu2e_frc,temperature_sensor,tztv_frc_tcon, Live 0x00000000 (O)
+ndp_khdmi 958464 4 ndp_hdmi,ndp_video, Live 0x00000000 (O)
+ndp_led 65536 2 - Live 0x00000000 (O)
+ndp_tcon 307200 7 ndp_drm,ndp_hdmi,ndp_pq,ndp_video, Live 0x00000000 (O)
+tztv_battery 24576 0 - Live 0x00000000 (O)
+ndp_gfx 299008 2 ndp_drm,ndp_pq, Live 0x00000000 (O)
+mali_kbase 438272 33 - Live 0x00000000 (O)
+tzdev 135168 19 ecryptfs,emdev, Live 0x00000000 (O)
+system_drv 24576 23 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc,tztv_audio_amp,tztv_audio_amp_api, Live 0x00000000 (O)
+feature_config_driver 12288 15 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc, Live 0x00000000 (O)
+videobuf2_vmalloc 12288 4 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0x00000000
+videobuf2_v4l2 20480 4 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0x00000000
+videobuf2_memops 12288 1 videobuf2_vmalloc, Live 0x00000000
+videobuf2_common 45056 7 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec,videobuf2_vmalloc,videobuf2_v4l2,videobuf2_memops, Live 0x00000000
+tztv_micom 77824 18 tztv_hdmi_switch_api, Live 0x00000000 (O)
+tztv_eeprom 73728 96 - Live 0x00000000 (O)
+ndp_preinit 765952 20 ndp_drm,ndp_hdmi,ndp_misc,ndp_extin,ndp_pq,ndp_tsd,ndp_codec,ndp_demod,ndp_sbm,ndp_video,ndp_alsa,ndp_khdmi,ndp_led,ndp_tcon,ndp_gfx,tztv_micom, Live 0x00000000 (O)
+kfactory_drv 20480 23 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc,tztv_audio_amp,system_drv, Live 0x00000000 (O)
+logger 180224 0 - Live 0x00000000 (O)
+lwipc 16384 0 - Live 0x00000000 (O)

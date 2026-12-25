@@ -1,0 +1,10 @@
+cat /proc/sys/kernel/random/boot_id
+printf '\n=== sim sysfs ===\n'
+ls -ld /sys/module/sim/sections; ls -a /sys/module/sim/sections 2>&1 | grep -E 'exidx|denied|^\.text$'
+printf '\n=== modules with embedded name sim ===\n'
+find /lib/modules/6.12.60 -type f -name '*.ko' | while read -r f; do
+  n=$(/sbin/modinfo -F name "$f" 2>/dev/null)
+  if test "$n" = sim; then printf '%s|%s\n' "$f" "$n"; fi
+done
+printf '\n=== loaded modules now ===\n'
+cat /proc/sys/kernel/random/boot_id /proc/modules

@@ -1,0 +1,5 @@
+cat /proc/sys/kernel/random/boot_id
+for f in /zone/securezone/rootfs/usr/apps/sim/sim_debug.ko /zone/securezone/rootfs/usr/apps/sim/sim_perf.ko /zone/securezone/rootfs/usr/apps/sim/sim_release.ko; do
+  if test -r "$f"; then ls -ln "$f"; /sbin/modinfo -F name "$f"; else printf 'unreadable %s\n' "$f"; fi
+done
+cat /proc/sys/kernel/random/boot_id
