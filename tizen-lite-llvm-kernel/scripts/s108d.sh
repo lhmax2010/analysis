@@ -38,7 +38,7 @@ echo "   other -Wall in kdriver Kbuild/Makefiles (info, unchanged):"; grep -rn -
 K=$(mktemp -d); (cd $K && rpm2cpio $(ls $W/krepo/tztv-kernel-devel-*.rpm | head -1) | cpio -idmu --quiet 2>/dev/null); KK=$K/usr/include/kernel_header/perf
 NO=$( (grep -ohE 'cc-disable-warning, *[a-z0-9=-]+' $KK/Makefile $KK/scripts/Makefile.extrawarn | sed -E 's/.*, *//; s/^/-Wno-/'; grep -hE '^\s*KBUILD_CFLAGS\s*\+?=' $KK/Makefile $KK/scripts/Makefile.extrawarn | grep -oE '(^|\s)-Wno-[a-z0-9=-]+' ) | sort -u | tr '\n' ' '); rm -rf "${K:?}"
 R=""; for r in $W/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.*; do sudo test -x $r/usr/bin/gcc && { R=$r; break; }; done
-RE="-Wformat-extra-args -Wformat-invalid-specifier -Wformat-zero-length -Wnonnull"; MOD="-Wformat=2 -Wstrict-aliasing=2 -Wno-format-nonliteral"; QOK=0
+RE="-Wformat-extra-args -Wformat-zero-length -Wnonnull"   # GCC set: the kernel cc-option drops the clang-only -Wformat-invalid-specifier; MOD="-Wformat=2 -Wstrict-aliasing=2 -Wno-format-nonliteral"; QOK=0
 if [ -n "$R" ]; then sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE $MOD 2>$W/tmp/q1.err > $W/tmp/q1; echo "   rc $? stderr: $(head -c 300 $W/tmp/q1.err)"; sudo chroot $R /usr/bin/gcc -Q --help=warnings -Wall $NO $RE -Wall $MOD 2>/dev/null > $W/tmp/q2
   [ -s $W/tmp/q1 ] && cmp -s $W/tmp/q1 $W/tmp/q2 && QOK=1; echo "   kernel seq ($(echo $NO | wc -w) -Wno-*) + pre_init flags, without vs with -Wall: $([ $QOK = 1 ] && echo IDENTICAL || echo DIFFERENT) ($(wc -l < $W/tmp/q1) lines)"; diff $W/tmp/q1 $W/tmp/q2 | head -6 | sed 's/^/   /'; else echo "   no build root with gcc"; fi
 echo "== 4 gate"
