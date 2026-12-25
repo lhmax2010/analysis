@@ -31,7 +31,8 @@ the reversible iptables rules, the test dir created and removed per boot, drop_c
 If something is unclear or abnormal: stop, report, wait.
 
 ## 4. Step 0 on .13 (read-only, before the first reboot)
-`/etc/tizen-release` BUILD_ID = TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261225.3, `/proc/version` (GCC kernel), uptime, systemctl --failed,
+`/etc/tizen-release` BUILD_ID (record it; the board reports T-X24ULJAKUC-0101-PERF-..., tie it to the release by the build host/time
+as in r160), `/proc/version` = HQ product kernel (corrected 12-24 21:25 PST, see section 7), uptime, systemctl --failed,
 no PipelineTV abort, vd_memps present without irq_storm/bpftool.service. Mismatch = stop and report. Pass that BUILD_ID as the expected
 BUILD_ID of the cohort. F (YouTube 4K) only in a separate attended boot if the user is present with the remote; not part of the 3 boots.
 
@@ -51,3 +52,10 @@ benchmark tables (median of 3 + micro x5), G findings, valid/invalid reason, col
    Codex is on another machine, stop and report its IP; do not edit the hard-coded address. The 4 frozen binaries (coremark, dhry, whet,
    micro) must match the SHA-256 pins in kit/build.txt exactly: copy them from the LLVM line's checkout `.0015/bin` on that workstation,
    or rebuild them with the pinned compiler and flags in kit/build.txt; verify all 4 hashes; any mismatch = stop and report.
+
+## 7. Correction (2026-12-24 21:25 PST): kernel identity rule for X24UL .13
+"GCC kernel" in section 4 was wrong. The X24UL product kernel (vdlinux @14571061, tztv-kernel.spec BuildRequires llvm-mlgo-compiler) is
+built with HQ's clang 20 + GNU ld; the modules of the GCC images are GCC 14.2 (as on KantSU2e). Step 0 rule:
+- O2 reference and GCC -Os images: /proc/version shows "clang version 20.0.0git ... GNU ld (GNU Binutils) 2.43" (HQ product kernel).
+- LLVMK image: "clang version 22.1.8" and LLD (our vdlinux shelve 14600285).
+- Any other banner (e.g. clang 22 / LLD on a GCC image, or clang 20 on the LLVMK image) = wrong image: stop and report.
