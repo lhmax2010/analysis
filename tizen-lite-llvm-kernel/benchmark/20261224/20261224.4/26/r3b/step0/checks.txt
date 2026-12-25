@@ -1,0 +1,127 @@
+=== BOOT ===
+c3201cb5-3b23-4858-b260-54accd52ef4d
+
+=== RELEASE METADATA ===
+/etc/info.ini
+[Version]
+Build=latest;
+Release=latest;
+[Build]
+Date=20261224_001219;
+/etc/os-release
+VERSION="10.0.0 (Tizen10/TV)"
+VERSION_ID=10.0.0
+BUILD_ID=T-KSU2EJAKUC-0101-PERF-202612240827
+
+=== FOCUS ===
+focus_pid=653
+	  com.samsung.tv.csfs (653)
+	  com.samsung.tv.quicklaunch (653)
+
+=== TVS JOURNAL ===
+MainPID=566
+NRestarts=0
+ActiveState=active
+[0;1;39mNo journal files were found.[0m
+-- No entries --
+
+=== KERNEL DVB AND ABORTS ===
+[ 3072.272547] audit: type=1400 audit(1798169421.792:2): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3241 comm="find" path="/opt/share/crash/report" dev="mmcblk0p21" ino=17851
+[ 3072.393531] audit: type=1400 audit(1798169421.916:3): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System::Privileged" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/1" dev="proc" ino=3189
+[ 3072.408540] audit: type=1400 audit(1798169421.928:4): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/205" dev="proc" ino=114007
+[ 3072.408580] audit: type=1400 audit(1798169421.928:5): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/223" dev="proc" ino=128560
+[ 3072.408596] audit: type=1400 audit(1798169421.928:6): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/246" dev="proc" ino=114011
+[ 3072.408610] audit: type=1400 audit(1798169421.928:7): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/250" dev="proc" ino=128562
+[ 3072.408624] audit: type=1400 audit(1798169421.928:8): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/262" dev="proc" ino=128564
+[ 3072.408638] audit: type=1400 audit(1798169421.928:9): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/270" dev="proc" ino=128566
+[ 3072.409661] audit: type=1400 audit(1798169421.932:10): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System::Privileged" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/282" dev="proc" ino=114025
+[ 3072.410260] audit: type=1400 audit(1798169421.932:11): lsm=SMACK fn=smack_inode_getattr action=denied mode=enforcing subject="User::Shell" object="System::Privileged" requested=r ppid=3217 ppid_comm="sh" pid=3251 comm="ps" path="/proc/301" dev="proc" ino=114031
+
+=== EARLY TV DLOG ===
+
+=== IKCONFIG ===
+/proc/config.gz_unavailable
+
+=== MODULE PATHS ===
+acmd|/lib/modules/6.12.60/kernel/acm/acmd.ko
+samhdcodec|/lib/modules/6.12.60/kernel/acm/samhdcodec.ko
+hid_logitech_hidpp|/lib/modules/6.12.60/kernel/drivers/hid/hid-logitech-hidpp.ko
+pms_proc_entry|/lib/modules/6.12.60/kernel/pms-proc-entry.ko
+smart_deadlock|/lib/modules/6.12.60/kernel/smart_deadlock.ko
+sim|
+ecryptfs|/lib/modules/6.12.60/kernel/fs/ecryptfs/ecryptfs.ko
+uvcvideo|/lib/modules/6.12.60/kernel/drivers/media/usb/uvc/uvcvideo.ko
+uvc|/lib/modules/6.12.60/kernel/drivers/media/common/uvc.ko
+emdev|/lib/modules/6.12.60/kernel/drivers/misc/tzdev/emdev.ko
+xpad|/lib/modules/6.12.60/kernel/drivers/input/joystick/xpad.ko
+mt7668|
+hid_nintendo|/lib/modules/6.12.60/kernel/drivers/hid/hid-nintendo.ko
+hid_generic|/lib/modules/6.12.60/kernel/drivers/hid/hid-generic.ko
+hid_nvidia|/lib/modules/6.12.60/kernel/drivers/hid/hid-nvidia.ko
+hid_amazon|/lib/modules/6.12.60/kernel/drivers/hid/hid-amazon.ko
+hid_playstation|/lib/modules/6.12.60/kernel/drivers/hid/hid-playstation.ko
+hid_microsoft|/lib/modules/6.12.60/kernel/drivers/hid/hid-microsoft.ko
+hid_sony|/lib/modules/6.12.60/kernel/drivers/hid/hid-sony.ko
+led_class|/lib/modules/6.12.60/kernel/drivers/leds/led-class.ko
+ff_memless|/lib/modules/6.12.60/kernel/drivers/input/ff-memless.ko
+usbhid|/lib/modules/6.12.60/kernel/drivers/hid/usbhid/usbhid.ko
+usb_storage|/lib/modules/6.12.60/kernel/drivers/usb/storage/usb-storage.ko
+btusb|/lib/modules/6.12.60/kernel/drivers/brcm/btusb/btusb.ko
+btpcm|/lib/modules/6.12.60/kernel/drivers/brcm/btpcm/btpcm.ko
+btsbc|/lib/modules/6.12.60/kernel/drivers/brcm/btsbc/btsbc.ko
+usb_enable|/lib/modules/6.12.60/kernel/drivers/usb/host/usb_enable.ko
+mt7668_prealloc|
+cfg80211|/lib/modules/6.12.60/kernel/net/wireless/cfg80211.ko
+tztv_jackident|/lib/modules/6.12.60/kernel/tztv-jackident.ko
+tztv_hdmi_switch|/lib/modules/6.12.60/kernel/tztv_hdmi_switch.ko
+ehci_hcd|/lib/modules/6.12.60/kernel/drivers/usb/host/ehci-hcd.ko
+phy_nvt_u2|/lib/modules/6.12.60/kernel/drivers/usb/phy/phy-nvt-u2.ko
+ax88179_178a|/lib/modules/6.12.60/kernel/drivers/net/usb/ax88179_178a.ko
+asix|/lib/modules/6.12.60/kernel/drivers/net/usb/asix.ko
+phylink|/lib/modules/6.12.60/kernel/drivers/net/phy/phylink.ko
+usbnet|/lib/modules/6.12.60/kernel/drivers/net/usb/usbnet.ko
+usbcore|/lib/modules/6.12.60/kernel/drivers/usb/core/usbcore.ko
+usb_common|/lib/modules/6.12.60/kernel/drivers/usb/common/usb-common.ko
+tztv_hdmi_switch_api|/lib/modules/6.12.60/kernel/tztv_hdmi_switch_api.ko
+ndp_hdmi|/lib/modules/6.12.60/kernel/soc/ndp_hdmi.ko
+ndp_drm|/lib/modules/6.12.60/kernel/soc/ndp_drm.ko
+ndp_pq|/lib/modules/6.12.60/kernel/soc/ndp_pq.ko
+ndp_misc|/lib/modules/6.12.60/kernel/soc/ndp_misc.ko
+ndp_extin|/lib/modules/6.12.60/kernel/soc/ndp_extin.ko
+ndp_tsd|/lib/modules/6.12.60/kernel/soc/ndp_tsd.ko
+ndp_codec|/lib/modules/6.12.60/kernel/soc/ndp_codec.ko
+tztv_tuner_atsc|
+tztv_tuner_drv_atsc|
+ndp_demod|/lib/modules/6.12.60/kernel/soc/ndp_demod.ko
+ndp_sbm|/lib/modules/6.12.60/kernel/soc/ndp_sbm.ko
+ndp_video|/lib/modules/6.12.60/kernel/soc/ndp_video.ko
+tztv_audio_amp|/lib/modules/6.12.60/kernel/tztv_audio_amp.ko
+tztv_audio_amp_api|/lib/modules/6.12.60/kernel/tztv_audio_amp_api.ko
+kantsu2e_tcon|/lib/modules/6.12.60/kernel/kantsu2e_tcon.ko
+kantsu2e_frc|/lib/modules/6.12.60/kernel/kantsu2e_frc.ko
+temperature_sensor|/lib/modules/6.12.60/kernel/temperature_sensor.ko
+ndp_alsa|/lib/modules/6.12.60/kernel/soc/ndp_alsa.ko
+tztv_frc_tcon|/lib/modules/6.12.60/kernel/tztv_frc_tcon.ko
+tztv_frc_tcon_api|/lib/modules/6.12.60/kernel/tztv_frc_tcon_api.ko
+ndp_khdmi|/lib/modules/6.12.60/kernel/soc/ndp_khdmi.ko
+ndp_led|/lib/modules/6.12.60/kernel/soc/ndp_led.ko
+tzdev|/lib/modules/6.12.60/kernel/drivers/misc/tzdev/tzdev.ko
+mali_kbase|
+ndp_tcon|/lib/modules/6.12.60/kernel/soc/ndp_tcon.ko
+ndp_gfx|/lib/modules/6.12.60/kernel/soc/ndp_gfx.ko
+tztv_battery|/lib/modules/6.12.60/kernel/tztv-battery.ko
+system_drv|/lib/modules/6.12.60/kernel/system_drv.ko
+feature_config_driver|/lib/modules/6.12.60/kernel/feature-config-driver.ko
+videobuf2_vmalloc|/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko
+videobuf2_v4l2|/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko
+videobuf2_memops|/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-memops.ko
+videobuf2_common|/lib/modules/6.12.60/kernel/drivers/media/common/videobuf2/videobuf2-common.ko
+tztv_micom|/lib/modules/6.12.60/kernel/tztv-micom.ko
+tztv_eeprom|/lib/modules/6.12.60/kernel/tztv-eeprom.ko
+ndp_preinit|/lib/modules/6.12.60/kernel/soc/ndp_preinit.ko
+kfactory_drv|/lib/modules/6.12.60/kernel/kfactory_drv.ko
+logger|
+lwipc|/lib/modules/6.12.60/kernel/lwipc.ko
+
+=== END BOOT ===
+c3201cb5-3b23-4858-b260-54accd52ef4d

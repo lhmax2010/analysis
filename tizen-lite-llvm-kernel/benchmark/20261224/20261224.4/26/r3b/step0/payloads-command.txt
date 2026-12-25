@@ -1,0 +1,6 @@
+printf '=== BOOT ===\n'; cat /proc/sys/kernel/random/boot_id
+for f in $(find /lib/modules/6.12.60 -type f \( -iname '*sim*.ko*' -o -iname '*mali*.ko*' -o -iname '*kbase*.ko*' -o -iname '*tuner*.ko*' -o -name 'logger.ko*' -o -name 'mt7668*.ko*' \) | sort); do
+  printf '%s|' "$f"
+  /sbin/modinfo -F name "$f" 2>&1
+done
+printf '=== BOOT ===\n'; cat /proc/sys/kernel/random/boot_id

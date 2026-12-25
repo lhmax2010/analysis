@@ -1,0 +1,9 @@
+cat /proc/sys/kernel/random/boot_id
+printf '\n=== additional release fields ===\n'
+for f in /etc/fta_version.txt /etc/fconfig/feature-config-version; do if test -r "$f"; then printf '%s: ' "$f"; head -3 "$f"; fi; done
+printf '\n=== sim package/path hints ===\n'
+ls -lad /sys/module/sim /sys/module/sim/sections 2>&1
+/usr/bin/rpm -qal 2>/dev/null | grep -Ei '/([^/]*sim[^/]*\.ko([.]|$)|.*/modules/.*/.*sim)' | head -30
+printf '\n=== accessible TV crash records ===\n'
+coredumpctl list --no-pager --no-legend PipelineTV 2>&1 | tail -12
+cat /proc/sys/kernel/random/boot_id

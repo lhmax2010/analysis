@@ -1,0 +1,24 @@
+printf '=== BOOT ===\n'; cat /proc/sys/kernel/random/boot_id
+printf '\n=== RELEASE METADATA ===\n'
+for f in /etc/info.ini /etc/os-release /etc/build-info /etc/build_info /etc/version /etc/version.dat /opt/etc/version.dat /version.dat; do
+  if test -r "$f"; then printf '%s\n' "$f"; grep -Ei 'version|release|build(_id)?|20261224' "$f" | head -40; fi
+done
+printf '\n=== FOCUS ===\n'
+focus=$(aul_window get_focused_pid | awk '/result:/{print $NF}'); printf 'focus_pid=%s\n' "$focus"
+if test -n "$focus" && test -r "/proc/$focus/cmdline"; then tr '\000' ' ' <"/proc/$focus/cmdline"; echo; fi
+app_launcher -S 2>&1 | grep -E "(^|[^0-9])$focus([^0-9]|$)|[Oo][Oo][Bb][Ee]|[Ii]nitial.?[Ss]etup" | head -20
+printf '\n=== TVS JOURNAL ===\n'
+systemctl show aaa_tvs_deamon.service -p MainPID,NRestarts,ActiveState
+journalctl -b -u aaa_tvs_deamon.service --no-pager -n 160 2>&1 | grep -Ei 'PipelineTV|SIGABRT|core dump|denied|No entries|No journal' | tail -24
+printf '\n=== KERNEL DVB AND ABORTS ===\n'
+dmesg 2>&1 | grep -Ei 'PipelineTV.*(SIGABRT|abort|coredump)|SIG.*PipelineTV|DVB: registering.*frontend|denied|not permitted' | tail -24
+printf '\n=== EARLY TV DLOG ===\n'
+dlogutil -d -v threadtime -b main --start-from=0 --end-to=75 '*:V' 2>&1 | grep -Ei 'tuner_number\[|tuner count|PipelineTV.*(abort|SIG)|permission' | tail -24
+printf '\n=== IKCONFIG ===\n'
+if test -r /proc/config.gz; then zcat /proc/config.gz | grep -E '^CONFIG_(MLGO[^=]*|LD_IS_LLD|CC_VERSION_TEXT|UNWINDER[^=]*)='; else echo /proc/config.gz_unavailable; fi
+printf '\n=== MODULE PATHS ===\n'
+while read -r m rest; do
+  p=$(/sbin/modinfo -n "$m" 2>/dev/null)
+  printf '%s|%s\n' "$m" "$p"
+done </proc/modules
+printf '\n=== END BOOT ===\n'; cat /proc/sys/kernel/random/boot_id

@@ -1,0 +1,80 @@
+c3201cb5-3b23-4858-b260-54accd52ef4d
+acmd 45056 0 - Live 0x00000000 (O)
+samhdcodec 151552 1 acmd, Live 0x00000000 (O)
+hid_logitech_hidpp 32768 0 - Live 0x00000000
+pms_proc_entry 12288 0 - Live 0x00000000 (O)
+smart_deadlock 16384 61 [permanent], Live 0x00000000 (O)
+sim 155648 0 - Live 0x00000000 (O)
+ecryptfs 65536 0 - Live 0x00000000 (O)
+uvcvideo 81920 0 - Live 0x00000000
+uvc 12288 1 uvcvideo, Live 0x00000000
+emdev 12288 0 - Live 0x00000000 (O)
+xpad 36864 0 - Live 0x00000000
+mt7668 1982464 1 acmd, Live 0x00000000 (O)
+hid_nintendo 28672 0 - Live 0x00000000
+hid_generic 12288 0 - Live 0x00000000
+hid_nvidia 12288 0 - Live 0x00000000
+hid_amazon 12288 0 - Live 0x00000000
+hid_playstation 32768 0 - Live 0x00000000
+hid_microsoft 20480 0 - Live 0x00000000
+hid_sony 20480 0 - Live 0x00000000
+led_class 12288 4 xpad,hid_nintendo,hid_playstation,hid_sony, Live 0x00000000
+ff_memless 12288 5 xpad,hid_nintendo,hid_playstation,hid_microsoft,hid_sony, Live 0x00000000
+usbhid 20480 2 hid_logitech_hidpp,hid_sony, Live 0x00000000
+usb_storage 45056 0 - Live 0x00000000
+btusb 450560 1 - Live 0x00000000 (O)
+btpcm 45056 1 btusb, Live 0x00000000 (O)
+btsbc 12288 0 - Live 0x00000000 (O)
+usb_enable 20480 0 - Live 0x00000000
+mt7668_prealloc 12288 1 mt7668, Live 0x00000000 (O)
+cfg80211 528384 1 mt7668, Live 0x00000000
+tztv_jackident 12288 0 - Live 0x00000000 (O)
+tztv_hdmi_switch 151552 0 - Live 0x00000000 (PO)
+ehci_hcd 57344 0 - Live 0x00000000
+phy_nvt_u2 16384 3 - Live 0x00000000
+ax88179_178a 20480 0 - Live 0x00000000
+asix 28672 0 - Live 0x00000000
+phylink 28672 1 asix, Live 0x00000000
+usbnet 32768 2 ax88179_178a,asix, Live 0x00000000
+usbcore 172032 13 hid_logitech_hidpp,uvcvideo,xpad,mt7668,hid_sony,usbhid,usb_storage,btusb,ehci_hcd,ax88179_178a,asix,usbnet, Live 0x00000000
+usb_common 12288 2 uvcvideo,usbcore, Live 0x00000000
+tztv_hdmi_switch_api 376832 1 tztv_hdmi_switch, Live 0x00000000 (O)
+ndp_hdmi 77824 5 tztv_hdmi_switch_api, Live 0x00000000 (O)
+ndp_drm 425984 50 - Live 0x00000000 (O)
+ndp_pq 3747840 22 - Live 0x00000000 (O)
+ndp_misc 28672 1 - Live 0x00000000 (O)
+ndp_extin 49152 0 - Live 0x00000000 (O)
+ndp_tsd 458752 10 - Live 0x00000000 (O)
+ndp_codec 978944 9 ndp_drm, Live 0x00000000 (O)
+tztv_tuner_atsc 536576 4 - Live 0x00000000 (O)
+tztv_tuner_drv_atsc 409600 1 tztv_tuner_atsc, Live 0x00000000 (O)
+ndp_demod 536576 8 ndp_extin,tztv_tuner_atsc, Live 0x00000000 (O)
+ndp_sbm 65536 15 ndp_tsd,ndp_codec, Live 0x00000000 (O)
+ndp_video 2891776 10 ndp_hdmi,ndp_drm,ndp_pq,ndp_extin,ndp_codec, Live 0x00000000 (O)
+tztv_audio_amp 2449408 2 - Live 0x00000000 (O)
+tztv_audio_amp_api 12288 1 tztv_audio_amp, Live 0x00000000 (O)
+kantsu2e_tcon 73728 0 - Live 0x00000000 (O)
+kantsu2e_frc 69632 0 - Live 0x00000000 (O)
+temperature_sensor 40960 0 - Live 0x00000000 (O)
+ndp_alsa 2371584 24 - Live 0x00000000 (O)
+tztv_frc_tcon 106496 20 - Live 0x00000000 (O)
+tztv_frc_tcon_api 106496 65 kantsu2e_tcon,kantsu2e_frc,temperature_sensor,tztv_frc_tcon, Live 0x00000000 (O)
+ndp_khdmi 966656 4 ndp_hdmi,ndp_video, Live 0x00000000 (O)
+ndp_led 65536 2 - Live 0x00000000 (O)
+tzdev 139264 27 ecryptfs,emdev, Live 0x00000000 (O)
+mali_kbase 454656 37 - Live 0x00000000 (O)
+ndp_tcon 307200 7 ndp_hdmi,ndp_drm,ndp_pq,ndp_video, Live 0x00000000 (O)
+ndp_gfx 303104 2 ndp_drm,ndp_pq, Live 0x00000000 (O)
+tztv_battery 24576 0 - Live 0x00000000 (O)
+system_drv 24576 27 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc,tztv_audio_amp,tztv_audio_amp_api, Live 0x00000000 (O)
+feature_config_driver 12288 15 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc, Live 0x00000000 (O)
+videobuf2_vmalloc 12288 5 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0x00000000
+videobuf2_v4l2 20480 4 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec, Live 0x00000000
+videobuf2_memops 12288 1 videobuf2_vmalloc, Live 0x00000000
+videobuf2_common 45056 7 uvcvideo,ndp_hdmi,ndp_extin,ndp_codec,videobuf2_vmalloc,videobuf2_v4l2,videobuf2_memops, Live 0x00000000
+tztv_micom 77824 20 tztv_hdmi_switch_api, Live 0x00000000 (O)
+tztv_eeprom 73728 98 - Live 0x00000000 (O)
+ndp_preinit 770048 20 ndp_hdmi,ndp_drm,ndp_pq,ndp_misc,ndp_extin,ndp_tsd,ndp_codec,ndp_demod,ndp_sbm,ndp_video,ndp_alsa,ndp_khdmi,ndp_led,ndp_tcon,ndp_gfx,tztv_micom, Live 0x00000000 (O)
+kfactory_drv 20480 23 tztv_jackident,tztv_hdmi_switch_api,tztv_tuner_atsc,tztv_audio_amp,system_drv, Live 0x00000000 (O)
+logger 180224 0 - Live 0x00000000 (O)
+lwipc 16384 0 - Live 0x00000000 (O)
