@@ -46,7 +46,7 @@ for V in lld bfd lldO2; do B=$W/$V/T; R=$B/GBS-ROOT/local/BUILD-ROOTS/scratch.ar
   echo "-- $V: GBS_EXIT $(cat $B/rc)  success: $(ls $LG/success 2>/dev/null | tr '\n' ' ') fail: $(ls $LG/fail 2>/dev/null | tr '\n' ' ')"
   [ "$(cat $B/rc)" = 0 ] || { for lf in $LG/fail/*/log.txt; do sed -E 's/^\[ *[0-9.]+s\] ?//' $lf | grep -E 'error|Error [0-9]+' | awk '!s[$0]++' | head -15 | cut -c1-200 | sed 's/^/      /'; done; continue; }
   mkdir -p $W/$V/vm
-  for f in $(sudo find $R/home/abuild/rpmbuild/BUILD -maxdepth 4 -type f \( -name vmlinux -o -name System.map -o -name .config \) 2>/dev/null); do
+  for f in $(sudo find $R/home/abuild/rpmbuild/BUILD -maxdepth 7 -type f \( -name vmlinux -o -name System.map -o -name .config \) 2>/dev/null); do
     d=$(echo ${f#$R/home/abuild/rpmbuild/BUILD/} | tr '/' '_'); sudo cp $f $W/$V/vm/$d; done
   sudo chown -R $(id -u):$(id -g) $W/$V/vm; echo "   kept: $(ls $W/$V/vm | tr '\n' ' ' | cut -c1-400)"
   RP=$(ls -1d $B/GBS-ROOT/local/repos/*/armv7l/RPMS | head -1); X=$W/$V/x; mkdir -p $X; for r in $RP/tztv-kernel-perf-[0-9]*.rpm; do (cd $X && rpm2cpio $r | cpio -idmu --quiet 2>/dev/null); done
