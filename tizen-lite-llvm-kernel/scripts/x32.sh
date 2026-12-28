@@ -11,6 +11,12 @@ O="env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY osc -A http://1
 $P login -s >/dev/null 2>&1 || { echo "STOP: p4 ticket expired: p4 -c DEV-Toolchain-Tizen_Lite login"; exit 1; }
 T=$(mktemp -d $G/x32-XXXX); trap 'rm -rf "${T:?}"' EXIT
 exec > >(tee /tmp/x32.txt) 2>&1
+echo "== A0 how the Multi-Select model is wired: OBS llvm r21 spec, clang config files of 1225.1, upstream selector code (HQ llvm-22 source)"
+$O cat -r 21 $PRJ llvm llvm.spec > $T/spec21 2>/dev/null; echo "   spec r21 md5 $(md5sum < $T/spec21 | cut -c1-12), lines $(wc -l < $T/spec21)"
+grep -n -i -E 'select|feed_model|official|custom_inliner|InlinerSizeModel|\.cfg|ml-inliner' $T/spec21 | head -60 | cut -c1-200 | sed 's/^/   spec /'
+for c in 14598561; do for f in llvm/lib/Analysis/MLInlineAdvisor.cpp llvm/include/llvm/Analysis/ReleaseModeModelRunner.h llvm/lib/Analysis/InlineAdvisor.cpp llvm/lib/CodeGen/MLRegAllocEvictAdvisor.cpp; do
+  $P print -q "$L/$f@$c" > $T/src 2>/dev/null || continue; [ -s $T/src ] || continue
+  grep -n -i -E 'selector|ModelSelector|model_selector|enable-ml-inliner|regalloc-enable-advisor' $T/src | head -24 | cut -c1-190 | sed "s|^|   $(basename $f): |"; done; done
 echo "== A1 OBS llvm MLGO files (md5) per revision"
 for r in 16 20 21; do echo "-- r$r"; $O ls -v -r $r $PRJ llvm 2>&1 | grep -E 'mlgo|verify|llvm.spec' | awk '{printf "   %s  %10s  %s\n", $1, $3, $NF}'; done
 echo "== A2 HQ llvm-22 packaging MLGO files (P4 digest = md5)"
@@ -67,15 +73,21 @@ def text(o):
 for tag, b in BASES:
     pk = b + 'repos/base/armv7l/packages/'
     try:
-        h = [x.find(M + 'location').get('href') for x in ET.fromstring(g(pk + 'repodata/repomd.xml')).findall(M + 'data') if x.get('type') == 'primary'][0]; u = None
+        h = [x.find(M + 'location').get('href') for x in ET.fromstring(g(pk + 'repodata/repomd.xml')).findall(M + 'data') if x.get('type') == 'primary'][0]; u = None; ucl = None
         for ev, el in ET.iterparse(io.BytesIO(gzip.decompress(g(pk + h))), events=('end',)):
             if el.tag == C + 'package':
                 if el.findtext(C + 'name') == 'clang-accel-x86_64-armv7l': u = el.find(C + 'location').get('href'); vv = el.find(C + 'version'); ver = vv.get('ver') + '-' + vv.get('rel')
+                if el.findtext(C + 'name') == 'clang': ucl = el.find(C + 'location').get('href')
                 el.clear()
     except Exception as e: print('-- %s: repo error %s' % (tag, str(e)[:100])); continue
     if not u: print('-- %s: no clang-accel-x86_64-armv7l' % tag); continue
+    dc = '%s/clang_%s' % (T, tag); subprocess.run('mkdir -p %s' % dc, shell=True)
+    if ucl: open(dc + '/c.rpm', 'wb').write(g(pk + ucl)); subprocess.run('cd %s && rpm2cpio c.rpm | cpio -idmu --quiet 2>/dev/null' % dc, shell=True)
+    d0 = '%s/acc_%s' % (T, tag)
+    for f in sorted(glob.glob(dc + '/**/*.cfg', recursive=True)): print('   %s clang rpm %s: %s' % (tag, f[len(dc):], ' '.join(open(f, errors='replace').read().split())[:300]))
     d = '%s/acc_%s' % (T, tag); subprocess.run('mkdir -p %s' % d, shell=True); open(d + '/a.rpm', 'wb').write(g(pk + u))
     subprocess.run('cd %s && rpm2cpio a.rpm | cpio -idmu --quiet 2>/dev/null' % d, shell=True)
+    for f in sorted(glob.glob(d + '/**/*.cfg', recursive=True)): print('   %s accel %s: %s' % (tag, f[len(d):], ' '.join(open(f, errors='replace').read().split())[:300]))
     cl = sorted(glob.glob(d + '/emul/usr/bin/clang-[0-9]*')) or sorted(glob.glob(d + '/emul/usr/bin/clang'))
     if not cl: print('-- %s: no clang binary' % tag); continue
     env = 'LD_LIBRARY_PATH=%s/emul/usr/lib64:%s/emul/usr/lib ' % (d, d); c = cl[0]
