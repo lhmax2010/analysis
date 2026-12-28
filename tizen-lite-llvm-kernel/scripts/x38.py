@@ -4,7 +4,11 @@
 #    compressed with the kernel's algorithm -> explains the zImage gap
 #  2 merged strings: __ksymtab_strings and .rodata string content - distinct strings, duplicates, tail-mergeable bytes, order
 #  3 in-tree modules: per-section totals lld vs bfd (which sections make GNU ld modules +38 KB)
-import os, sys, glob, gzip, lzma, struct, subprocess, collections, shutil, zlib
+import os, sys, glob, struct, subprocess, collections, shutil, zlib
+try:
+    import lzma
+except ImportError:
+    lzma = None
 ROOT = '/home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs'; W21 = sorted(glob.glob(ROOT + '/s121-*'))[-1]; W19 = sorted(glob.glob(ROOT + '/s119-*'))[-1]
 print('s121 %s' % W21)
 def elf(p):
@@ -18,7 +22,9 @@ tool = None
 for c, cmd in (('LZO', ['lzop', '-9', '-c']), ('LZ4', ['lz4', '-l', '-9', '-c']), ('ZSTD', ['zstd', '-19', '-c']), ('BZIP2', ['bzip2', '-9', '-c'])):
     if comp and c in comp[0] and shutil.which(cmd[0]): tool = cmd
 def csize(b):
-    out = {'gzip9': len(zlib.compress(b, 9)), 'xz': len(lzma.compress(b, preset=6))}
+    out = {'gzip9': len(zlib.compress(b, 9))}
+    if lzma: out['xz'] = len(lzma.compress(b, preset=6))
+    elif shutil.which('xz'): out['xz'] = len(subprocess.run(['xz', '-6', '-c'], input=b, capture_output=True).stdout)
     if tool: out[tool[0]] = len(subprocess.run(tool, input=b, capture_output=True).stdout)
     return out
 V = {}
