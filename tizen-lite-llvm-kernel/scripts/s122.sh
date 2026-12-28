@@ -15,8 +15,29 @@ echo "s119 $W19   s121 $W21"
 [ -f $W21/bfd.cl ] && die "already shelved: $(cat $W21/bfd.cl)"
 grep -q 'S121_DONE' $W21/report.txt || die "s121 not finished"
 grep -q '^-- bfd: GBS_EXIT 0 ' $W21/report.txt || die "s121 bfd build did not pass"
-grep -E ' bfd: ' $W21/report.txt | grep -q 'CONFIG_LD_IS_BFD=y' || die "bfd .config has no CONFIG_LD_IS_BFD=y"
-grep -E ' bfd: ' $W21/report.txt | grep -q 'CONFIG_MLGO_INLINER_MODEL="custom"' || die "bfd .config has no MLGO_INLINER_MODEL=custom"
+# s121 kept only vmlinux (no .config in that output dir) -> check the bfd kernel-devel rpm and the vmlinux .comment instead
+RPB=$(ls -1d $W21/bfd/T/GBS-ROOT/local/repos/*/armv7l/RPMS | head -1); XD=$W21/bfd/xdev; mkdir -p $XD
+(cd $XD && rpm2cpio $(ls $RPB/tztv-kernel-devel-[0-9]*.rpm | head -1) | cpio -idmu --quiet 2>/dev/null)
+for v in debug perf release; do c=$XD/usr/include/kernel_header/$v/.config
+  grep -q '^CONFIG_LD_IS_BFD=y' $c && grep -q '^CONFIG_MLGO_INLINER_MODEL="custom"' $c && grep -q '^CONFIG_MLGO_REGALLOC=y' $c && grep -q '^CONFIG_MLGO=y' $c || die "bfd $v .config: LD_IS_BFD / MLGO / MODEL custom / REGALLOC"; done
+echo "   bfd kernel-devel .config debug/perf/release: LD_IS_BFD=y MLGO=y MLGO_INLINER_MODEL=custom REGALLOC=y; $(grep -h '^CONFIG_LD_VERSION=' $XD/usr/include/kernel_header/perf/.config)"
+echo "   kernel-devel perf Makefile LD line: $(grep -m1 -E '^LD[[:space:]]*=.*ld\.(bfd|lld)' $XD/usr/include/kernel_header/perf/Makefile)"
+python3 - $W21 <<'PY' || die "vmlinux linker check"
+import sys, glob, struct
+W = sys.argv[1]
+def comment(p):
+    d = open(p, 'rb').read(); so, = struct.unpack_from('<I', d, 0x20); es, n, si = struct.unpack_from('<HHH', d, 0x2e); S = [struct.unpack_from('<10I', d, so + i * es) for i in range(n)]
+    nm = lambda o: d[S[si][4] + o:d.index(b'\0', S[si][4] + o)].decode()
+    for s in S:
+        if nm(s[0]) == '.comment': return [x.decode('latin1') for x in d[s[4]:s[4] + s[5]].split(b'\0') if x]
+    return []
+ok = True
+for V in ('lld', 'bfd'):
+    for p in sorted(glob.glob('%s/%s/vm/*perf*vmlinux' % (W, V))):
+        c = comment(p); lld = any('Linker: LLD' in x for x in c); print('   %s vmlinux .comment: %s' % (V, ' | '.join(c)[:200]))
+        ok &= (lld if V == 'lld' else not lld)
+sys.exit(0 if ok else 1)
+PY
 [ "$(git -C $T log -1 --format=%s)" = "s121 bfd" ] && [ -z "$(git -C $T status --porcelain | head -1)" ] || die "bfd tree HEAD / local changes"
 echo "-- bfd tree vs Custom tree: $(diff -r -q -x .git $W19/custom/vdlinux $T | sed "s|$ROOT/gbs/||g" | tr '\n' ' ')"
 git -C $T diff HEAD~1 | grep -E '^[-+]LD' | sed 's/^/   /'
