@@ -10,7 +10,7 @@ for f in sorted(glob.glob('/home1/chengkai/vd-tree/logs/full-log*.txt')):
         for m in re.findall(r'(b\d{3}/\d{8}|RELEASE_\d{8}\.\d+|X24UL_[A-Za-z0-9_]+_QB\.txt|tizen-10\.[01]-base[-a-z]*-standard_\d{8}\.\d+|vdlinux/\.\.\.@\d+)', l): ids[m] = 1
     print('=' * 100); print('== %s  (%d lines)  ids: %s' % (f.rsplit('/', 1)[1], len(L), ' '.join(list(ids)[:12])))
     mic = [i for i, l in enumerate(L) if re.search(r'\bmic\b|Execute_mic|\.ks\b', l)]
-    print('   first/last mic-related line: %s' % ((mic[0] + 1, mic[-1] + 1) if mic else None))
+    print('   first/last mic-related line: %s' % (str((mic[0] + 1, mic[-1] + 1)) if mic else 'none',))
     start = mic[0] if mic else 0
     seen = collections.Counter(); shown = 0
     for i in range(start, len(L)):
