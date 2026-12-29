@@ -17,8 +17,12 @@
 - 20261229.5 is not only the ssc-service fix. Compared with 20261223.7:
   - manifest: 2 projects added (SSC-service, and pvod-appfw under a new path), 1 removed (the old pvod-appfw path), 18 changed. The changed projects include `PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux` 14571061 -> 14599905, mtk-gpu-ddk-x20ud, bluetooth-api/-frwk, isf, mmsvc-core, FastBoot and scenario-manager-tv.
   - product repo: binary rpms ssc-service-0.1.1-1 and ssc-service-ut-component-tomato-0.1.1-1 added; 12 rpms changed version (isf 10.1.55 -> 10.1.56, libscl-core 0.10.6 -> 0.10.7, msf-server 1.5-6 -> 1.5-8, mused 0.7.11 -> 0.7.14, with their sub-packages).
+- QB 38398116 (b957) is built exactly this way:
+  - `PRODUCT_REPOS` = 20261223.7, `BASE_REPOS` = tizen-10.1-base-neon 20261229.2;
+  - `PACKAGE_LIST` has SSC-service-api and sscservice-api-mapi, but no SSC-service;
+  - its rpm Add & Delete has the nine `-acm-*` entries for the ACM packages removed in 20261223.7 (`-acm-core`, `-acm-core-impl-sec`, `-acm-modules`, `-acm-modules-perf`, `-acm-modules-release`, `-org.tizen.acm-service`, `-org.tizen.acm-service-lib`, `-org.tizen.acm-watcher`, `-ppi-acm-core`), but not `-ssc-service`, which was removed in the same snapshot.
 - **Fix:**
-  - For QBs on 20261223.7, keep `-ssc-service` in rpm Add & Delete.
+  - For QB 38398116 and every QB on 20261223.7, add `-ssc-service` to rpm Add & Delete next to the `-acm-*` entries.
   - 20261229.5 provides ssc-service again, but it also moves vdlinux to @14599905.
   - Our kernel comparisons therefore stay on 20261223.7 (vdlinux @14571061, the base of all our kernel shelves) with `-ssc-service`.
   - No change to package-groups or image-configurations is needed.
@@ -117,6 +121,10 @@ config MLGO_INLINER_MODEL
 | tizen-10.1-base 20261223.5 | single | `MLGO_INLINER=y`, no MODEL, no selector, build OK |
 
 **We recommend 14609927 instead of 14607530.**
+
+For QB 38398116, replace `vdlinux/...@14607530` with `vdlinux/...@14609927` in `SHELVE_LIST`. 14609927 is on the same vdlinux base (@14571061) as the `PACKAGE_LIST` of that QB. With neon 20261229.2 it builds with `MLGO_INLINER_MODEL="custom"`. VD_KERNEL_DEV is not in the llvm of neon 20261229.2, so 14609956 needs a base with llvm r21.
+
+The `PACKAGE_LIST` of 38398116 also contains `llvm-22/...@14540048`, which is the single-model llvm. A kernel built with that clang fails with 14607530 (hardcoded selector); 14609927 builds with either kind of clang.
 
 ## 5. Our shelves (all on vdlinux @14571061, TEST-ONLY)
 
