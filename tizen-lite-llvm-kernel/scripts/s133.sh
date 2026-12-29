@@ -9,6 +9,7 @@
 #  4 static check v2: K vs K0   5 TEST-ONLY shelve K on vdlinux @14599905
 set -u
 die() { echo "S133_STOP: $*"; exit 1; }
+sudo -n -v 2>/dev/null || { echo "S133_STOP: sudo not active (start with sudo -v)"; exit 1; }; ( while true; do sudo -n -v 2>/dev/null; sleep 60; done ) & KA=$!; trap 'kill $KA 2>/dev/null' EXIT
 ROOT=/home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel; C4=DEV-Toolchain-Tizen_Lite; P="p4 -c $C4"; OB=14571061; XB=14599905; NS=14609927
 VX='//TIZEN/[MP_T101_2027_TRUNK]/[Trunk_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux'
 VP='//TIZEN/[MP_T101_2027_PARTIAL]/[X24UL_1G_UHD_2027_MP_Prj]/[INT]/PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux'
@@ -82,7 +83,6 @@ for v in debug perf release; do f=$W/K0/vdlinux/linux-6.12/arch/arm/configs/X24U
 ( cd $W/K0/vdlinux && $G add -A . && $G commit -q -m "s132 K0" ) || die commit0
 echo "== 3 GBS K and K0 (product 20261229.5 + neon 20261229.4), in parallel"
 cp $W29/build.conf $W/build.conf || die build.conf
-sudo -v || die sudo; ( while true; do sudo -n -v 2>/dev/null; sleep 60; done ) & KA=$!; trap 'kill $KA 2>/dev/null' EXIT
 gbsrun() { V=$1; B=$W/$V/T; mkdir -p $B/tmp
   printf '[general]\nprofile = profile.x24\ntmpdir = %s\n[profile.x24]\nrepos = repo.product, repo.base\n[repo.product]\nurl = %s\n[repo.base]\nurl = %s\n' "$B/tmp" "$PROD" "$BASE" > $B/gbs.conf
   ( cd $W/$V/vdlinux && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS -u MAKEFLAGS no_proxy="${no_proxy:-}${no_proxy:+,}repos.vd.sec.samsung.net" NO_PROXY="${NO_PROXY:-}${NO_PROXY:+,}repos.vd.sec.samsung.net" \
