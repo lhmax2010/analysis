@@ -27,15 +27,18 @@ K = sys.argv[1]
 p = K + '/init/Kconfig'; t = open(p).read()
 old_dep = '\tdepends on $(cc-option,-mllvm -enable-ml-inliner=release) || $(cc-option,-mllvm -enable-ml-inliner=release -mllvm -ml-inliner-model-selector=custom)\n'
 if t.count(old_dep) != 1: sys.exit('Kconfig: MLGO_INLINER depends line found %d times' % t.count(old_dep))
-i = t.index(old_dep); s = t.rfind('\nconfig MLGO_INLINER\n', 0, i)
-if s < 0: sys.exit('Kconfig: config MLGO_INLINER not found before the depends line')
+i = t.index(old_dep); hdr = list(re.finditer(r'^(menuconfig|config|choice|menu|if|comment|source|endif|endmenu|endchoice)\b.*$', t[:i], re.M))
+if not hdr or not re.match(r'(menu)?config[ \t]+MLGO_INLINER[ \t]*$', hdr[-1].group(0)):
+    a = t.rfind('\n', 0, max(0, (hdr[-1].start() if hdr else i) - 200)); print('\n'.join('   | ' + x for x in t[a + 1:i + len(old_dep)].split('\n')))
+    sys.exit('Kconfig: entry holding the depends line is %r, not config MLGO_INLINER' % (hdr[-1].group(0) if hdr else None))
+print('   depends line is in entry %r' % hdr[-1].group(0)); s = hdr[-1].start() - 1
 macro = ('# Probe the ML inliner on a function with a call at -O2: cc-option (-O0, empty file) never runs the model, so it cannot tell\n'
          '# a single-model clang (rejects a model selector) from a combined "Multi-Select" one (requires a selector).\n'
          "mlgo-inliner-probe = $(success,echo 'int a(int);static int b(int x){return x*3+1;}int c(int y){return b(y)+a(y);}' | $(CC) -Werror $(CLANG_FLAGS) -O2 -mllvm -enable-ml-inliner=release $(1) -x c - -c -o /dev/null)\n\n")
 t = t[:s + 1] + macro + t[s + 1:]
 new_dep = '\tdepends on $(mlgo-inliner-probe,) || $(mlgo-inliner-probe,-mllvm -ml-inliner-model-selector=custom)\n'
 t = t.replace(old_dep, new_dep)
-m = re.search(r'\nconfig MLGO_INLINER_MODEL\n(?:[ \t].*\n|\n(?=[ \t]))*', t)
+m = re.search(r'\n(?:menu)?config[ \t]+MLGO_INLINER_MODEL[ \t]*\n(?:[ \t].*\n|[ \t]*\n(?=[ \t]))*', t)
 if not m: sys.exit('Kconfig: MLGO_INLINER_MODEL block not found')
 blk = ('\nconfig MLGO_INLINER_COMBINED\n\tdef_bool $(mlgo-inliner-probe,-mllvm -ml-inliner-model-selector=custom)\n\tdepends on MLGO_INLINER\n'
        '\thelp\n\t  clang embeds a combined ("Multi-Select") MLGO inliner model and needs\n\t  -mllvm -ml-inliner-model-selector=<name>. Detected by compiling a call at -O2.\n\n'
