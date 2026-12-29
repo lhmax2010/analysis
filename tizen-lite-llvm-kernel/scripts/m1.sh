@@ -42,6 +42,7 @@ for f in FILES:
     if len(prod) != 1: print('   STOP: expected exactly 1 product RELEASE URL, found %s' % prod); ok = False; continue
     pb = prod[0] if prod[0].endswith('/') else prod[0] + '/'; prepo, pvs = sdk_core(pb)
     print('   product sdk-core: %s   (repo %s)' % (pvs or 'none', prepo))
+    if prepo is None: print('   STOP: product repo metadata not readable'); ok = False; continue
     if pvs: print('   STOP: the product repo also has sdk-core; tell the LLVM PM'); ok = False; continue
     old = [l.strip() for l in L if SDK + '/' in l]
     if old: print('   STOP: manifest already has sdk-core lines: %s' % old); ok = False; continue
