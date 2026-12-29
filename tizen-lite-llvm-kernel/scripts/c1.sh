@@ -1,22 +1,21 @@
+[ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || { echo "STOP: not the LLVM server"; false; } && cat > /tmp/c1.sh <<'EOS'
 #!/bin/bash
-# c1 (sudo): free disk under the LLVM-kernel work dir. KEEPS: the newest s102d-* (X24UL kernel RPMs needed by the module builds),
-# the newest s104-* (logs/sources for the next fixes), the P4 client workspace (../client). DELETES every other run dir in gbs/
-# (old local GBS roots of finished KantSU2e/X24UL steps; all their results are in P4 shelves, QB images and the GitHub notes).
-# Refuses to run while a gbs/build process is active; unmounts leftover build-root mounts first. Prints sizes and free space.
+# c1 (sudo, a few min): free disk in our own GBS scratch area only. Keeps every s133-* dir (may be running) and the s129 N tree (input of s133).
+#  1 delete whole dirs: failed/empty runs + s132 (superseded by s133: wrong depot branch)
+#  2 in every other run dir: delete GBS-ROOT and tmp (build roots, RPM repos, logs); extracted vmlinux (vm/) and headers/modules (x/) stay
 set -u
-die() { echo "STOP: $*"; exit 1; }
-[ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || die "not the LLVM Native Server"
-G=/home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel/gbs; cd "${G:?}" || die "no $G"
-pgrep -af 'gbs .*build|/usr/bin/build |depanneur' | grep -v pgrep && die "a gbs build is running; wait or stop it first"
-K1=$(ls -1d s102d-* 2>/dev/null | tail -1); K2=$(ls -1d s104-* 2>/dev/null | tail -1)
-echo "free before: $(df -h --output=avail,pcent . | tail -1)   keep: ${K1:-none} ${K2:-none} (+ ../client)"
-sudo -v || die sudo
-DEL=(); for d in */ ; do d=${d%/}; [ "$d" = "$K1" ] || [ "$d" = "$K2" ] && continue; DEL+=("$d"); done
-echo "== to delete (${#DEL[@]} dirs):"; for d in "${DEL[@]}"; do printf '   %8s  %s\n' "$(sudo du -sh "$d" 2>/dev/null | cut -f1)" "$d"; done
-for d in "${DEL[@]}"; do
-  mount | awk '{print $3}' | grep -F "$G/$d/" | sort -r | xargs -r -n1 sudo umount -l
-  [ -n "$(mount | awk '{print $3}' | grep -F "$G/$d/")" ] && { echo "   SKIP $d (still mounted)"; continue; }
-  sudo rm -rf --one-file-system "${G:?}/${d:?}"; done
-echo "free after: $(df -h --output=avail,pcent . | tail -1)"
-echo "== kept:"; for d in "$K1" "$K2"; do [ -n "$d" ] && printf '   %8s  %s\n' "$(sudo du -sh "$d" 2>/dev/null | cut -f1)" "$d"; done
+ROOT=/home1/chengkai/vd-tree/workspace/temp/lite-llvmkernel; G=$ROOT/gbs
+[ -d "$G" ] || { echo "C1_STOP: no $G"; exit 1; }
+echo "== before"; df -h "$ROOT" | sed 's/^/   /'; pgrep -af 'gbs build|s133.sh' | grep -v pgrep | cut -c1-150 | sed 's/^/   running: /'
+echo "== 1 whole dirs"
+for d in s129-20261229T131811Z s129-20261229T132202Z s129-20261229T132602Z s130-20261229T131259Z s132-20261229T161516Z s132-20261229T161813Z; do
+  [ -d "$G/$d" ] || continue; echo "   rm $d ($(sudo du -sh "$G/$d" 2>/dev/null | cut -f1))"; sudo rm -rf --one-file-system "${G:?}/${d:?}"; done
+echo "== 2 GBS-ROOT / tmp inside the other run dirs"
+for r in "$G"/*/; do r=${r%/}; b=$(basename "$r"); case "$b" in s133-*) echo "   skip $b"; continue;; esac
+  for t in $(sudo find "$r" -maxdepth 3 -type d \( -name GBS-ROOT -o -name tmp \) -path '*/T/*' 2>/dev/null); do
+    echo "   rm ${t#$G/} ($(sudo du -sh "$t" 2>/dev/null | cut -f1))"; sudo rm -rf --one-file-system "${t:?}"; done; done
+echo "== after"; df -h "$ROOT" | sed 's/^/   /'
+echo "== largest remaining run dirs"; sudo du -sh "$G"/* 2>/dev/null | sort -h | tail -8 | sed 's/^/   /'
 echo C1_DONE
+EOS
+chmod +x /tmp/c1.sh && sha256sum /tmp/c1.sh | cut -c1-12 && sudo -v && bash /tmp/c1.sh
