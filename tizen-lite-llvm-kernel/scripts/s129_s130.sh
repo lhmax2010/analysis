@@ -1,10 +1,9 @@
 [ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || { echo "STOP: not the LLVM server"; false; } && cat > /tmp/s129.sh <<'EOF'
 #!/bin/bash
 # s129 (sudo, ~40 min, 2 GBS in parallel): MLGO selector detection that really works (x53). Tree N = D tree (shelve 14609768) +
-#  init/Kconfig: MLGO probe (inline $(success,...)) = -O2 compile of a 3-line C file with a call (runs the model); MLGO depends on the
-#   probe without or with a selector; new hidden MLGO_INLINER_COMBINED (clang needs a selector); MLGO_INLINER_MODEL now has a prompt
-#   (defconfig can choose the model), default "custom", only visible for a combined model.
-#  Makefile: selector only ifdef CONFIG_MLGO_INLINER_COMBINED.
+#  scripts/Kconfig.include: helper mlgo-inliner-option = -O2 compile of a call (really runs the model, unlike cc-option);
+#  init/Kconfig: MLGO depends on it without or with a selector; MLGO_INLINER_MODEL gets a prompt (defconfig can choose the model),
+#   default "custom", visible only when clang needs a selector (combined model). Makefile unchanged.
 # Built on our OBS 1225.1 (combined model) and on HQ bbs 1223.5 (single model). Pass = both build, .config as expected, and the OBS
 # perf vmlinux code = D's (the patch changes nothing on a combined clang). Then TEST-ONLY shelve N.
 set -u
@@ -24,38 +23,33 @@ $G clone -q $W28/D/vdlinux $W/N/vdlinux || die clone
 python3 - $W/N/vdlinux/linux-6.12 <<'PY' || die patch
 import sys, re
 K = sys.argv[1]
+# 1 scripts/Kconfig.include: one helper next to cc-option (no help texts there, so the assignment is always lexed as one)
+p = K + '/scripts/Kconfig.include'; t = open(p).read()
+if 'mlgo-inliner-option' in t: sys.exit('Kconfig.include already has mlgo-inliner-option')
+m = re.search(r'^cc-option = .*\n', t, re.M)
+if not m: sys.exit('Kconfig.include: cc-option definition not found')
+helper = ('\n# Return y if clang runs its MLGO inliner model with <flags> on a call at -O2, n otherwise.\n'
+          '# (cc-option compiles an empty file at -O0, which never runs the model.)\n'
+          "mlgo-inliner-option = $(success,echo 'int a(int);static int b(int x){return x*3+1;}int c(int y){return b(y)+a(y);}' | $(CC) -Werror $(CLANG_FLAGS) -O2 -mllvm -enable-ml-inliner=release $(1) -x c - -c -o /dev/null)\n")
+t = t[:m.end()] + helper + t[m.end():]; open(p, 'w').write(t)
+# 2 init/Kconfig: MLGO uses the real probe; MLGO_INLINER_MODEL gets a prompt and is visible only for a combined model
 p = K + '/init/Kconfig'; t = open(p).read()
 old_dep = '\tdepends on $(cc-option,-mllvm -enable-ml-inliner=release) || $(cc-option,-mllvm -enable-ml-inliner=release -mllvm -ml-inliner-model-selector=custom)\n'
-if t.count(old_dep) != 1: sys.exit('Kconfig: MLGO_INLINER depends line found %d times' % t.count(old_dep))
-i = t.index(old_dep); hdr = list(re.finditer(r'^(menuconfig|config|choice|menu|if|comment|source|endif|endmenu|endchoice)\b.*$', t[:i], re.M))
-if not hdr or not re.match(r'(menu)?config[ \t]+MLGO(_INLINER)?[ \t]*$', hdr[-1].group(0)):
-    a = t.rfind('\n', 0, max(0, (hdr[-1].start() if hdr else i) - 200)); print('\n'.join('   | ' + x for x in t[a + 1:i + len(old_dep)].split('\n')))
-    sys.exit('Kconfig: entry holding the depends line is %r, not config MLGO_INLINER' % (hdr[-1].group(0) if hdr else None))
-print('   depends line is in entry %r' % hdr[-1].group(0)); s = hdr[-1].start() - 1
-if not re.search(r'^(menu)?config[ \t]+MLGO_INLINER[ \t]*$', t, re.M): sys.exit('Kconfig: no config MLGO_INLINER entry')
-for e in re.finditer(r'^(?:menu)?config[ \t]+(MLGO\w*)[ \t]*\n((?:[ \t].*\n|[ \t]*\n(?=[ \t]))*)', t, re.M):
-    print('   entry %-24s %s' % (e.group(1), ' | '.join(x.strip() for x in e.group(2).split('\n') if re.match(r'\s*(bool|string|def_bool|depends|select|default)\b', x))[:230]))
-PR = lambda sel: ("$(success,echo 'int a(int);static int b(int x){return x*3+1;}int c(int y){return b(y)+a(y);}' | $(CC) -Werror $(CLANG_FLAGS)"
-                   " -O2 -mllvm -enable-ml-inliner=release%s -x c - -c -o /dev/null)" % ((' ' + sel) if sel else ''))
-# no Kconfig macro: an assignment right after a help text is not lexed as an assignment (kconfig only enters ASSIGN_VAL after T_EOL)
-macro = ('# MLGO probe: compile a function with a call at -O2 (cc-option at -O0 on an empty file never runs the model, so it cannot\n'
-         '# tell a single-model clang, which rejects a model selector, from a combined "Multi-Select" one, which requires it).\n')
-t = t[:s + 1] + macro + t[s + 1:]
-new_dep = '\tdepends on %s || %s\n' % (PR(''), PR('-mllvm -ml-inliner-model-selector=custom'))
-t = t.replace(old_dep, new_dep)
-m = re.search(r'\n(?:menu)?config[ \t]+MLGO_INLINER_MODEL[ \t]*\n(?:[ \t].*\n|[ \t]*\n(?=[ \t]))*', t)
+if t.count(old_dep) != 1: sys.exit('Kconfig: MLGO depends line found %d times' % t.count(old_dep))
+t = t.replace(old_dep, '\tdepends on $(mlgo-inliner-option,) || $(mlgo-inliner-option,-mllvm -ml-inliner-model-selector=custom)\n')
+m = re.search(r'^(?:menu)?config[ \t]+MLGO_INLINER_MODEL[ \t]*\n(?:[ \t].*\n|[ \t]*\n(?=[ \t]))*', t, re.M)
 if not m: sys.exit('Kconfig: MLGO_INLINER_MODEL block not found')
-blk = ('\nconfig MLGO_INLINER_COMBINED\n\tdef_bool ' + PR('-mllvm -ml-inliner-model-selector=custom') + '\n\tdepends on MLGO_INLINER\n'
-       '\thelp\n\t  clang embeds a combined ("Multi-Select") MLGO inliner model and needs\n\t  -mllvm -ml-inliner-model-selector=<name>. Detected by compiling a call at -O2.\n\n'
-       'config MLGO_INLINER_MODEL\n\tstring "MLGO inliner sub-model of a combined clang model"\n\tdepends on MLGO_INLINER_COMBINED\n\tdefault "custom"\n'
-       '\thelp\n\t  Sub-model passed as -mllvm -ml-inliner-model-selector=<name>, e.g.\n\t  "official" (reference model) or "custom" (SR model). Only used when\n'
-       '\t  clang has a combined model (MLGO_INLINER_COMBINED); a single-model clang\n\t  gets no selector. clang does not reject an unknown name.\n')
-t = t[:m.start()] + blk + t[m.end():]
-open(p, 'w').write(t)
-p = K + '/Makefile'; t = open(p).read(); old = 'ifneq ($(CONFIG_MLGO_INLINER_MODEL:"%"=%),)\n'
-if t.count(old) != 1: sys.exit('Makefile: selector condition found %d times' % t.count(old))
-open(p, 'w').write(t.replace(old, 'ifdef CONFIG_MLGO_INLINER_COMBINED\n'))
-print('   patched init/Kconfig and Makefile')
+blk = ('config MLGO_INLINER_MODEL\n\tstring "MLGO inliner sub-model"\n'
+       '\tdepends on MLGO_INLINER && $(mlgo-inliner-option,-mllvm -ml-inliner-model-selector=custom)\n\tdefault "custom"\n'
+       '\thelp\n\t  Sub-model of a combined ("Multi-Select") MLGO inliner model, passed as\n'
+       '\t  -mllvm -ml-inliner-model-selector=<name>, e.g. "official" or "custom".\n'
+       '\t  Only visible when clang embeds a combined model; a single-model clang\n\t  gets no selector. clang does not reject an unknown name.\n')
+t = t[:m.start()] + blk + t[m.end():]; open(p, 'w').write(t)
+for x in re.finditer(r'^(?:menu)?config[ \t]+(MLGO\w*)[ \t]*\n((?:[ \t].*\n|[ \t]*\n(?=[ \t]))*)', t, re.M):
+    print('   entry %-20s %s' % (x.group(1), ' | '.join(y.strip() for y in x.group(2).split('\n') if re.match(r'\s*(bool|string|def_bool|depends|select|default)\b', y))[:230]))
+mk = open(K + '/Makefile').read()
+if mk.count('ifneq ($(CONFIG_MLGO_INLINER_MODEL:"%"=%),)\n') != 1: sys.exit('Makefile: selector condition not found once')
+print('   patched scripts/Kconfig.include and init/Kconfig (Makefile unchanged)')
 PY
 ( cd $W/N/vdlinux && $G add -A . && $G commit -q -m "s129 N" ) || die commit
 git -C $W/N/vdlinux diff HEAD~1 | grep -E '^[-+][^-+]' | cut -c1-200 | sed 's/^/   /'
@@ -72,9 +66,9 @@ collect() { V=$1; B=$W/$V/T; R=$B/GBS-ROOT/local/BUILD-ROOTS/scratch.armv7l.0; L
   else mkdir -p $W/$V/vm; for f in $(sudo find $R/home/abuild/rpmbuild/BUILD -maxdepth 7 -type f -name vmlinux 2>/dev/null); do sudo cp $f $W/$V/vm/$(echo ${f#$R/home/abuild/rpmbuild/BUILD/} | tr '/' '_'); done
     RP=$(ls -1d $B/GBS-ROOT/local/repos/*/armv7l/RPMS | head -1); X=$W/$V/x; mkdir -p $X; sudo chown -R $(id -u):$(id -g) $W/$V/vm
     (cd $X && rpm2cpio $(ls $RP/tztv-kernel-devel-[0-9]*.rpm | head -1) | cpio -idmu --quiet 2>/dev/null)
-    for v in perf release debug; do echo "   $v .config: $(grep -E '^(# )?CONFIG_(MLGO|MLGO_INLINER|MLGO_INLINER_COMBINED|MLGO_INLINER_MODEL|MLGO_REGALLOC|LD_DEAD_CODE_DATA_ELIMINATION)[= ]' $X/usr/include/kernel_header/$v/.config | tr '\n' ' ')"; done
+    for v in perf release debug; do echo "   $v .config: $(grep -E '^(# )?CONFIG_(MLGO|MLGO_INLINER|MLGO_INLINER_MODEL|MLGO_REGALLOC|LD_DEAD_CODE_DATA_ELIMINATION)[= ]' $X/usr/include/kernel_header/$v/.config | tr '\n' ' ')"; done
     echo "   clang in build root: $(sudo chroot $R clang --version 2>/dev/null | head -1)"
-    echo "   kernel-devel Makefile selector lines: $(grep -n -E 'ml-inliner-model-selector|MLGO_INLINER_COMBINED' $X/usr/include/kernel_header/perf/Makefile | tr '\n' ' ')"; fi
+    echo "   kernel-devel Makefile selector lines: $(grep -n -E 'ml-inliner-model-selector|MLGO_INLINER_MODEL' $X/usr/include/kernel_header/perf/Makefile | tr '\n' ' ')"; fi
   sudo rm -rf --one-file-system "${B:?}/GBS-ROOT/local/BUILD-ROOTS" "${B:?}/GBS-ROOT/local/cache"; }
 T0=$(date +%s); gbsrun obs $B_OBS & P1=$!; sleep 30; gbsrun bbs $B_BBS & P2=$!; wait $P1 $P2; echo "   done after $(( ($(date +%s)-T0)/60 )) min"
 collect obs; collect bbs
@@ -89,11 +83,11 @@ def code(p):
 def cfg(v, k):
     f = glob.glob('%s/%s/x/usr/include/kernel_header/perf/.config' % (W, v))
     return [l.strip() for l in open(f[0]) if l.startswith(k + '=') or l.startswith('# ' + k + ' ')] if f else ['missing']
-o, b = cfg('obs', 'CONFIG_MLGO_INLINER_COMBINED'), cfg('bbs', 'CONFIG_MLGO_INLINER_COMBINED')
-print('   OBS  : %s %s %s' % (cfg('obs', 'CONFIG_MLGO_INLINER'), o, cfg('obs', 'CONFIG_MLGO_INLINER_MODEL')))
-print('   bbs  : %s %s %s' % (cfg('bbs', 'CONFIG_MLGO_INLINER'), b, cfg('bbs', 'CONFIG_MLGO_INLINER_MODEL')))
-bad += cfg('obs', 'CONFIG_MLGO_INLINER') != ['CONFIG_MLGO_INLINER=y'] or o != ['CONFIG_MLGO_INLINER_COMBINED=y'] or cfg('obs', 'CONFIG_MLGO_INLINER_MODEL') != ['CONFIG_MLGO_INLINER_MODEL="custom"']
-bad += cfg('bbs', 'CONFIG_MLGO_INLINER') != ['CONFIG_MLGO_INLINER=y'] or b != ['# CONFIG_MLGO_INLINER_COMBINED is not set'] and b != []
+o, b = cfg('obs', 'CONFIG_MLGO_INLINER_MODEL'), cfg('bbs', 'CONFIG_MLGO_INLINER_MODEL')
+print('   OBS  : %s %s' % (cfg('obs', 'CONFIG_MLGO_INLINER'), o))
+print('   bbs  : %s %s' % (cfg('bbs', 'CONFIG_MLGO_INLINER'), b))
+bad += cfg('obs', 'CONFIG_MLGO_INLINER') != ['CONFIG_MLGO_INLINER=y'] or o != ['CONFIG_MLGO_INLINER_MODEL="custom"']
+bad += cfg('bbs', 'CONFIG_MLGO_INLINER') != ['CONFIG_MLGO_INLINER=y'] or b != []
 for tag in ('perf', 'release', 'debug'):
     n = glob.glob('%s/obs/vm/*%s*vmlinux' % (W, tag)); d = glob.glob('%s/D/vm/*%s*vmlinux' % (W28, tag))
     if not n or not d: print('   %s: vmlinux missing' % tag); bad += 1; continue
@@ -107,7 +101,7 @@ echo "== 4 shelve N"
 SHF=$($P describe -s -S $CU | sed -n 's/^\.\.\. \(\/\/[^#]*\)#.*/\1/p'); [ "$($P opened "$VX/..." 2>/dev/null | wc -l)" = 0 ] || die "files under vdlinux opened in $C4"
 printf 'vdlinux_x24ul\t%s\n' "$VX" > $W/view.tsv; python3 $ROOT/bin/p4cl.py view $C4 $W/view.tsv >/dev/null || die view
 T=$W/N/vdlinux; FL=$( (echo "$SHF"; diff -r -q -x .git $S0 $T | sed -n "s|^Files $S0/\(.*\) and .*differ$|\1|p" | sed "s|^|$VX/|") | sort -u)
-printf 'TEST-ONLY: X24UL vdlinux @%s: LLVM kernel, ld.lld -O2 + DCE, MLGO model selection that works for single and combined models\n\nTEST-ONLY s129 (12-29): = shelve %s plus a real MLGO probe in init/Kconfig (config MLGO and new MLGO_INLINER_COMBINED): the probe compiles a call at -O2 (cc-option at -O0 on an empty file never runs the model and passes on every clang). MLGO_INLINER_COMBINED (new, hidden) = clang needs -mllvm -ml-inliner-model-selector; MLGO_INLINER_MODEL (now with a prompt, default "custom") is used only then; Makefile adds the selector only ifdef CONFIG_MLGO_INLINER_COMBINED. Verified by local GBS on tizen-10.0-base-dev-llvm 20261225.1 (combined model: COMBINED=y, MODEL custom, vmlinux code identical to %s) and on tizen-10.1-base 20261223.5 (single model: MLGO_INLINER=y, no selector, build OK).\n' $XB $DS $DS > $W/N.desc
+printf 'TEST-ONLY: X24UL vdlinux @%s: LLVM kernel, ld.lld -O2 + DCE, MLGO model selection that works for single and combined models\n\nTEST-ONLY s129 (12-29): = shelve %s plus a real MLGO probe: new helper mlgo-inliner-option in scripts/Kconfig.include compiles a call at -O2 (cc-option at -O0 on an empty file never runs the model and passes on every clang); config MLGO depends on it with or without the selector; MLGO_INLINER_MODEL gets a prompt (defconfig can choose the sub-model), default "custom", visible only when clang needs a selector; Makefile unchanged. Verified by local GBS on tizen-10.0-base-dev-llvm 20261225.1 (combined model: MODEL custom, vmlinux code identical to %s) and on tizen-10.1-base 20261223.5 (single model: MLGO_INLINER=y, no MODEL, no selector, build OK).\n' $XB $DS $DS > $W/N.desc
 c=$(python3 $ROOT/bin/p4cl.py new $C4 $W/N.desc | tail -1); [ -n "$c" ] && [ -z "${c//[0-9]/}" ] || die "CL creation: $c"
 for dp in $FL; do rel=${dp#"$VX/"}; lp=$($P -ztag where "$dp" | sed -n 's/^\.\.\. path //p' | head -1)
   if $P files "$dp@$XB" >/dev/null 2>&1; then $P sync -q "$dp@$XB" >/dev/null 2>&1; $P edit -c $c "$dp" >/dev/null || die "edit $rel"; chmod u+w "$lp"; else mkdir -p "$(dirname "$lp")"; fi
@@ -165,8 +159,8 @@ if [ "$(cat $B/rc)" != 0 ]; then for lf in $LG/fail/*/log.txt; do sed -E 's/^\[ 
 mkdir -p $W/D2/vm; for f in $(sudo find $R/home/abuild/rpmbuild/BUILD -maxdepth 7 -type f -name vmlinux 2>/dev/null); do sudo cp $f $W/D2/vm/$(echo ${f#$R/home/abuild/rpmbuild/BUILD/} | tr '/' '_'); done
 RP=$(ls -1d $B/GBS-ROOT/local/repos/*/armv7l/RPMS | head -1); X=$W/D2/x; mkdir -p $X
 for r in $RP/tztv-kernel-perf-[0-9]*.rpm $RP/tztv-kernel-devel-[0-9]*.rpm; do (cd $X && rpm2cpio $r | cpio -idmu --quiet 2>/dev/null); done; sudo chown -R $(id -u):$(id -g) $W/D2/vm
-for v in perf release debug; do echo "   $v .config: $(grep -E '^(# )?CONFIG_(MLGO_INLINER|MLGO_INLINER_COMBINED|MLGO_INLINER_MODEL|LD_DEAD_CODE_DATA_ELIMINATION)[= ]' $X/usr/include/kernel_header/$v/.config | tr '\n' ' ')"; done
-for v in perf release debug; do grep -q '^CONFIG_MLGO_INLINER_MODEL="VD_KERNEL_DEV"' $X/usr/include/kernel_header/$v/.config && grep -q '^CONFIG_MLGO_INLINER_COMBINED=y' $X/usr/include/kernel_header/$v/.config || die "$v .config: model not VD_KERNEL_DEV / not combined"; done
+for v in perf release debug; do echo "   $v .config: $(grep -E '^(# )?CONFIG_(MLGO_INLINER|MLGO_INLINER_MODEL|LD_DEAD_CODE_DATA_ELIMINATION)[= ]' $X/usr/include/kernel_header/$v/.config | tr '\n' ' ')"; done
+for v in perf release debug; do grep -q '^CONFIG_MLGO_INLINER_MODEL="VD_KERNEL_DEV"' $X/usr/include/kernel_header/$v/.config || die "$v .config: model not VD_KERNEL_DEV"; done
 sudo rm -rf --one-file-system "${B:?}/GBS-ROOT/local/BUILD-ROOTS" "${B:?}/GBS-ROOT/local/cache"
 echo "== 3a the model is really selected: D2 (VD_KERNEL_DEV) vs N (custom), executable sections; sizes vs A and N"
 python3 - $W21/lld $W29/obs $W/D2 <<'PY' || die "model check"
@@ -238,7 +232,7 @@ echo "== 4 shelve D2"
 SHF=$($P describe -s -S $CU | sed -n 's/^\.\.\. \(\/\/[^#]*\)#.*/\1/p'); [ "$($P opened "$VX/..." 2>/dev/null | wc -l)" = 0 ] || die "files under vdlinux opened in $C4"
 printf 'vdlinux_x24ul\t%s\n' "$VX" > $W/view.tsv; python3 $ROOT/bin/p4cl.py view $C4 $W/view.tsv >/dev/null || die view
 T=$W/D2/vdlinux; FL=$( (echo "$SHF"; diff -r -q -x .git $S0 $T | sed -n "s|^Files $S0/\(.*\) and .*differ$|\1|p" | sed "s|^|$VX/|") | sort -u)
-printf 'TEST-ONLY: X24UL vdlinux @%s: LLVM kernel, ld.lld -O2 + DCE, MLGO model VD_KERNEL_DEV (full-kernel-trained)\n\nTEST-ONLY s130 (12-29): = shelve %s (ld.lld -O2 for vmlinux and modules, CONFIG_LD_DEAD_CODE_DATA_ELIMINATION, KEEP(*(.alt.smp.init)), MLGO probe that works for single and combined models) plus CONFIG_MLGO_INLINER_MODEL="VD_KERNEL_DEV" in X24UL_{debug,perf,release}_defconfig: the full-kernel-trained inliner sub-model of the combined model (llvm r21). Verified: local GBS on tizen-10.0-base-dev-llvm 20261225.1; .config MODEL VD_KERNEL_DEV; vmlinux code differs from the custom model build (an unknown name would fall back to custom); DCE static check passed.\n' $XB $NS > $W/D2.desc
+printf 'TEST-ONLY: X24UL vdlinux @%s: LLVM kernel, ld.lld -O2 + DCE, MLGO model VD_KERNEL_DEV (full-kernel-trained)\n\nTEST-ONLY s130 (12-29): = shelve %s (ld.lld -O2 for vmlinux and modules, CONFIG_LD_DEAD_CODE_DATA_ELIMINATION, KEEP(*(.alt.smp.init)), MLGO probe in Kconfig.include that works for single and combined models) plus CONFIG_MLGO_INLINER_MODEL="VD_KERNEL_DEV" in X24UL_{debug,perf,release}_defconfig: the full-kernel-trained inliner sub-model of the combined model (llvm r21). Verified: local GBS on tizen-10.0-base-dev-llvm 20261225.1; .config MODEL VD_KERNEL_DEV; vmlinux code differs from the custom model build (an unknown name would fall back to custom); DCE static check passed.\n' $XB $NS > $W/D2.desc
 c=$(python3 $ROOT/bin/p4cl.py new $C4 $W/D2.desc | tail -1); [ -n "$c" ] && [ -z "${c//[0-9]/}" ] || die "CL creation: $c"
 for dp in $FL; do rel=${dp#"$VX/"}; lp=$($P -ztag where "$dp" | sed -n 's/^\.\.\. path //p' | head -1)
   if $P files "$dp@$XB" >/dev/null 2>&1; then $P sync -q "$dp@$XB" >/dev/null 2>&1; $P edit -c $c "$dp" >/dev/null || die "edit $rel"; chmod u+w "$lp"; else mkdir -p "$(dirname "$lp")"; fi
