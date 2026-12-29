@@ -2,13 +2,18 @@
 
 ## 1. ssc-service image creation failure (root cause)
 
-- The X24UL package groups (e.g. `X24UL-ATSC-DEBUG`) still contain `packagereq ssc-service` and `sscservice-api`, so every generated `.ks` requires both packages.
-- The release manifest of `TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261223.7` does not contain `PLATFORM/CONNECTIVITY/ExternalSpeaker/SSC-service`, so its product repo does not provide the package.
-  - The manifests of 20261218.8 and 20261229.5 do contain it (`vbs-SSC-service-20261201.215810`).
-  - The package itself is still active (last change CL 14582854, 12-18).
-  - 20261223.7 is the only affected snapshot.
+- The X24UL package groups (e.g. `X24UL-ATSC-DEBUG`) contain `packagereq ssc-service` and `sscservice-api`, so every generated `.ks` requires both packages.
+- Product repos (`repos/product/armv7l/packages`) of the X24UL release snapshots:
+
+| Snapshot | ssc-service rpm | sscservice-api rpm | SSC-service in release manifest |
+|---|---|---|---|
+| 20261218.8 | ssc-service-0.1.1-1 | sscservice-api-0.1.2-1 | listed |
+| 20261223.7 | **missing** | sscservice-api-0.1.2-1 | **not listed** |
+| 20261229.5 | ssc-service-0.1.1-1 | sscservice-api-0.1.2-1 | listed |
+
+- So `TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261223.7` is the only affected snapshot: `PLATFORM/CONNECTIVITY/ExternalSpeaker/SSC-service` was not built into it, although the package is still active (last change CL 14582854, 12-18) and is back in 20261229.5.
 - The current QB default rpm Add & Delete no longer contains `-ssc-service`. So every QB based on 20261223.7 that uses the default list fails at image creation with `Unable to find package: ssc-service`, independent of the kernel or toolchain under test.
-- **Fix:** keep `-ssc-service` in rpm Add & Delete for QBs on 20261223.7, or move to 20261229.5 or later. No change to package-groups or image-configurations is needed.
+- **Fix:** keep `-ssc-service` in rpm Add & Delete for QBs on 20261223.7, or base the QB on 20261229.5, whose product repo provides ssc-service-0.1.1-1 again. No change to package-groups or image-configurations is needed.
 
 ## 2. Module coverage of the 12-27 module memory result
 
