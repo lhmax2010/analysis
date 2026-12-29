@@ -38,6 +38,9 @@
 | 38405392 | LLVM kernel, official sub-model |
 | 38405446 | LLVM kernel, custom sub-model, GNU ld |
 | 38405505 | GCC kernel with our module fixes (control) |
+| 38411070 | LLVM kernel, custom sub-model, ld.lld -O2 |
+| 38411005 | LLVM kernel, custom sub-model, ld.lld -O2 + DCE |
+| 38411159 | LLVM kernel, VD_KERNEL_DEV sub-model, ld.lld -O2 + DCE (final candidate) |
 
 ## 3. Review of shelve 14607530 ("CUSTOM MLGO rework of 14600285")
 
@@ -158,3 +161,18 @@ vmlinux size change (bytes):
 Of the perf −238,599 B, −194,839 B come from ld.lld `-O2` + DCE (14609768) and −43,760 B from VD_KERNEL_DEV.
 
 **We propose 14609956 as the final candidate: ld.lld `-O2` + DCE + MLGO VD_KERNEL_DEV.**
+
+## 6. Image for your validation: QB 38411159
+
+We suggest using the image of QB 38411159 for your own validation instead of a QB with 14607530. Its configuration:
+
+| Item | Value |
+|---|---|
+| Product | 20261223.7 |
+| Base | tizen-10.0-base-dev-llvm 20261225.1 (clang 22.1.8-20.1, llvm r21 with the official / custom / VD_KERNEL_DEV sub-models) |
+| Kernel | vdlinux shelve 14609956 |
+| Package shelves | the same 32 package shelves as in QB 38398116 |
+| rpm Add & Delete | with `-ssc-service` |
+| build.conf | O2 |
+
+If you prefer to stay on neon 20261229.2, use QB 38398116 with the two changes above: `-ssc-service` and vdlinux 14609927. The kernel then uses the custom sub-model.
