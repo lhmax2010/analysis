@@ -11,9 +11,17 @@
 | 20261223.7 | **missing** | sscservice-api-0.1.2-1 | **not listed** |
 | 20261229.5 | ssc-service-0.1.1-1 | sscservice-api-0.1.2-1 | listed |
 
-- So `TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261223.7` is the only affected snapshot: `PLATFORM/CONNECTIVITY/ExternalSpeaker/SSC-service` was not built into it, although the package is still active (last change CL 14582854, 12-18) and is back in 20261229.5.
+- So `TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261223.7` is the only affected snapshot. `PLATFORM/CONNECTIVITY/ExternalSpeaker/SSC-service` was removed from its manifest, although the package is still active (last change CL 14582854, 12-18).
+- From 20261218.8 to 20261223.7, SSC-service was removed together with the whole ACM stack: acm-core, acm-service-tv, acm-watcher, acm-modules, acm-core-impl, acm-core-control, acm-core-control-bm-tc and acm-core-key. 22 binary rpms went away, ssc-service and ssc-service-ut-component-tomato among them. In 20261229.5 only SSC-service is back; the ACM projects are still absent.
 - The current QB default rpm Add & Delete no longer contains `-ssc-service`. So every QB based on 20261223.7 that uses the default list fails at image creation with `Unable to find package: ssc-service`, independent of the kernel or toolchain under test.
-- **Fix:** keep `-ssc-service` in rpm Add & Delete for QBs on 20261223.7, or base the QB on 20261229.5, whose product repo provides ssc-service-0.1.1-1 again. No change to package-groups or image-configurations is needed.
+- 20261229.5 is not only the ssc-service fix. Compared with 20261223.7:
+  - manifest: 2 projects added (SSC-service, and pvod-appfw under a new path), 1 removed (the old pvod-appfw path), 18 changed. The changed projects include `PRODUCT_2027/SYSARCH/Sysarch/bsp/vdlinux` 14571061 -> 14599905, mtk-gpu-ddk-x20ud, bluetooth-api/-frwk, isf, mmsvc-core, FastBoot and scenario-manager-tv.
+  - product repo: binary rpms ssc-service-0.1.1-1 and ssc-service-ut-component-tomato-0.1.1-1 added; 12 rpms changed version (isf 10.1.55 -> 10.1.56, libscl-core 0.10.6 -> 0.10.7, msf-server 1.5-6 -> 1.5-8, mused 0.7.11 -> 0.7.14, with their sub-packages).
+- **Fix:**
+  - For QBs on 20261223.7, keep `-ssc-service` in rpm Add & Delete.
+  - 20261229.5 provides ssc-service again, but it also moves vdlinux to @14599905.
+  - Our kernel comparisons therefore stay on 20261223.7 (vdlinux @14571061, the base of all our kernel shelves) with `-ssc-service`.
+  - No change to package-groups or image-configurations is needed.
 
 ## 2. Module coverage of the 12-27 module memory result
 
