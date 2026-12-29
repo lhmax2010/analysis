@@ -1,7 +1,7 @@
 [ "$(hostname)" = risc-v-Alienware-Aurora-R16 ] || { echo "STOP: not the LLVM server"; false; } && cat > /tmp/s129.sh <<'EOF'
 #!/bin/bash
 # s129 (sudo, ~40 min, 2 GBS in parallel): MLGO selector detection that really works (x53). Tree N = D tree (shelve 14609768) +
-#  init/Kconfig: mlgo-inliner-probe macro = -O2 compile of a 3-line C file with a call (runs the model); MLGO_INLINER depends on the
+#  init/Kconfig: MLGO probe (inline $(success,...)) = -O2 compile of a 3-line C file with a call (runs the model); MLGO depends on the
 #   probe without or with a selector; new hidden MLGO_INLINER_COMBINED (clang needs a selector); MLGO_INLINER_MODEL now has a prompt
 #   (defconfig can choose the model), default "custom", only visible for a combined model.
 #  Makefile: selector only ifdef CONFIG_MLGO_INLINER_COMBINED.
@@ -35,15 +35,17 @@ print('   depends line is in entry %r' % hdr[-1].group(0)); s = hdr[-1].start() 
 if not re.search(r'^(menu)?config[ \t]+MLGO_INLINER[ \t]*$', t, re.M): sys.exit('Kconfig: no config MLGO_INLINER entry')
 for e in re.finditer(r'^(?:menu)?config[ \t]+(MLGO\w*)[ \t]*\n((?:[ \t].*\n|[ \t]*\n(?=[ \t]))*)', t, re.M):
     print('   entry %-24s %s' % (e.group(1), ' | '.join(x.strip() for x in e.group(2).split('\n') if re.match(r'\s*(bool|string|def_bool|depends|select|default)\b', x))[:230]))
-macro = ('# Probe the ML inliner on a function with a call at -O2: cc-option (-O0, empty file) never runs the model, so it cannot tell\n'
-         '# a single-model clang (rejects a model selector) from a combined "Multi-Select" one (requires a selector).\n'
-         "mlgo-inliner-probe = $(success,echo 'int a(int);static int b(int x){return x*3+1;}int c(int y){return b(y)+a(y);}' | $(CC) -Werror $(CLANG_FLAGS) -O2 -mllvm -enable-ml-inliner=release $(1) -x c - -c -o /dev/null)\n\n")
+PR = lambda sel: ("$(success,echo 'int a(int);static int b(int x){return x*3+1;}int c(int y){return b(y)+a(y);}' | $(CC) -Werror $(CLANG_FLAGS)"
+                   " -O2 -mllvm -enable-ml-inliner=release%s -x c - -c -o /dev/null)" % ((' ' + sel) if sel else ''))
+# no Kconfig macro: an assignment right after a help text is not lexed as an assignment (kconfig only enters ASSIGN_VAL after T_EOL)
+macro = ('# MLGO probe: compile a function with a call at -O2 (cc-option at -O0 on an empty file never runs the model, so it cannot\n'
+         '# tell a single-model clang, which rejects a model selector, from a combined "Multi-Select" one, which requires it).\n')
 t = t[:s + 1] + macro + t[s + 1:]
-new_dep = '\tdepends on $(mlgo-inliner-probe,) || $(mlgo-inliner-probe,-mllvm -ml-inliner-model-selector=custom)\n'
+new_dep = '\tdepends on %s || %s\n' % (PR(''), PR('-mllvm -ml-inliner-model-selector=custom'))
 t = t.replace(old_dep, new_dep)
 m = re.search(r'\n(?:menu)?config[ \t]+MLGO_INLINER_MODEL[ \t]*\n(?:[ \t].*\n|[ \t]*\n(?=[ \t]))*', t)
 if not m: sys.exit('Kconfig: MLGO_INLINER_MODEL block not found')
-blk = ('\nconfig MLGO_INLINER_COMBINED\n\tdef_bool $(mlgo-inliner-probe,-mllvm -ml-inliner-model-selector=custom)\n\tdepends on MLGO_INLINER\n'
+blk = ('\nconfig MLGO_INLINER_COMBINED\n\tdef_bool ' + PR('-mllvm -ml-inliner-model-selector=custom') + '\n\tdepends on MLGO_INLINER\n'
        '\thelp\n\t  clang embeds a combined ("Multi-Select") MLGO inliner model and needs\n\t  -mllvm -ml-inliner-model-selector=<name>. Detected by compiling a call at -O2.\n\n'
        'config MLGO_INLINER_MODEL\n\tstring "MLGO inliner sub-model of a combined clang model"\n\tdepends on MLGO_INLINER_COMBINED\n\tdefault "custom"\n'
        '\thelp\n\t  Sub-model passed as -mllvm -ml-inliner-model-selector=<name>, e.g.\n\t  "official" (reference model) or "custom" (SR model). Only used when\n'
@@ -105,7 +107,7 @@ echo "== 4 shelve N"
 SHF=$($P describe -s -S $CU | sed -n 's/^\.\.\. \(\/\/[^#]*\)#.*/\1/p'); [ "$($P opened "$VX/..." 2>/dev/null | wc -l)" = 0 ] || die "files under vdlinux opened in $C4"
 printf 'vdlinux_x24ul\t%s\n' "$VX" > $W/view.tsv; python3 $ROOT/bin/p4cl.py view $C4 $W/view.tsv >/dev/null || die view
 T=$W/N/vdlinux; FL=$( (echo "$SHF"; diff -r -q -x .git $S0 $T | sed -n "s|^Files $S0/\(.*\) and .*differ$|\1|p" | sed "s|^|$VX/|") | sort -u)
-printf 'TEST-ONLY: X24UL vdlinux @%s: LLVM kernel, ld.lld -O2 + DCE, MLGO model selection that works for single and combined models\n\nTEST-ONLY s129 (12-29): = shelve %s plus a real MLGO probe in init/Kconfig: mlgo-inliner-probe compiles a call at -O2 (cc-option at -O0 on an empty file never runs the model and passes on every clang). MLGO_INLINER_COMBINED (new, hidden) = clang needs -mllvm -ml-inliner-model-selector; MLGO_INLINER_MODEL (now with a prompt, default "custom") is used only then; Makefile adds the selector only ifdef CONFIG_MLGO_INLINER_COMBINED. Verified by local GBS on tizen-10.0-base-dev-llvm 20261225.1 (combined model: COMBINED=y, MODEL custom, vmlinux code identical to %s) and on tizen-10.1-base 20261223.5 (single model: MLGO_INLINER=y, no selector, build OK).\n' $XB $DS $DS > $W/N.desc
+printf 'TEST-ONLY: X24UL vdlinux @%s: LLVM kernel, ld.lld -O2 + DCE, MLGO model selection that works for single and combined models\n\nTEST-ONLY s129 (12-29): = shelve %s plus a real MLGO probe in init/Kconfig (config MLGO and new MLGO_INLINER_COMBINED): the probe compiles a call at -O2 (cc-option at -O0 on an empty file never runs the model and passes on every clang). MLGO_INLINER_COMBINED (new, hidden) = clang needs -mllvm -ml-inliner-model-selector; MLGO_INLINER_MODEL (now with a prompt, default "custom") is used only then; Makefile adds the selector only ifdef CONFIG_MLGO_INLINER_COMBINED. Verified by local GBS on tizen-10.0-base-dev-llvm 20261225.1 (combined model: COMBINED=y, MODEL custom, vmlinux code identical to %s) and on tizen-10.1-base 20261223.5 (single model: MLGO_INLINER=y, no selector, build OK).\n' $XB $DS $DS > $W/N.desc
 c=$(python3 $ROOT/bin/p4cl.py new $C4 $W/N.desc | tail -1); [ -n "$c" ] && [ -z "${c//[0-9]/}" ] || die "CL creation: $c"
 for dp in $FL; do rel=${dp#"$VX/"}; lp=$($P -ztag where "$dp" | sed -n 's/^\.\.\. path //p' | head -1)
   if $P files "$dp@$XB" >/dev/null 2>&1; then $P sync -q "$dp@$XB" >/dev/null 2>&1; $P edit -c $c "$dp" >/dev/null || die "edit $rel"; chmod u+w "$lp"; else mkdir -p "$(dirname "$lp")"; fi
