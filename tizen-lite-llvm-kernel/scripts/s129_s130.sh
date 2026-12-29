@@ -28,10 +28,13 @@ p = K + '/init/Kconfig'; t = open(p).read()
 old_dep = '\tdepends on $(cc-option,-mllvm -enable-ml-inliner=release) || $(cc-option,-mllvm -enable-ml-inliner=release -mllvm -ml-inliner-model-selector=custom)\n'
 if t.count(old_dep) != 1: sys.exit('Kconfig: MLGO_INLINER depends line found %d times' % t.count(old_dep))
 i = t.index(old_dep); hdr = list(re.finditer(r'^(menuconfig|config|choice|menu|if|comment|source|endif|endmenu|endchoice)\b.*$', t[:i], re.M))
-if not hdr or not re.match(r'(menu)?config[ \t]+MLGO_INLINER[ \t]*$', hdr[-1].group(0)):
+if not hdr or not re.match(r'(menu)?config[ \t]+MLGO(_INLINER)?[ \t]*$', hdr[-1].group(0)):
     a = t.rfind('\n', 0, max(0, (hdr[-1].start() if hdr else i) - 200)); print('\n'.join('   | ' + x for x in t[a + 1:i + len(old_dep)].split('\n')))
     sys.exit('Kconfig: entry holding the depends line is %r, not config MLGO_INLINER' % (hdr[-1].group(0) if hdr else None))
 print('   depends line is in entry %r' % hdr[-1].group(0)); s = hdr[-1].start() - 1
+if not re.search(r'^(menu)?config[ \t]+MLGO_INLINER[ \t]*$', t, re.M): sys.exit('Kconfig: no config MLGO_INLINER entry')
+for e in re.finditer(r'^(?:menu)?config[ \t]+(MLGO\w*)[ \t]*\n((?:[ \t].*\n|[ \t]*\n(?=[ \t]))*)', t, re.M):
+    print('   entry %-24s %s' % (e.group(1), ' | '.join(x.strip() for x in e.group(2).split('\n') if re.match(r'\s*(bool|string|def_bool|depends|select|default)\b', x))[:230]))
 macro = ('# Probe the ML inliner on a function with a call at -O2: cc-option (-O0, empty file) never runs the model, so it cannot tell\n'
          '# a single-model clang (rejects a model selector) from a combined "Multi-Select" one (requires a selector).\n'
          "mlgo-inliner-probe = $(success,echo 'int a(int);static int b(int x){return x*3+1;}int c(int y){return b(y)+a(y);}' | $(CC) -Werror $(CLANG_FLAGS) -O2 -mllvm -enable-ml-inliner=release $(1) -x c - -c -o /dev/null)\n\n")
