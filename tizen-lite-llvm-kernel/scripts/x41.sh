@@ -7,8 +7,9 @@ strong = re.compile(r'(Error <|\berror:|ERROR|conflicts with|nothing provides|is
 macro = re.compile(r'^\s*-?\d+: |^%|^\s*%\{|BUG: \'|WARNING No matching')
 for n, tag in ((16, 'A CustomMLGO'), (17, 'C CustomMLGO+GNU ld'), (18, 'B OfficialMLGO')):
     L = open(D % n, errors='replace').read().split('\n')
-    st = [i for i, l in enumerate(L) if re.search(r'Create_images|mic (cr|create)|\bmic\b.*\.ks|Execute_mic', l)]
-    s0 = st[0] if st else max(0, len(L) - 3000)
+    cr = [i for i, l in enumerate(L) if re.search(r'\bmic\s+(cr|create)\b|mic\.py|/usr/bin/mic\b', l)]
+    st = [i for i, l in enumerate(L) if re.search(r'\bmic\b|Execute_mic|\.ks\b', l)]
+    s0 = cr[0] if cr else (max(0, st[-1] - 6000) if st else max(0, len(L) - 6000))
     print('=' * 100); print('== log %d = %s: %d lines; image stage starts at line %d (%s)' % (n, tag, len(L), s0 + 1, L[s0][:160]))
     hits = [i for i in range(s0, len(L)) if strong.search(L[i]) and not macro.search(L[i])]
     keys = collections.Counter(re.sub(r'\d+', '#', L[i].strip())[:200] for i in hits)
