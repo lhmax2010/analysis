@@ -20,7 +20,8 @@ G="git -c core.hooksPath=/dev/null -c commit.gpgsign=false -c user.name=s132 -c 
 echo "== 1 tree K = vdlinux @$XB + our changes ($NS)"
 git -C $W29/N/vdlinux status --porcelain | grep -q . && die "N tree modified"
 $G clone -q $W29/N/vdlinux $W/K/vdlinux || die clone
-$P describe -s -S $NS | sed -n 's/^\.\.\. \(\/\/[^#]*\)#.*/\1/p' | sed "s#^$VX/##" | sort > $W/shelf.txt; echo "   our shelve files: $(wc -l < $W/shelf.txt)"
+$P describe -s -S $NS | sed -n 's/^\.\.\. \(\/\/[^#]*\)#.*/\1/p' | while read -r f; do echo "${f#"$VX/"}"; done | sort > $W/shelf.txt; echo "   our shelve files: $(wc -l < $W/shelf.txt)"
+grep -q '^//' $W/shelf.txt && die "shelve file list not relative to vdlinux"; grep -qx 'linux-6.12/drivers/cpufreq/mtktv-cpufreq.c' $W/shelf.txt || die "mtktv-cpufreq.c not in our shelve list"
 python3 - $W/K/vdlinux "$VX" $OB $XB $W/shelf.txt $W <<'PY' || die "tree K"
 import subprocess, sys, os
 T, VX, OB, XB, SHF, W = sys.argv[1:7]; P4 = ['p4', '-c', 'DEV-Toolchain-Tizen_Lite']; SH = set(open(SHF).read().split())
@@ -57,6 +58,7 @@ for r in R:
     if ours != ba: mism += 1; print('   note: tree file differs from depot @%s before update: %s' % (OB, rel))
     open(p, 'wb').write(th); upd += 1
 print('   upstream changes: %d records; updated %d, 3-way merged %d, deleted %d, added %d; tree/depot mismatch %d' % (len(R), upd, mrg, dele, add, mism))
+if mism: print('   STOP: a file outside our shelve differs from depot @%s' % OB); sys.exit(1)
 print('   files changed by both upstream and us: %s' % (both or 'none'))
 if conf: print('   CONFLICTS: %s' % conf); sys.exit(1)
 PY
