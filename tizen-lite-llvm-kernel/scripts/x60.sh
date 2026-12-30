@@ -43,7 +43,7 @@ if r and a: print('== utpa2k.ko identical in both images: %s' % (open(r[0], 'rb'
 for tag, x in (('LLVM_image', a), ('O2_GCC_b665', r)):
     if x and OD:
         out = subprocess.run([OD, '-d', '-r', '--triple=armv7a-linux-gnueabihf', '--disassemble-symbols=UtopiaOpen', x[0]], capture_output=True, text=True).stdout.split('\n')
-        print('== %s UtopiaOpen (first 70 lines)' % tag); [print('   ' + l[:150]) for l in out if l.strip()][:0]
+        print('== %s UtopiaOpen (first 70 lines)' % tag)
         for l in [l for l in out if l.strip()][:70]: print('   ' + l[:150])
 print('== utpa2k package: source rpm -> P4 path -> spec build lines')
 src = (a or r)[1] if (a or r) else None
