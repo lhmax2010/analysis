@@ -1,0 +1,188 @@
+# X24UL 板测指南 v7：两块板并行（192.168.108.25 / .26），LLVM 线（2026-12-30）
+
+由 LLVM PM 编写，给 LLVM 线的 Codex（工作站 192.168.107.10，仓库 `lhmax2010/analysis`）使用。
+
+**文档关系：** 本指南 = v5 正文 + v6 增补 + 本 v7。三者冲突时，以 v7 为准，其次 v6，再次 v5。
+- v5 正文：`lhmax2010/VD_GCC_Os_Checking` 仓库，commit `1eebb03`，文件 `docs/bench/X24UL_benchmark_guide.md`。只读 clone，不往那个仓库推任何东西。
+- v6 增补：本仓库 `tizen-lite-llvm-kernel/benchmark/X24UL_guide_v6_HQ_coverage_addendum.md`。
+
+v5 里写的 .13、工作站 .11、`analysis_ro` 等路径和地址，按本指南第 2 节替换。标"未验证"的内容不能当结论用。
+
+---
+
+## 1. 板子、镜像和测试顺序
+
+**规则：所有对比只在同一块板子上做**，沿用 v5 第 12 节第 6 条。两块板同时测，但每块板各自按下面的顺序测完一串镜像。
+
+| 板子 | 用途 | 顺序 |
+|---|---|---|
+| .25 | 内核效果：最优 LLVM 内核对 GCC 内核 | ① D → ② MODS → ③ D2（重编完成、LLVM PM 给出地址后）→ ④ 漂移检查：重新刷回 D |
+| .26 | 单变量对比：MLGO 模型、链接器、ld.lld -O2 | ① A → ②a 1229.5（只做冒烟检查，见第 6 节）→ ② B → ③ C → ④ E → ⑤ 漂移检查：重新刷回 A |
+
+**现在先测的两个：.25 测 D，.26 测 A。**
+- D 是目前已经编出来的最优方案（ld.lld -O2 + DCE + KEEP + Custom MLGO），用来回答最关键的问题：修好 utpa2k 之后，最优 LLVM 内核能不能正常开机、效果如何。
+- A 是 .26 这串对比的基准镜像，同时也是第二种 LLVM 内核配置（普通 lld、不开 DCE）的开机验证。
+
+**镜像信息：**
+
+| 镜像 | 镜像 URL（artifacts） | manifest | 内核配置 | 内核 banner 应为 |
+|---|---|---|---|---|
+| D | `…236.56:81/PRV/builds/b765/19799765/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.5/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_DCE_obs1225_QB.txt | lld + -O2，DCE 开，custom | `clang version 22.1.8` + LLD 22.1.8 |
+| A | `…236.53:81/PRV/builds/b622/19799622/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.3/` | X24UL_O2_LLVMK_CustomMLGO_obs1225_QB.txt | lld，DCE 关，custom | 同 D |
+| B | `…236.43:81/PRV/builds/b684/19799684/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.2/` | X24UL_O2_LLVMK_OfficialMLGO_obs1225_QB.txt | lld，DCE 关，official | 同 D |
+| C | `…246.232:81/PRV/builds/b707/19799707/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.6/` | X24UL_O2_LLVMK_CustomMLGO_BFD_obs1225_QB.txt | GNU ld，DCE 关，custom | `clang version 22.1.8` + GNU ld 2.43 |
+| E | `…236.45:81/PRV/builds/b729/19799729/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.4/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_obs1225_QB.txt | lld + -O2，DCE 关，custom | 同 D |
+| 1229.5 | `…236.24:81/PRV/builds/b839/19799839/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.1/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_DCE_p12295_neon12294_QB.txt | 同 D；base neon 1229.4，product 1229.5 | 同 D |
+| MODS | `…246.249:81/PRV/builds/b253/19784253/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261230.5/` | X24UL_O2_MODS_bbs1223_QB.txt | 总部产品内核（GCC 内核线） | `clang version 20.0.0git … GNU ld (GNU Binutils) 2.43` |
+| D2 | 待重编（wizard 编译时被杀，exit 137） | X24UL_O2_LLVMK_VDKERNELDEV_LLDO2_DCE_obs1225_QB.txt | 同 D，模型 VD_KERNEL_DEV | 同 D |
+
+- URL 前缀都是 `http://repos.vd.sec.samsung.net/priv/168.219.`。
+- 除 MODS 和 1229.5 外，其余镜像都用 OBS base `tizen-10.0-base-dev-llvm-standard_20261225.1`，product 都是 X24UL RELEASE_20261223.7。MODS 用 bbs base 1223.5。
+- 所有 LLVM 内核镜像都带 mdp_core_mtk 的修复 shelve 14613380。LLVM PM 已静态核实：perf 版 utpa2k.ko 里的 AUDIOOpen、CECOpen、SYSOpen 都是真实函数，大小分别是 3096、380、412 字节。
+- A 和 E 的内核 .config 完全一样，区别只在顶层 Makefile 的 ld.lld -O2，所以只能靠 BUILD_ID 和 UTS_VERSION 区分。每个镜像的 UTS_VERSION 由 LLVM PM 用 x82 提供，见第 3 节第 2 条。
+- **刷机由用户完成，Codex 不刷机。** 每刷好一个镜像，用户都会告诉你哪块板刷了哪个镜像。
+
+---
+
+## 2. 环境与 kit
+
+| 项目 | 值 |
+|---|---|
+| 工作站 | 192.168.107.10（LLVM 线），即 kit 的默认值；仍然显式写 `--workstation 192.168.107.10` |
+| 板子 | `192.168.108.25:26101`、`192.168.108.26:26101` |
+| kit | `VD_GCC_Os_Checking@1eebb03` 的 `bench_kit/x24ul_13/kit`，用 kit v2.1 的文件。memhold（v2.2）这一轮不用 |
+| 运行目录 | 你本地的 analysis checkout（collect_u7 需要的 `.0015/bin` 在这里） |
+| 跑分程序 | `.0015/bin` 下的 4 个程序，SHA-256 必须和 kit/build.txt 一致 |
+
+**开测前检查。** 任何一项不一致都先停下来报告：
+1. kit v2.1 的每个文件和 `docs/bench/x24ul_13/KIT_CHANGELOG.md` 里 "Kit v2.1 file SHA-256" 表的 SHA-256 一致。
+2. kit 的主机测试全部通过。
+3. 4 个跑分程序的 SHA-256 正确。
+4. collect_u7.py 的 SHA-256 前缀是 227991854f3b。
+
+**两块板同时跑之前，先做并行检查：**
+- 读 kit 代码，确认两次运行之间没有共用的状态。包括：输出目录之外的固定路径、/tmp 下的固定文件名、锁文件、固定的本地端口，以及不带 `-s <serial>` 的 sdb 调用。
+- 结果写进报告。
+- 只要有共用的状态，两块板就**错开跑**，两边的采集不能同时进行，并把检查结果报给 LLVM PM。
+
+命令（每块板各开一个终端，从 analysis checkout 目录运行）：
+
+```sh
+kit=<VD_GCC_Os_Checking 只读 clone>/bench_kit/x24ul_13/kit
+serial=192.168.108.25:26101        # 另一块板用 192.168.108.26:26101
+PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial" --expected-build "$build_id" \
+  --workstation 192.168.107.10 --tolerate-output-jumps DPM-ALLOW,DPM-DENY --max-attempts 8 --p2-exempt netflix-app
+```
+
+- `--p2-exempt netflix-app` 这一轮的所有镜像都要加。
+- 结果在 `.r3/u11/<serial>/<BUILD_ID>/attempt-NN/`。
+
+---
+
+## 3. Step 0（每个镜像刷好后做一次；只读，在任何重启之前）
+
+1. **v5 第 4 节全部照做**，serial 换成对应板子。包括：
+   - 窗口管理器的两个设置必须是 `Buffer flush: on` 和 `Deiconify Approve: auto on`；
+   - 窗口查询命令只能用白名单里的命令；
+   - 确认板子没被别人占用。
+2. **板子和镜像身份：**
+   - `/etc/tizen-release` 的 BUILD_ID 必须以 `T-X24ULJAKUC` 开头。不是的话，说明这块板不是 X24UL，先停下来。
+   - `/proc/version` 的 banner 要和第 1 节的表一致。
+   - 两块板上第一次刷机时，各记录一次 MemTotal、`/proc/iomem` 的 System RAM 区间和 CPU 信息（`/proc/cpuinfo` 的 Hardware 和 Revision）。
+   - UTS_VERSION 和 LLVM PM 用 x82 给的值比对。还没拿到 x82 的值时，先记录下来，由 LLVM PM 事后比对。
+3. **开机健康检查（新增，所有镜像都做，MODS 也做，作为对照）。** 只读：
+   1. 用 `dmesg` 按 v6 第 4 节第 1 条的三类关键词分别计数，原文存档。另外，`dmesg` 里含 `utopia`、`utpa2k`、`UtopiaOpen` 的行全部存档。
+   2. `lsmod` 全量存档：
+      - **必须有 utpa2k**；
+      - 和 .25 上 MODS 的 step 0 模块名单逐个对比，只在一边出现的模块全部列出来。.25 上 MODS 测完之前，先记录下来，之后再对比。
+   3. `cat /proc/asound/cards`：必须能列出声卡。这只能说明声卡驱动在。"实际有没有声音"需要有人在现场听，不在这里判定，报告里写"未验证"。
+   4. 首页：
+      - native-home 进程存在（用 `ps -eo pid,etimes,args`）；
+      - `aul_window get_focused_pid` 得到 pid，再读这个 pid 的 `/proc/<pid>/cmdline`，记录下来。
+   5. `systemctl --failed`：和 v5 第 9 节第 6 条的已知名单对比，多出来的逐个列出来。
+   6. PipelineTV：没有 abort，重启次数为 0。
+   - **判定：**
+     - 第 1 项第一类（Oops、BUG、panic、Unable to handle、Call trace）或第二类（Unknown symbol、版本不符等）出现在 LLVM 内核镜像上：停下来，不测量，把 `dmesg` 全文存档后报告。
+     - 没有 utpa2k、没有声卡、找不到首页进程：同样处理。
+     - 第三类和多出来的失败 unit：先记录；同一个现象 MODS 上没有，就停下来报告。
+4. **每块板第一次刷机后的基线（v5 第 12 节）：**
+   - HDMI1 注入用哪个输入设备：遥控器，支持 keycode 363；记录 event 编号；
+   - 是否有 DPM 的 OUTPUT 规则；
+   - 本来就失败的 unit 名单。
+
+   这块板之后的镜像都和这个基线对照。
+
+---
+
+## 4. Settle 和正式测量
+
+1. **Settle：** 按 v5 第 5 节。同一块板上要对比的镜像，CSSP 版本必须相同。
+2. **正式测量：** 按 v5 第 6 到 8 节。每个镜像 3 次有效启动；计数的启动最多 5 次，物理启动最多 8 次；判定和停止条件不变。
+3. **这一轮不做：**
+   - H 段（应用启动）；
+   - 压力启动；
+   - F（4K 播放）。
+
+   原因：memhold 的 dry run（r186）停在了强制中止那一步，返回码是 2，预期是 10；H 段也还没有 dry run 通过。不做的项目在报告的"限制"里写明，所有镜像都一样不做，不能只给部分镜像做。
+4. **漂移检查：** 每块板最后重新刷回它的第一个镜像（.25 刷 D，.26 刷 A），做 1 次 settle 和 1 次正式测量，规则同 v5 第 14.4 节。
+
+---
+
+## 5. 停止条件（在 v5 第 8 节的基础上增加）
+
+遇到下面任一情况就停下来，不再继续测这个镜像，报告 LLVM PM：
+1. 第 3 节第 3 条的判定不通过。
+2. 测量过程中出现 Oops 或 panic，或者板子自己重启，在 LLVM 内核镜像上出现且 MODS 上没有。
+3. BUILD_ID 或 banner 和用户说的镜像对不上。
+4. 两块板之间相互影响，比如一块板的采集导致另一块板的 sdb 断开。这时改成错开跑，并报告。
+
+---
+
+## 6. 1229.5 冒烟检查（.26 上，A 测完后、B 之前）
+
+1229.5 只给总部用，因为 base 和 product 都和其他镜像不同，**不参与对比，不做 settle 和测量**：
+1. 做第 3 节的 step 0 和健康检查。
+2. 热重启 1 次，等开机 600 s，再做一遍健康检查。
+3. 两次都通过，结论是"可以交给总部"；不通过就按第 5 节停下来。
+4. 报告只需要健康检查的结果和身份信息。
+
+---
+
+## 7. 对比关系（只比同一块板上的镜像）
+
+| 板子 | 对比 | 能看出什么 | 两边不同的地方 |
+|---|---|---|---|
+| .25 | D 对 MODS | 最优 LLVM 内核对总部的 GCC 内核线（主要结论） | 内核编译器、链接器、DCE、MLGO；base（OBS 1225.1 对 bbs 1223.5） |
+| .25 | D2 对 D | VD_KERNEL_DEV 模型对 custom | 只差 MLGO 模型 |
+| .26 | A 对 B | Custom 对 Official MLGO | 只差 MLGO 模型 |
+| .26 | A 对 C | ld.lld 对 GNU ld | 只差链接器 |
+| .26 | E 对 A | ld.lld -O2 的效果 | 只差链接器优化级别 |
+
+- 范围重叠写"无法区分"。
+- 不同板子之间的数字不做比较。
+
+---
+
+## 8. 报告
+
+1. **每个镜像的报告：**
+   - v5 第 10 节的全部内容；
+   - v6 第 2 到 5 节要求的内容：内核运行时内存细项、模块大小和名单、兼容性检查结果、ROUND2 格式；
+   - 本指南第 3 节第 3 条的健康检查结果。
+2. **每块板测完后：** 交一份同板对比报告，按第 7 节的对比关系写。
+3. **路径：**
+   - 文件放在 `tizen-lite-llvm-kernel/benchmark/x24ul_b25_b26/<板子>/<镜像>/`；
+   - 回复写在 `comms/codex_to_claude/0021_reply.md`；
+   - 超过 5 MB 的文件不推，C600-smaps.gz 也不推，只在报告里列出来。
+4. **什么时候推送：** 推送后在对话里只回一行 commit hash，不贴内容。在下面这些时间点推送：
+   - 每块板 step 0 和健康检查做完后：这一步最重要，能确认 utpa2k 修复在板上生效；
+   - 每个镜像测完后；
+   - 遇到停止条件时。
+
+---
+
+## 9. 修订记录
+
+| 版本 | 日期 | 改动 |
+|---|---|---|
+| v7 | 2026-12-30 | LLVM PM：改为 .25/.26 两块板并行，由 LLVM 线 Codex 测（工作站 .10）；新镜像（带 14613380）；开机健康检查；这一轮不做 H 段和压力启动；1229.5 只做冒烟检查；同板对比关系 |

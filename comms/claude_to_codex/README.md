@@ -20,3 +20,4 @@
 - [0014c HyperUART cannot be opened](0014c_hyperuart.md)
 - [0014d board test of fixed tztv-tuner package](0014d_tuner_package_test.md)
 - [0015 benchmark of the Lite images (HQ ROUND2 format)](0015_benchmark.md)
+- [0021 X24UL board tests on .25/.26 in parallel (guide v7)](0021_x24ul_boards25_26.md)
