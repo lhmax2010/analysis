@@ -16,12 +16,12 @@ v5 里写的工作站 .11、`analysis_ro` 等路径和地址，按本指南第 2
 
 | 板子 | 用途 | 顺序 |
 |---|---|---|
-| .25 | 内核效果：最优 LLVM 内核对 GCC 内核 | ① D → ② MODS → ③ D2（重编完成、LLVM PM 给出地址后）→ ④ 漂移检查：重新刷回 D |
-| .13 | 单变量对比：MLGO 模型、链接器、ld.lld -O2 | ① A → ②a 1229.5（只做冒烟检查，见第 6 节）→ ② B → ③ C → ④ E → ⑤ 漂移检查：重新刷回 A |
+| .13 | 内核效果：最优 LLVM 内核对 GCC 内核 | ① D → ② MODS → ③ D2（重编完成、LLVM PM 给出地址后）→ ④ 漂移检查：重新刷回 D |
+| .25 | 单变量对比：MLGO 模型、链接器、ld.lld -O2 | ① A → ②a 1229.5（只做冒烟检查，见第 6 节）→ ② B → ③ C → ④ E → ⑤ 漂移检查：重新刷回 A |
 
-**现在先测的两个：.25 测 D，.13 测 A。**
+**现在先测的两个：.13 测 D，.25 测 A。**（12-30 22:35 x82 核实：用户实际把 D 刷在 .13、A 刷在 .25，两串顺序随之对调，见第 10 节。）
 - D 是目前已经编出来的最优方案（ld.lld -O2 + DCE + KEEP + Custom MLGO），用来回答最关键的问题：修好 utpa2k 之后，最优 LLVM 内核能不能正常开机、效果如何。
-- A 是 .13 这串对比的基准镜像，同时也是第二种 LLVM 内核配置（普通 lld、不开 DCE）的开机验证。
+- A 是 .25 这串对比的基准镜像，同时也是第二种 LLVM 内核配置（普通 lld、不开 DCE）的开机验证。
 
 **镜像信息：**
 
@@ -33,7 +33,7 @@ v5 里写的工作站 .11、`analysis_ro` 等路径和地址，按本指南第 2
 | C | `…246.232:81/PRV/builds/b707/19799707/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.6/` | X24UL_O2_LLVMK_CustomMLGO_BFD_obs1225_QB.txt | GNU ld，DCE 关，custom | `clang version 22.1.8` + GNU ld 2.43 |
 | E | `…236.45:81/PRV/builds/b729/19799729/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.4/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_obs1225_QB.txt | lld + -O2，DCE 关，custom | 同 D |
 | 1229.5 | `…236.24:81/PRV/builds/b839/19799839/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.1/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_DCE_p12295_neon12294_QB.txt | 同 D；base neon 1229.4，product 1229.5 | 同 D |
-| MODS | `…246.249:81/PRV/builds/b253/19784253/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261230.5/` | X24UL_O2_MODS_bbs1223_QB.txt | 总部产品内核（GCC 内核线） | `clang version 20.0.0git … GNU ld (GNU Binutils) 2.43` |
+| MODS | `…246.249:81/PRV/builds/b253/19784253/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261230.5/` | X24UL_O2_MODS_bbs1223_QB.txt | GCC 内核（x82 核实） | `gcc (Tizen GCC 14.2.0 20240801 1.3) 14.2.0, GNU ld (GNU Binutils) 2.43` |
 | D2 | 待重编（wizard 编译时被杀，exit 137） | X24UL_O2_LLVMK_VDKERNELDEV_LLDO2_DCE_obs1225_QB.txt | 同 D，模型 VD_KERNEL_DEV | 同 D |
 
 - URL 前缀都是 `http://repos.vd.sec.samsung.net/priv/168.219.`。
@@ -95,7 +95,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
    1. 用 `dmesg` 按 v6 第 4 节第 1 条的三类关键词分别计数，原文存档。另外，`dmesg` 里含 `utopia`、`utpa2k`、`UtopiaOpen` 的行全部存档。
    2. `lsmod` 全量存档：
       - **必须有 utpa2k**；
-      - 和 .25 上 MODS 的 step 0 模块名单逐个对比，只在一边出现的模块全部列出来。.25 上 MODS 测完之前，先记录下来，之后再对比。
+      - 和 .13 上 MODS 的 step 0 模块名单逐个对比，只在一边出现的模块全部列出来。.13 上 MODS 测完之前，先记录下来，之后再对比。
    3. `cat /proc/asound/cards`：必须能列出声卡。这只能说明声卡驱动在。"实际有没有声音"需要有人在现场听，不在这里判定，报告里写"未验证"。
    4. 首页：
       - native-home 进程存在（用 `ps -eo pid,etimes,args`）；
@@ -125,7 +125,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
    - F（4K 播放）。
 
    原因：memhold 的 dry run（r186）停在了强制中止那一步，返回码是 2，预期是 10；H 段也还没有 dry run 通过。不做的项目在报告的"限制"里写明，所有镜像都一样不做，不能只给部分镜像做。
-4. **漂移检查：** 每块板最后重新刷回它的第一个镜像（.25 刷 D，.13 刷 A），做 1 次 settle 和 1 次正式测量，规则同 v5 第 14.4 节。
+4. **漂移检查：** 每块板最后重新刷回它的第一个镜像（.13 刷 D，.25 刷 A），做 1 次 settle 和 1 次正式测量，规则同 v5 第 14.4 节。
 
 ---
 
@@ -139,7 +139,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
 
 ---
 
-## 6. 1229.5 冒烟检查（.13 上，A 测完后、B 之前）
+## 6. 1229.5 冒烟检查（.25 上，A 测完后、B 之前）
 
 1229.5 只给总部用，因为 base 和 product 都和其他镜像不同，**不参与对比，不做 settle 和测量**：
 1. 做第 3 节的 step 0 和健康检查。
@@ -153,11 +153,11 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
 
 | 板子 | 对比 | 能看出什么 | 两边不同的地方 |
 |---|---|---|---|
-| .25 | D 对 MODS | 最优 LLVM 内核对总部的 GCC 内核线（主要结论） | 内核编译器、链接器、DCE、MLGO；base（OBS 1225.1 对 bbs 1223.5） |
-| .25 | D2 对 D | VD_KERNEL_DEV 模型对 custom | 只差 MLGO 模型 |
-| .13 | A 对 B | Custom 对 Official MLGO | 只差 MLGO 模型 |
-| .13 | A 对 C | ld.lld 对 GNU ld | 只差链接器 |
-| .13 | E 对 A | ld.lld -O2 的效果 | 只差链接器优化级别 |
+| .13 | D 对 MODS | 最优 LLVM 内核对总部的 GCC 内核线（主要结论） | 内核编译器、链接器、DCE、MLGO；base（OBS 1225.1 对 bbs 1223.5） |
+| .13 | D2 对 D | VD_KERNEL_DEV 模型对 custom | 只差 MLGO 模型 |
+| .25 | A 对 B | Custom 对 Official MLGO | 只差 MLGO 模型 |
+| .25 | A 对 C | ld.lld 对 GNU ld | 只差链接器 |
+| .25 | E 对 A | ld.lld -O2 的效果 | 只差链接器优化级别 |
 
 - 范围重叠写"无法区分"。
 - 不同板子之间的数字不做比较。
@@ -182,8 +182,25 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
 
 ---
 
+## 10. 每个镜像应有的内核身份（x82，12-30 22:35，从各 QB 的 tztv-kernel-devel 读出）
+
+step 0 时，`/proc/version` 必须和下表完全一致（编译时间、编译机、编译器和链接器），不一致就停下来：
+
+| 镜像 | UTS_VERSION | 编译机 | 编译器、链接器 | 顶层 Makefile 的 `LDFLAGS_vmlinux/MODULE += -O2` |
+|---|---|---|---|---|
+| A | #1 SMP PREEMPT Wed Dec 30 15:50:49 UTC 2026 | A1503LMG | clang 22.1.8, LLD 22.1.8 | 无 |
+| B | #1 SMP PREEMPT Wed Dec 30 15:52:04 UTC 2026 | A1408LMG | clang 22.1.8, LLD 22.1.8 | 无 |
+| C | #1 SMP PREEMPT Wed Dec 30 15:59:18 UTC 2026 | A1112DJG | clang 22.1.8, GNU ld 2.43 | 无 |
+| E | #1 SMP PREEMPT Wed Dec 30 15:57:42 UTC 2026 | A1410LMG | clang 22.1.8, LLD 22.1.8 | 有 |
+| D | #1 SMP PREEMPT Wed Dec 30 15:59:41 UTC 2026 | A1506LMG | clang 22.1.8, LLD 22.1.8 | 有 |
+| 1229.5 | #1 SMP PREEMPT Wed Dec 30 16:06:32 UTC 2026 | A1304DKG | clang 22.1.8, LLD 22.1.8 | 有 |
+| MODS | #1 SMP PREEMPT Tue Dec 29 11:20:08 UTC 2026 | A1214DKG | gcc 14.2.0 (Tizen GCC 14.2.0 20240801 1.3), GNU ld 2.43 | 无 |
+
+0021a 核实：.13 的内核是 15:59:41 / A1506LMG，即 **D**；.25 的是 15:50:49 / A1503LMG，即 **A**。
+
 ## 9. 修订记录
 
 | 版本 | 日期 | 改动 |
 |---|---|---|
+| v7.1 | 2026-12-30 22:35 | 按 x82 结果：D 在 .13、A 在 .25，两串顺序对调；MODS 的内核其实是 GCC 14.2 + GNU ld（原先写错了）；新增第 10 节内核身份表 |
 | v7 | 2026-12-30 | LLVM PM：改为 .25 和 .13 两块板并行（第二块板起初写的是 .26，22:07 按用户要求改为 .13），由 LLVM 线 Codex 测（工作站 .10）；新镜像（带 14613380）；开机健康检查；这一轮不做 H 段和压力启动；1229.5 只做冒烟检查；同板对比关系 |
