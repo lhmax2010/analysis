@@ -31,3 +31,4 @@
 - [0021h default-actions-catalog failed-update rule, D attempt-02 valid, resume (guide v7.6)](0021h_catalog_rule_resume.md)
 - [0021i kit v2.1.2-llvm --p2-start-slack 3.5; .25 USB stick removed (new baseline, A recount); .13 keep Kingston (guide v7.7)](0021i_p2_slack_usb.md)
 - [0021j next: MODS on .13, 1229.5 smoke then B on .25 (guide v7.8)](0021j_next_MODS_1229_B.md)
+- [0021k YouTube 4K attended test, 2 runs per image, D and A first (guide v7.9)](0021k_youtube_4k.md)
