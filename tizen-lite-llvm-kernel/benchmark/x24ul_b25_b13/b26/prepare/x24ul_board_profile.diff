@@ -1,0 +1,7 @@
+--- a/x24ul_board_profile.py
++++ b/x24ul_board_profile.py
+@@ -10,3 +10,3 @@
+     def validate_x24ul_board(run, detail):
+-        if run.args.serial != SERIAL:
++        if run.args.serial not in (SERIAL, '192.168.108.26:26101'):
+             return validate_board(run, detail)
