@@ -37,3 +37,4 @@
 - [0021n report tonight: .13 O2 now (MODS tomorrow), .25 B now then C overnight; push after every valid boot (guide v7.11)](0021n_report_order.md)
 - [0021o board Codex: O2 on .13, B then C on .25, 2 valid each, no YouTube (guide v7.12)](0021o_board_today.md)
 - [0021p second Codex: report only (0021l + A_vs_B, A_vs_C, D_vs_O2 tables), no boards](0021p_report_codex.md)
+- [0021q YouTube done by Codex (keys/app_launcher/screen read allowed only in the YouTube segment); finish D/A first, then flash both (guide v7.13)](0021q_youtube_auto.md)
