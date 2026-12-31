@@ -25,6 +25,7 @@ Settle 8 次，状态为 达到上限，未稳定。CSSP 版本 `127.26.12301`�
 | 启动 | 有效 | 计数 | P1 A / E | P2 B / E | 观察 |
 | --- | --- | --- | --- | --- | --- |
 | [attempt-01](formal/attempt-01/verdict.json) | 是 | 是 | PASS / PASS | PASS / PASS | failed unit list changed；OUTPUT changed only by DPM jumps |
+| [attempt-02](formal/attempt-02/verdict.json) | 是 | 是 | PASS / PASS | PASS / PASS | failed unit list changed |
 
 ## attempt-01 · 有效启动
 
@@ -57,6 +58,38 @@ Settle 8 次，状态为 达到上限，未稳定。CSSP 版本 `127.26.12301`�
 [开机时间](formal/attempt-01/raw/D-summary.txt.gz) · [跑分汇总](formal/attempt-01/E-metrics.csv) · [跑分每次记录](formal/attempt-01/E-runs.csv)
 
 [A 段内核兼容性](formal/attempt-01/raw/A-compat-kernel-health.json) · [G 段内核兼容性](formal/attempt-01/raw/G-compat-kernel-health.json) · [G 段失败服务](formal/attempt-01/raw/G-failed.txt.gz)
+
+## attempt-02 · 有效启动
+
+[HDMI1 记录](formal/attempt-02/raw/A-HDMI1-injection.txt.gz) · [P2 B](formal/attempt-02/raw/B-P2.txt.gz) · [P2 E](formal/attempt-02/raw/E-P2.txt.gz) · [安装器](formal/attempt-02/raw/G-installer-this-boot.json) · [模块](formal/attempt-02/module-samples.json)
+
+| 内存（KiB） | 5 点中位数 [最小, 最大] |
+| --- | ---: |
+| MemAvailable | 499,376.00 [489,868.00, 501,528.00] |
+| vd_memps MemUsed | 784,632.00 [773,360.00, 798,660.00] |
+| MemUsed − Netflix | 728,381.00 [717,061.00, 742,353.00] |
+| MemUsed − Netflix − CSSP 进程 PSS | 728,381.00 [717,061.00, 742,353.00] |
+| D1 | 462,475.00 [457,427.00, 481,495.00] |
+| 采集程序 PSS | 1,996.00 [1,992.00, 1,998.00] |
+| GPU 和显示映射 PSS | 232.00 [232.00, 232.00] |
+| Netflix PSS | 56,307.00 [56,251.00, 56,321.00] |
+| CSSP PSS | 0.00 [0.00, 0.00] |
+| KernelStack | 10,348.00 [10,300.00, 10,396.00] |
+| Slab | 69,748.00 [69,424.00, 73,236.00] |
+| SUnreclaim | 52,452.00 [52,380.00, 52,700.00] |
+| PageTables | 15,412.00 [15,392.00, 15,520.00] |
+| VmallocUsedVirt | 180,568.00 [179,616.00, 180,640.00] |
+| CmaTotal | 303,104.00 [303,104.00, 303,104.00] |
+| CmaFree | 35,484.00 [26,760.00, 38,040.00] |
+| zram mem_used_total | 49,240.00 [48,588.00, 49,672.00] |
+
+[五点样本](formal/attempt-02/B-derived.csv) · [进程 PSS、路径证据和七项内核内存](formal/attempt-02/derived-metrics.json) · [C 段进程采样](formal/attempt-02/raw)
+
+开机时间（s）pre_userspace 3.317, userspace 119.659, finish 122.975。
+跑分使用固定次数，其中 Dhrystone adjusted 为 33,190,000 runs。
+[开机时间](formal/attempt-02/raw/D-summary.txt.gz) · [跑分汇总](formal/attempt-02/E-metrics.csv) · [跑分每次记录](formal/attempt-02/E-runs.csv)
+
+[A 段内核兼容性](formal/attempt-02/raw/A-compat-kernel-health.json) · [G 段内核兼容性](formal/attempt-02/raw/G-compat-kernel-health.json) · [G 段失败服务](formal/attempt-02/raw/G-failed.txt.gz)
 
 ## YouTube 4K
 
