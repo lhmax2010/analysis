@@ -39,3 +39,4 @@
 - [0021p second Codex: report only (0021l + A_vs_B, A_vs_C, D_vs_O2 tables), no boards](0021p_report_codex.md)
 - [0021q YouTube done by Codex (keys/app_launcher/screen read allowed only in the YouTube segment); finish D/A first, then flash both (guide v7.13)](0021q_youtube_auto.md)
 - [0021r third Codex: board .26 only, A then E (E vs A tonight), optional 1229.5 smoke (guide v7.14)](0021r_board26.md)
+- [0021s YouTube CPU: read /proc/stat + all /proc/*/stat before drop_caches, 10 x 30 s windows (guide v7.16)](0021s_youtube_cpu.md)
