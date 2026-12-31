@@ -1,0 +1,134 @@
+{
+  "failed_phases": {
+    "B": {
+      "over": [
+        {
+          "phase": "B",
+          "pid": 1526,
+          "comm": "media-server",
+          "exe": "/usr/bin/media-server",
+          "one_core_pct": 62.576,
+          "start_ticks": 5673
+        },
+        {
+          "phase": "B",
+          "pid": 2917,
+          "comm": "GIBBON_MAIN",
+          "exe": "/opt/usr/apps/org.tizen.netflix-app/bin/netflix-app",
+          "one_core_pct": 12.113
+        }
+      ],
+      "timing_failure": true
+    },
+    "E": {
+      "over": [
+        {
+          "phase": "E",
+          "pid": 1526,
+          "comm": "media-server",
+          "exe": "/usr/bin/media-server",
+          "one_core_pct": 46.361,
+          "start_ticks": 5673
+        }
+      ],
+      "timing_failure": false
+    }
+  },
+  "media": [
+    {
+      "phase": "B",
+      "pid": 1526,
+      "comm": "media-server",
+      "exe": "/usr/bin/media-server",
+      "one_core_pct": 62.576,
+      "start_ticks": 5673
+    },
+    {
+      "phase": "E",
+      "pid": 1526,
+      "comm": "media-server",
+      "exe": "/usr/bin/media-server",
+      "one_core_pct": 46.361,
+      "start_ticks": 5673
+    }
+  ],
+  "media_class_only": false,
+  "threads": [
+    {
+      "pid": 1526,
+      "tid": 1526,
+      "comm": "media-server",
+      "utime_ticks": 129,
+      "stime_ticks": 150,
+      "cpu_seconds": 1.116
+    },
+    {
+      "pid": 1526,
+      "tid": 1604,
+      "comm": "ms_db_update",
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "pid": 1526,
+      "tid": 1605,
+      "comm": "ms_dispatcher",
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "pid": 1526,
+      "tid": 1607,
+      "comm": "ms_storage",
+      "utime_ticks": 38463,
+      "stime_ticks": 65909,
+      "cpu_seconds": 417.488
+    },
+    {
+      "pid": 1526,
+      "tid": 1608,
+      "comm": "ms_directory",
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "pid": 1526,
+      "tid": 1609,
+      "comm": "pool-spawner",
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "pid": 1526,
+      "tid": 1611,
+      "comm": "gmain",
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "pid": 1526,
+      "tid": 1612,
+      "comm": "gkdbus",
+      "utime_ticks": 0,
+      "stime_ticks": 0,
+      "cpu_seconds": 0.0
+    }
+  ],
+  "clock_hz": 250,
+  "unavailable": [],
+  "sampled_TV_endpoints": {
+    "A-TV-summary": "foreground=org.tizen.tv-viewer\nvideo=no recent frame/decoder events; no decoder device open observed\nplayer=no matching recent player events\ncurrent_source=String: {\"source_type\":\"tv-service\",\"uuid\":\"SOURCE_TYPE_HDMI1\"}\nsource_type=Int32: 13\n",
+    "B-P2-t0-TV-summary": "foreground=org.tizen.tv-viewer\nvideo=no recent frame/decoder events; no decoder device open observed\nplayer=no matching recent player events\ncurrent_source=String: {\"source_type\":\"tv-service\",\"uuid\":\"SOURCE_TYPE_HDMI1\"}\nsource_type=Int32: 13\n",
+    "B-P2-t1-TV-summary": "foreground=org.tizen.tv-viewer\nvideo=no recent frame/decoder events; no decoder device open observed\nplayer=no matching recent player events\ncurrent_source=String: {\"source_type\":\"tv-service\",\"uuid\":\"SOURCE_TYPE_HDMI1\"}\nsource_type=Int32: 13\n",
+    "E-P2-t0-TV-summary": "foreground=org.tizen.tv-viewer\nvideo=no recent frame/decoder events; no decoder device open observed\nplayer=no matching recent player events\ncurrent_source=String: {\"source_type\":\"tv-service\",\"uuid\":\"SOURCE_TYPE_HDMI1\"}\nsource_type=Int32: 13\n",
+    "E-P2-t1-TV-summary": "foreground=org.tizen.tv-viewer\nvideo=no recent frame/decoder events; no decoder device open observed\nplayer=no matching recent player events\ncurrent_source=String: {\"source_type\":\"tv-service\",\"uuid\":\"SOURCE_TYPE_HDMI1\"}\nsource_type=Int32: 13\n"
+  },
+  "G_source": "CURRENT_SOURCE|[memory] memory/eden/source/current_source = String: {\"source_type\":\"tv-service\",\"uuid\":\"SOURCE_TYPE_HDMI1\"}",
+  "HDMI1_at_all_sampled_after_injection": true,
+  "TV_Plus_change": "see sampled foreground and player receipts; intervals between observations unverified"
+}

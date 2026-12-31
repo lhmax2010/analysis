@@ -80,3 +80,7 @@ D 的 attempt-02 已通过两次 P1 和 P2，USB 基线、HDMI1 和退出清理�
 ### .13 D · attempt-03
 
 B 段 P2 首样为 541.51 s，比冻结窗口晚 0.01 s。没有非豁免进程超阈值，catalog 未发生更新，E 没跑。该次无效计数，D 保留 1/3 有效、2 次计数，按其他 P2 失败规则暂停。[D 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021h/REPORT.md)
+
+### .25 A · attempt-03
+
+B/E P2 的 media-server 为单核 62.576% / 46.361%，本镜像累计第 2 次。G 已读取 PID 1526 的 8 条线程记录；ms_storage 的累计 CPU 是 417.488 s。采样的输入状态为 HDMI1，未观察到 TV Plus 前台切换或活跃解码器。B 首样另晚于冻结窗口 0.25 s，按其他 P2 失败规则暂停，累计 0/3 有效、2 次计数。catalog 本次无 START 或 FAIL。临时规则和目录已清理。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021h/REPORT.md)

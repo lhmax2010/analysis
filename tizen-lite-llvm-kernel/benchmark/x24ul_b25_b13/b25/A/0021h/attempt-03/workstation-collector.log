@@ -1,0 +1,50 @@
+1.03 authorized reboot d0d26776-e688-4373-bf70-58c61c52d76b
+6.04 reboot transport Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+35.53 reconnected at 31.44 s f5a1c5d8-48ac-4bec-b993-0de611b4c67f
+37.50 A-root verified UID 0; command output "Switched to 'root' account mode"
+44.80 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+46.67 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+47.12 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+143.06 INVALID A-usb Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAppZiBncmVwIC1xICcgL29wdC9tZWRpYS9VU0JEcml2ZUExICcgL3Byb2MvbW91bnRzOyB0aGVuCmZpbmQgL29wdC9tZWRpYS9VU0JEcml2ZUExIC1tYXhkZXB0aCAxIC10eXBlIGYgXCggLWluYW1lI
+143.90 A tuner passed at 139.82 s
+146.34 HDMI1 press and release at uptime 141.79 s on /dev/input/event1
+238.26 C233 target=233.00 drop=228.58 sample=234.18
+238.26 INVALID C233 timing
+267.85 C263 target=263.00 drop=258.58 sample=263.77
+297.97 C293 target=293.00 drop=288.63 sample=293.88
+327.97 C323 target=323.00 drop=318.62 sample=323.86
+358.00 C353 target=353.00 drop=348.61 sample=353.92
+364.52 C360 target=360.00 drop=355.3 sample=360.44
+387.58 C383 target=383.00 drop=378.3 sample=383.5
+417.77 C413 target=413.00 drop=408.56 sample=413.68
+447.74 C443 target=443.00 drop=438.55 sample=443.66
+477.75 C473 target=473.00 drop=468.57 sample=473.67
+507.87 C503 target=503.00 drop=498.59 sample=503.79
+537.87 C533 target=533.00 drop=528.58 sample=533.78
+567.84 C563 target=563.00 drop=558.58 sample=563.76
+597.90 C593 target=593.00 drop=588.6 sample=593.82
+598.48 C rollups complete
+604.40 B600 target=600.00 drop=595.17 sample=600.32
+624.61 B620 target=620.00 drop=615.29 sample=620.53
+664.62 B660 target=660.00 drop=655.31 sample=660.54
+724.57 B720 target=720.00 drop=715.29 sample=720.49
+784.71 B780 target=780.00 drop=775.29 sample=780.63
+844.72 B840 target=840.00 drop=835.3 sample=840.64
+846.15 B complete
+864.90 D complete
+944.50 INVALID failed unit list changed
+944.82 G complete
+946.85 INVALID P1 or P2 failed; E skipped
+947.87 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+948.01 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+948.15 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021h/measure.py", line 32, in <module>
+    previous.main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/measure.py", line 175, in main
+    kit.main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py", line 232, in main
+    measure(run)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py", line 165, in measure
+    raise RuntimeError('P1 or P2 failed; E skipped')
+RuntimeError: P1 or P2 failed; E skipped
