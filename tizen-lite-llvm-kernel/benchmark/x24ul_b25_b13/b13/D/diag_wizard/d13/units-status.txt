@@ -1,0 +1,11 @@
+● com.samsung.tv.wizard.service - Trigger for Recovery OOBE
+     Loaded: loaded (/usr/lib/systemd/system/com.samsung.tv.wizard.service; static; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Wed 1969-12-31 16:00:43 PST; 56 years 11 months ago
+   Main PID: 2455 (code=exited, status=1/FAILURE)
+
+● app-boot-manager.service - TV application boot manager
+     Loaded: loaded (/usr/lib/systemd/system/app-boot-manager.service; static; vendor preset: enabled)
+     Active: activating (start) since Wed 1969-12-31 16:00:05 PST; 56 years 11 months ago
+   Main PID: 656 (app-boot-manage)
+     CGroup: /system.slice/app-boot-manager.service
+             └─656 /usr/bin/app-boot-manager

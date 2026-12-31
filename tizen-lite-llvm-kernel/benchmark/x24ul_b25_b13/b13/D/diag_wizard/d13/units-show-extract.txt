@@ -1,0 +1,25 @@
+Type=simple
+TimeoutStartUSec=1min 30s
+MainPID=0
+Result=exit-code
+NRestarts=9
+ExecMainPID=2455
+ExecMainCode=1
+ExecMainStatus=1
+ExecStart path=/bin/sh | pid=0 | code=(null) | status=0/0 | argv prefix=/bin/sh -c
+Id=com.samsung.tv.wizard.service
+ActiveState=failed
+SubState=failed
+
+Type=oneshot
+TimeoutStartUSec=infinity
+MainPID=656
+Result=success
+NRestarts=0
+ExecMainPID=656
+ExecMainCode=0
+ExecMainStatus=0
+ExecStart path=/usr/bin/app-boot-manager | pid=0 | code=(null) | status=0/0
+Id=app-boot-manager.service
+ActiveState=activating
+SubState=start

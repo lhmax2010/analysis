@@ -1,0 +1,53 @@
+sample	event	pid	before_ps_line	after_ps_line	before_argv0	after_argv0	classification
+S01	new	10629		342		[kworker/u30:3-kbase_pm_shader_poweroff]	observed
+S01	new	10678		343		sleep	observed
+S01	new	10692		344		/bin/sh	collector
+S01	new	11032		345		ps	collector
+S01	exited	10244	342		sleep		observed
+S01	exited	10269	343		/bin/sh		collector
+S01	exited	10275	344		ps		collector
+S01	changed	93	72	72	[kworker/0:1R-mmc_complete]	[kworker/0:1R-mali_jd]	observed
+S01	changed	593	203	203	[kworker/3:6-trace_contention_worker]	[kworker/3:6-events]	observed
+S01	changed	9125	324	324	[kworker/0:0R-mali_jd]	[kworker/0:0R-mmc_complete]	observed
+S01	changed	9274	331	331	[kworker/2:1-OP1_IRQ_WQ]	[kworker/2:1-events]	observed
+S01	changed	9298	333	333	[kworker/0:2R+mali_jd]	[kworker/0:2R-mali_jd]	observed
+S01	changed	9867	339	339	[kworker/1:1-rcu_gp]	[kworker/1:1-events_power_efficient]	observed
+S02	new	10629		342		[kworker/u30:3-kbase_pm_poweroff_wait]	observed
+S02	new	11039		343		[kworker/u27:0]	observed
+S02	new	11041		344		sleep	observed
+S02	new	11044		345		/bin/sh	collector
+S02	new	11384		346		ps	collector
+S02	exited	10244	342		sleep		observed
+S02	exited	10269	343		/bin/sh		collector
+S02	exited	10275	344		ps		collector
+S02	changed	50	39	39	[kworker/u25:2-events_unbound]	[kworker/u25:2-kvfree_rcu_reclaim]	observed
+S02	changed	593	203	203	[kworker/3:6-trace_contention_worker]	[kworker/3:6-events]	observed
+S02	changed	4723	301	301	[kworker/u25:0-events_unbound]	[kworker/u25:0-kvfree_rcu_reclaim]	observed
+S02	changed	9274	331	331	[kworker/2:1-OP1_IRQ_WQ]	[kworker/2:1-events]	observed
+S02	changed	9298	333	333	[kworker/0:2R+mali_jd]	[kworker/0:2R-mali_jd]	observed
+S02	changed	9869	340	340	[kworker/2:2-events]	[kworker/2:2-rcu_gp]	observed
+S03	new	10629		342		[kworker/u30:3-kbase_pm_poweroff_wait]	observed
+S03	new	11039		343		[kworker/u27:0-events_unbound]	observed
+S03	new	11393		344		sleep	observed
+S03	new	11396		345		/bin/sh	collector
+S03	new	11737		346		ps	collector
+S03	exited	10244	342		sleep		observed
+S03	exited	10269	343		/bin/sh		collector
+S03	exited	10275	344		ps		collector
+S03	changed	93	72	72	[kworker/0:1R-mmc_complete]	[kworker/0:1R-mali_jd]	observed
+S03	changed	593	203	203	[kworker/3:6-trace_contention_worker]	[kworker/3:6-events]	observed
+S03	changed	9054	322	322	[kworker/0:0-rcu_gp]	[kworker/0:0-events]	observed
+S03	changed	9298	333	333	[kworker/0:2R+mali_jd]	[kworker/0:2R-mali_jd]	observed
+S03	changed	9869	340	340	[kworker/2:2-events]	[kworker/2:2-OP1_IRQ_WQ]	observed
+S04	new	10629		342		[kworker/u30:3-kbase_pm_poweroff_wait]	observed
+S04	new	11039		343		[kworker/u27:0-events_unbound]	observed
+S04	new	11745		344		sleep	observed
+S04	new	11748		345		/bin/sh	collector
+S04	new	12088		346		ps	collector
+S04	exited	10244	342		sleep		observed
+S04	exited	10269	343		/bin/sh		collector
+S04	exited	10275	344		ps		collector
+S04	changed	93	72	72	[kworker/0:1R-mmc_complete]	[kworker/0:1R-mali_jd]	observed
+S04	changed	593	203	203	[kworker/3:6-trace_contention_worker]	[kworker/3:6-events]	observed
+S04	changed	9274	331	331	[kworker/2:1-OP1_IRQ_WQ]	[kworker/2:1-events]	observed
+S04	changed	9298	333	333	[kworker/0:2R+mali_jd]	[kworker/0:2R-mali_jd]	observed

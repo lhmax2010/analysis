@@ -1,0 +1,14 @@
+2: [Unit]
+3: Description=Trigger for Recovery OOBE
+11: Type=simple
+12: ExecStart=/bin/sh -c [inline Recovery OOBE body retained locally]
+16: Awaiter checks /run/.pkgmgr_ready
+17: Recovery condition checks /opt/pnp_boot and /home/owner/share/pnp_done
+19: Recovery branch checks the wizard-loading marker
+24: Wizard query branch in unit definition (not executed by the diagnosis)
+26: Wizard launch branch in unit definition (not executed by the diagnosis)
+31: Restart=on-failure
+36: [Unit]
+37: Description=TV application boot manager
+42: ExecStart=/usr/bin/app-boot-manager
+43: Type=oneshot
