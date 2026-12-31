@@ -23,3 +23,4 @@
 - [0021 X24UL board tests on .25/.13 in parallel (guide v7)](0021_x24ul_boards25_13.md)
 - [0021a .13 (A) stuck at "initial": read-only diagnosis](0021a_b13_stuck_initial.md)
 - [0021b .13 (D) setup wizard Next does nothing: read-only before/after capture](0021b_b13_wizard_next.md)
+- [0021c MODS vs A, crossover on .25/.13 (guide v7.2 sec. 11)](0021c_mods_vs_A_crossover.md)
