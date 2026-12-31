@@ -1,0 +1,7 @@
+.13 attempt 01 starting
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/cohort.py", line 163, in <module>
+    main(*sys.argv[1:])
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/cohort.py", line 149, in main
+    raise RuntimeError('Collector stopped or validity gate failed: '+row['last_output'])
+RuntimeError: Collector stopped or validity gate failed: RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\n')

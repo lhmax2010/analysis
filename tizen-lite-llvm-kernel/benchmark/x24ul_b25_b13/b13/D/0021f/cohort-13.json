@@ -1,0 +1,39 @@
+{
+  "result": "STOP: Collector stopped or validity gate failed: RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')",
+  "settle_cssp": "127.26.12241",
+  "attempts": [
+    {
+      "attempt": 1,
+      "physical": true,
+      "counted": true,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "0afe6954-8295-4ef1-bf2e-58e3bad16830",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "missing",
+        "B-P2": "missing",
+        "E-P2": "missing",
+        "R3-stream-gate": "missing"
+      },
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {}
+      },
+      "issues": [
+        "(['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')"
+      ],
+      "last_output": "RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')",
+      "decision": "STOP: Collector stopped or validity gate failed: RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')"
+    }
+  ]
+}

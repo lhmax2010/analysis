@@ -1,0 +1,29 @@
+1.48 authorized reboot 77d7bacf-41eb-485c-b7aa-017b3f9a04e4
+6.49 reboot transport Command '['sdb', '-s', '192.168.108.13:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+31.72 reconnected at 26.93 s 0afe6954-8295-4ef1-bf2e-58e3bad16830
+32.18 A-root verified UID 0; command output "Switched to 'root' account mode"
+37.13 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+44.14 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+44.63 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+120.25 A tuner passed at 115.45 s
+122.64 HDMI1 press and release at uptime 117.31 s on /dev/input/event1
+148.28 INVALID (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\n')
+148.86 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+149.01 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+149.15 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/measure.py", line 160, in <module>
+    main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/measure.py", line 153, in main
+    kit.main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021a/reference/guide/bench_kit/x24ul_13/kit/round/collect_u11.py", line 232, in main
+    measure(run)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021a/reference/guide/bench_kit/x24ul_13/kit/round/collect_u11.py", line 145, in measure
+    netflix_presence(run, 'A')
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021a/reference/guide/bench_kit/x24ul_13/kit/round/fixed_state.py", line 261, in netflix_presence
+    raw = sh(NETFLIX_READ + EXE_SCAN + '\nscan_executables presence\n', 25)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021a/reference/guide/bench_kit/x24ul_13/kit/collect.py", line 50, in sh
+    reply = local(SDB+['shell', 'printf %s '+enc+' | base64 -d | sh | gzip -1 | base64 -w 0'], timeout)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021a/reference/guide/bench_kit/x24ul_13/kit/collect.py", line 43, in local
+    raise RuntimeError((argv[:3], text[:240]))
+RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\n')

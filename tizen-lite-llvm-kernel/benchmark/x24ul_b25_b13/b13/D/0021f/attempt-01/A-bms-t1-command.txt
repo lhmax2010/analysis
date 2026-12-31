@@ -1,0 +1,11 @@
+$ sdb -s 192.168.108.13:26101 shell '
+printf '"'"'BOOT|'"'"'; cat /proc/sys/kernel/random/boot_id || exit 1
+printf '"'"'UPTIME|'"'"'; cat /proc/uptime || exit 1
+printf '"'"'HZ|'"'"'; getconf CLK_TCK || exit 1
+for pid in $(pidof bms-service 2>/dev/null); do
+    if IFS= read -r entry 2>/dev/null < "/proc/$pid/stat"; then
+        printf '"'"'STAT|%s\n'"'"' "$entry"
+    fi
+done
+true
+'
