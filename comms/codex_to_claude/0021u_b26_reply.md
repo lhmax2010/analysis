@@ -14,6 +14,8 @@
 - 在 `.26` 目录保留 `b1cb7ee1ab7fc22d9b0c8d0c55bb40f4c581b5a1` 包装器副本，源码只增加 `192.168.108.26:26101` 到原 X24UL 分支。现场只读 dry 使用实机 `MemTotal: 1101972 kB`，原校验拒绝，X24UL 映射通过。映射后缺失或为零的 MemTotal 仍被拒绝。[现场 dry](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/C/step0/live-profile-dry.json) · [完整 diff](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/x24ul_board_profile.diff) · [离线 dry](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/dry-profile.txt) · [SHA-256](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/SHA256SUMS)
 - 包装器 3 项单测、kit v2.1.2-llvm 70 项主机测试全部通过。kit 清单的 33 个 SHA-256 均匹配，`collect_u7.py` 前缀为 `227991854f3b`。在工作站临时目录按 kit 固定输入重建四个跑分二进制，编译器和成品 SHA-256 与 `build.txt` 完全一致。[包装器测试](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/test-profile.txt) · [kit 顶层测试](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/test-kit.txt) · [kit round 测试](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/test-round.txt) · [kit SHA 检查](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/kit-sha256-check.txt) · [跑分重建校验](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b26/prepare/frozen-benchmark-build.txt)
 
-## 正式启动协议冲突
+## 正式启动协议
 
-v2.1.2-llvm 的 `collect_u11.measure()` 在正式启动 A 段调用 `select_hdmi1()`，向 `/dev/input/event1` 写 HDMI1 按键。`Run.reboot()` 同一阶段调用 `offline('A')`，添加临时 IPv4 和 IPv6 OUTPUT 规则。0021u 将按键注入限制在 YouTube 段，并禁止改网络配置。正式采集须先确认允许这两个 kit 步骤，或采用经确认的替代启动协议。
+用户已确认 A 和 C 均使用原版 kit 协议。正式启动 A 段由 kit 注入一次 HDMI1（event1 / evdev 363），并在当次启动临时添加 IPv4/IPv6 OUTPUT 隔离规则，收尾时移除临时规则并保留 DPM 规则。
+
+用户确认 settle 期间 CSSP 更新到 `127.26.12301` 时，上限放宽至 8 次。两组 CSSP 版本有差异时继续测量，在对比中记录版本、增加 `MemUsed − Netflix − CSSP 进程 PSS`，内核指标沿用同板直接比较。Netflix 用 `/proc/<pid>/exe` 精确识别。CSSP 是托管应用，使用安装 manifest 声明的执行路径，核对对应进程的可执行文件、映射或参数，再按 PID 和启动时刻关联同一次 B 采样的 PSS。
