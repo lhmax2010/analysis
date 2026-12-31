@@ -9,7 +9,7 @@
 - .25 使用 b1cb7ee1ab7fc22d9b0c8d0c55bb40f4c581b5a1 的 [X24UL 工作站包装器](../../../0021g-kit/x24ul_board_profile.py)。该包装器仅让 .25 使用与 .13 相同的 MemTotal 可读性校验，后续镜像保持同一源码。原 attempt-01 按用户复核排除。
 ## 结果
 
-**STOP: App update requires PM review**。沿用 0021f settle，CSSP 为 127.26.12241。A 的第 3 和第 4 次 settle 应用版本一致，D 的第 2 和第 3 次一致。
+**v7.6 复核：attempt-02 因 B 段 P2 media-server 无效且计数，0/3 有效**。沿用 0021f settle，CSSP 为 127.26.12241。A 的第 3 和第 4 次 settle 应用版本一致，D 的第 2 和第 3 次一致。
 
 | Settle | boot ID | 应用版本变化 | CSSP 版本 | 安装器行 |
 | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@
 | 正式启动 | 计数 | 有效 | P1 A/E | P2 B/E | CSSP A/G | CSAccount A/G | 判定 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [attempt-01](attempt-01) | False | False | missing / missing | missing / missing | 未验证 / 未验证 | 未验证 / 未验证 | exclude: inherited KantSU2e profile (owner decision) |
-| [attempt-02](attempt-02) | True | False | PASS / PASS | FAIL / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | STOP: App update requires PM review |
+| [attempt-02](attempt-02) | True | False | PASS / PASS | FAIL / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | 无效，计数，media-server 单核 55.741% |
 
 ## 兼容性
 
@@ -47,5 +47,5 @@
 
 - 工作站的 .25 X24UL 包装器生效。A 段恢复到 UID 0，142.46 s 注入 HDMI1，随后读回 SOURCE_TYPE_HDMI1 和 source_type 13。A / E 的 P1 均通过。[身份](attempt-02/A-board.txt) · [HDMI1](attempt-02/A-HDMI1-before-C.txt)
 - B 段 P2 在 541.49–601.74 s 失败。media-server 为单核 55.741%，GIBBON_MAIN 为 13.145%，后者的可执行文件是 Netflix。Netflix 只有在它是唯一超阈值进程时才能豁免。此窗口 bms-service 为 0.027%，两个窗口端点的前台是 org.tizen.tv-viewer，均为 HDMI1，采样未见活跃解码器。media-server 的具体负载来源未验证。E 段 P2 通过，E 跑分按固定协议跳过。[P2](attempt-02/B-P2.txt) · [t0 状态](attempt-02/B-P2-t0-TV-summary.txt) · [t1 状态](attempt-02/B-P2-t1-TV-summary.txt)
-- A / G 的 CSSP 都是 127.26.12241。default-actions-catalog 在包清单从 2.0.0 变为 1.12.6，安装器约 33.946 s START、47.584 s FAIL，网络隔离约 37.61 s 插入。无 SUCCESS 行，未确认为符合排除条件的更新。A 段 USB 文件查询另有一次 25 s 超时。P2 独立满足停止条件。attempt-01 按用户决定排除，attempt-02 无效且计数，合计 **0/3 有效，1 次计数，2 次物理启动**。[包变化](attempt-02/G-diff-system.txt) · [安装器](update-25-attempt-02/installer-this-boot.txt) · [采集问题](attempt-02/issues.txt)
+- A / G 的 CSSP 都是 127.26.12241。default-actions-catalog 在包清单从 2.0.0 变为 1.12.6，安装器约 33.946 s START、47.584 s FAIL，网络隔离约 37.61 s 插入。安装器只有 START 和 FAIL，FAIL 早于 233 s，G 版本 1.12.6 与 START 一致，符合 v7.6 的 catalog 判定。A 段 USB 文件查询另有一次 25 s 超时。P2 media-server 仍触发无效判定，并记为本镜像第 1 次同类失败。attempt-01 按用户决定排除，attempt-02 无效且计数，合计 **0/3 有效，1 次计数，2 次物理启动**。[包变化](attempt-02/G-diff-system.txt) · [安装器](update-25-attempt-02/installer-this-boot.txt) · [采集问题](attempt-02/issues.txt)
 - 采集器移除了本次的 OUTPUT 规则和 /root/lite0015。收尾 boot ID 未变，v7.5 核心健康额外类别没有命中。[退出记录](attempt-02/G-postflight.txt) · [时间线](attempt-02/timeline.log)

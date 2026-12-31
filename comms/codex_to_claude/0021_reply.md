@@ -72,3 +72,7 @@ v2.1.1-llvm 传输提交 79ed6d1bcd0a722323475eec45ef15400eec1a2f。65 个工作
 ## 0021g / v7.5 · .13 D
 
 D 的 attempt-02 已通过两次 P1 和 P2，USB 基线、HDMI1 和退出清理有收据，E 全部跑完。G 比对发现 default-actions-catalog 从 2.0.0 变为 1.12.6。安装器记录 START 在网络隔离前、FAIL 在隔离后，没有 SUCCESS，版本变化的完成时刻待 PM 复核。D 停在 0/3 有效、1 次计数，旧 attempt-01 排除。[D 最终报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021g/REPORT.md)
+
+## 0021h / v7.6 · 既往判定复核
+
+两个 attempt-02 的 default-actions-catalog 安装器都只有 START 和 FAIL，FAIL 早于 233 s，G 版本都回到 START 的 1.12.6。D 按 v7.6 计为有效，累计 1/3。A 因 B 段 P2 media-server 单核 55.741% 无效且计数，累计 0/3，也是第 1 次同类 P2 失败。固定采集器原始判定保留。[D](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021g/REPORT.md) · [A](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021g/REPORT.md)

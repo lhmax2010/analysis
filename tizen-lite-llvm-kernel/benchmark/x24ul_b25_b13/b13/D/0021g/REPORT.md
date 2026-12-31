@@ -8,7 +8,7 @@
 
 ## 结果
 
-**STOP: App update requires PM review**。沿用 0021f settle，CSSP 为 127.26.12241。A 的第 3 和第 4 次 settle 应用版本一致，D 的第 2 和第 3 次一致。
+**v7.6 复核：1/3 有效，1 次计数，2 次物理启动**。沿用 0021f settle，CSSP 为 127.26.12241。A 的第 3 和第 4 次 settle 应用版本一致，D 的第 2 和第 3 次一致。
 
 | Settle | boot ID | 应用版本变化 | CSSP 版本 | 安装器行 |
 | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@
 | 正式启动 | 计数 | 有效 | P1 A/E | P2 B/E | CSSP A/G | CSAccount A/G | 判定 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [attempt-01](../0021f/attempt-01) | False | False | PASS / missing | missing / missing | 127.26.12241 / 未验证 | 127.26.12281 / 未验证 | exclude: v2.1 SDB request length (v7.5) |
-| [attempt-02](attempt-02) | True | False | PASS / PASS | PASS / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | STOP: App update requires PM review |
+| [attempt-02](attempt-02) | True | True | PASS / PASS | PASS / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | v7.6 第 15 节复核有效 |
 
 ## 兼容性
 
@@ -36,10 +36,10 @@
 
 ## 内存、开机和跑分
 
-本轮无通过判定的正式启动。原始采样仅供排查。
+attempt-02 计入正式结果。[内存和跑分表](attempt-02/METRICS.md)
 
-## attempt-02 停测证据
+## attempt-02 复核证据
 
 - 运输修复经本次实际启动复核，Netflix presence 正常返回，此启动走完 A、C、B、D、E、G。两次 P1 和两次 P2 都 PASS。118.36 s 注入 HDMI1，C 前读回 SOURCE_TYPE_HDMI1 和 source_type 13。E 的 3 次 CoreMark、3 次 Dhrystone、3 次 Whetstone 和 5 次 micro 原文均已保存供复核。[A 身份](attempt-02/A-kernel.txt) · [HDMI1](attempt-02/A-HDMI1-before-C.txt) · [E 时序](attempt-02/E-runs.csv) · [E 原始组统计](attempt-02/E-metrics.csv)
-- G 的包清单发现 default-actions-catalog 从 A 的 2.0.0 变为 1.12.6，installed_time 未变。安装器约 39.385 s 记录 START、55.647 s 记录 FAIL，IPv4 DROP 约 43.52 s。没有对应版本的 SUCCESS；不能确认应用版本变化在隔离前还是隔离后完成，留待 PM 复核。CSSP 两端都是 127.26.12241。attempt-01 按 v7.5 排除，attempt-02 暂计无效，**0/3 有效，1 次计数，2 次物理启动**。[包清单差异](attempt-02/G-diff-system.txt) · [安装器原文](update-13-attempt-02/installer-this-boot.txt) · [时间线](attempt-02/timeline.log)
+- G 的包清单发现 default-actions-catalog 从 A 的 2.0.0 变为 1.12.6，installed_time 未变。安装器约 39.385 s 记录 START、55.647 s 记录 FAIL，IPv4 DROP 约 43.52 s。安装器只有 START 和 FAIL，FAIL 早于 233 s，G 版本 1.12.6 与 START 一致。按 v7.6 继续按原启动判定。CSSP 两端都是 127.26.12241。attempt-01 按 v7.5 排除，attempt-02 有效。固定采集器原始退出和计数记录保留。[包清单差异](attempt-02/G-diff-system.txt) · [安装器原文](update-13-attempt-02/installer-this-boot.txt) · [时间线](attempt-02/timeline.log)
 - G 的 utpa2k、声卡和 native-home 可读，2 个变化的失败 unit 在 X24UL 已知名单，v7.5 的额外内核故障类别均无命中。收尾 boot ID 未变，临时 OUTPUT 规则和 /root/lite0015 已清理。[平台与内核收尾](attempt-02/G-platform-health.txt) · [收尾身份](attempt-02/G-postflight.txt)
