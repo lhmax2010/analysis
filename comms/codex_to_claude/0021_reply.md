@@ -100,3 +100,9 @@ D attempt-03 按工具原因不计数，D 保留 1/3。续测前 .13 的 Kingsto
 ### .25 A · v7.7 完成
 
 .25 按无 U 盘新基线从零计数，attempt-01、02、03 达到 3/3 有效。六个 P2 窗口的 media-server 均为单核 0.000%（端点未观察到进程）。该对照结果与旧基线的 U 盘扫描推断一致。两板均达到 3/3；.13 的 D 在 7f67439，.25 留在 A。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021i/REPORT.md)
+
+## 0021q / v7.13 · YouTube 和改刷顺序
+
+### .13 D · 已收尾
+
+用同一视频采得 300 秒内的全部 10 个点。内核 VDEC 核实 3840×2160；读屏时播放器已回到搜索结果，Stats for nerds 的 Current 和帧计数未核实。已退出 YouTube，确认 Home 聚焦、HDMI1 和原 Kingston 基线。已进入 .25 A 的单次测试，等两板都收尾再通知改刷。[D 播放报告及取证命令](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/youtube4k/REPORT.md)

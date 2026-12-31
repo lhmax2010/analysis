@@ -1,0 +1,331 @@
+uid=0(root) gid=0(root) groups=0(root),29(audio),44(video),201(display),1901(log),6505(pulse-access),6506(pulse-rt),6525(usb_device),10001(priv_externalstorage),10013(priv_tee_client),10014(priv_peripheralio),10212(priv_platform),10501(priv_camera),10502(priv_mediastorage),10503(priv_recorder),10704(priv_internet),10705(priv_network_get),10711(priv_tethering_admin),10901(priv_email),10903(priv_message_read),11103(priv_mapservice),11201(priv_appdebugging) context="User::Shell"
+  453 TA_native-home
+  531 YoutubeResize
+ 1081 home-mainhub
+ 6823 cobalt_launcher
+Get: Layer '-g' Key 'current_source': No such file or directory
+
+Usage:
+  /usr/bin/enlightenment_info -version 
+  /usr/bin/enlightenment_info -protocol_trace [console|file_path|disable]
+  /usr/bin/enlightenment_info -protocol_rule [COMMAND] [ARG]...
+	add    : add the rule to trace events (Usage: add [allow|deny] [RULE(iface=wl_touch and msg=down)]
+	remove  : remove the rule (Usage: remove [all|RULE_INDEX])
+	file    : add rules from file (Usage: file [RULE_FILE_PATH])
+	print   : print current rules
+	help
+
+  /usr/bin/enlightenment_info -eina_log_levels [mymodule1:5,mymodule2:2]
+  /usr/bin/enlightenment_info -eina_log_path [console|file_path]
+  /usr/bin/enlightenment_info -dlog [on:1,off:0]
+  /usr/bin/enlightenment_info -trace [hwc | exsync] [off: 0, on: 1]
+
+
+  /usr/bin/enlightenment_info -compobjs [simple]
+  /usr/bin/enlightenment_info -connected_clients 
+  /usr/bin/enlightenment_info -container_info 
+  /usr/bin/enlightenment_info -fps [COMMAND] [ARG]...
+	-help             : print this message.
+	-win_id           : print client fps.
+Example:
+	winfo -fps
+	winfo -fps -win_id [win_id]
+
+  /usr/bin/enlightenment_info -get_cursor_names 
+  /usr/bin/enlightenment_info -get_cursor_themes 
+  /usr/bin/enlightenment_info -hwc_wins 
+  /usr/bin/enlightenment_info -input_devices 
+  /usr/bin/enlightenment_info -input_region 
+  /usr/bin/enlightenment_info -keygrab_status 
+  /usr/bin/enlightenment_info -keymap 
+  /usr/bin/enlightenment_info -module_info 
+  /usr/bin/enlightenment_info -output_mode [output idx] [mode number]
+  /usr/bin/enlightenment_info -reslist [-tree|-p]
+	-tree     : All resources
+	-p {pid}  : Specify client pid
+
+  /usr/bin/enlightenment_info -screen_info 
+  /usr/bin/enlightenment_info -subsurface 
+  /usr/bin/enlightenment_info -topvwins 
+  /usr/bin/enlightenment_info -topwins 
+  /usr/bin/enlightenment_info -view 
+  /usr/bin/enlightenment_info -wininfo [-options ...]
+
+where options include:
+	-help             : print this message.
+	-children         : print parent and child identifiers.
+	-tree             : print children identifiers recursively.
+	-stats            : print window geometry [DEFAULT]
+	-id windowid      : use the window with the specified id
+	-name windowname  : use the window with the specified name
+	-pid windowpid    : use the window with the specified id
+	-int              : print window id in decimal
+	-size             : print size hints
+	-wm               : print window manager hints
+	-shape            : print shape rectangles
+	-all              : -tree, -stats, -wm, -size, -shape
+Example:
+	winfo -wininfo
+	winfo -wininfo -id [win_id] -all
+	winfo -wininfo -children -stats -size
+	winfo -wininfo -name [win_name] -tree -wm
+	winfo -wininfo -pid [win_pid] -size -shape -int
+
+
+
+  /usr/bin/enlightenment_info -aux_hint [window] [hint id] [hint] [value]
+  /usr/bin/enlightenment_info -aux_msg [window] [key] [value] [options]
+  /usr/bin/enlightenment_info -basic_op_gen -basic_op_gen {window id} ( lower | activate | iconify | uniconify )
+Example:
+	winfo -basic_op_gen basic_op_gen lower
+
+  /usr/bin/enlightenment_info -bgcolor_set [<a>,<r>,<g>,<b>]
+  /usr/bin/enlightenment_info -blur_option -blur_option {blur | dim | stroke | shadow} {on | off} {detail options...}
+	blur options: -downscale {downscale}
+	dim options: -R {red}
+	           : -G {green}
+	           : -B {blue}
+	           : -A {alpha}
+	stroke options: -R {red}
+	              : -G {green}
+	              : -B {blue}
+	              : -A {alpha}
+	              : -thickness {thickness}
+	shadow options: -R {red}
+	              : -G {green}
+	              : -B {blue}
+	              : -A {alpha}
+	              : -shadow_blur_radius {shadow_blur_radius}
+	              : -offsetX {offsetX}
+	              : -offsetY {offsetY}
+Example:
+	winfo -blur_option blur on -downscale 6
+	winfo -blur_option dim on -R 15
+	winfo -blur_option dim on -G 15
+	winfo -blur_option dim on -B 15
+	winfo -blur_option dim on -A 153
+	winfo -blur_option dim on -R 15 -G 15 -B 15 -A 153
+	winfo -blur_option dim off
+	winfo -blur_option stroke on -R 60
+	winfo -blur_option stroke on -thickness 4
+	winfo -blur_option stroke on -R 15 -G 15 -B 15 -A 153 -thickness 4
+	winfo -blur_option stroke off
+	winfo -blur_option shadow on -shadow_blur_radius 20
+	winfo -blur_option shadow on -offsetX -5 -offsetY 10
+	winfo -blur_option shadow on -R 15 -G 15 -B 15 -A 153
+	winfo -blur_option shadow off
+
+  /usr/bin/enlightenment_info -buffer_flush [on <win_id / all>], [off <win_id / all>], [show <win_id / all>]
+  /usr/bin/enlightenment_info -default_zone_get 
+  /usr/bin/enlightenment_info -default_zone_set [zone ID]
+  /usr/bin/enlightenment_info -deiconify_approve [on <win_id / all>], [off <win_id / all>], [show <win_id / all>]
+  /usr/bin/enlightenment_info -desk [Option..] [DIR]
+	geometry [ x][ y][ w][ h]     : change desktop screen given geometry
+	zoom     [zx][zy][cx][cy]     : scale desktop screen
+	zoom_effect                   : show zoom effect enable/duration
+	zoom_effect [enable][sec]     : set zoom effect enable/duration
+	zoom_anim_done_log [0|1]      : log E_EVENT_DESK_ZOOM_ANIMATION_DONE to dlog
+Example:
+	winfo -desk geometry 0 0 480 720
+	winfo -desk zoom 0.5 0.5 0 0
+	winfo -desk zoom_effect 1 0.4
+	winfo -desk zoom_anim_done_log 1
+
+  /usr/bin/enlightenment_info -desk_area_set [windowID zoneID deskID, deskareaID]
+  /usr/bin/enlightenment_info -desk_set [windowID zoneID deskID]
+  /usr/bin/enlightenment_info -dump [Option..] [DIR]
+	topvwins     : Dump buffer commit on top visible clients
+	ns           : Dump native surfaces set on clients
+	hwc_wins     : Dump buffer displayed by hwc_windows
+
+  /usr/bin/enlightenment_info -dump_buffers   winfo -dump_buffers [ARG]...
+  winfo -dump_buffers 1                : start dump buffer (default - buffer_count:100, path:/tmp/dump_xxxx/
+  winfo -dump_buffers 1 -m             : start dump buffer with marking of various color
+  winfo -dump_buffers 1 -c 50          : start dump buffer with 50 buffers
+  winfo -dump_buffers 1 -p /tmp/test   : start dump buffer - the dump path is '/tmp/test/dump_xxxx'
+  winfo -dump_buffers 1 -c 60 -p /test : start dump buffer with 60 buffers to '/test/dump_xxxx' folder
+  winfo -dump_buffers 0                : stop dump buffer (store dump files to dump path)
+  winfo -dump_buffers 1 -s 0.5         : start dump buffer with 0.5 scale factor
+  winfo -dump_buffers 1 -w Wind_ID or server or client : start dump buffer with specific window or server or client
+  winfo -dump_selected_buffers Win_ID(from winfo -topvwins)   : dump Win_ID(store dump files to dump path)
+
+  /usr/bin/enlightenment_info -dump_memory file dumped under /tmp dir.
+  /usr/bin/enlightenment_info -dump_screen winfo -dump_screen -p /tmp/ -n xxx.png   :make dump /tmp/xxx.png
+  /usr/bin/enlightenment_info -dump_selected_buffers   winfo -dump_buffers [ARG]...
+  winfo -dump_buffers 1                : start dump buffer (default - buffer_count:100, path:/tmp/dump_xxxx/
+  winfo -dump_buffers 1 -m             : start dump buffer with marking of various color
+  winfo -dump_buffers 1 -c 50          : start dump buffer with 50 buffers
+  winfo -dump_buffers 1 -p /tmp/test   : start dump buffer - the dump path is '/tmp/test/dump_xxxx'
+  winfo -dump_buffers 1 -c 60 -p /test : start dump buffer with 60 buffers to '/test/dump_xxxx' folder
+  winfo -dump_buffers 0                : stop dump buffer (store dump files to dump path)
+  winfo -dump_buffers 1 -s 0.5         : start dump buffer with 0.5 scale factor
+  winfo -dump_buffers 1 -w Wind_ID or server or client : start dump buffer with specific window or server or client
+  winfo -dump_selected_buffers Win_ID(from winfo -topvwins)   : dump Win_ID(store dump files to dump path)
+
+  /usr/bin/enlightenment_info -effect [on: 1, off: 0]
+  /usr/bin/enlightenment_info -filter -filter {window id} ( blur | grayscale | inverse_color | edge_detection ) (on | off) {filter parameters...}
+Example:
+	winfo -filter blur on
+	winfo -filter blur off
+	winfo -filter grayscale on
+	winfo -filter grayscale off
+	winfo -filter inverse_color on
+	winfo -filter inverse_color off
+	winfo -filter edge_detection on
+	winfo -filter edge_detection on 1.0 1
+	winfo -filter edge_detection off
+
+	winfo -filter 0xabcabcde blur on
+	winfo -filter 0xbcaa11aa grayscale off
+
+  /usr/bin/enlightenment_info -focus_history 
+  /usr/bin/enlightenment_info -focus_policy_ext [0], [1]
+  /usr/bin/enlightenment_info -frender (all | cls | canvas)
+Commands:
+	all      : updates client's surface and canvas 
+	cls      : updates client's surface only
+	canvas   : updates canvas adding damage in fullscreen size
+Example:
+	winfo -frender all
+	winfo -frender cls
+	winfo -frender canvas
+
+  /usr/bin/enlightenment_info -gcov 
+  /usr/bin/enlightenment_info -gesture_grab [scroll fingers] | [edge_swipe fingers TOP/RIGHT/BOTTOM/LEFT]
+  /usr/bin/enlightenment_info -gesture_grab_block [block:1, unblock:0 / type:E_Gesture_Type]
+  /usr/bin/enlightenment_info -gesture_ungrab [scroll fingers] | [edge_swipe fingers TOP/RIGHT/BOTTOM/LEFT]
+  /usr/bin/enlightenment_info -hwc [on: 1, off: 0, 2: info]
+  /usr/bin/enlightenment_info -input_output_set [input(ex./dev/input/eventX) output(ex.HDMIA-1)]
+  /usr/bin/enlightenment_info -input_seat_set [input(ex./dev/input/eventX) seat(ex.seat_bluetooth)]
+  /usr/bin/enlightenment_info -key_repeat [print] [set <delay> <rate>]
+  /usr/bin/enlightenment_info -kill [COMMAND] [ARG]...
+	-id     : the identifier for the resource whose creator is to be killed.
+	-name   : the name for the resource whose creator is to be killed.
+	-pid    : the pid for the resource whose creator is to be killed.
+	-pid -f : the pid of the client is going to be killed immediately.
+	-all    : kill all clients with top level windows
+	-help
+Example:
+	winfo -kill
+	winfo -kill [win_id]
+	winfo -kill -id [win_id]
+	winfo -kill -name [win_name]
+	winfo -kill -pid [pid]
+	winfo -kill -pid [pid] -f
+	winfo -kill -all
+	winfo -kill -help
+
+  /usr/bin/enlightenment_info -kvm_transparent [0:unset(opaque), 1:set(transparent)]
+  /usr/bin/enlightenment_info -log {log type} (1 | 0) 
+	log type : log type to enable/disable
+	           input_log_enable
+	           key_input_ttrace_enable
+Example:
+	winfo -log input_log_enable 1
+	winfo -log key_input_ttrace_enable 1
+
+  /usr/bin/enlightenment_info -magnifier 
+  /usr/bin/enlightenment_info -module [list], [load <module_name>], [unload <module_name>]
+  /usr/bin/enlightenment_info -move_resize_screen_limit [policy] [margin_l] [margin_r] [margin_t] [margin_b]
+  /usr/bin/enlightenment_info -mtrace [enable: 1, disable: 0]
+  /usr/bin/enlightenment_info -preferred_output_resolution [enable] [width] [height] | [enable] [width] [height] [refresh]
+  /usr/bin/enlightenment_info -process_info 
+  /usr/bin/enlightenment_info -prop 0x<win_id> | -id win_id | -pid pid | -name "win_name" [property_name [property_value]]
+Example:
+	winfo -prop                        : Get all properties for a window specified via a touch
+	winfo -prop Hidden                 : Get the "Hidden" property for a window specified via a touch
+	winfo -prop 0xb88ffaa0 Layer       : Get the "Layer" property for specified window
+	winfo -prop 0xb88ffaa0 Hidden TRUE : Set the "Hidden" property for specified window
+	winfo -prop -pid 2502 Hidden FALSE : Set the "Hidden" property for all windows belonged to a process
+	winfo -prop -name err              : Get all properties for windows whose names contain an "err" substring
+	winfo -prop -name ""               : Get all properties for all windows
+	winfo -prop -name "" Hidden TRUE   : Set the "Hidden" property for all windows
+
+  /usr/bin/enlightenment_info -prop_set -prop_set {window id} ( pin | modal ) ( 1 | 0) 
+Example:
+	winfo -prop_set 0x12345678 pin 1
+	winfo -prop_set 0x12345678 modal 1
+	winfo -prop_set 0x12345678 skip_zoom 1
+
+  /usr/bin/enlightenment_info -punch [on/off] [<X>x<H>+<X>+<Y>] [<a>,<r>,<g>,<b>]
+  /usr/bin/enlightenment_info -quickpanel -quickpanel (0:hide | 1:show | 2:lock | 3:unlock) {window id}
+	window id : This is an optional value. If you want to control specific
+	            quickpanel service, then use this parameter.
+,Example:
+	winfo -quickpanel 0 : hide default quickpanel service
+	winfo -quickpanel 1 : show default quickpanel service
+	winfo -quickpanel 2 : set scroll_lock for quickpanel service
+	winfo -quickpanel 3 : unset scoll_lock for quickpanel service
+	winfo -quickpanel 1 0x0a710a07 : show the specific quickpanel service
+
+  /usr/bin/enlightenment_info -relative_grab [device_path(ex./dev/input/eventX)]
+  /usr/bin/enlightenment_info -relative_ungrab [device_path(ex./dev/input/eventX)]
+  /usr/bin/enlightenment_info -remote_surface winfo -remote_surface (info | dump)
+Commands:
+	info : print current remote surface info
+	dump : on/off to dump provider's buffer by -dump_buffers [0:off, 1:on]
+Example:
+	winfo -remote_surface info
+	winfo -remote_surface dump 0
+	winfo -remote_surface dump 1
+
+  /usr/bin/enlightenment_info -resize_ppu [windowID ppu_value]
+  /usr/bin/enlightenment_info -rotation [COMMAND] [ARG]...
+	set     : Set the orientation of zone (Usage: set [zone-no] [rval(0|90|180|270)]
+	info    : Get the information of zone's rotation (Usage: info [zone-no]) (Not Implemented)
+	enable  : Enable the rotation of zone (Usage: enable [zone-no]
+	disable : Disable the rotation of zone (Usage: disable [zone-no]
+
+  /usr/bin/enlightenment_info -rounded_corner [windowID radiusX radiusY]
+  /usr/bin/enlightenment_info -screen_rotation [0|90|180|270]
+  /usr/bin/enlightenment_info -screen_rotation_pre [0|90|180|270]
+  /usr/bin/enlightenment_info -scrsaver (info | enable | disable | timeout <sec>)
+
+Commands:
+	info    : Get the current information about the screen saver
+	enable  : Enable the screen saver function
+	disable : Disable the screen saver function
+	timeout : Set timeout period of the screen saver in seconds
+
+Example:
+	winfo -scrsaver info
+	winfo -scrsaver timeout 15.7
+	winfo -scrsaver enable
+
+  /usr/bin/enlightenment_info -seat_add seat_add [seat_name] [output(ex.HDMIA-1)(optional)]
+  /usr/bin/enlightenment_info -set_cursor_name [cursor_name]
+  /usr/bin/enlightenment_info -set_cursor_theme [theme_name]
+  /usr/bin/enlightenment_info -set_force_visible 
+  /usr/bin/enlightenment_info -shutdown 
+  /usr/bin/enlightenment_info -transform [windowID transform_id enable x y scale_x(percent) scale_y(percent) angle is_bg]
+  /usr/bin/enlightenment_info -video_shell [GLOBAL-OPTS] SUBCOMMAND [OPTS]
+
+Global Options:
+  --help	 Show this help message and exit
+
+Subcommands:
+  border	Manipulate border of video viewport
+  info		Print video shell information
+  transform	Transform video viewport
+
+  /usr/bin/enlightenment_info -view_tree_info 
+  /usr/bin/enlightenment_info -zone_focus_get [zone ID]
+  /usr/bin/enlightenment_info -zone_set [windowID zoneID]
+
+
+  /usr/bin/enlightenment_info -deinit_device 
+  /usr/bin/enlightenment_info -init_device 
+  /usr/bin/enlightenment_info -input_elapsed_time -input_elapsed_time ( key | mouse ) {count > 0}
+Example:
+	winfo -input_elapsed_time key 100
+	winfo -input_elapsed_time mouse 200
+
+  /usr/bin/enlightenment_info -input_log_enable 
+  /usr/bin/enlightenment_info -input_subtype_set [input(ex./dev/input/eventX) subtype(ex.None/Remocon)]
+  /usr/bin/enlightenment_info -key_input_perf_log [0:disable(default), 1:enable]
+  /usr/bin/enlightenment_info -keygen 
+  /usr/bin/enlightenment_info -mouse_accel 
+  /usr/bin/enlightenment_info -mousegen 
+  /usr/bin/enlightenment_info -pointer_thread_mode [0:unset(default), 1:set(input thread)]
+  /usr/bin/enlightenment_info -touchgen 
+  /usr/bin/enlightenment_info -use_cursor_timer 

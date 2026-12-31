@@ -1,0 +1,13 @@
+set -e
+test "$(id -u)" = 0
+test "$(getconf LONG_BIT)" = 32
+test "$(cat /proc/sys/kernel/random/boot_id)" = 7aabfe0f-6e61-40be-b712-db3c211f64e7
+test "$(cat /sys/class/input/event1/device/name)" = 'wt61p807 rc device'
+test -c /dev/input/event1
+read up idle </proc/uptime
+printf 'INJECTION_UPTIME|%s\n' "$up"
+awk -v up="$up" 'BEGIN {exit !(up >= 600)}'
+printf '\000\000\000\000\000\000\000\000\001\000\153\001\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > /dev/input/event1
+sleep 0.2
+printf '\000\000\000\000\000\000\000\000\001\000\153\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000' > /dev/input/event1
+printf 'HDMI1_PRESS_RELEASE|done\n'

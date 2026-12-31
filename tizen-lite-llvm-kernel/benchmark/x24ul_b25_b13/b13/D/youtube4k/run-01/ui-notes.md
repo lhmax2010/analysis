@@ -1,0 +1,4 @@
+- v7.13（620a032）改为每镜像 1 次。用户用遥控器打开约定视频并回复「开始」，300 秒内没有注入按键。T0 只有一次 event1／363 的 HDMI1 按键。
+- 10/10 个样本读取到 PID 6823 的 Cobalt PSS。10 个窗口里最近的解码器格式事件都是 uptime 3879.283486 s 的 `[SOC_CODEC_VDEC] V4L2_EVENT_VIDEOINFO Resolution:3840x2160`。dlog 筛选未返回可用的额外分辨率或帧计数。
+- 采样完成后尝试读屏时，播放器已返回到搜索结果。Stats for nerds 的 Current、丢帧数与总帧数都未恢复。保留解码器和内存数据，掉帧率标未核实。
+- Codex 使用 `enlightenment_info -dump_screen -p /root/ -n <临时文件>` 获取一张快照，经 SDB 拉取和 SHA-256 核对，随后清理临时文件。使用 `app_launcher -t com.samsung.tv.cobalt-yt` 退出，在后续检查确认 Cobalt 消失、Home 获得焦点、输入为 HDMI1。收尾未注入按键。[读屏命令](run-01/ui/d-current/commands.jsonl) · [退出命令](run-01/ui/d-exit/commands.jsonl) · [退出确认](run-01/ui/d-exit-confirm/commands.jsonl)

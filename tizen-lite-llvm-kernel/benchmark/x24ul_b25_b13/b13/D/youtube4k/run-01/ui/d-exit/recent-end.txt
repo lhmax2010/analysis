@@ -1,0 +1,22 @@
+[ 4332.014762] [SOC_CODEC_VDEC] change_vsynctask_priority DtvRenderTask2 SCHED_NORMAL priority:0 setscheduler:0
+[ 4332.019309] [SOC_CODEC_VDEC] VDEC:2 madp_vdec_mem_putcma@1865 E_VDEC_CMA_FRAME_BUF cma_state:0 end
+[ 4332.019407] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release dec->tgid:6823 alive:1
+[ 4332.019417] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release omx_msg:8115 cobalt_launcher:6823 fh_num:1 f_flags:133122 busy:1
+[ 4332.019425] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release v4l2_fh is reset change_process:0
+[ 4332.019432] mdp-dvde-dec0: [SOC_CODEC_VDEC] VDEC:2 MDP_DVDE release() flag(133122)
+[ 4332.019452] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release@3810 VIDBUF2 RELEASE DONE
+[ 4332.434665] [SOC_CODEC_VDEC] change_vsynctask_priority DtvRenderTask2 SCHED_NORMAL priority:0 setscheduler:0
+[ 4332.447569] [SOC_CODEC_VDEC] VDEC:2 madp_vdec_decode resolution changed
+[ 4332.448037] [SOC_CODEC_VDEC] VDEC:2 FISRT V4L2_EVENT_VIDEOINFO Resolution:1920x1080 scanType:1 FPS:23976,1 u64Stc(0)
+[ 4332.448061] [SOC_CODEC_VDEC] VDEC:2 madp_vdec_issue_videoinfo Resolution:1920x1080 scanType:1 FPS:23976,1 aspect_ratio:0,0,0,0,0,0
+[ 4332.452790] [SOC_CODEC_VDEC] VDEC:2 madp_vdec_getaspectratio aspect[0,1920,1080] resolution[1920x1080]
+[ 4332.495309] [SOC_CODEC_VDEC] VDEC:2 Start to Render:63 [8120:render_thread-o]
+[ 4332.543561] [SOC_CODEC_VDEC] VDEC:2 vdec_cma_task@2119 end dma_alloc_attrs:6ec00000 size:1900000 attrs:10 va:ffffdead cma_state:1 cma_cost:111
+[ 4333.857147] [SOC_CODEC_VDEC] VDEC:2 vidioc_streamoff@1388 stream_on:1
+[ 4333.866808] [SOC_CODEC_VDEC] change_vsynctask_priority DtvRenderTask2 SCHED_NORMAL priority:0 setscheduler:0
+[ 4333.870971] [SOC_CODEC_VDEC] VDEC:2 madp_vdec_mem_putcma@1865 E_VDEC_CMA_FRAME_BUF cma_state:0 end
+[ 4333.871060] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release dec->tgid:6823 alive:1
+[ 4333.871070] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release omx_msg:8155 cobalt_launcher:6823 fh_num:1 f_flags:133122 busy:1
+[ 4333.871079] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release v4l2_fh is reset change_process:0
+[ 4333.871086] mdp-dvde-dec0: [SOC_CODEC_VDEC] VDEC:2 MDP_DVDE release() flag(133122)
+[ 4333.871151] [SOC_CODEC_VDEC] VDEC:2 mdp_dvde_release@3810 VIDBUF2 RELEASE DONE
