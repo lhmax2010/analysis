@@ -1,0 +1,254 @@
+{
+  "first_s": "0.093083",
+  "last_s": "46.925620",
+  "hid": [
+    {
+      "uptime_s": "4.543578",
+      "lines": [
+        "[    4.543578] hid_samsung: Unknown symbol hid_is_usb (err -2)"
+      ]
+    }
+  ],
+  "d_sigkill": [
+    {
+      "uptime_s": "26.012731",
+      "process": "sdbd-user",
+      "pid": 1553,
+      "tid": 1553,
+      "exec_start_s": "22.909165959",
+      "frames": [
+        "[   26.012771] [<c08f9968>] (schedule) from [<c08f9a40>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   26.012804] [<c08f9a24>] (schedule_preempt_disabled) from [<c08fa800>] (__mutex_lock+0x174/0x3f8)",
+        "[   26.012826] [<c08fa68c>] (__mutex_lock) from [<c08fa304>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   26.012856] [<c08fa2f4>] (__mutex_lock_slowpath) from [<c08fa2f0>] (mutex_lock+0x28/0x2c)",
+        "[   26.012871] [<c08fa2c8>] (mutex_lock) from [<c04e3aa0>] (ptmx_open+0x9c/0x194)",
+        "[   26.012892] [<c04e3aa0>] (ptmx_open) from [<c0247b64>] (chrdev_open+0xb4/0x194)",
+        "[   26.012909] [<c0247b64>] (chrdev_open) from [<c023f784>] (do_dentry_open+0x198/0x468)",
+        "[   26.012924] [<c023f5ec>] (do_dentry_open) from [<c023faa4>] (vfs_open+0x20/0x3c)"
+      ],
+      "lines": [
+        "[   26.012731] Pid:1553, Tid:1553, comm: sdbd-user[1] exec_start[22.909165959] received SIGKILL in 'D' state",
+        "[   26.012758] Call trace: ",
+        "[   26.012771] [<c08f9968>] (schedule) from [<c08f9a40>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   26.012804] [<c08f9a24>] (schedule_preempt_disabled) from [<c08fa800>] (__mutex_lock+0x174/0x3f8)",
+        "[   26.012826] [<c08fa68c>] (__mutex_lock) from [<c08fa304>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   26.012856] [<c08fa2f4>] (__mutex_lock_slowpath) from [<c08fa2f0>] (mutex_lock+0x28/0x2c)",
+        "[   26.012871] [<c08fa2c8>] (mutex_lock) from [<c04e3aa0>] (ptmx_open+0x9c/0x194)",
+        "[   26.012892] [<c04e3aa0>] (ptmx_open) from [<c0247b64>] (chrdev_open+0xb4/0x194)",
+        "[   26.012909] [<c0247b64>] (chrdev_open) from [<c023f784>] (do_dentry_open+0x198/0x468)",
+        "[   26.012924] [<c023f5ec>] (do_dentry_open) from [<c023faa4>] (vfs_open+0x20/0x3c)"
+      ],
+      "trace_uptime_s": "26.012758",
+      "sdb_context": {
+        "clock_basis": "host time aligned with the same boot /proc/uptime; printk clock may differ",
+        "reconnect_within_5s": true,
+        "nearby_commands": [
+          {
+            "workstation_time": "2026-12-31T00:26:44.862-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 1,
+            "stdout": "error: target not found\nerror: serial number '192.168.108.25:26101' wrong\n",
+            "end_time": "2026-12-31T00:26:44.866-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:26:44.867-08:00",
+            "command": "sdb connect 192.168.108.25:26101",
+            "argv": [
+              "sdb",
+              "connect",
+              "192.168.108.25:26101"
+            ],
+            "output": "",
+            "exit_code": 0,
+            "stdout": "error: failed to connect to remote target '192.168.108.25'\n",
+            "end_time": "2026-12-31T00:26:44.870-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:26:46.872-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 1,
+            "stdout": "error: target not found\nerror: serial number '192.168.108.25:26101' wrong\n",
+            "end_time": "2026-12-31T00:26:46.877-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:26:46.877-08:00",
+            "command": "sdb connect 192.168.108.25:26101",
+            "argv": [
+              "sdb",
+              "connect",
+              "192.168.108.25:26101"
+            ],
+            "output": "",
+            "exit_code": 1,
+            "stdout": "connecting to 192.168.108.25:26101 ...\nfailed to connect to 192.168.108.25:26101\n",
+            "end_time": "2026-12-31T00:26:49.885-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:26:51.887-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 1,
+            "stdout": "closed\n",
+            "end_time": "2026-12-31T00:26:55.297-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:26:55.297-08:00",
+            "command": "sdb connect 192.168.108.25:26101",
+            "argv": [
+              "sdb",
+              "connect",
+              "192.168.108.25:26101"
+            ],
+            "output": "",
+            "exit_code": 0,
+            "stdout": "192.168.108.25:26101 is already connected\n",
+            "end_time": "2026-12-31T00:26:55.303-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:26:57.305-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:00.324-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:00.324-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:03.349-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:03.350-08:00",
+            "command": "sdb -s 192.168.108.25:26101 root on",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "root",
+              "on"
+            ],
+            "output": "",
+            "exit_code": 0,
+            "stdout": "Switched to 'root' account mode\n",
+            "end_time": "2026-12-31T00:27:03.445-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:03.445-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:03.959-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:03.959-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\nid -u\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\nid -u\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:04.913-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:04.914-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "boot-probe-kit",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:05.329-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:05.329-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\nid -u\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\nid -u\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:05.912-08:00"
+          },
+          {
+            "workstation_time": "2026-12-31T00:27:05.912-08:00",
+            "command": "sdb -s 192.168.108.25:26101 shell (\ncat /proc/uptime; dmesg | grep -m1 'Memory:' || echo Memory_line_absent; dmesg | sed -n '1p'\n) 2>&1; r=$?; echo; echo STATUS=$r",
+            "argv": [
+              "sdb",
+              "-s",
+              "192.168.108.25:26101",
+              "shell",
+              "(\ncat /proc/uptime; dmesg | grep -m1 'Memory:' || echo Memory_line_absent; dmesg | sed -n '1p'\n) 2>&1; r=$?; echo; echo STATUS=$r"
+            ],
+            "output": "",
+            "exit_code": 0,
+            "end_time": "2026-12-31T00:27:07.383-08:00"
+          }
+        ]
+      }
+    }
+  ],
+  "other": {
+    "1": [],
+    "2": [],
+    "3": []
+  },
+  "btime": 1798705464,
+  "host_boot_epoch_estimate": 1798705588.973
+}

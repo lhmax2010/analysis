@@ -1,0 +1,27 @@
+2.23 authorized reboot f368f940-76c6-4fda-983d-d2e301c3a671
+7.24 reboot transport Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+36.75 reconnected at 30.52 s 0bd38873-784e-4bcc-b1f0-7cfb4182eef2
+41.34 A-root verified UID 0; command output "Switched to 'root' account mode"
+47.69 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+49.80 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+49.98 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+52.98 INVALID Board model or MemTotal changed
+53.58 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+53.72 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+53.86 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/measure.py", line 182, in <module>
+    main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/measure.py", line 175, in main
+    kit.main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py", line 232, in main
+    measure(run)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py", line 142, in measure
+    run.identity()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/r1.py", line 217, in identity
+    self.validate_board(detail)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u7.py", line 44, in validate_board
+    super().validate_board(detail)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/r1.py", line 235, in validate_board
+    raise RuntimeError('Board model or MemTotal changed')
+RuntimeError: Board model or MemTotal changed

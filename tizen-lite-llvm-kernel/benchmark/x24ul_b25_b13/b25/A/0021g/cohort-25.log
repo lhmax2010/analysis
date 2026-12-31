@@ -1,0 +1,7 @@
+.25 attempt 01 starting
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/cohort.py", line 173, in <module>
+    main(*sys.argv[1:])
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/cohort.py", line 159, in main
+    raise RuntimeError('Collector stopped or validity gate failed: '+row['last_output'])
+RuntimeError: Collector stopped or validity gate failed: RuntimeError: Board model or MemTotal changed

@@ -1,0 +1,30 @@
+{
+  "result": "STOP: Collector stopped or validity gate failed: RuntimeError: Board model or MemTotal changed",
+  "settle_cssp": "127.26.12241",
+  "attempts": [
+    {
+      "attempt": 1,
+      "physical": true,
+      "counted": true,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "0bd38873-784e-4bcc-b1f0-7cfb4182eef2",
+      "P": {
+        "A-P1": "missing",
+        "E-P1": "missing",
+        "B-P2": "missing",
+        "E-P2": "missing",
+        "R3-stream-gate": "missing"
+      },
+      "packages": {
+        "A": {},
+        "G": {}
+      },
+      "issues": [
+        "Board model or MemTotal changed"
+      ],
+      "last_output": "RuntimeError: Board model or MemTotal changed",
+      "decision": "STOP: Collector stopped or validity gate failed: RuntimeError: Board model or MemTotal changed"
+    }
+  ]
+}
