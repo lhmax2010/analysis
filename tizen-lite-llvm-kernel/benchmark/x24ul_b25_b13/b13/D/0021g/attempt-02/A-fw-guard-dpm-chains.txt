@@ -1,0 +1,11 @@
+$ /sbin/iptables -S DPM-ALLOW
+iptables: No chain/target/match by that name.
+
+$ /sbin/iptables -S DPM-DENY
+iptables: No chain/target/match by that name.
+
+$ /sbin/ip6tables -S DPM-ALLOW
+ip6tables: No chain/target/match by that name.
+
+$ /sbin/ip6tables -S DPM-DENY
+ip6tables: No chain/target/match by that name.

@@ -1,0 +1,92 @@
+{
+  "result": "STOP: App update requires PM review",
+  "settle_cssp": "127.26.12241",
+  "attempts": [
+    {
+      "attempt": 1,
+      "physical": true,
+      "counted": false,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "0afe6954-8295-4ef1-bf2e-58e3bad16830",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "missing",
+        "B-P2": "missing",
+        "E-P2": "missing",
+        "R3-stream-gate": "missing"
+      },
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {}
+      },
+      "issues": [
+        "(['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')"
+      ],
+      "last_output": "RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')",
+      "decision": "exclude: v2.1 SDB request length (v7.5)"
+    },
+    {
+      "attempt": 2,
+      "physical": true,
+      "counted": true,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "6a3ae565-6efb-4508-847c-25cefe50fc3c",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "PASS",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        }
+      },
+      "issues": [
+        "system changed during boot or measurement",
+        "failed unit list changed",
+        "G or collector checks flagged this boot; see issues.txt"
+      ],
+      "last_output": "RuntimeError: G or collector checks flagged this boot; see issues.txt",
+      "install_timing": {
+        "isolation_est_s": 43.52,
+        "changed_apps": [
+          "com.samsung.tv.default-actions-catalog"
+        ],
+        "success_uptime_s": {},
+        "log": ".0021g/update-13-attempt-02",
+        "decision": "PM-review"
+      },
+      "decision": "STOP: App update requires PM review"
+    }
+  ]
+}

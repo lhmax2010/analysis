@@ -1,0 +1,192 @@
+################################################################
+	vd_memps v3.2 - VD Memory Usage Profiling Tool.
+################################################################
+Start_time [620.6299]
+   PID   PPID   PGID       SC       SD       PC       PD     PEAK      RSS      PSS      USS     SWAP      GPU   GEMRSS   GEMPSS    TOTAL  OOM_ADJ   CMDLINE
+   517    516    517      352        0        4       12      472      368       18       16       56        0        0        0       74        0   /usr/bin/zone-init
+  8461    540      0      488        0        8       72      568      568       84       80        0        0        0        0       84        0   sleep 5
+  8472   8466   8466      480        0       12       80      572      572       96       92        0        0        0        0       96     -900   base64 -w 0
+  8473   8470   8466      612        0       48      108      768      768      161      156        0        0        0        0      161     -900   vd_memps -v
+  1925   1591   1925    1,204        0        0       24    1,452    1,228       45       24      128        0        0        0      173     -900   /opt/usr/share/argot/.local/bin/tsr --port 18080 --proxy-fd 64 --exec-arg /opt/usr/share/argot/.loc
+  8471   8466   8466      392        0       32      160      584      584      195      192        0        0        0        0      195     -900   gzip -1
+  8466      1   8466      968        0        8      136    1,112    1,112      198      144        0        0        0        0      198     -900   /bin/sh -c printf %s KAp2ZF9tZW1wcyAtdgopIDI+JjE7IHI9JD87IGVjaG87IGVjaG8gU1RBVFVTPSRy | base64 -d |
+  1560      1   1560    1,408        0        4       64    1,644    1,476       81       68      144        0        0        0      225   -1,000   /usr/bin/vddebugmenu
+  1591      1   1591    1,552        0        0       56    2,140    1,608       82       56      256        0        0        0      338     -900   /opt/usr/share/argot/.local/bin/tsr --sandbox-id argot --settings /opt/usr/share/argot/tsr/argot.js
+   358      1    358    1,924        0        0        4    2,260    1,928       90        4      332        0        0        0      422        0   /bin/bash /usr/bin/vd-pkginfo-server.sh
+  2322      1   2322      868        0      152      148    1,312    1,168      311      300      112        0        0        0      423     -400   /usr/sbin/mdnsd -debug
+   540      1      0    1,924        0        0       88    2,264    2,012      172       88      252        0        0        0      424        0   /bin/bash /usr/bin/pm_monitor.sh 332
+   202      1      0    1,864       44        8       60    2,324    1,976       89       68      336        0        0        0      425        0   /prd/usr/bin/kfactoryd
+  8470   8466   8466    1,976        0        8      348    2,332    2,332      431      356        0        0        0        0      431     -900   sh
+  1539      1   1539    1,776        0        0      276    2,276    2,052      297      276      152        0        0        0      449     -400   /usr/bin/license-manager-agent
+   764      1    764    1,688        4       84      164    2,200    1,940      263      248      216        0        0        0      479     -900   /usr/sbin/launcher-security
+   262      1      0    1,936        0       16        4    2,336    1,956      110       20      380        0        0        0      490        0   /bin/sh /usr/bin/launchpad-process-pool.sh init
+   516      1    516      620        0      228        4    1,232      852      239      232      312        0        0        0      551        0   [lxc monitor] /zone appzone
+   982      1    982    2,680       24        0      240    3,328    2,944      266      240      336        0        0        0      602     -900   /usr/bin/TAgentD
+  2745      1   2745    1,592        0      228      140    2,224    1,960      420      368      264        0        0        0      684     -900   sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   721      1    721    2,840       92      392      420    4,044    3,744      867      812      124        0        0        0      991   -1,000   /usr/sbin/connmand --nodnsproxy --nodaemon --noplugin vpn
+  1755      1   1755    4,488      196       44      476    5,928    5,204      590      520      548        0        0        0    1,138     -900   /usr/bin/bt-monitor
+   646      1    646    3,472       36      300      460    4,600    4,268      829      760      412        0        0        0    1,241   -1,000   /usr/bin/rscmgr-service
+   851      1    851    4,772       12      160      568    6,004    5,512      810      728      444        0        0        0    1,254   -1,000   /usr/bin/securestorage-server
+  2305    283   2305    5,524      252        0      552    7,020    6,328      638      552      624        0        0        0    1,262     -500   /usr/apps/com.samsung.tv.cis-api-service-app/bin/cis-api-service-app `zaybxcwdveuftgsh` __AUL_TARGE
+   222      1      0    3,388       64       84      368    4,688    3,904      525      452      764        0        0        0    1,289        0   /prd/usr/bin/buxton2d_lite -f
+   283    262    283    4,044      100      356      224    5,428    4,724      706      580      588        0        0        0    1,294   -1,000   /usr/bin/launchpad-process-pool
+   963      1    963    2,268        0       88      600    3,464    2,956    1,020      688      292        0        0        0    1,312   -1,000   /usr/lib/systemd/systemd-udevd --resolve-names=late
+   239      1    239    2,264      136        8        4    3,764    2,412       70       12    1,256        0        0        0    1,326   -1,000   /usr/bin/fconfigd -d
+   766      1    766    4,468      256      100      360    6,168    5,184      538      460      812        0        0        0    1,350   -1,000   /usr/sbin/net-config
+  1270      1   1270    4,444      276      120      944    6,228    5,784    1,137    1,064      224        0        0        0    1,361   -1,000   /usr/bin/wfd-manager
+  2446      1   2446    5,612      692       32      764    7,584    7,100      908      796      508        0        0        0    1,416     -900   /usr/bin/sesd
+  1428      1   1428    4,436      268      152      724    6,236    5,580      981      876      488        0        0        0    1,469   -1,000   /usr/bin/storaged
+  1545      1   1545    5,272      744      220      392    7,668    6,628      857      612      656        0        0        0    1,513     -900   /usr/bin/isf
+  3032      1   3032    5,016      240      240    1,188    6,684    6,684    1,553    1,428       20        0        0        0    1,573   -1,000   /usr/bin/resourced
+  1924      1   1924    6,064      236       12      324    7,888    6,636      478      336    1,152        0        0        0    1,630   -1,000   /usr/bin/register-device
+  1916      1   1916    5,356      204       28      432    7,156    6,020      574      460    1,120        0        0        0    1,694     -900   /usr/bin/aisctrlmgr_server -s org.tizen.AISControlManager __LAUNCH_APP_MODE__ SYNC
+   635      1    635    3,588        0      756      388    5,812    4,732    1,195    1,144      568        0        0        0    1,763   -1,000   /usr/bin/tzdaemon
+   790      1    790    3,880       76      752      420    5,820    5,128    1,258    1,172      588        0        0        0    1,846     -900   /usr/sbin/wpa_supplicant -u -t -dd -O /var/run/wpa_supplicant -F /opt/var/log/wpa_supplicant.log
+   272      1    272    4,016        0      436      540    5,840    4,992    1,069      976      808        0        0        0    1,877   -1,000   /usr/bin/security-manager
+   633      1    633    5,732      312      280    1,336    7,824    7,660    1,735    1,616      212        0        0        0    1,947     -900   /usr/bin/scenario-mgr-tv
+   266      1      0    3,756      264      504      704    5,908    5,228    1,283    1,208      684        0        0        0    1,967        0   /usr/apps/boot-helper-dyboost-tv/bin/boot-helper-dyboost-tv
+  3183      1   3183    6,636      144       36    1,100    8,656    7,916    1,229    1,136      748        0        0        0    1,977     -900   /usr/apps/pvod-appfw/bin/pvodservice
+   368    358    368    4,156    1,260      112      872    7,608    6,400    1,287      984      748        0        0        0    2,035        0   /usr/bin/pkginfo-server
+  1721      1   1721    4,392      208      728      588    6,896    5,916    1,392    1,316      672        0        0        0    2,064     -900   /usr/bin/allshare-svc
+   648      1    648    6,544      200       80      472    8,716    7,296      699      552    1,468        0        0        0    2,167     -900   /usr/bin/tvs-lite
+   731      1    731    5,376      332      192      860    7,480    6,760    1,388    1,052      808        0        0        0    2,196   -1,000   /usr/bin/deviced
+  3448    283   3448    7,816      380      324    1,696   10,220   10,216    2,239    2,020       24        0        0        0    2,263      240   /opt/usr/apps/com.samsung.tv.device-control-agent/bin/device-control-agent `zaybxcwdveuftgsh` __AUL
+  7559      1   7559    8,212      316      208    1,996   10,732   10,732    2,354    2,204       24        0        0        0    2,378     -400   /usr/bin/appbinary-manager
+  3514    283   3514    8,728      836      172    2,068   11,812   11,804    2,436    2,240        8        0        0        0    2,444     -500   /usr/apps/com.samsung.tv.home-service/bin/com.samsung.tv.home-service `zaybxcwdveuftgsh` __AUL_STAR
+  1312    283   1312    9,020      284      192    1,016   11,928   10,512    1,372    1,208    1,232        0        0        0    2,604      240   /usr/apps/capi-bnr-tv/bin/bnr-service `zaybxcwdveuftgsh` __NO_RAISE_WINDOW KQAAAAEEAAASAAAAX19OT19S
+  1282      1   1282    8,184      416      528    1,320   11,396   10,448    2,042    1,848      840        0        0        0    2,882     -900   /usr/bin/p2p-asm
+   223      1      0    3,540      416      320    1,712    7,348    5,988    2,120    2,032      820        0        0        0    2,940   -1,000   /usr/sbin/buxton2d -f
+  1549      1   1549    8,660      200      164    1,544   12,284   10,568    2,041    1,708      908        0        0        0    2,949     -900   /usr/sbin/sdbd
+  1053      1   1012    4,564      332    1,104    1,100    8,432    7,100    2,350    2,204      720        0        0        0    3,070   -1,000   /usr/bin/pulseaudio
+  2550      1   2550    9,136      740      380    1,600   12,096   11,856    2,458    1,980      644        0        0        0    3,102     -900   /opt/usr/apps/com.samsung.tv.pisa-service/bin/pisa-service
+  1055      1   1055   11,012      352      192    1,176   14,884   12,732    1,779    1,368    1,336        0        0        0    3,115     -900   /usr/bin/psa-init
+  2077    283   2077   10,268      380       40    1,332   13,764   12,020    1,690    1,372    1,448        0        0        0    3,138     -500   /opt/usr/apps/com.samsung.tv.contentservicemanager/bin/contentservicemanager `zaybxcwdveuftgsh` __A
+  2551      1   2551    8,804      296      892    1,396   11,456   11,388    2,572    2,288      580        0        0        0    3,152     -900   /usr/bin/pushd
+  3098      1   3098    6,940       60      544    1,028    9,972    8,572    1,852    1,572    1,412        0        0        0    3,264     -900   /usr/apps/org.tizen.webserver/bin/webserver
+  2034      1   2034    5,940        0    1,112    1,284    9,144    8,336    2,586    2,396      724        0        0        0    3,310     -400   /usr/bin/key-manager
+  1943      1   1943    8,824      332      216    1,352   12,864   10,724    1,894    1,568    1,584        0        0        0    3,478     -900   /usr/bin/source-service
+  1799    283   1799   10,368      488      408    1,708   14,324   12,972    2,447    2,116    1,040        0        0        0    3,487      240   /usr/apps/comss/bin/comss `zaybxcwdveuftgsh` __AUL_TARGET_UID__ KAAAAAEEAAATAAAAX19BVUxfVEFSR0VUX1V
+  3329    283   3329   11,980      500      324    2,856   15,656   15,660    3,600    3,180       24        0        0        0    3,624     -500   /opt/usr/apps/com.samsung.tv.cis-service-app/bin/cis-service-app `zaybxcwdveuftgsh` __AUL_STARTTIME
+   781      1    781    8,796      212      460    2,020   12,964   11,488    2,668    2,480    1,032        0        0        0    3,700   -1,000   /usr/bin/security-solution-daemon
+   788      1    788    9,996      360      616    1,372   13,884   12,344    2,285    1,988    1,444        0        0        0    3,729   -1,000   /usr/sbin/vd-net-config
+  1461      1   1461    9,080    1,480      896    1,560   15,140   13,016    2,977    2,456    1,040        0        0        0    4,017   -1,000   /usr/bin/esd
+  3099      1   3099    9,392      368      988    1,312   13,368   12,060    2,730    2,300    1,372        0        0        0    4,102     -900   /usr/bin/remote-server
+   204      1    204    1,760        0      116    3,888    6,656    5,764    4,029    4,004      164        0        0        0    4,193   -1,000   /usr/bin/cynara
+  1918      1   1918   13,276      424      256      668   17,636   14,624    1,622      924    2,632        0        0        0    4,254     -900   /opt/usr/apps/org.tizen.dseal/bin/dseal
+     1      0      0    2,436       84      992    2,672    6,624    6,184    4,028    3,664      268        0        0        0    4,296     -900   /usr/lib/systemd/systemd
+  4482      1   4482    9,152      252    1,452    2,520   13,392   13,376    4,316    3,972       24        0        0        0    4,340   -1,000   /usr/bin/SWUAutoUpgrade
+   782      1    782      352      360       32    3,444   25,220    4,188    3,492    3,476    1,064        0        0        0    4,556     -900   /opt/usr/apps/com.samsung.tv.slive-daemon/bin/slive-provider-daemon
+   786      1    786   11,492    1,664      552    2,332   17,476   16,040    3,622    2,884      972        0        0        0    4,594     -900   /usr/bin/tizen-watcherd
+  2592    283   2592    7,756      920    2,252    2,080   13,320   13,008    4,566    4,332      120        0        0        0    4,686     -500   /opt/usr/apps/com.samsung.tizen.smartthings-thing/bin/smartthings-thing `zaybxcwdveuftgsh` __K_RPC_
+   657      1    657   10,932      488    1,236    1,568   16,352   14,224    3,316    2,804    1,624        0        0        0    4,940     -900   /opt/usr/apps/com.samsung.tv.pisa-service/bin/adagent-service
+  2472    283   2472   12,712      548    1,496    2,048   18,808   16,804    4,061    3,544    1,656        0        0        0    5,717     -500   /opt/usr/apps/org.tizen.easysetup-daemon/bin/org.tizen.easysetup-daemon `zaybxcwdveuftgsh` __AUL_TA
+   767      1    767   12,812      224      928    2,428   18,696   16,392    3,852    3,356    1,988        0        0        0    5,840     -900   /usr/bin/TIFSDaemon
+  1770      1   1770   13,676      452      576    1,976   21,956   16,680    3,128    2,552    2,800        0        0        0    5,928     -900   /opt/usr/apps/com.samsung.tv.airplay-app-2/bin/airplay-service-2
+  2037      1   2037   11,660      524    1,864    2,364   17,912   16,412    4,753    4,228    1,436        0        0        0    6,189   -1,000   /usr/apps/org.tizen.webappservice/bin/webappservice
+   719      1    719    9,360      468    1,868    1,516   16,376   13,212    3,684    3,384    2,512        0        0        0    6,196     -900   /usr/bin/connectivity-common-daemon
+  2169    283   2169   11,244      492    1,332    2,452   18,292   15,520    4,230    3,784    2,148        0        0        0    6,378   -1,000   /opt/usr/apps/org.tizen.ssoservice/bin/sso-service `zaybxcwdveuftgsh` __AUL_TARGET_UID__ KAAAAAEEAA
+   673      1    673   15,528    1,256      420    2,228   22,692   19,432    3,640    2,648    2,864        0        0        0    6,504   -1,000   /usr/bin/tvctx-manager /etc/tvctx-manager/appctx-config.json /etc/tvctx-manager/launcher
+   687      1    677    7,136      528    1,700    3,284   14,220   12,648    5,491    4,984    1,924        0        0        0    7,415   -1,000   /usr/bin/avocd -d
+  3298    283   3298   16,080    2,000    1,380    5,072   24,536   24,532    7,467    6,452       24        0        0        0    7,491      240   /opt/usr/apps/com.samsung.tv.p2a-service/bin/p2a-service `zaybxcwdveuftgsh` __APP_SVC_OP_TYPE__ UgA
+   713      1    713   15,496      636      744    3,820   22,748   20,696    5,515    4,564    2,168        0        0        0    7,683     -900   /usr/bin/common-daemon-basic-monitor
+   650      1    650    9,512    1,628    2,488    4,520   22,896   18,148    7,718    7,008      620        0        0        0    8,338   -1,000   /usr/bin/amd
+  1934      1   1934   15,256      544    1,304    2,996   24,316   20,100    5,288    4,300    3,308        0        0        0    8,596     -900   /usr/bin/settings-service
+   681      1    681    6,956      288    6,040      708   16,684   13,992    6,884    6,748    2,148        0        0        0    9,032   -1,000   /usr/bin/bt-service
+   928    283    928   16,716    1,264    1,992    4,660   27,532   24,632    7,598    6,652    1,512        0        0        0    9,110     -500   /opt/usr/apps/com.samsung.tizen.contextengine/bin/contextengine `zaybxcwdveuftgsh` __K_RPC_PORT NAA
+   634    283    634   15,784      616      304    2,704   24,568   19,408    4,713    3,008    4,188      268        0        0    9,169      420   /usr/apps/org.tizen.volume-app/bin/volume-app `zaybxcwdveuftgsh` __AUL_APPID__ MwAAAAEEAAAOAAAAX19B
+  1967   1925   1925    6,812      176    5,640    1,716   18,104   14,344    7,784    7,356    2,964        0        0        0   10,748     -900   /usr/apps/com.samsung.tizen.argot/bin/argot daemon
+   682      1    682   15,520      592    3,676    4,640   30,728   24,428    9,815    8,316    2,832        0        0        0   12,647     -900   /opt/usr/apps/com.samsung.tv.slive-daemon/bin/bms-service
+  1915      1   1915   19,428      748    3,208    4,924   31,680   28,308    9,843    8,132    3,792        0        0        0   13,635     -900   /bin/issue_report_agent
+  3044    283   3044   17,548      460    5,000    5,316   31,492   28,324   11,614   10,316    3,164      220        0        0   14,998      330   /usr/bin/aria-engine `zaybxcwdveuftgsh` --preload HwAAAAEEAAAKAAAALS1wcmVsb2FkAAUAAAB0cnVlAA== http
+   649      1    647   14,664      520    7,916    9,828   34,480   32,928   18,813   17,744    1,480        0        4        4   20,297   -1,000   /usr/bin/tvs-daemon
+   428    283    428   29,060    2,396    5,692   12,904   50,116   50,052   23,094   18,596    3,636    8,516       68       68   35,314   -1,000   /usr/apps/org.tizen.tv-viewer/bin/tv-viewer `zaybxcwdveuftgsh` cmd GQAAAAEEAAAEAAAAY21kAAUAAABpbml0
+  3182    283   3182   21,864    3,180    8,900   19,420   64,888   53,364   32,155   28,320    3,020    1,412        4        4   36,591      300   /usr/apps/org.tizen.menu/bin/org.tizen.menu.dll                                                    
+  1068    283   1068   20,296    1,388    8,156   25,648   70,344   55,488   35,438   33,804    4,120        0        0        0   39,558      270   /opt/usr/apps/com.samsung.tv.home.mainhub/bin/home-mainhub `zaybxcwdveuftgsh` __APP_SVC_OP_TYPE__ U
+   285      1      0   21,532      968    4,380    6,052   36,572   32,932   13,789   10,432    3,384    4,292   32,420   16,212   53,885   -1,000   /usr/bin/enlightenment
+   429    283    429   31,556    2,884   17,292   36,876   89,044   88,608   59,579   54,168    1,324   20,572   16,344    8,244   97,819      270   team:com.samsung.tv.native-home
+  2885    283   2885   28,184    1,624   25,284   39,724  115,756   94,816   69,280   65,008      992   27,152   16,216    8,108  113,640      360   /opt/usr/apps/org.tizen.netflix-app/bin/netflix-app `zaybxcwdveuftgsh` --preload HwAAAAEEAAAKAAAALS
+
+  TOTAL:    S(CODE)    S(DATA)    P(CODE)    P(DATA)        RSS        PSS        USS     GEMRSS     GEMPSS    GPU(DEVICE)       SWAP
+            800,916     46,016    143,600    279,712  1,270,244    475,973    423,312     65,056     32,640         62,432    107,740 
+
+################### System stats #####################
+                   MemTotal:  1076 MB ( 1,102,112 kB)
+                    MemFree:   296 MB (   303,352 kB)
+                   MemUsed*:   780 MB (   798,760 kB)
+               MemAvailable:   487 MB (   498,876 kB)
+                    Buffers:     1 MB (     1,068 kB)
+                     Cached:   209 MB (   214,204 kB)
+                 SwapCached:     3 MB (     3,516 kB)
+                     Active:   275 MB (   281,900 kB)
+                   Inactive:   198 MB (   203,456 kB)
+               Active(anon):   196 MB (   201,292 kB)
+             Inactive(anon):    77 MB (    79,148 kB)
+               Active(file):    78 MB (    80,608 kB)
+             Inactive(file):   121 MB (   124,308 kB)
+                Unevictable:     6 MB (     6,768 kB)
+                    Mlocked:     6 MB (     6,768 kB)
+                  HighTotal:   516 MB (   528,384 kB)
+                   HighFree:    90 MB (    92,560 kB)
+                   LowTotal:   560 MB (   573,728 kB)
+                    LowFree:   205 MB (   210,792 kB)
+                  SwapTotal:   699 MB (   716,116 kB)
+                   SwapFree:   593 MB (   607,640 kB)
+                      Dirty:     0 MB (       144 kB)
+                  Writeback:     0 MB (         0 kB)
+                  AnonPages:   268 MB (   274,540 kB)
+                     Mapped:   201 MB (   206,156 kB)
+                      Shmem:     4 MB (     4,820 kB)
+               KReclaimable:    17 MB (    17,544 kB)
+                       Slab:    70 MB (    72,680 kB)
+               SReclaimable:    17 MB (    17,544 kB)
+                 SUnreclaim:    53 MB (    55,136 kB)
+                KernelStack:     9 MB (    10,200 kB)
+                  PageTable:    14 MB (    14,916 kB)
+               NFS_Unstable:     0 MB (         0 kB)
+                     Bounce:     0 MB (         0 kB)
+               WritebackTmp:     0 MB (         0 kB)
+                CommitLimit:  1237 MB ( 1,267,172 kB)
+               Committed_AS:  6435 MB ( 6,590,296 kB)
+                     Percpu:     0 MB (       912 kB)
+               VmallocTotal:   424 MB (   434,176 kB)
+             VmallocUsedPhy:    50 MB (    51,576 kB)
+                                      ( ModulesUsedPhy   25764kB   VMallocPhy   15612kB KernelStackPhy   10200kB )
+                VmallocUsed:   175 MB (   179,916 kB)
+                                      (   vm_map_ram   12288kB      ioremap   94284kB      vmalloc   59564kB )
+                                      (  ModulesUsed   27112kB  VmallocUsed   31004kB  KernelStack    1448kB  VmallcoUsed   31004kB )
+                                      (         vmap    4524kB      usermap       8kB       vpages       0kB dma-coherent    6180kB   overlapped       8kB )
+        (Vmalloc RAM Usage):    15 MB (    15,612 kB)
+                 VMUnpurged:    82 MB (    84,904 kB)
+                  VMFreeing:     0 MB (         0 kB)
+                VmallocPeak:   261 MB (   267,916 kB)
+               VmallocChunk:   170 MB (   174,496 kB)
+               ModulesTotal:    28 MB (    28,672 kB)
+                ModulesUsed:    26 MB (    27,112 kB)
+               ModulesChunk:     0 MB (       268 kB)
+                ModulesPeak:    27 MB (    28,300 kB)
+                   CMATotal:   296 MB (   303,104 kB)
+                    CMAFree:    21 MB (    22,444 kB)
+                CMAUsed-DMA:     9 MB (     9,860 kB)
+               CMAUsed-USER:   264 MB (   270,800 kB)
+                      zram0:    26 MB (    27,516 kB) [ OrigDataSize 103896 kB ComprDataSize 24556 kB MemUsedTotal 27516 kB IncompressibleTotal 0 kB  ]
+              BGRecomp Total:     0 MB (         0 kB) [ OrigDataSize(Compressed) 0 kB RecomprDataSize 0 kB   SavedTotal 0 kB  ]
+                    GemTotal:    31 MB (    32,640 kB)
+	(Contiguous        :       8 kB)
+	(Non-contiguous    :  32,632 kB)
+                   GPUTotal:    60 MB (    62,432 kB)
+	   (GPU :   62,432 kB)
+ 
+######################################################
+########## Summarized Result (Values in MB) ##########
+                   MemTotal:  1076 MB ( 1,102,112 kB)
+                    MemUsed:   780 MB (   798,760 kB)
+                        PSS:   466 MB (   477,942 kB)
+           SWAP(Compressed):    26 MB (    27,516 kB)
+                   GemTotal:    31 MB (    32,640 kB)
+                   GPUTotal:    60 MB (    62,432 kB)
+                KernelTotal:   137 MB (   140,520 kB)
+              Vmalloc Other:    25 MB (    26,068 kB)
+                        DMA:     9 MB (     9,860 kB)
+                 Cached Mem:    12 MB (    12,632 kB)
+#######################################################
+End_time [620.9172]

@@ -1,0 +1,1 @@
+$ sdb -s 192.168.108.13:26101 shell 'for d in /sys/class/input/event*; do echo "$d" "$(cat "$d/device/name")" KEY=$(cat "$d/device/capabilities/key"); done'

@@ -68,3 +68,7 @@ v2.1.1-llvm 传输提交 79ed6d1bcd0a722323475eec45ef15400eec1a2f。65 个工作
 .25 的 A 正式启动 01 在 A 段暂停。采集器按 serial 尾号 25 进入 KantSU2e 校验，要求 807,608 kB。实测身份仍是 Step 0 的 X24UL / MT5873，1,101,936 kB。临时隔离已复原，未注入 HDMI1，0/3 有效，留待 PM 确认启用 X24UL 校验。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021g/REPORT.md)
 
 .25 X24UL 包装器提交 b1cb7ee1ab7fc22d9b0c8d0c55bb40f4c581b5a1，只读 dry 通过。A 从 attempt-02 续跑，原 attempt-01 按用户决定排除。attempt-02 在 B 段 P2 因 media-server 占单核 55.741% 停测，另有 default-actions-catalog 包版本变化、安装器 FAIL。两次 P1 通过，HDMI1 已确认，未跑 E。A 为 0/3 有效、1 次计数。输出隔离已复原。[A 最终报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021g/REPORT.md)
+
+## 0021g / v7.5 · .13 D
+
+D 的 attempt-02 已通过两次 P1 和 P2，USB 基线、HDMI1 和退出清理有收据，E 全部跑完。G 比对发现 default-actions-catalog 从 2.0.0 变为 1.12.6。安装器记录 START 在网络隔离前、FAIL 在隔离后，没有 SUCCESS，版本变化的完成时刻待 PM 复核。D 停在 0/3 有效、1 次计数，旧 attempt-01 排除。[D 最终报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021g/REPORT.md)

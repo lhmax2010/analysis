@@ -1,0 +1,64 @@
+0.87 authorized reboot 0afe6954-8295-4ef1-bf2e-58e3bad16830
+5.88 reboot transport Command '['sdb', '-s', '192.168.108.13:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+31.12 reconnected at 27.16 s 6a3ae565-6efb-4508-847c-25cefe50fc3c
+31.61 A-root verified UID 0; command output "Switched to 'root' account mode"
+39.97 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+47.48 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+48.26 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+120.05 A tuner passed at 116.09 s
+122.72 HDMI1 press and release at uptime 118.36 s on /dev/input/event1
+237.77 C233 target=233.00 drop=228.29 sample=233.8
+267.89 C263 target=263.00 drop=258.8 sample=263.92
+297.62 C293 target=293.00 drop=288.56 sample=293.66
+327.63 C323 target=323.00 drop=318.56 sample=323.67
+357.71 C353 target=353.00 drop=348.57 sample=353.75
+364.35 C360 target=360.00 drop=355.27 sample=360.39
+387.33 C383 target=383.00 drop=378.28 sample=383.37
+417.61 C413 target=413.00 drop=408.56 sample=413.65
+447.63 C443 target=443.00 drop=438.56 sample=443.67
+477.61 C473 target=473.00 drop=468.55 sample=473.65
+507.60 C503 target=503.00 drop=498.55 sample=503.64
+537.64 C533 target=533.00 drop=528.56 sample=533.67
+567.64 C563 target=563.00 drop=558.55 sample=563.68
+597.63 C593 target=593.00 drop=588.57 sample=593.67
+598.16 C rollups complete
+604.33 B600 target=600.00 drop=595.27 sample=600.37
+624.38 B620 target=620.00 drop=615.27 sample=620.42
+664.38 B660 target=660.00 drop=655.28 sample=660.41
+724.36 B720 target=720.00 drop=715.29 sample=720.4
+784.37 B780 target=780.00 drop=775.28 sample=780.4
+844.38 B840 target=840.00 drop=835.27 sample=840.41
+845.68 B complete
+862.09 D complete
+944.56 E-coremark1 wall=11.12s rates={'coremark_iterations_s': 5034.160374}
+986.22 E-coremark2 wall=11.02s rates={'coremark_iterations_s': 5083.053463}
+1027.92 E-coremark3 wall=11.11s rates={'coremark_iterations_s': 5041.86549}
+1064.93 E-dhry1 wall=6.29s rates={'dhrystones_s_adjusted': 5509628.0, 'dhry_wall_runs_s': 5276629.570747248}
+1101.67 E-dhry2 wall=6.11s rates={'dhrystones_s_adjusted': 5509628.0, 'dhry_wall_runs_s': 5432078.559738223}
+1138.55 E-dhry3 wall=6.30s rates={'dhrystones_s_adjusted': 5505972.5, 'dhry_wall_runs_s': 5268253.9682540065}
+1174.68 E-whet1 wall=5.67s rates={'whetstone_mwips': 2544.4}
+1210.80 E-whet2 wall=5.53s rates={'whetstone_mwips': 2610.8}
+1247.03 E-whet3 wall=5.65s rates={'whetstone_mwips': 2556.4}
+1280.86 E-micro1 wall=3.25s rates={'getpid_ns': 227.98075, 'pipe_switch_us': 12.97803, 'fork_exit_wait_us': 478.299332, 'faults_per_s': 210164.897734, 'read_MB_per_s': 727.626427}
+1315.04 E-micro2 wall=3.60s rates={'getpid_ns': 218.533083, 'pipe_switch_us': 13.499569, 'fork_exit_wait_us': 464.572168, 'faults_per_s': 225364.511692, 'read_MB_per_s': 697.09342}
+1348.84 E-micro3 wall=3.23s rates={'getpid_ns': 224.71925, 'pipe_switch_us': 12.746548, 'fork_exit_wait_us': 439.408334, 'faults_per_s': 213034.447113, 'read_MB_per_s': 714.515952}
+1382.61 E-micro4 wall=3.19s rates={'getpid_ns': 224.8515, 'pipe_switch_us': 12.532994, 'fork_exit_wait_us': 469.025, 'faults_per_s': 224698.193462, 'read_MB_per_s': 718.029681}
+1418.80 E-micro5 wall=3.30s rates={'getpid_ns': 214.965499, 'pipe_switch_us': 12.724111, 'fork_exit_wait_us': 540.177168, 'faults_per_s': 197212.258359, 'read_MB_per_s': 703.561522}
+1418.80 E complete
+1430.34 INVALID system changed during boot or measurement
+1430.34 INVALID failed unit list changed
+1430.63 G complete
+1431.72 INVALID G or collector checks flagged this boot; see issues.txt
+1432.69 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+1432.83 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+1432.97 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/measure.py", line 182, in <module>
+    main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021g/measure.py", line 175, in main
+    kit.main()
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py", line 232, in main
+    measure(run)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py", line 184, in measure
+    raise RuntimeError('G or collector checks flagged this boot; see issues.txt')
+RuntimeError: G or collector checks flagged this boot; see issues.txt
