@@ -166,7 +166,7 @@ def exit_app(board, run, boot):
     (run/'exit-command.txt').write_text(board.shell(f'app_launcher -t {APP}'))
     deadline = time.monotonic()+35
     while time.monotonic() < deadline:
-        raw = board.shell(SOURCE_READ + '\nul_window get_focused_pid; ps -e -o pid,comm')
+        raw = board.shell(SOURCE_READ + '\naul_window get_focused_pid; ps -e -o pid,comm')
         rows = raw.splitlines()
         players = [line for line in rows if re.search(r'(?i)^\s*\d+\s+cobalt', line)]
         home = [line for line in rows if re.search(r'(?i)^\s*\d+\s+\S*native-home', line)]
