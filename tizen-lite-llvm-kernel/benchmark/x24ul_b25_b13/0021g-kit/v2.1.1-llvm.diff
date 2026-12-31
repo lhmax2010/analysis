@@ -1,0 +1,166 @@
+--- a/collect.py
++++ b/collect.py
+@@ -6,6 +6,7 @@
+ from pathlib import Path
+ import re
+ import subprocess as sp
++import tempfile
+ import time
+ 
+ SERIAL = '192.168.108.26:26101'
+@@ -44,10 +45,42 @@
+     return text
+ 
+ 
++SHELL_LIMIT_BYTES = 900
++SHELL_REPLY = ' | gzip -1 | base64 -w 0'
++PUSH_DIR = '/root/lite0015-sdb.'
++
++
++def shell_request(payload):
++    """Choose an inline request only if it fits the SDB service budget."""
++    enc = base64.b64encode(payload).decode('ascii')
++    plain = 'printf %s '+enc+' | base64 -d | sh'+SHELL_REPLY
++    if len(plain.encode()) <= SHELL_LIMIT_BYTES:
++        return plain
++    enc = base64.b64encode(gzip.compress(payload, mtime=0)).decode('ascii')
++    packed = 'printf %s '+enc+' | base64 -d | gzip -dc | sh'+SHELL_REPLY
++    return packed if len(packed.encode()) <= SHELL_LIMIT_BYTES else None
++
++
++def push_shell(payload, timeout):
++    """Run the original stdin script from a private, per-call kit directory."""
++    target = sh('umask 077; mktemp -d '+PUSH_DIR+'XXXXXXXX', timeout).strip()
++    if not re.fullmatch(re.escape(PUSH_DIR)+r'[A-Za-z0-9]{8}', target):
++        raise RuntimeError('Unexpected SDB script staging directory')
++    remote = target+'/request.sh'
++    try:
++        with tempfile.TemporaryDirectory(prefix='.lite0015-sdb-', dir=Path.cwd()) as work:
++            script = Path(work)/'request.sh'
++            script.write_bytes(payload)
++            local(SDB+['push', str(script), remote], timeout)
++            return local(SDB+['shell', 'sh < '+remote+SHELL_REPLY], timeout)
++    finally:
++        sh('rm -f -- '+remote+' && rmdir -- '+target, timeout)
++
++
+ def sh(cmd, timeout=20):
+-    payload = '(\n'+cmd+'\n) 2>&1; r=$?; echo; echo STATUS=$r'
+-    enc = base64.b64encode(payload.encode()).decode()
+-    reply = local(SDB+['shell', 'printf %s '+enc+' | base64 -d | sh | gzip -1 | base64 -w 0'], timeout)
++    payload = ('(\n'+cmd+'\n) 2>&1; r=$?; echo; echo STATUS=$r').encode()
++    request = shell_request(payload)
++    reply = push_shell(payload, timeout) if request is None else local(SDB+['shell', request], timeout)
+     try:
+         decoded = gzip.decompress(base64.b64decode(reply.strip(), validate=True)).decode(errors='replace')
+     except Exception as error:
+--- /dev/null
++++ b/test_shell_transport.py
+@@ -0,0 +1,107 @@
++"""Workstation tests for the v2.1.1-llvm SDB transport."""
++import base64
++import gzip
++from pathlib import Path
++import random
++import string
++import unittest
++from unittest.mock import patch
++
++import collect
++
++
++def legacy(payload):
++    return ('printf %s '+base64.b64encode(payload).decode('ascii')
++            +' | base64 -d | sh | gzip -1 | base64 -w 0')
++
++
++def unpack(request):
++    fields = request.split()
++    body = base64.b64decode(fields[2], validate=True)
++    return gzip.decompress(body) if ' | gzip -dc | ' in request else body
++
++
++def reply(text):
++    return base64.b64encode(gzip.compress(text.encode(), mtime=0)).decode('ascii')
++
++
++class ShellTransport(unittest.TestCase):
++    def test_short_request_matches_legacy_at_boundary(self):
++        payload = b'X'
++        while len(legacy(payload+b'X').encode()) <= 900:
++            payload += b'X'
++        self.assertEqual(collect.shell_request(payload), legacy(payload))
++        self.assertGreater(len(legacy(payload+b'X').encode()), 900)
++        self.assertIn(' | gzip -dc | ', collect.shell_request(payload+b'X'))
++
++    def test_compressed_round_trip(self):
++        payload = ('printf %s "汉字 %s $HOME \\n"\n'*90).encode()
++        request = collect.shell_request(payload)
++        self.assertGreater(len(legacy(payload).encode()), 900)
++        self.assertLessEqual(len(request.encode()), 900)
++        self.assertIn(' | gzip -dc | ', request)
++        self.assertEqual(unpack(request), payload)
++
++    def test_short_shell_reply_is_unchanged(self):
++        with patch('collect.local', return_value=reply('out\nSTATUS=0\n')) as local:
++            self.assertEqual(collect.sh('printf out', 7), 'out')
++            local.assert_called_once_with(collect.SDB+['shell', legacy(b'(\nprintf out\n) 2>&1; r=$?; echo; echo STATUS=$r')], 7)
++
++    def exercise_push(self, failure=None):
++        cmd = '# '+''.join(random.Random(45).choices(string.ascii_letters+string.digits, k=2500))
++        payload = ('(\n'+cmd+'\n) 2>&1; r=$?; echo; echo STATUS=$r').encode()
++        self.assertIsNone(collect.shell_request(payload))
++        target = collect.PUSH_DIR+'a1b2c3d4'
++        remote = target+'/request.sh'
++        calls = []
++        staged = None
++
++        def local(argv, timeout):
++            nonlocal staged
++            self.assertEqual(argv[:3], collect.SDB)
++            self.assertEqual(timeout, 7)
++            if argv[3] == 'push':
++                calls.append('push')
++                staged = Path(argv[4])
++                self.assertEqual(staged.read_bytes(), payload)
++                self.assertEqual(argv[5], remote)
++                if failure == 'push':
++                    raise RuntimeError('push failed')
++                return 'pushed'
++            request = argv[4]
++            self.assertLessEqual(len(request.encode()), 900)
++            if request.startswith('sh < '):
++                calls.append('execute')
++                self.assertEqual(request, 'sh < '+remote+collect.SHELL_REPLY)
++                if failure == 'execute':
++                    raise RuntimeError('execute failed')
++                return reply('out\nSTATUS=0\n')
++            script = unpack(request).decode()
++            if 'mktemp -d ' in script:
++                calls.append('allocate')
++                return reply(target+'\nSTATUS=0\n')
++            self.assertIn('rm -f -- '+remote+' && rmdir -- '+target, script)
++            calls.append('cleanup')
++            return reply('\nSTATUS=0\n')
++
++        with patch('collect.local',side_effect=local):
++            if failure:
++                with self.assertRaisesRegex(RuntimeError, failure+' failed'):
++                    collect.sh(cmd, 7)
++            else:
++                self.assertEqual(collect.sh(cmd, 7), 'out')
++        self.assertEqual(calls, ['allocate', 'push', *([] if failure == 'push' else ['execute']), 'cleanup'])
++        self.assertFalse(staged.exists())
++
++    def test_push_is_byte_exact_and_cleans_up(self):
++        self.exercise_push()
++
++    def test_push_error_cleans_up(self):
++        self.exercise_push('push')
++
++    def test_execute_error_cleans_up(self):
++        self.exercise_push('execute')
++
++
++if __name__ == '__main__':
++    unittest.main()

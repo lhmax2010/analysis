@@ -1,0 +1,42 @@
+test_counters (test_kit.Tests) ... ok
+test_firewall_undo (test_kit.Tests) ... ok
+test_missing_rollup (test_kit.Tests) ... ok
+test_no_invalid_coremark (test_kit.Tests) ... ok
+test_other_metrics (test_kit.Tests) ... ok
+test_rollup (test_kit.Tests) ... ok
+test_same_binary_timebase (test_kit.Tests) ... ok
+test_time_receipts (test_kit.Tests) ... ok
+test_unexpected_sdb_peer (test_kit.Tests) ... ok
+test_unsupported_isolation (test_kit.Tests) ... ok
+test_vd (test_kit.Tests) ... ok
+test_deadline_while_worker_is_still_filling (test_memhold.MemholdTests) ... ok
+test_floor_abort_before_allocating_with_forced_threshold (test_memhold.MemholdTests) ... ok
+test_floor_abort_during_hold (test_memhold.MemholdTests) ... ok
+test_heartbeat_stops_hold (test_memhold.MemholdTests) ... ok
+test_interrupt_releases (test_memhold.MemholdTests) ... ok
+test_logs_and_process_disappearance_with_pid_reuse (test_memhold.MemholdTests) ... ok
+test_missing_heartbeat_fails_safe (test_memhold.MemholdTests) ... ok
+test_partial_step_and_constant_hold (test_memhold.MemholdTests) ... ok
+test_planning_and_distinct_pages (test_memhold.MemholdTests) ... ok
+test_term_releases (test_memhold.MemholdTests) ... ok
+test_dpm_before_or_between_owned_rules_is_blocking (test_output_jumps.OutputJumpTests) ... ok
+test_dpm_out_of_order_at_restore_is_recorded_and_cleanup_proceeds (test_output_jumps.OutputJumpTests) ... ok
+test_guard_audits_both_ip_versions_even_when_ipv6_is_absent (test_output_jumps.OutputJumpTests) ... ok
+test_leftover_collector_rule_is_blocking (test_output_jumps.OutputJumpTests) ... ok
+test_only_exact_dpm_differences_are_review_only (test_output_jumps.OutputJumpTests) ... ok
+test_option_off_preserves_the_original_behavior (test_output_jumps.OutputJumpTests) ... ok
+test_order_checks_apply_to_all_active_receipts (test_output_jumps.OutputJumpTests) ... ok
+test_unrelated_change_is_blocking (test_output_jumps.OutputJumpTests) ... ok
+test_exports_c1_tables_and_preserves_existing_memory_columns (test_render_c1.C1Export) ... ok
+test_memmetric_uses_adjacent_mem_and_default_vd_only (test_render_c1.C1Export) ... ok
+test_compressed_round_trip (test_shell_transport.ShellTransport) ... ok
+test_execute_error_cleans_up (test_shell_transport.ShellTransport) ... ok
+test_push_error_cleans_up (test_shell_transport.ShellTransport) ... ok
+test_push_is_byte_exact_and_cleans_up (test_shell_transport.ShellTransport) ... ok
+test_short_request_matches_legacy_at_boundary (test_shell_transport.ShellTransport) ... ok
+test_short_shell_reply_is_unchanged (test_shell_transport.ShellTransport) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 8.467s
+
+OK
