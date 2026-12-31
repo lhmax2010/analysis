@@ -1,5 +1,7 @@
 # 0021g · A / .25
 
+> **旧 USB 基线，作废。** 原始收据和原判定留档。v7.7 从拔盘后的[新 USB 基线](../../USB-BASELINE-v7.7/README.md)从零计数；旧 attempt-03 在旧基线的原判定仍是 media-server 超阈值、无效且计数。
+
 ## BUILD / IMAGES
 
 - T-X24ULJAKUC-0101-PERF-202612310518，Product 20261231.3，Linux 6.12.60，A1503LMG，Clang 和 LLD 22.1.8，x82 内核时间 15:50:49 UTC。OBS 1225.1 Base，utpa2k 修复 CL 14613380。

@@ -84,3 +84,11 @@ B 段 P2 首样为 541.51 s，比冻结窗口晚 0.01 s。没有非豁免进程�
 ### .25 A · attempt-03
 
 B/E P2 的 media-server 为单核 62.576% / 46.361%，本镜像累计第 2 次。G 已读取 PID 1526 的 8 条线程记录；ms_storage 的累计 CPU 是 417.488 s。采样的输入状态为 HDMI1，未观察到 TV Plus 前台切换或活跃解码器。B 首样另晚于冻结窗口 0.25 s，按其他 P2 失败规则暂停，累计 0/3 有效、2 次计数。catalog 本次无 START 或 FAIL。临时规则和目录已清理。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021h/REPORT.md)
+
+## 0021i / v7.7 · P2 容差、计数和 USB 基线
+
+v2.1.2-llvm 加入 --p2-start-slack，默认 0。本轮两块板指定 3.5 s，B 首样合法区间为 540.00–545.00 s，E 以自己的板上取样起点计算。70 个工作站测试通过。[变更、测试和哈希](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021i-kit/README.md)
+
+D attempt-03 按工具原因不计数，D 保留 1/3。续测前 .13 的 Kingston 未枚举；同一 boot 的内核日志 1272.431727 s 有原设备在 USB 1-2 断开。恢复并核实原 Kingston 基线前暂停 D。[预检](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021i/usb-preflight/README.md)
+
+.25 已核实 Samsung U 盘拔掉，A 旧 USB 基线的历史报告保留。本轮新基线从零开始，有效、计数和物理启动都重新计算。[.25 新 USB 基线](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/USB-BASELINE-v7.7/README.md)

@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import math
 from ipaddress import IPv4Address
 import json
 from pathlib import Path
@@ -144,6 +145,8 @@ def measure(run):
     select_hdmi1(run)
     netflix_presence(run, 'A')
     p2_options = dict(record_netflix=True, p2_exempt=run.args.p2_exempt)
+    if run.args.p2_start_slack:
+        p2_options['start_slack'] = run.args.p2_start_slack
     with ThreadPoolExecutor(max_workers=1) as pool:
         run.memory_cpu = pool.submit(p2, run, 'B', 540, read_state, False, **p2_options)
         try:
@@ -185,6 +188,16 @@ def measure(run):
     run.save('F-status', 'No attended playback confirmation on this boot.\n')
 
 
+def nonnegative_seconds(text):
+    try:
+        seconds = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError('expected nonnegative finite seconds') from None
+    if not math.isfinite(seconds) or seconds < 0:
+        raise argparse.ArgumentTypeError('expected nonnegative finite seconds')
+    return seconds
+
+
 def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--serial', required=True)
@@ -196,6 +209,8 @@ def parse_args(argv=None):
     ap.add_argument('--max-attempts', type=int, choices=range(1, 9), default=5,
                     help='Maximum physical attempt folders (default: 5)')
     ap.add_argument('--p2-exempt', choices=['netflix-app'])
+    ap.add_argument('--p2-start-slack', type=nonnegative_seconds, default=0,
+                    help='Additional P2 opening allowance in seconds (default: 0)')
     return ap.parse_args(argv)
 
 

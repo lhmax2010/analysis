@@ -395,9 +395,13 @@ def bms_cpu(summary):
     return 0.0 if 't0=absent | t1=absent' in row else None
 
 
-def p2(run, stage, start=None, observe_tv=None, enforce=True, *, record_netflix=False, p2_exempt=None):
+def p2(run, stage, start=None, observe_tv=None, enforce=True, *,
+       record_netflix=False, p2_exempt=None, start_slack=0):
     if start is not None:
         run.wait(start)
+    # E has no fixed uptime in the original procedure. When slack is selected,
+    # use its own board-clock opening target immediately before the scan.
+    opening = start if start is not None else run.state()[1] if start_slack else None
     t_start = time.monotonic()
     command = EXE_SCAN + P2_READ + '\nscan_executables p2\n' if record_netflix else P2_READ
     first = sh(command, 25)
@@ -408,12 +412,16 @@ def p2(run, stage, start=None, observe_tv=None, enforce=True, *, record_netflix=
     last = sh(command, 25)
     run.save(stage + '-P2-t1', last)
     okay, summary = evaluate_p2(first, last, run.boot, p2_exempt)
-    if start is not None:
+    if opening is not None:
         row = next(line for line in first.splitlines() if line.startswith('UPTIME|'))
         actual = float(row.split('|', 1)[1].split()[0])
-        if not start <= actual <= start + 1.5:
+        limit = opening + 1.5 + start_slack
+        if start_slack:
+            run.save(stage + '-P2-opening',
+                     f'target_s={opening:.2f} latest_s={limit:.2f} actual_s={actual:.2f} slack_s={start_slack:g}\n')
+        if not opening <= actual <= limit:
             okay = False
-            summary = 'FAIL\n' + summary.split('\n', 1)[1] + f'P2 started outside the {start:.0f} s slot\n'
+            summary = 'FAIL\n' + summary.split('\n', 1)[1] + f'P2 started outside the {opening:.0f} s slot\n'
     run.save(stage + '-P2', summary)
     if observe_tv:
         observe_tv(run, stage + '-P2-t1')

@@ -7,13 +7,13 @@
 
 ## 启动判定
 
-**1/3 有效，2 次计数，3 次物理启动。media-server P2 累计 0 次。** STOP: P1 or P2 failed; E skipped。CSSP 基线 127.26.12241。
+**v7.7 复核：1/3 有效，1 次计数，3 次物理启动。media-server P2 累计 0 次。**CSSP 基线 127.26.12241。
 
 | 启动 | 计数 | 有效 | P1 A/E | P2 B/E | CSSP A/G | CSAccount A/G | 判定 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [attempt-01](../0021g/attempt-01) | False | False | PASS / missing | missing / missing | 127.26.12241 / 未验证 | 127.26.12281 / 未验证 | exclude: v2.1 SDB request length (v7.5) |
 | [attempt-02](../0021g/attempt-02) | True | True | PASS / PASS | PASS / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | valid: PM v7.6 catalog-only adjudication |
-| [attempt-03](attempt-03) | True | False | PASS / PASS | FAIL / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | STOP: P1 or P2 failed; E skipped |
+| [attempt-03](attempt-03) | False | False | PASS / PASS | FAIL / PASS | 127.26.12241 / 127.26.12241 | 127.26.12281 / 127.26.12281 | v7.7 工具原因，不计数；原始 E 跳过，无有效结果 |
 
 ## Catalog 更新失败
 
@@ -58,4 +58,4 @@
 
 ## attempt-03 暂停依据
 
-两次 P1 和 E 的 P2 均通过。B 段没有超过 10% 的非豁免进程，Netflix 按可执行文件身份豁免。该窗口首样实际是 541.51 s，超过固定 540.00–541.50 s 窗口 0.01 s，因此 B 的 P2 失败，E 跑分跳过。原因是采样时刻，catalog 本次没有 START 或 FAIL，A/G 包清单一致。该次计数且无效，沿用其他 P2 失败的停止规则，D 保留 attempt-02 的 **1/3 有效**。临时隔离规则和 /root/lite0015 已清理。[B P2 原文](attempt-03/B-P2.txt) · [首样时钟](attempt-03/B-P2-t0.txt.gz) · [G 退出收据](attempt-03/G-postflight.txt)
+两次 P1 和 E 的 P2 均通过。B 段没有超过 10% 的非豁免进程，Netflix 按可执行文件身份豁免。该窗口首样实际是 541.51 s，超过固定 540.00–541.50 s 窗口 0.01 s，因此 B 的 P2 失败，E 跑分跳过。原因是采样时刻，catalog 本次没有 START 或 FAIL，A/G 包清单一致。PM 按 v7.7 将该次归为工具原因，不计数；E 未跑，不能转为有效。D 保留 attempt-02 的 **1/3 有效**。临时隔离规则和 /root/lite0015 已清理。[B P2 原文](attempt-03/B-P2.txt) · [首样时钟](attempt-03/B-P2-t0.txt.gz) · [G 退出收据](attempt-03/G-postflight.txt)

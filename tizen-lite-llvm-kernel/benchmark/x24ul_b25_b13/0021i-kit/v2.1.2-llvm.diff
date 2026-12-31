@@ -1,0 +1,153 @@
+diff --git a/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py b/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py
+index 7b6c3a4..8ec4867 100644
+--- a/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py
++++ b/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/collect_u11.py
+@@ -2,6 +2,7 @@
+ import argparse
+ from concurrent.futures import ThreadPoolExecutor
+ import hashlib
++import math
+ from ipaddress import IPv4Address
+ import json
+ from pathlib import Path
+@@ -144,6 +145,8 @@ def measure(run):
+     select_hdmi1(run)
+     netflix_presence(run, 'A')
+     p2_options = dict(record_netflix=True, p2_exempt=run.args.p2_exempt)
++    if run.args.p2_start_slack:
++        p2_options['start_slack'] = run.args.p2_start_slack
+     with ThreadPoolExecutor(max_workers=1) as pool:
+         run.memory_cpu = pool.submit(p2, run, 'B', 540, read_state, False, **p2_options)
+         try:
+@@ -185,6 +188,16 @@ def measure(run):
+     run.save('F-status', 'No attended playback confirmation on this boot.\n')
+ 
+ 
++def nonnegative_seconds(text):
++    try:
++        seconds = float(text)
++    except ValueError:
++        raise argparse.ArgumentTypeError('expected nonnegative finite seconds') from None
++    if not math.isfinite(seconds) or seconds < 0:
++        raise argparse.ArgumentTypeError('expected nonnegative finite seconds')
++    return seconds
++
++
+ def parse_args(argv=None):
+     ap = argparse.ArgumentParser()
+     ap.add_argument('--serial', required=True)
+@@ -196,6 +209,8 @@ def parse_args(argv=None):
+     ap.add_argument('--max-attempts', type=int, choices=range(1, 9), default=5,
+                     help='Maximum physical attempt folders (default: 5)')
+     ap.add_argument('--p2-exempt', choices=['netflix-app'])
++    ap.add_argument('--p2-start-slack', type=nonnegative_seconds, default=0,
++                    help='Additional P2 opening allowance in seconds (default: 0)')
+     return ap.parse_args(argv)
+ 
+ 
+diff --git a/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/fixed_state.py b/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/fixed_state.py
+index bf01fe7..d40d7ec 100644
+--- a/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/fixed_state.py
++++ b/tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/round/fixed_state.py
+@@ -395,9 +395,13 @@ def bms_cpu(summary):
+     return 0.0 if 't0=absent | t1=absent' in row else None
+ 
+ 
+-def p2(run, stage, start=None, observe_tv=None, enforce=True, *, record_netflix=False, p2_exempt=None):
++def p2(run, stage, start=None, observe_tv=None, enforce=True, *,
++       record_netflix=False, p2_exempt=None, start_slack=0):
+     if start is not None:
+         run.wait(start)
++    # E has no fixed uptime in the original procedure. When slack is selected,
++    # use its own board-clock opening target immediately before the scan.
++    opening = start if start is not None else run.state()[1] if start_slack else None
+     t_start = time.monotonic()
+     command = EXE_SCAN + P2_READ + '\nscan_executables p2\n' if record_netflix else P2_READ
+     first = sh(command, 25)
+@@ -408,12 +412,16 @@ def p2(run, stage, start=None, observe_tv=None, enforce=True, *, record_netflix=
+     last = sh(command, 25)
+     run.save(stage + '-P2-t1', last)
+     okay, summary = evaluate_p2(first, last, run.boot, p2_exempt)
+-    if start is not None:
++    if opening is not None:
+         row = next(line for line in first.splitlines() if line.startswith('UPTIME|'))
+         actual = float(row.split('|', 1)[1].split()[0])
+-        if not start <= actual <= start + 1.5:
++        limit = opening + 1.5 + start_slack
++        if start_slack:
++            run.save(stage + '-P2-opening',
++                     f'target_s={opening:.2f} latest_s={limit:.2f} actual_s={actual:.2f} slack_s={start_slack:g}\n')
++        if not opening <= actual <= limit:
+             okay = False
+-            summary = 'FAIL\n' + summary.split('\n', 1)[1] + f'P2 started outside the {start:.0f} s slot\n'
++            summary = 'FAIL\n' + summary.split('\n', 1)[1] + f'P2 started outside the {opening:.0f} s slot\n'
+     run.save(stage + '-P2', summary)
+     if observe_tv:
+         observe_tv(run, stage + '-P2-t1')
+--- /dev/null
++++ b/round/test_p2_start_slack.py
+@@ -0,0 +1,64 @@
++"""Exercise the P2 opening allowance without changed CPU or duration criteria."""
++import unittest
++from unittest.mock import Mock, patch
++
++from collect_u11 import parse_args
++from fixed_state import p2
++
++
++class P2Opening(unittest.TestCase):
++    def run_window(self, actual, slack=0, start=540, stage='B', cpu_ok=True):
++        run = Mock()
++        run.boot = 'boot'
++        run.state.return_value = ('boot', 861.25, '')
++        raw = f'UPTIME|{actual} 0\n'
++        summary = ('PASS' if cpu_ok else 'FAIL')+'\nCPU result\n'
++        with patch('fixed_state.sh', side_effect=[raw, raw]), \
++                patch('fixed_state.evaluate_p2', return_value=(cpu_ok, summary)) as evaluate, \
++                patch('fixed_state.time.monotonic', side_effect=[1.0, 2.0]), \
++                patch('fixed_state.time.sleep') as sleep:
++            result = p2(run, stage, start, enforce=False, start_slack=slack)
++        evaluate.assert_called_once_with(raw, raw, 'boot', None)
++        sleep.assert_called_once_with(59.0)
++        saved = {call.args[0]:call.args[1] for call in run.save.call_args_list}
++        return result[0], saved, run
++
++    def test_b_boundaries(self):
++        for point,okay in [(539.99,False),(540,True),(541.51,True),(544.99,True),(545,True),(545.01,False)]:
++            with self.subTest(point=point):
++                result,saved,run=self.run_window(point,3.5)
++                self.assertEqual(result,okay)
++                self.assertIn(f'actual_s={point:.2f}',saved['B-P2-opening'])
++                run.wait.assert_called_once_with(540)
++                run.state.assert_not_called()
++
++    def test_zero_slack_preserves_the_original_b_and_e_behavior(self):
++        self.assertTrue(self.run_window(541.5)[0])
++        result,saved,run=self.run_window(541.51)
++        self.assertFalse(result)
++        self.assertNotIn('B-P2-opening',saved)
++        self.assertIn('P2 started outside the 540 s slot',saved['B-P2'])
++        result,saved,run=self.run_window(999,stage='E',start=None)
++        self.assertTrue(result)
++        self.assertNotIn('E-P2-opening',saved)
++        run.state.assert_not_called()
++
++    def test_e_uses_its_own_target_when_slack_is_selected(self):
++        for point,okay in [(866.24,True),(866.26,False)]:
++            result,saved,run=self.run_window(point,3.5,start=None,stage='E')
++            self.assertEqual(result,okay)
++            self.assertIn('target_s=861.25 latest_s=866.25',saved['E-P2-opening'])
++            run.state.assert_called_once_with()
++            run.wait.assert_not_called()
++
++    def test_slack_does_not_override_cpu_failure(self):
++        self.assertFalse(self.run_window(541.51,3.5,cpu_ok=False)[0])
++
++    def test_cli_default_and_explicit_allowance(self):
++        args=['--serial','192.168.108.13:26101','--expected-build','image']
++        self.assertEqual(parse_args(args).p2_start_slack,0)
++        self.assertEqual(parse_args(args+['--p2-start-slack','3.5']).p2_start_slack,3.5)
++
++
++if __name__=='__main__':
++    unittest.main()
