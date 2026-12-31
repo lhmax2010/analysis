@@ -1,0 +1,66 @@
+MEM_UPTIME|4172.87 6145.72
+VD_MEMPS_TOTAL
+  TOTAL:       CODE       DATA        RSS        PSS        USS     GEMRSS        GPU       SWAP
+            754,140    288,132  1,042,272    386,054    355,244     65,056     69,884    277,276 
+MEMINFO
+MemTotal:        1101936 kB
+MemFree:          339904 kB
+MemAvailable:     466384 kB
+Buffers:             108 kB
+Cached:           142728 kB
+SwapCached:         4984 kB
+Active:           279684 kB
+Inactive:         107832 kB
+Active(anon):     219192 kB
+Inactive(anon):    33112 kB
+Active(file):      60492 kB
+Inactive(file):    74720 kB
+Unevictable:        6756 kB
+Mlocked:            6756 kB
+HighTotal:        528384 kB
+HighFree:          94628 kB
+LowTotal:         573552 kB
+LowFree:          245276 kB
+SwapTotal:        715992 kB
+SwapFree:         444236 kB
+Dirty:                24 kB
+Writeback:           100 kB
+AnonPages:        250820 kB
+Mapped:           139472 kB
+Shmem:              2300 kB
+Shmem_swapped:      7872 kB
+KReclaimable:      18204 kB
+Slab:              76280 kB
+SReclaimable:      18204 kB
+SUnreclaim:        58076 kB
+KernelStack:       10328 kB
+PageTables:        15400 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1266960 kB
+Committed_AS:    6908704 kB
+Percpu:              944 kB
+CmaTotal:         303104 kB
+CmaFree:           12056 kB
+CmaUsed-DMA:        9860 kB
+CmaUsed-USER:     281188 kB
+zram0: 260108 kB OrigDataSize, 79292 kB ComprDataSize, 82804 kB MemUsedTotal
+BG_Merge: 634 kB Saved
+TOP
+top - 04:00:01 up  1:09,  0 user,  load average: 31.05, 31.72, 32.14
+Tasks: 342 total,   1 running, 341 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  37.8/26.7   64[||||||||    ]   %Cpu1  :  20.0/48.9   69[||||||||    ] 
+%Cpu2  :  25.0/31.2   56[|||||||     ]   %Cpu3  :  41.9/25.6   67[||||||||    ] 
+GiB Mem : 57.9/1.1      [            ]   GiB Swap: 38.0/0.7      [            ] 
+
+  PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ S COMMAND
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I [kworker/R-kvfre+
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-k+
+    1 root       0 -20   25.5m   5.2m   0.0   0.5   0:22.62 S /usr/lib/systemd+
+  204 root      20   0   11.1m   1.9m   0.0   0.2   0:00.98 D  `- /prd/usr/bin+
+  205 cynara    20   0   14.0m   5.7m   0.0   0.5   0:11.62 S  `- /usr/bin/cyn+
+  235 buxton    20   0   50.6m   5.6m   0.0   0.5   0:18.15 S  `- /usr/sbin/bu+
+  237 buxton    20   0   41.3m   3.6m   0.0   0.3   0:01.99 S  `- /prd/usr/bin+
+  238 root      20   0  238.8m  19.5m   7.1   1.8   7:58.55 S  `- /usr/bin/enl+

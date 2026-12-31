@@ -1,0 +1,22 @@
+MEM_UPTIME|4805.98 7577.14
+VD_MEMPS_TOTAL
+  TOTAL:       CODE       DATA        RSS        PSS        USS     GEMRSS        GPU       SWAP
+            630,020    408,900  1,038,920    491,790    463,820     65,012     81,852    323,736 
+MEMINFO
+MemAvailable:     245444 kB
+TOP
+top - 04:10:35 up  1:20,  0 user,  load average: 38.35, 35.10, 33.12
+Tasks: 336 total,   5 running, 331 sleeping,   0 stopped,   0 zombie
+%Cpu0  :  68.0/30.1   98[||||||||||||]   %Cpu1  :  52.9/44.2   97[||||||||||| ] 
+%Cpu2  :  55.2/38.1   93[||||||||||||]   %Cpu3  :  20.4/75.9   96[||||||||||| ] 
+GiB Mem : 76.3/1.1      [            ]   GiB Swap: 44.5/0.7      [            ] 
+
+  PID USER      PR  NI    VIRT    RES  %CPU  %MEM     TIME+ S COMMAND
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I [kworker/R-kvfre+
+    4 root       0 -20    0.0m   0.0m   0.0   0.0   0:00.00 I  `- [kworker/R-k+
+    1 root       0 -20   25.5m   4.4m   0.0   0.4   0:24.04 S /usr/lib/systemd+
+  204 root      20   0   11.1m   1.9m   0.0   0.2   0:01.15 D  `- /prd/usr/bin+
+  205 cynara    20   0   14.0m   5.6m   0.0   0.5   0:12.79 S  `- /usr/bin/cyn+
+  235 buxton    20   0   50.6m   5.4m   0.0   0.5   0:21.88 S  `- /usr/sbin/bu+
+  237 buxton    20   0   41.3m   3.6m   0.0   0.3   0:02.27 S  `- /prd/usr/bin+
+  238 root      20   0  247.5m  23.7m   3.0   2.2   8:56.10 S  `- /usr/bin/enl+

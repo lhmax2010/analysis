@@ -106,3 +106,7 @@ D attempt-03 按工具原因不计数，D 保留 1/3。续测前 .13 的 Kingsto
 ### .13 D · 已收尾
 
 用同一视频采得 300 秒内的全部 10 个点。内核 VDEC 核实 3840×2160；读屏时播放器已回到搜索结果，Stats for nerds 的 Current 和帧计数未核实。已退出 YouTube，确认 Home 聚焦、HDMI1 和原 Kingston 基线。已进入 .25 A 的单次测试，等两板都收尾再通知改刷。[D 播放报告及取证命令](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/youtube4k/REPORT.md)
+
+### .25 A · 已收尾
+
+300 秒全部 10 个点已存档，解码器核实 3840×2160。最后一个样本后发送暂停键，读屏时已显示 Up next 卡片，Stats for nerds 的 Current 和帧计数未核实。已退出 YouTube，确认 Home 聚焦、HDMI1 和无 U 盘基线。两板的当前 YouTube 测试已收尾，可由用户把 .13 刷成 O2（b665），.25 刷成 B。[A 播放报告及取证命令](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/youtube4k/REPORT.md)

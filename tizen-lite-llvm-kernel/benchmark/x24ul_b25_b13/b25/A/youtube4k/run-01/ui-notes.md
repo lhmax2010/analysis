@@ -1,0 +1,4 @@
+- v7.13（620a032）按每镜像 1 次。用户用遥控器打开约定视频并回复「开始.25」。T0 之前仅通过 event1／363 切到 HDMI1，播放的 300 秒内没有注入按键。
+- 10/10 个样本读取到 PID 2846 的 Cobalt PSS。10 个窗口里最近的解码器格式事件都是 uptime 4741.832722 s 的 `[SOC_CODEC_VDEC] V4L2_EVENT_VIDEOINFO Resolution:3840x2160`。dlog 筛选未返回额外的分辨率或帧计数。
+- 300 秒采完后，校验 Cobalt 仍有焦点及 event1 键能力，注入了一次 evdev 201（XF86AudioPause）按下和松开。随后的画面已经显示另一个视频的 Up next 卡片。Stats for nerds 的 Current 和帧计数未恢复，保留采样，掉帧率标未核实。[暂停命令](run-01/ui/a-pause/commands.jsonl) · [截图](run-01/ui/a-paused/screen.png)
+- 以 `enlightenment_info -dump_screen` 读屏并核对 SDB 拉取的 SHA-256，临时文件已清理。用 `app_launcher -t com.samsung.tv.cobalt-yt` 退出，复查 Cobalt 消失、Home 获得焦点、HDMI1 和无 U 盘基线。[退出命令](run-01/ui/a-exit/commands.jsonl)
