@@ -1,0 +1,42 @@
+{
+  "first_s": "268.441800",
+  "last_s": "584.515257",
+  "hid": [],
+  "d_sigkill": [
+    {
+      "uptime_s": "373.390922",
+      "process": "DN_fication-app",
+      "pid": 5707,
+      "tid": 5707,
+      "exec_start_s": "373.389976878",
+      "frames": [
+        "[  373.390960] [<c093df90>] (schedule) from [<c0943698>] (schedule_timeout+0x18/0xbc)",
+        "[  373.390992] [<c0943680>] (schedule_timeout) from [<c093e1c4>] (io_schedule_timeout+0x40/0x54)",
+        "[  373.391016] [<c093e184>] (io_schedule_timeout) from [<c093e5d4>] (wait_for_common_io+0x68/0xd4)",
+        "[  373.391040] [<c093e56c>] (wait_for_common_io) from [<c093e568>] (wait_for_completion_io+0x10/0x14)",
+        "[  373.391070] [<c093e558>] (wait_for_completion_io) from [<c033a964>] (z_erofs_runqueue+0x7b4/0x814)",
+        "[  373.391089] [<c033a1b0>] (z_erofs_runqueue) from [<c0338adc>] (z_erofs_readahead+0x180/0x204)",
+        "[  373.391116] [<c0338adc>] (z_erofs_readahead) from [<c01ddfc8>] (read_pages+0x6c/0x244)",
+        "[  373.391132] [<c01ddf5c>] (read_pages) from [<c01dde50>] (page_cache_ra_unbounded+0xb8/0x1c4)"
+      ],
+      "lines": [
+        "[  373.390922] Pid:5707, Tid:5707, comm: DN_fication-app[1] exec_start[373.389976878] received SIGKILL in 'D' state",
+        "[  373.390947] Call trace: ",
+        "[  373.390960] [<c093df90>] (schedule) from [<c0943698>] (schedule_timeout+0x18/0xbc)",
+        "[  373.390992] [<c0943680>] (schedule_timeout) from [<c093e1c4>] (io_schedule_timeout+0x40/0x54)",
+        "[  373.391016] [<c093e184>] (io_schedule_timeout) from [<c093e5d4>] (wait_for_common_io+0x68/0xd4)",
+        "[  373.391040] [<c093e56c>] (wait_for_common_io) from [<c093e568>] (wait_for_completion_io+0x10/0x14)",
+        "[  373.391070] [<c093e558>] (wait_for_completion_io) from [<c033a964>] (z_erofs_runqueue+0x7b4/0x814)",
+        "[  373.391089] [<c033a1b0>] (z_erofs_runqueue) from [<c0338adc>] (z_erofs_readahead+0x180/0x204)",
+        "[  373.391116] [<c0338adc>] (z_erofs_readahead) from [<c01ddfc8>] (read_pages+0x6c/0x244)",
+        "[  373.391132] [<c01ddf5c>] (read_pages) from [<c01dde50>] (page_cache_ra_unbounded+0xb8/0x1c4)"
+      ],
+      "trace_uptime_s": "373.390947"
+    }
+  ],
+  "other": {
+    "1": [],
+    "2": [],
+    "3": []
+  }
+}
