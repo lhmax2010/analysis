@@ -1,0 +1,93 @@
+{
+  "board": "25",
+  "image": "A",
+  "gates": [
+    "Class 1 or class 2 kernel messages"
+  ],
+  "initial_uid": "0",
+  "uid": "0",
+  "focus": "team:com.samsung.tv.native-home",
+  "dmesg_1": 1,
+  "dmesg_2": 0,
+  "dmesg_3": 0,
+  "dmesg_utopia": 1,
+  "boot_id": "dba05150-2cb4-440a-a3a7-a5b962327338",
+  "uptime_s": "2245.02",
+  "pnp": "/home/owner/share/pnp_done|mtime=2026-12-30 23:16:17.052257945 -0800|ctime=2026-12-30 23:16:17.052257945 -0800",
+  "app_boot_manager": {
+    "Type": "oneshot",
+    "MainPID": "0",
+    "Result": "success",
+    "NRestarts": "0",
+    "ExecMainPID": "661",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "0",
+    "ActiveState": "active",
+    "SubState": "exited"
+  },
+  "usb": [
+    [
+      "1-2",
+      "090c",
+      "1000",
+      "00",
+      "1",
+      "2",
+      "Samsung",
+      "Flash Drive"
+    ],
+    [
+      "2-1",
+      "04e8",
+      "211a",
+      "ef",
+      "2",
+      "1",
+      "MediaTek Inc.",
+      "Wireless_Device"
+    ],
+    [
+      "usb1",
+      "1d6b",
+      "0002",
+      "09",
+      "1",
+      "0",
+      "Linux 6.12.60 xhci-hcd",
+      "xHCI Host Controller"
+    ],
+    [
+      "usb2",
+      "1d6b",
+      "0002",
+      "09",
+      "2",
+      "0",
+      "Linux 6.12.60 xhci-hcd",
+      "xHCI Host Controller"
+    ]
+  ],
+  "logitech": false,
+  "home": [
+    " 1658    2217 team:com.samsung.tv.native-home"
+  ],
+  "failed": [
+    "app2sd-server.service",
+    "kzram.service",
+    "security-emdaemon.service",
+    "ses-usb-installer@sda1.service",
+    "svc_db_backup.service"
+  ],
+  "extra_failed": [],
+  "dpm": [
+    "-A OUTPUT -j DPM-ALLOW",
+    "-A OUTPUT -j DPM-DENY",
+    "-A OUTPUT -j DPM-ALLOW",
+    "-A OUTPUT -j DPM-DENY"
+  ],
+  "remote": [
+    363,
+    "event1",
+    "wt61p807 rc device"
+  ]
+}

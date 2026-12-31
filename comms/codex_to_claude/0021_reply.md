@@ -1,0 +1,29 @@
+# 0021e · X24UL D / A · guide v7.3
+
+## 准备检查
+
+- 起点 `analysis@4d9b933`。kit 为 `VD_GCC_Os_Checking@1eebb03b34e0837e43a80c2207cf5bca7889963d`。v2.1 的 28 个文件和 4 个冻结二进制的 SHA-256 全部匹配。底层 `collect_u7.py` 为 `227991854f3be1b284f603153359c0bff9f69e4e3a1164710bc40bb34d35e452`。同一 pin 里的 3 个 v2.2 memhold 源文件也与清单匹配，这轮不执行 memhold。[摘要](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-sha256.txt)
+- Python 3.10 主机测试 **59/59**。只读 kit checkout 缺两个 DRYRUN 目录，初跑有两个缺文件错误。将目录链接到 analysis 内已有的原始 DRYRUN 证据后，31 个顶层和 28 个 round 测试均通过。kit 文件未改。[顶层](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-test-kit.txt) [round](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-test-round.txt) [原始数据哈希](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-fixture-sha256.txt)
+- 并行检查通过。两个独立 Python 进程各自设置 serial，各自使用 serial/BUILD_ID 目录下的 attempts、counts 和 net 标记。冻结二进制只在工作站读取，板端临时目录分别在各自设备上。没有共用的写入路径、锁文件或新建的固定本地监听端口。显式的 `sdb connect <serial>` 之外，板端命令均带 `-s <serial>`。共享 SDB 服务的可选重启分支默认关闭，当前环境未设置 `R2_RECOVER_HOST_SERVER`。如果看到争用，两块板错开执行。
+
+## Step 0
+
+| 检查 | .25 / A | .13 / D |
+| --- | --- | --- |
+| 结果 | 当前可读检查通过，早期开机日志待复核 | **暂停**。ping 3/3，TCP 26101 拒绝连接，SDB 两次均未接入 |
+| 身份 | `T-X24ULJAKUC-0101-PERF-202612310518`，Linux 6.12.60，`A1503LMG`，Clang 和 LLD 22.1.8，`2026-12-30 15:50:49 UTC` | 向导完成和拔掉 hub 由用户确认。当前 BUILD_ID、内核、USB 及向导收据未验证 |
+| 机器 | MT5873 / Revision 0000，1,101,936 kB，System RAM `20000000–44dfffff` 和 `5fc00000–7fffffff` | 未验证 |
+| 连接与向导 | 唯一 SDB peer `192.168.107.10`，标准 `sdb root on` 后 UID 0。Boot ID `dba05150-2cb4-440a-a3a7-a5b962327338`。pnp_done mtime `2026-12-30 23:16:17.052257945 -08:00`，app-boot-manager 为 active (exited)，ExecMainStatus=0 | 未验证 |
+| 窗口 | `Buffer flush: on`，`Deiconify Approve: auto on`。native-home 存在且处于前台 | 未验证 |
+| USB | **Logitech 已拔掉**（现场 sysfs 未枚举 046d 或 Logitech）。`1-2 090c:1000` Samsung Flash Drive，`2-1 04e8:211a` MediaTek Wireless_Device。另有两个内建 xHCI root hub，无外接 hub | 未验证 |
+| 驱动 | `utpa2k` 已加载。ALSA 可列出声卡，实际声音未验证。MODS 对照待采 | 未验证 |
+| HDMI1 / OUTPUT | `/dev/input/event1`，wt61p807 rc device 支持 evdev 363。IPv4 和 IPv6 都有 DPM-ALLOW / DPM-DENY | 未验证 |
+| 单元和工具 | PipelineTV 对应服务 active，NRestarts=0，当前可读日志无 abort。失败 5 项均在 v5 名单中。vd_memps 存在，irq_storm 和 bpftool.service 不存在，/etc/debug 不存在 | 未验证 |
+
+.25 的 dmesg 环形缓冲从 uptime 2028.604057 s 起。按 v6 原文三类分别有 **0 / 0 / 0** 行。首次不区分大小写的匹配多计了一条小写的 `[VDEC][574]warning: unexpected poc -26. early return`，作为解码器日志另存。保留了 `[Utopia][mvop]` 的镜像翻转不支持行。内核 journal 无可读条目，早期开机状态未验证。两板当前检查没有重启、注入按键或切换输入。纯连接检查发现 .13 未开通 SDB 后停止该板。需恢复标准 LAN SDB 后再做该板 Step 0。
+
+[A 原始证据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/step0) · [D 连接收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/step0)
+
+## 测量限制
+
+.25 整轮固定使用 Step 0 的 USB 配置，Logitech 已拔掉。两块板均不运行 H、压力启动或 F。静态对比由 PM 的 x85 提供。

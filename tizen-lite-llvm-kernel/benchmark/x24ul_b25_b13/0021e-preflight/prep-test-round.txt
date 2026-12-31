@@ -1,0 +1,33 @@
+test_b_additions_follow_legacy_sample_and_verbose_steps_even_on_failure (test_c1.OptionalReceipts) ... ok
+test_e_and_d_c1_errors_do_not_flag_successful_measurement (test_c1.OptionalReceipts) ... ok
+test_kernel_memory_prefers_dmesg_and_falls_back_to_named_log (test_c1.OptionalReceipts) ... ok
+test_nonzero_and_timeout_systemd_analyze_are_supplemental (test_c1.OptionalReceipts) ... ok
+test_zram_after_verified_smaps_write_with_optional_failure (test_c1.OptionalReceipts) ... ok
+test_a_bms_uses_board_clock_and_same_boot (test_collect_u11.Update11) ... ok
+test_derives_ir_device_from_bitmap (test_collect_u11.Update11) ... ok
+test_input_records_match_32_bit_layout_and_guard (test_collect_u11.Update11) ... ok
+test_a_bms_probe_preserves_boot_and_reports_delta (test_fixed_state.Checks) ... ok
+test_cpu_threshold_kernel_exclusion_and_pid_reuse (test_fixed_state.Checks) ... ok
+test_p1_ps_and_proc_fallback (test_fixed_state.Checks) ... ok
+test_process_with_parentheses_and_unifiedplayer_alias (test_fixed_state.Checks) ... ok
+test_source_gate_requires_successful_current_source_query (test_fixed_state.Checks) ... ok
+test_update_12_preserves_faults_but_passes_on_age (test_fixed_state.Checks) ... ok
+test_configured_limit_stops_at_eight (test_max_attempts.AttemptLimitTests) ... ok
+test_default_stops_at_five (test_max_attempts.AttemptLimitTests) ... ok
+test_rejects_nine (test_max_attempts.AttemptLimitTests) ... ok
+test_cli_accepts_only_the_requested_value (test_p2_exempt.NetflixP2) ... ok
+test_comm_name_cannot_override_other_executable (test_p2_exempt.NetflixP2) ... ok
+test_netflix_and_another_high_process_both_fail (test_p2_exempt.NetflixP2) ... ok
+test_only_netflix_above_cap_is_exempted_and_threads_are_recorded (test_p2_exempt.NetflixP2) ... ok
+test_option_off_keeps_failure_and_records_netflix_by_executable (test_p2_exempt.NetflixP2) ... ok
+test_shell_records_executable_and_threads_in_same_snapshot (test_p2_exempt.NetflixP2) ... ok
+test_unreadable_exe_at_either_endpoint_fails_with_reason (test_p2_exempt.NetflixP2) ... ok
+test_base_isolation_rejects_preexisting_workstation_rule (test_workstation.WorkstationTests) ... ok
+test_default (test_workstation.WorkstationTests) ... ok
+test_output_isolation_uses_the_cli_address (test_workstation.WorkstationTests) ... ok
+test_workstation_tokens (test_workstation.WorkstationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.043s
+
+OK
