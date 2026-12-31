@@ -18,11 +18,12 @@
 3. 存到 `tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/kallsyms/`，推送。
 4. 推完在对话里**先单独**回一行 commit hash，并写"可以刷 MODS 了"。
 
-## 2. 等 .25（A）的 3 次有效启动全部测完后，再做：.25（A）
-- 读同样的内容，存到 `.../b25/A/kallsyms/`。
-- **不要打断正在进行的测量**，也不要插到两次启动之间去读，等 A 整组测完再读。
+## 2. 现在也做：.25（A）（用户确认测量还没开始，12-30 23:04）
+- 内容和第 1 步相同：确认 .25 上只有本工作站一个 sdb 连接，内核身份是 A（15:50:49 / A1503LMG），然后读同样的几项。
+- 存到 `tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/kallsyms/`。
+- 读完以后，0021c 在 .25 上的 settle 和测量才能开始，而且不要在 0021c 进行到一半时再回来读。
 
-## 3. 对比：拿到 A 之后做，写成 `.../b13/D/kallsyms/DIFF.md`
+## 3. 对比：写成 `.../b13/D/kallsyms/DIFF.md`
 按名字比，不比地址：
 - 只在 A 里有、D 里没有的符号，按类型分开统计：text 类（t、T、W），data 类（d、D、b、B、r、R）；
 - 以下前缀的符号在两边的数量，以及 D 里缺了哪些：`__initcall_`、`__setup_`、`__param_`、`__ksymtab_`、`__of_table_`、`__earlycon_`、`__exitcall_`、`__tracepoint_`；
