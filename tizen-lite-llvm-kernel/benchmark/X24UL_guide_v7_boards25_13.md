@@ -244,10 +244,29 @@ D 在 .13 上卡在设置向导（0021b），原因由 LLVM PM 继续查，**在
 4. **其他内核报错仍然按原规则停**，包括：别的 Oops、BUG 或 Call trace；别的 Unknown symbol；板子自己重启；utpa2k 没加载；没有声卡；首页进程不在。
 5. 对照方法：O2（总部内核）和 MODS 测试时也按第 2 条记录这两条。报告里列出每个镜像的出现次数。只在 LLVM 内核上出现的，交给 LLVM PM 分析。
 
+## 14. v7.5（12-31 00:16）："D 状态被 SIGKILL" 统一只记录；修 kit 里超长的 sdb 请求
+
+1. **"received SIGKILL in 'D' state" 这一类日志统一只记录。** 这是 VD 内核自带的诊断信息：一个进程处在 D 状态（不可中断等待）时收到 SIGKILL，内核就打印一行 `Pid:…, comm: <进程>[…] exec_start[…] received SIGKILL in 'D' state`，紧接着打出这个进程的调用栈。它本身不是 Oops，也不是 BUG。
+   - 0021f 看到过两种：sdbd-user 卡在 `ptmx_open` 上等锁；DN_fication-app 在 70.6 s 卡在 `z_erofs_readahead` 上等 I/O 完成，而它在 0.2 ms 前刚刚 exec。
+   - **规则：** 凡是紧跟在这一行后面的 `Call trace`，不管是哪个进程、栈里是什么，都只记录：进程名、uptime、exec_start、栈的前 8 帧。v7.4 第 13 条里专门为 sdbd 定的那条规则，并入本条。
+   - **照旧要停的情况：** 前面没有这一行的 `Call trace`；以及 Oops、BUG、panic、`Unable to handle`、hung task、soft lockup、RCU stall。另外，同一个进程反复出现这条日志、并且导致服务失败或 P1 不通过，也要停。
+   - 报告里按进程统计次数，和 O2（总部内核）、MODS 对照。
+2. **kit 的 sdb 请求超长（D 第 1 次正式启动时触发）：** kit v2 的 `netflix_presence` 发出的 shell 命令有 2,467 B，超过了工作站 sdb 4.2.36 的长度上限，sdb 返回 `error: service name too long`。这是 kit 的问题，和镜像无关。
+   - **修法：** 只改传输方式，不改板上执行的内容。kit 1eebb03 在 analysis 里复制一份，放在 `tizen-lite-llvm-kernel/benchmark/kit_x24ul_llvm/`，版本记为 v2.1.1-llvm。
+     - 超过 900 B 的 shell 命令，改成 gzip + base64 后发送，在板上解码后执行（Codex 离线验证过：986 B 的请求，解码后和原文逐字节一致）；
+     - 如果编码后仍然超过 900 B，就先用 `sdb push` 把脚本推到 kit 自己在板上的临时目录，再执行，执行完删除。
+   - **验证：**
+     - 加单元测试：解码后和原文逐字节一致；不超过 900 B 的命令不做任何改动。
+     - 在板上把 `netflix_presence` 用新旧两种方式各跑一次，输出要一致（旧方式会报错的，只比新方式和本地解码后的内容）。
+     - 写清楚改了哪些文件、新的 SHA-256 和完整 diff。
+   - **生效范围：** 这一轮两块板的所有镜像都用 v2.1.1-llvm，因为还没有任何有效启动，现在换不影响可比性。-Os 线的 kit 有同样的问题，由 LLVM PM 通知用户。
+3. **计数：** D 的 attempt-01 是 kit 故障导致的，不计数（属于外部原因）。正式测量从 attempt-02 开始；已经做完的 settle 仍然有效。A 的 settle 已经稳定（第 3、4 次都没有版本变化），可以直接开始正式测量。
+
 ## 9. 修订记录
 
 | 版本 | 日期 | 改动 |
 |---|---|---|
+| v7.5 | 2026-12-31 00:16 | "D 状态被 SIGKILL" 的诊断日志和后面的调用栈一律只记录；kit 超长 sdb 请求的修法（v2.1.1-llvm）；D attempt-01 不计数（第 14 节） |
 | v7.4 | 2026-12-31 00:00 | hid_samsung 的 Unknown symbol 和 sdbd 在 D 状态被 SIGKILL 的 Call trace 改为只记录，先测完一轮（第 13 节） |
 | v7.3 | 2026-12-30 23:41 | D 卡在向导的原因是 USB hub（用户已拔掉）；第 11 节取消，恢复第 1 节的顺序；新增 USB 外设规则和向导完成检查；静态对比由 PM 用 x85 做（第 12 节） |
 | v7.2 | 2026-12-30 22:53 | 用户决定先测 MODS 对 A，两块板交叉两轮（第 11 节）；第 1 节的顺序暂停，等 D 的问题查清 |

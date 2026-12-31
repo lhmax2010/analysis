@@ -27,3 +27,4 @@
 - [0021d /proc/kallsyms of D (.13, before MODS flash) and A (.25, after its run) for the DCE question](0021d_kallsyms_D_A.md)
 - [0021e start D (.13) and A (.25), guide v7.3; 0021c cancelled](0021e_start_D_A.md)
 - [0021f continue D/A; hid_samsung Unknown symbol + sdbd D-state SIGKILL trace = record only (guide v7.4)](0021f_continue_record_only.md)
+- [0021g kit v2.1.1-llvm (long sdb requests), SIGKILL-in-D diagnostics record-only, resume D/A (guide v7.5)](0021g_kit_fix_and_resume.md)
