@@ -1,6 +1,6 @@
 {
-  "result": "STOP: CSSP differs from .25 A (127.26.12241 vs 127.26.12301)",
-  "stable_boots": 0,
+  "result": "stable",
+  "stable_boots": 2,
   "attempts": [
     {
       "attempt": 1,
@@ -33,6 +33,33 @@
       "cssp": "127.26.12301",
       "installer_events": 28,
       "previous_boot_id": "12c33ae2-c3a7-4d30-9188-afe299f7326b"
+    },
+    {
+      "attempt": 5,
+      "boot_id": "d31b0b6f-e57e-4d2d-855d-8877f3b55442",
+      "version_changed": true,
+      "cssp": "127.26.12301",
+      "installer_events": 4,
+      "previous_boot_id": "4d8eb9ff-d977-455a-9d98-5a0c54b7262a"
+    },
+    {
+      "attempt": 6,
+      "boot_id": "b08cde3a-6c70-4bf2-a3c4-3e4106e4fada",
+      "version_changed": false,
+      "cssp": "127.26.12301",
+      "installer_events": 4,
+      "previous_boot_id": "d31b0b6f-e57e-4d2d-855d-8877f3b55442"
+    },
+    {
+      "attempt": 7,
+      "boot_id": "63215e71-88ec-49cd-ab25-7421310a53e6",
+      "version_changed": false,
+      "cssp": "127.26.12301",
+      "installer_events": 4,
+      "previous_boot_id": "b08cde3a-6c70-4bf2-a3c4-3e4106e4fada"
     }
-  ]
+  ],
+  "cssp_a": "127.26.12241",
+  "cssp_b": "127.26.12301",
+  "cssp_mismatch_policy": "record"
 }

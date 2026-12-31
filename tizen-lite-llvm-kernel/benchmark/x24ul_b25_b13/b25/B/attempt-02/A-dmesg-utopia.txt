@@ -1,0 +1,209 @@
+[    2.250947] init: utpa2k_platform
+[    2.252436] utpa2k_platform mod ld(0xbe5a6000)		0xbe5a8000 0xbe5a6000
+[    2.275275] for device_node mtk_utopia_cma_device_2, use pool_index 0
+[    2.278804] do utopia setting
+[    2.278905] mtk-mmap-test mtk_utopia_cma_device_1: assigned reserved memory node default_cma
+[    2.278916]     platform_device name is mtk_utopia_cma_device_1
+[    2.278990] do utopia setting
+[    2.279001] mtk-mmap-test mtk_utopia_cma_device_2: assigned reserved memory node cma_23
+[    2.279012]     platform_device name is mtk_utopia_cma_device_2
+[    2.859699] init: utpa2k
+[    2.920547] calling  init_module+0x0/0xf80 [utpa2k] @ 386
+[    2.923119] PM-UTPA: utopia2k STR V2 init
+[    2.923533] PM-UTPA: mtk-utopia2k-str normal mode is initialization
+[    2.923808] <UTPA_INFO>[Utopia][MSOS]: [utpa2k] support STR
+[    2.954373] <UTPA_INFO>[Utopia][SYS]: \x1b[35mFunction = SYSOpen, Line = 1778, [SYS INFO] OPEN INSTANCE...\x1b[m
+[    2.967580] <UTPA_INFO>[Utopia][HDMIRX]: >>[Hal_HDMI_init][11754]HDMI Immeswitch support flag = 0
+[    2.969823] <UTPA_INFO>[Utopia][SYS]: [MDrv_SYS_Init][785] Already inited.
+[    2.969854] initcall init_module+0x0/0xf80 [utpa2k] returned 0 after 46738 usecs
+[    2.974320] utpa2k mod ld(0xbebe0000)		0xbf093000 0xbebe1000
+[    2.987955] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2B926000 Sz=0x00200000 Type=1
+[    2.988057] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x00000000 Sz=0x00000000 Type=1
+[    2.988128] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2528D000 Sz=0x00041000 Type=1
+[    2.988199] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x252CE000 Sz=0x0000D000 Type=1
+[    2.988266] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2B5D9000 Sz=0x0014D000 Type=1
+[    2.988567] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x25280000 Sz=0x0000D000 Type=1
+[    2.988921] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x00000000 Sz=0x00000000 Type=1
+[    2.988932] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][465] Duplicated PA=0x0~0 mapping.
+[    2.989252] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x00000000 Sz=0x00000000 Type=1
+[    2.989263] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][465] Duplicated PA=0x0~0 mapping.
+[    2.989340] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2AC11000 Sz=0x00020000 Type=1
+[    2.989432] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x00000000 Sz=0x00000000 Type=1
+[    2.989442] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][465] Duplicated PA=0x0~0 mapping.
+[    2.989728] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x00000000 Sz=0x00000000 Type=1
+[    2.989741] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][465] Duplicated PA=0x0~0 mapping.
+[    2.989817] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2B3AF000 Sz=0x0001B000 Type=1
+[    2.989897] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2B0B1000 Sz=0x00006000 Type=1
+[    2.989969] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x252DD000 Sz=0x00001000 Type=1
+[    2.990041] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x252DE000 Sz=0x0001B000 Type=1
+[    2.990114] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2B726000 Sz=0x00100000 Type=1
+[    2.990194] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x2B826000 Sz=0x00100000 Type=1
+[    2.990266] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x36007000 Sz=0x00014000 Type=1
+[    3.026205] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xB4 => 0xA56233ED
+[    3.026242] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xB5 => 0x92070BC0
+[    3.026278] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xB6 => 0xE7FD6D2D
+[    3.026314] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xB7 => 0x42C9253A
+[    3.026349] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xB8 => 0x525A03AA
+[    3.026384] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xB9 => 0xBB48114F
+[    3.026420] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xBA => 0x76085061
+[    3.026455] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xBB => 0xF6141DFA
+[    3.026491] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xBC => 0x78C25DF0
+[    3.026526] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xBD => 0x59396B15
+[    3.026561] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xBE => 0xDBA2A395
+[    3.026596] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xBF => 0xB5BE7DD1
+[    3.026631] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC0 => 0xF9D79F9C
+[    3.026666] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC1 => 0xE5A42FB8
+[    3.026702] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC2 => 0x375EDC4E
+[    3.026737] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC3 => 0x20A58738
+[    3.026772] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC4 => 0x3339D99E
+[    3.026807] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC5 => 0x1E6473D8
+[    3.026842] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC6 => 0x6FB05028
+[    3.026877] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC7 => 0x7AC6AC54
+[    3.026913] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC8 => 0x1449377
+[    3.026948] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xC9 => 0x83BCAA41
+[    3.026983] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xCA => 0x30673388
+[    3.027018] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xCB => 0x10272751
+[    3.027054] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xCC => 0x778C6210
+[    3.027089] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xCD => 0xA3CE7E37
+[    3.027124] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xCE => 0x18031545
+[    3.027159] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xCF => 0xCDDFE1E8
+[    3.027194] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD0 => 0xFB349160
+[    3.027267] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD1 => 0x179486BB
+[    3.027303] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD2 => 0xE3B1F1BC
+[    3.027338] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD3 => 0x47453219
+[    3.027373] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD4 => 0x62D1763F
+[    3.027408] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD5 => 0x2BBB06DF
+[    3.027443] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD6 => 0x970C8908
+[    3.027479] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD7 => 0x523D504C
+[    3.027514] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD8 => 0x2FA25AD9
+[    3.027549] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xD9 => 0x19D9DB7D
+[    3.027584] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xDA => 0x749D3B83
+[    3.027619] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xDB => 0x778C45E3
+[    3.027654] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xDC => 0x55EBFA48
+[    3.027689] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xDD => 0x2B7E3A9F
+[    3.027725] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xDE => 0xE1AF0CB4
+[    3.027760] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xDF => 0x19F0E90D
+[    3.027795] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE0 => 0x216E27B0
+[    3.027830] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE1 => 0x2FA1BA07
+[    3.027865] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE2 => 0xD2AF3CBF
+[    3.027900] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE3 => 0xE059B6ED
+[    3.027935] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE4 => 0x1368EF32
+[    3.027971] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE5 => 0xEF152999
+[    3.028006] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE6 => 0x94BDDDEE
+[    3.028041] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE7 => 0x7CE2606F
+[    3.028076] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE8 => 0xCB7F0127
+[    3.028111] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xE9 => 0xC2E66CF9
+[    3.028146] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xEA => 0x91A8DA72
+[    3.028181] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xEB => 0x68DA9CDA
+[    3.028216] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xEC => 0x91640453
+[    3.028251] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xED => 0x8EB5AAD8
+[    3.028286] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xEE => 0x1FE8E52
+[    3.028321] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xEF => 0x12FCBA0E
+[    3.028356] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF0 => 0x674D7F65
+[    3.028391] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF1 => 0xD8948251
+[    3.028427] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF2 => 0xC1758BB7
+[    3.028462] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF3 => 0x7D41AB36
+[    3.028497] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF4 => 0x5F217569
+[    3.028532] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF5 => 0x5FCE55CB
+[    3.028567] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF6 => 0x677C24BA
+[    3.028602] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF7 => 0xA034A27
+[    3.028637] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF8 => 0x22BB06F3
+[    3.028672] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xF9 => 0x5878A48
+[    3.028707] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xFA => 0x714ABB0
+[    3.028742] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xFB => 0x89F6C96E
+[    3.028777] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xFC => 0x28700
+[    3.028812] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xFD => 0x4D4500
+[    3.028847] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xFE => 0x23880004
+[    3.028882] <UTPA_DEBUG>[Utopia][SYS]: [INFO ][HAL_SYS_ReadEfuseHDCPKey][846][EFUSE]u8SubBank: 0xFF => 0x8ADE
+[    3.030456] <UTPA_INFO>[Utopia][HDMIRX]: ** EARC Chip Capability is SUPPORT_EARC
+[    3.030467] <UTPA_INFO>[Utopia][HDMIRX]: [mdrv_EARC_Init,15253] Get _HW_RIU_BASE
+[    3.030476] <UTPA_INFO>[Utopia][HDMIRX]: ** EARC Hal_EARC_TX_InitialSetting
+[    3.030492] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI ARC pin is Disable, PathMode is Old
+[    3.032930] <UTPA_INFO>[Utopia][HDMIRX]: [mdrv_EARC_Init] EARC Initial Setting Done
+[    3.032968] <UTPA_INFO>[Utopia][HDMIRX]: ** EARC OutputPortSelect on port 82, 5VInvert = 1, HPDInvert = 0
+[    3.032981] <UTPA_INFO>[Utopia][HDMIRX]: ** EARC Set SUPPORT_ARC Mode
+[    3.041060] <UTPA_INFO>[Utopia][HDMIRX]: src hpd enable
+[    3.041067] <UTPA_ERR>[Utopia][HDMIRX]: src hpd = 50, bHighLow:1
+[    3.041076] <UTPA_ERR>[Utopia][HDMIRX]: src hpd = 51, bHighLow:1
+[    3.041084] <UTPA_ERR>[Utopia][HDMIRX]: src hpd = 52, bHighLow:1
+[    3.041092] <UTPA_ERR>[Utopia][HDMIRX]: src hpd = 53, bHighLow:1
+[    3.065823] <UTPA_DEBUG>[Utopia][GE HAL]: [GE_Init][1018]VCmdQSize = 0x0 < GE_VCMDQ_SIZE_MIN = 0x1000
+[    3.065874] <UTPA_DEBUG>[Utopia][GE HAL]: [GE_Init][1018]VCmdQSize = 0x0 < GE_VCMDQ_SIZE_MIN = 0x1000
+[    3.076104] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI SetMacPower, port: 0, bPowerDown: 1
+[    3.076126] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI port 80 u8FRLRate chg from 0 ->8
+[    3.076152] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI SetMacPower, port: 1, bPowerDown: 1
+[    3.076160] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI port 81 u8FRLRate chg from 0 ->8
+[    3.076182] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI SetMacPower, port: 2, bPowerDown: 1
+[    3.076189] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI port 82 u8FRLRate chg from 0 ->8
+[    3.076212] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI SetMacPower, port: 3, bPowerDown: 1
+[    3.076219] <UTPA_INFO>[Utopia][HDMIRX]: ** HDMI port 83 u8FRLRate chg from 0 ->8
+[    3.158124] <UTPA_DEBUG>[Utopia][DMX]: [_DMX_IOCtrlOpen]: KERNEL init
+[    3.158138] <UTPA_DEBUG>[Utopia][DMX]: [_DMX_IOCtrlOpen] _pInstantDmx (ptrval)
+[    3.158248] <UTPA_DEBUG>[Utopia][TSP]: ******************start TSP init*********************************
+[    3.159179] <UTPA_INFO>[Utopia][TSP]: [_TSP_Init][3488]\x1b[40;33mLoad FW in REE Success!\x1b[0m
+[    3.218158] <UTPA_ERR>[Utopia][AVD]:
+[    3.218181] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 202, CMA_POOL_INIT!!\x1b[m
+[    3.218193] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 212, get pool_handle_id is 23\x1b[m
+[    3.218201] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 213, get miu is 0\x1b[m
+[    3.218210] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 214, get heap_miu_start_offset is 0x56800000\x1b[m
+[    3.218219] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 215, get heap_length is 0x400000\x1b[m
+[    3.218227] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 226, CMA_Pool_GetMem!!\x1b[m
+[    3.218236] dma: allocation by device: mtk_utopia_cma_device_2
+[    3.220432] <UTPA_DEBUG>[Utopia][TSP]: **********************End TSP init*****************************
+[    3.252108] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x5D
+[    3.252142] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x5D) ==> OK Val:0x1, b_ret:1
+[    3.252151] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x57
+[    3.252172] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x57) ==> OK Val:0x1, b_ret:1
+[    3.252179] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x13
+[    3.252194] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x13) ==> OK Val:0x1, b_ret:1
+[    3.252201] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x5E
+[    3.252221] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x5E) ==> OK Val:0x1, b_ret:1
+[    3.284593] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x68
+[    3.284628] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x68) ==> OK Val:0x1, b_ret:1
+[    3.284743] [UTOPIA_TG] Get Vfreq invalid, Input_VFreqx100: 0
+[    3.284750] [UTOPIA_TG] Get Vfreq invalid, set Input_VFreqx100 to default: 6000
+[    3.284761] [UTOPIA_TG]Get input VTT invalid, input_vtt: 0
+[    3.284778] [UTOPIA_TG][drv_hwreg_render_common_triggen_set][16156] invalid source!! input_source:55
+[    3.284788] [UTOPIA_TG][drv_hwreg_render_common_triggen_set][16202] non-FRC mode
+[    3.284889] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x459
+[    3.284898] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x459) ==> OK Val:0x0, b_ret:0
+[    3.284907] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x46E
+[    3.284921] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x46E) ==> OK Val:0x1, b_ret:1
+[    3.286945] <UTOPIA_FRC>[MHal_FRC_Init]FRC 3D panel type=0
+[    3.286951] <UTOPIA_FRC>[MHal_FRC_Init]R2 3D panel type=0
+[    3.286957] <UTOPIA_FRC>pFRCInfo->u32FRC_MEMC_MemAddr = 845066240
+[    3.286963] <UTOPIA_FRC>pFRCInfo->u32FRC_MEMC_Memsize = 58720256
+[    3.287241] <Utopia_XC>[MHal_FRC_IsByPass_MEMC][5151]MDrv_PQ_GetStatusEx Fail
+[    3.287252] <UTOPIA_FRC>bMemcBypass:0,eMemoryAllocFormat:0,u16FrameCnt:6,u16MedsFmt:4
+[    3.287266] <Utopia_XC>[MHal_FRC_IsByPass_MEMC][5151]MDrv_PQ_GetStatusEx Fail
+[    3.287277] <Utopia_XC>[MHal_FRC_IsByPass_MEMC][5151]MDrv_PQ_GetStatusEx Fail
+[    3.287299] <UTOPIA_FRC>[MHal_FRC_Init] 3409 FRC u32FRC_ME1_MemAddr = 903786496 u32FRC_ME1_MemSize= 2211840
+[    3.287335] <Utopia_XC>[MHal_FRC_IsByPass_MEMC][5151]MDrv_PQ_GetStatusEx Fail
+[    3.321214] <Utopia_XC>[MHal_FRC_IsByPass_MEMC][5151]MDrv_PQ_GetStatusEx Fail
+[    3.321242] <Utopia_XC>[MHal_FRC_IsByPass_MEMC][5151]MDrv_PQ_GetStatusEx Fail
+[    3.361815] <UTPA_INFO>[Utopia][HDMIRX]: ** EARC Chip Capability is SUPPORT_EARC
+[    3.361928] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x28711000 Sz=0x01500000 Type=1
+[    3.362268] <UTPA_INFO>[Utopia][MSOS]: [MMAP][_MsOS_MMAP_Mapping][426] Method=0 IsDyn=1 | Miu=0 Ofs=0x29C11000 Sz=0x01000000 Type=1
+[    3.367608] <Utopia_XC>[PCM][MDrv_XC_PCMonitor_HDMISignalStable][8844] enSrcType[23] bTimingStable[1]->[0]
+[    3.369812] <Utopia_XC>[PCM][MDrv_XC_PCMonitor_HDMISignalStable][8844] enSrcType[24] bTimingStable[1]->[0]
+[    3.372082] <Utopia_XC>[PCM][MDrv_XC_PCMonitor_HDMISignalStable][8844] enSrcType[25] bTimingStable[1]->[0]
+[    3.374335] <Utopia_XC>[PCM][MDrv_XC_PCMonitor_HDMISignalStable][8844] enSrcType[26] bTimingStable[1]->[0]
+[    3.414286] PM: register pm notifier : [<bef2c898>] (B2R_SUSPEND_NOTIFIER [utpa2k])
+[    3.419346] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 235, get from heap_id 23\x1b[m
+[    3.419355] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 236, ask offset 0x0\x1b[m
+[    3.419363] <UTPA_ERR>[Utopia][AVD]: \x1b[35mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 237, ask length 0x400000\x1b[m
+[    3.419372] <UTPA_ERR>[Utopia][AVD]: \x1b[37mFunction = AVD_Result MDrv_AVD_Init(VD_INITDATA *, MS_U32), Line = 238, return va is 0xffffffffeeb00000\x1b[m
+[    3.450031] <UTPA_INFO>[Utopia][PCMCIA]: PCMCIA Base Addr: [ -450887680 ]
+[    3.450043] <UTPA_INFO>[Utopia][PCMCIA]: [_MDrv_PCMCIA_InitSW] create PCMCIA event id=1985216532
+[    3.454591] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,733} id:0x12
+[    3.454612] <UTPA_INFO>[Utopia][[SYS][EFUSE]]: {MDrv_SYS_Query,753} mtk_efuse_check_IP(id:0x12) ==> OK Val:0x1, b_ret:1
+[    4.008901] <UTPA_ERR>[Utopia][AU_UTPA]: HAL_MAD_SetCommInfo: infoType[0x815e,0x3db9,0x0] not Supported
+[    4.009041] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(5) = 1
+[    4.009059] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(4) = 1
+[    4.009068] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(7) = 1
+[    4.009075] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(6) = 1
+[    4.009083] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(27) = 1
+[    4.009091] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(28) = 73
+[    6.884928] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F0(10) = 15
+[   15.746116] <UTPA_ERR>[Utopia][AU_UTPA]: HAL_AUDIO_PCM_HwDma_Reader_Get: Err! unsupported command type(26)!
+[   32.424123] <UTPA_FATAL>[Utopia][AU_UTPA]: stPreviousCus01F1(2) = 1

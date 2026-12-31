@@ -10,6 +10,6 @@
 
 ## B（b684）
 
-四次 settle 后只有 0 次连续版本稳定，尚未达到 2 次。B 最终 CSSP 为 **127.26.12301**，A 的三次有效启动均为 **127.26.12241**。v7 第 4 节和 v5 第 5 节要求同板对比使用同一 CSSP 版本。
+按用户更新，CSSP 版本差异只记录。完成 7 次 settle，连续版本稳定 2 次。正式启动有效 1/2，计数 1/4，物理 2/6。采集判定为 in progress。YouTube 尚未入表。
 
-在 settle 结束后停测。正式启动及 B YouTube 未开始。[B 的 Step 0 与 settle](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/B/REPORT.md) · [同板对照状态](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/compare.md)
+[B 结果](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/B/REPORT.md) · [同板比较](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/compare.md)

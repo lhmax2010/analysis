@@ -1,0 +1,11 @@
+/sbin/iptables
+-P OUTPUT ACCEPT
+-A OUTPUT -d 192.168.107.10/32 -o eth0 -p tcp -m tcp --sport 26101 -j ACCEPT
+Chain OUTPUT (policy ACCEPT 42 packets, 8756 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination
+1          21     3100 ACCEPT     tcp  --  *      eth0    0.0.0.0/0            192.168.107.10       tcp spt:26101
+
+/sbin/ip6tables
+-P OUTPUT ACCEPT
+Chain OUTPUT (policy ACCEPT 13 packets, 3311 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination

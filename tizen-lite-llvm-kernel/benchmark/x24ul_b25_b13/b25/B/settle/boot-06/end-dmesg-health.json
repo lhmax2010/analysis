@@ -1,0 +1,49 @@
+{
+  "first_s": "4.126196",
+  "last_s": "182.109243",
+  "hid": [
+    {
+      "uptime_s": "4.405329",
+      "lines": [
+        "[    4.405329] hid_samsung: Unknown symbol hid_is_usb (err -2)"
+      ]
+    }
+  ],
+  "d_sigkill": [
+    {
+      "uptime_s": "68.197086",
+      "process": "DN_fication-app",
+      "pid": 2440,
+      "tid": 2440,
+      "exec_start_s": "68.196969796",
+      "frames": [
+        "[   68.197125] [<c093df90>] (schedule) from [<c0943698>] (schedule_timeout+0x18/0xbc)",
+        "[   68.197156] [<c0943680>] (schedule_timeout) from [<c093e1c4>] (io_schedule_timeout+0x40/0x54)",
+        "[   68.197179] [<c093e184>] (io_schedule_timeout) from [<c093e5d4>] (wait_for_common_io+0x68/0xd4)",
+        "[   68.197203] [<c093e56c>] (wait_for_common_io) from [<c093e568>] (wait_for_completion_io+0x10/0x14)",
+        "[   68.197233] [<c093e558>] (wait_for_completion_io) from [<c033a964>] (z_erofs_runqueue+0x7b4/0x814)",
+        "[   68.197252] [<c033a1b0>] (z_erofs_runqueue) from [<c0338894>] (z_erofs_read_folio+0xa0/0x168)",
+        "[   68.197279] [<c0338894>] (z_erofs_read_folio) from [<c01d2104>] (filemap_read_folio+0x30/0xd0)",
+        "[   68.197295] [<c01d20d4>] (filemap_read_folio) from [<c01d2cdc>] (do_read_cache_folio+0x120/0x1c4)"
+      ],
+      "lines": [
+        "[   68.197086] Pid:2440, Tid:2440, comm: DN_fication-app[3] exec_start[68.196969796] received SIGKILL in 'D' state",
+        "[   68.197113] Call trace: ",
+        "[   68.197125] [<c093df90>] (schedule) from [<c0943698>] (schedule_timeout+0x18/0xbc)",
+        "[   68.197156] [<c0943680>] (schedule_timeout) from [<c093e1c4>] (io_schedule_timeout+0x40/0x54)",
+        "[   68.197179] [<c093e184>] (io_schedule_timeout) from [<c093e5d4>] (wait_for_common_io+0x68/0xd4)",
+        "[   68.197203] [<c093e56c>] (wait_for_common_io) from [<c093e568>] (wait_for_completion_io+0x10/0x14)",
+        "[   68.197233] [<c093e558>] (wait_for_completion_io) from [<c033a964>] (z_erofs_runqueue+0x7b4/0x814)",
+        "[   68.197252] [<c033a1b0>] (z_erofs_runqueue) from [<c0338894>] (z_erofs_read_folio+0xa0/0x168)",
+        "[   68.197279] [<c0338894>] (z_erofs_read_folio) from [<c01d2104>] (filemap_read_folio+0x30/0xd0)",
+        "[   68.197295] [<c01d20d4>] (filemap_read_folio) from [<c01d2cdc>] (do_read_cache_folio+0x120/0x1c4)"
+      ],
+      "trace_uptime_s": "68.197113"
+    }
+  ],
+  "other": {
+    "1": [],
+    "2": [],
+    "3": []
+  }
+}

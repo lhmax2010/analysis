@@ -1,0 +1,20 @@
+1.22 authorized reboot 63215e71-88ec-49cd-ab25-7421310a53e6
+6.23 reboot transport Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+28.88 reconnected at 24.30 s 8d7a5ae7-2dba-4c9d-9dc0-1442d763414b
+29.33 A-root verified UID 0; command output "Switched to 'root' account mode"
+31.52 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+39.91 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+40.47 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+122.82 A tuner passed at 118.24 s
+125.85 HDMI1 press and release at uptime 120.91 s on /dev/input/event1
+238.31 C233 target=233.00 drop=228.27 sample=233.72
+268.28 C263 target=263.00 drop=258.56 sample=263.69
+298.23 C293 target=293.00 drop=288.55 sample=293.65
+328.24 C323 target=323.00 drop=318.56 sample=323.66
+358.32 C353 target=353.00 drop=348.57 sample=353.75
+364.95 C360 target=360.00 drop=355.27 sample=360.35
+388.08 C383 target=383.00 drop=378.29 sample=383.51
+418.31 C413 target=413.00 drop=408.55 sample=413.74
+448.32 C443 target=443.00 drop=438.58 sample=443.74
+478.39 C473 target=473.00 drop=468.61 sample=473.79
+508.30 C503 target=503.00 drop=498.58 sample=503.73
