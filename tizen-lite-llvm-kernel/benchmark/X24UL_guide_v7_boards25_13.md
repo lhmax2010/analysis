@@ -33,7 +33,7 @@ v5 里写的工作站 .11、`analysis_ro` 等路径和地址，按本指南第 2
 | C | `…246.232:81/PRV/builds/b707/19799707/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.6/` | X24UL_O2_LLVMK_CustomMLGO_BFD_obs1225_QB.txt | GNU ld，DCE 关，custom | `clang version 22.1.8` + GNU ld 2.43 |
 | E | `…236.45:81/PRV/builds/b729/19799729/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.4/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_obs1225_QB.txt | lld + -O2，DCE 关，custom | 同 D |
 | 1229.5 | `…236.24:81/PRV/builds/b839/19799839/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261231.1/` | X24UL_O2_LLVMK_CustomMLGO_LLDO2_DCE_p12295_neon12294_QB.txt | 同 D；base neon 1229.4，product 1229.5 | 同 D |
-| MODS | `…246.249:81/PRV/builds/b253/19784253/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261230.5/` | X24UL_O2_MODS_bbs1223_QB.txt | GCC 内核（x82 核实） | `gcc (Tizen GCC 14.2.0 20240801 1.3) 14.2.0, GNU ld (GNU Binutils) 2.43` |
+| MODS | `…246.249:81/PRV/builds/b253/19784253/artifacts/TIZEN-26-Tizen-Lite-X24UL-RELEASE_20261230.5/` | X24UL_O2_MODS_bbs1223_QB.txt | 总部内核：clang 20 + GNU ld（v7.18 按板上 /proc/version 更正） | `clang version 20.0.0git (… 6a84af704f57…), GNU ld (GNU Binutils) 2.43` |
 | D2 | 待重编（wizard 编译时被杀，exit 137） | X24UL_O2_LLVMK_VDKERNELDEV_LLDO2_DCE_obs1225_QB.txt | 同 D，模型 VD_KERNEL_DEV | 同 D |
 
 - URL 前缀都是 `http://repos.vd.sec.samsung.net/priv/168.219.`。
@@ -194,7 +194,8 @@ step 0 时，`/proc/version` 必须和下表完全一致（编译时间、编译
 | E | #1 SMP PREEMPT Wed Dec 30 15:57:42 UTC 2026 | A1410LMG | clang 22.1.8, LLD 22.1.8 | 有 |
 | D | #1 SMP PREEMPT Wed Dec 30 15:59:41 UTC 2026 | A1506LMG | clang 22.1.8, LLD 22.1.8 | 有 |
 | 1229.5 | #1 SMP PREEMPT Wed Dec 30 16:06:32 UTC 2026 | A1304DKG | clang 22.1.8, LLD 22.1.8 | 有 |
-| MODS | #1 SMP PREEMPT Tue Dec 29 11:20:08 UTC 2026 | A1214DKG | gcc 14.2.0 (Tizen GCC 14.2.0 20240801 1.3), GNU ld 2.43 | 无 |
+| MODS | #1 SMP PREEMPT Tue Dec 29 11:20:08 UTC 2026 | A1214DKG | clang version 20.0.0git (6a84af704f57), GNU ld 2.43（v7.18 更正：kernel-devel 头文件里写的是 gcc 14.2.0，以板上 /proc/version 为准） | 无 |
+| D2 | #1 SMP PREEMPT Thu Dec 31 05:30:57 UTC 2026 | A1406DKG | clang version 22.1.8, LLD 22.1.8；Makefile 有 ld.lld -O2 | 无 |
 
 0021a 核实：.13 的内核是 15:59:41 / A1506LMG，即 **D**；.25 的是 15:50:49 / A1503LMG，即 **A**。
 
@@ -477,6 +478,15 @@ PM 复核 D 和 A 的 YouTube 数据时发现：**内存采到了**（vd_memps T
 - **E（ld.lld -O2）今晚不测**，第 24 节里".25 测完 B 后接着测 E"取消。
 - **YouTube：** 用户先在每块板上登录好 YouTube。之后什么时候开始、怎么打开视频、怎么调画质、怎么读 Stats for nerds、怎么退出，都由 Codex 用模拟遥控器按键或 app_launcher 自己完成，Codex 要先自己摸索出可行的做法。时机限制按第 22 节和第 25 节。
 - **D 和 A 的 YouTube 要按新方法重做：** 之前那次只算试跑。D 在 .13 上重做，A 在 .25 上重做，做完再改刷 O2 和 B。
+
+## 27. v7.18（12-31 07:40）：case 1 改回 D 对 MODS；MODS 内核身份更正；CSSP；D2 已就绪
+
+1. **case 1 的对照镜像改回 MODS（b253）**，O2 b665 改为可选、放到之后。原因：MODS 和 D 带同样的 32 个 shelve，x85 已有 D 对 MODS 的静态数据；O2 b665 还差 shelve、base 和 product 日期。
+2. **MODS 内核身份更正：** .13 板上 `/proc/version` 为 `clang version 20.0.0git (6a84af704f57…) + GNU ld 2.43`，编译机 A1214DKG、UTS_VERSION 与 x82 一致。x82 读的是 tztv-kernel-devel 头文件里的 LINUX_COMPILER（gcc 14.2.0），和实际运行的内核不一致，以板上为准。所以 MODS = O2 + 总部 clang 20 内核 + GNU ld，case 1 即"总部 clang 20 + GNU ld 内核 对 我们的 LLVM 22 + custom MLGO + lld -O2 + DCE 内核"。报告里所有"GCC 内核"的说法一律改为"总部内核（clang 20 + GNU ld）"。
+3. **应用在线更新（CSSP 127.26.12241 → 12301）：** settle 上限放宽到 8 次启动；应用版本不同只记录不停；compare.md 加"MemUsed − Netflix PSS − CSSP 进程 PSS"和全部应用版本差异表。内核侧指标照常直接对比；整机用户态内存在 case 1、2 里算初步结果，周日 D、A 在新应用版本下各重测 2 次有效启动 + 1 次 YouTube。
+4. **测量期间不给 Codex 发消息**（会中断正在采的启动，那次作废）。
+5. **D2（b672，RELEASE_20261231.9）已就绪，x90 核实：** utpa2k 修复在；和 D 的 .config 只差 `CONFIG_MLGO_INLINER_MODEL`（custom → VD_KERNEL_DEV）；product 包版本 0 差异。周日在 .13 上和 D 比。
+6. **镜像保存：** 用户已把 A、B、C、D、D2、E、MODS、1229.5 的镜像存到 U 盘（updateX24_*），周日直接刷，不用重起 QB。
 
 ## 9. 修订记录
 
