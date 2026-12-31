@@ -55,12 +55,13 @@ def vd_processes(text):
         if len(fields) == len(header):
             fields = dict(zip(header, fields))
             command = fields['CMDLINE']
-            argv0 = command.split(maxsplit=1)[0]
+            arguments = command.split()
+            argv0 = arguments[0]
             executable = Path(argv0).name
             rows.append(dict(pid=int(fields['PID']), parent=int(fields['PPID']), group=int(fields['PGID']),
                              executable=executable, pss=int(fields['PSS'].replace(',', '')),
-                             explicit_app=('netflix' if argv0 == NETFLIX_PATH else
-                                           'cssp' if CSSP_PATH.fullmatch(argv0) else '')))
+                             explicit_app=('netflix' if argv0 == NETFLIX_PATH else 'cssp' if
+                                           any(CSSP_PATH.fullmatch(arg) for arg in arguments) else '')))
     if not rows:
         raise ValueError('vd_memps emitted no per-process rows')
     return rows
@@ -156,7 +157,7 @@ def main():
     smaps = smaps_pss(raw / 'C600-smaps.gz')
     samples, modules, top = memory_samples(raw, smaps)
     with (raw / 'B-derived.csv').open('w', newline='') as out:
-        writer = csv.DictWriter(out, fieldnames=samples[0].keys())
+        writer = csv.DictWriter(out, fieldnames=samples[0].keys(), lineterminator='\n')
         writer.writeheader()
         writer.writerows(samples)
 

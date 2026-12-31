@@ -1,0 +1,52 @@
+{
+  "attempt": "attempt-01",
+  "physical": true,
+  "counted": true,
+  "valid": true,
+  "exit_code": 0,
+  "stop": null,
+  "p1_p2": {
+    "A-P1": "PASS",
+    "E-P1": "PASS",
+    "B-P2": "PASS",
+    "E-P2": "PASS",
+    "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+  },
+  "media_server_over_10": false,
+  "post_isolation_update": false,
+  "isolation_uptime_s": null,
+  "issues": [
+    "failed unit list changed",
+    "OUTPUT changed only by DPM jumps"
+  ],
+  "catalog": {
+    "g_version": "1.12.6",
+    "qualifies": true,
+    "events": [
+      {
+        "uptime_s": 33.751,
+        "timestamp": "20261231.151628.751UTC",
+        "pid": "1936",
+        "package": "com.samsung.tv.default-actions-catalog",
+        "version": "1.12.6",
+        "action": "Update",
+        "status": "START"
+      },
+      {
+        "uptime_s": 47.441,
+        "timestamp": "20261231.151642.441UTC",
+        "pid": "1936",
+        "package": "com.samsung.tv.default-actions-catalog",
+        "version": "2.0.0",
+        "action": "Update",
+        "status": "FAIL"
+      }
+    ],
+    "waived": []
+  },
+  "health_paths": [
+    "A-compat-kernel-health.json",
+    "E-pre-compat-kernel-health.json",
+    "G-compat-kernel-health.json"
+  ]
+}
