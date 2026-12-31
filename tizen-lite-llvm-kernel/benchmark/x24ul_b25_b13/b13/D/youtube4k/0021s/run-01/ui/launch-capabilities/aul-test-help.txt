@@ -1,0 +1,175 @@
+/usr/bin/aul_test
+	add_proc_group : aul_proc_group_add test
+		[usage] add_proc_group <pid>
+	app_is_running_async : aul_app_is_running_async test
+		[usage] app_is_running_async <appid>
+	bt : aul_backtrace_print test
+		[usage] bt <pid>
+	disable_alias_info : aul_disable_alias_info test
+		[usage] disable_alias_info <appid>
+	enable_alias_info : aul_enable_alias_info test
+		[usage] enable_alias_info <appid>
+	foreach_proc_group : aul_proc_group_foreach test
+		[usage] foreach_proc_group
+	get_app_bypid : aul_app_get_appid_bypid test
+		[usage] get_app_bypid <pid>
+	get_app_lifecycle : aul_app_lifecycle_get_state test
+		[usage] get_app_lifecycle <appid>
+	get_appid_bypid_async : aul_app_get_appid_bypid_async test
+		[usage] get_appid_bypid_async <pid>
+	get_cpu_usage : aul_cpu_monitor_get_cpu_usage test
+		[usage] get_cpu_usage <pid>
+	get_defapp_mime : aul_get_defapp_from_mime test
+		[usage] get_defapp_mime <mime_type>
+	get_default_app : aul_get_default_app test
+		[usage] get_default_app <operation> <uri> <mime>
+	get_last_caller_pid : aul_app_get_last_caller_pid test
+		[usage] get_last_caller_pid <pid>
+	get_last_caller_pid_for_uid : aul_app_get_last_caller_pid_for_uid test
+		[usage] get_last_caller_pid_for_uid <pid> <uid>
+	get_mime_content : aul_get_mime_from_content test
+		[usage] get_mime_content <content>
+	get_mime_desc : aul_get_mime_description test
+		[usage] get_mime_desc <mimetype>
+	get_mime_ext : aul_get_mime_extension test
+		[usage] get_mime_ext <mimetype>
+	get_mime_file : aul_get_mime_from_file test
+		[usage] get_mime_file <filename>
+	get_mime_icon : aul_get_mime_icon test
+		[usage] get_mime_icon <mimetype>
+	get_pid : aul_app_get_pid test
+		[usage] get_pid <appid>
+	get_pid_for_uid : aul_app_get_pid_for_uid test
+		[usage] get_pid_for_uid <appid> <uid>
+	get_pkg_bypid : aul_app_get_pkgid_bypid test
+		[usage] get_pkg_bypid <pid>
+	get_pkgid_bypid_async : aul_app_get_pkgid_bypid_async test
+		[usage] get_pkgid_bypid_async <pid>
+	get_proc_extra : aul_proc_get_extra test
+		[usage] get_proc_extra <pid>
+	get_proc_group : aul_proc_group_get test
+		[usage] get_proc_group <pid>
+	get_proc_name : aul_proc_get_name test
+		[usage] get_proc_name <pid>
+	get_status : aul_app_get_status test
+		[usage] get_status <appid>
+	get_status_for_uid : aul_app_get_status_for_uid test
+		[usage] get_status_for_uid <appid> <uid>
+	get_status_pid : aul_app_get_status_bypid test
+		[usage] get_status_pid <pid>
+	get_status_pid_for_uid : aul_app_get_status_bypid_for_uid test
+		[usage] get_status_pid_for_uid <pid> <uid>
+	get_thread_cpu_usages : aul_cpu_monitor_get_thread_cpu_usages test
+		[usage] get_thread_cpu_usages <pid> [seconds>=5]
+	getallappstatus : aul_app_get_all_running_app_info test
+		[usage] getallappstatus
+	getallappstatus_for_uid : aul_app_get_all_running_app_info_for_uid test
+		[usage] getallappstatus_for_uid <uid>
+	getallpkg : aul_app_get_running_app_info test
+		[usage] getallpkg
+	getallpkg_for_uid : aul_app_get_running_app_info_for_uid test
+		[usage] getallpkg_for_uid <uid>
+	getpkg : aul_get_app_info_from_db_by_pkgname test
+		[usage] getpkg <appid>
+	is_run : aul_app_is_running test
+		[usage] is_run <appid>
+	kill_loader : aul_kill_loader test
+		[usage] kill_loader <loader_name>
+	kill_pid_async : aul_kill_pid_async test
+		[usage] kill_pid_async <pid>
+	kill_pid_for_oom : aul_kill_pid_for_oom test
+		[usage] kill_pid_for_oom <pid>
+	launch : aul_launch_app test
+		[usage] launch <app_id> <key1> <val1> <key2> <val2> ...
+	launch_async : aul_launch_app_async test
+		[usage] launch_async <appid> <key1> <val1> <key2> <val2> ...
+	launch_async_for_uid : aul_launch_app_async_for_uid test
+		[usage] launch_async_for_uid <appid> <uid> <key1> <val1> ...
+	launch_for_uid : aul_launch_app_for_uid test
+		[usage] launch_for_uid <app_id> <uid> <key1> <val1> ...
+	listen_app_dead_signal : aul_listen_app_dead_signal test
+		[usage] listen_app_dead_signal
+	listen_app_launch_signal : aul_listen_app_launch_signal test
+		[usage] listen_app_launch_signal
+	listen_app_launch_signal_v2 : aul_listen_app_launch_signal_v2 test
+		[usage] listen_app_launch_signal_v2
+	listen_app_lifecycle : aul_app_lifecycle_register_state_changed_cb test
+		[usage] listen_app_lifecycle
+	listen_app_lifecycle_add : aul_app_lifecycle_add_state_changed_cb test
+		[usage] listen_app_lifecycle_add
+	listen_app_status : aul_listen_app_status test
+		[usage] listen_app_status <appid>
+	listen_app_status_for_uid : aul_listen_app_status_for_uid test
+		[usage] listen_app_status_for_uid <appid> <uid>
+	listen_app_status_signal : aul_listen_app_status_signal test
+		[usage] listen_app_status_signal
+	open : aul_open_app test
+		[usage] open <appid>
+	open_content : aul_open_content test
+		[usage] open_content <content>
+	open_file : aul_open_file test
+		[usage] open_file <filename>
+	open_for_uid : aul_open_app_for_uid test
+		[usage] open_for_uid <appid> <uid>
+	pause : aul_pause_app test
+		[usage] pause <app_id>
+	pause_for_uid : aul_pause_app_for_uid test
+		[usage] pause_for_uid <appid> <uid>
+	pause_pid : aul_pause_pid test
+		[usage] pause_pid <pid>
+	pause_pid_for_uid : aul_pause_pid_for_uid test
+		[usage] pause_pid_for_uid <pid> <uid>
+	pkg_install_status : aul_package_get_install_status test
+		[usage] pkg_install_status <pkgname>
+	register_proc : aul_proc_register test
+		[usage] register_proc <name> <key1> <value1> <key2> <value2> ...
+	reload : aul_reload_appinfo test
+		[usage] reload
+	remount_app_path : aul_subsession_remount_app_path test
+		[usage] remount_app_path <app_id> <subsession_id>
+	remove_proc_group : aul_proc_group_remove test
+		[usage] remove_proc_group <pid>
+	restart_loader : aul_restart_loader test
+		[usage] restart_loader <loader_name>
+	resume : aul_resume_app test
+		[usage] resume <appid>
+	resume_for_uid : aul_resume_app_for_uid test
+		[usage] resume_for_uid <appid> <uid>
+	resume_pid : aul_resume_pid test
+		[usage] resume_pid <pid>
+	resume_pid_async : aul_resume_pid_async test
+		[usage] resume_pid_async <pid>
+	resume_pid_async_for_uid : aul_resume_pid_async_for_uid test
+		[usage] resume_pid_async_for_uid <pid> <uid>
+	resume_pid_for_uid : aul_resume_pid_for_uid test
+		[usage] resume_pid_for_uid <pid> <uid>
+	set_alias_appid : aul_set_alias_appid test
+		[usage] set_alias_appid <alias_appid> <appid>
+	set_defapp_mime : aul_set_defapp_with_mime test
+		[usage] set_defapp_mime <mimetype> <appid>
+	set_default_app_by_operation : aul_set_default_app_by_operation test
+		[usage] set_default_app_by_operation <operation> <appid>
+	term_bgapp : aul_terminate_bgapp_pid test
+		[usage] term_bgapp <pid>
+	term_pid : aul_terminate_pid test
+		[usage] term_pid <pid>
+	term_pid_async_for_uid : aul_terminate_pid_async_for_uid test
+		[usage] term_pid_async_for_uid <pid> <uid>
+	term_pid_for_oom : aul_terminate_pid_for_oom test
+		[usage] term_pid_for_oom <pid>
+	term_pid_for_uid : aul_terminate_pid_for_uid test
+		[usage] term_pid_for_uid <pid> <uid>
+	term_pid_sync : aul_terminate_pid_sync test
+		[usage] term_pid_sync <pid>
+	term_pid_sync_for_uid : aul_terminate_pid_sync_for_uid test
+		[usage] term_pid_sync_for_uid <pid> <uid>
+	term_pid_without_restart : aul_terminate_pid_without_restart test
+		[usage] term_pid_without_restart <pid>
+	term_req_pid : aul_subapp_terminate_request_pid test
+		[usage] term_req_pid <pid>
+	terminate_app_async : aul_terminate_app_async test
+		[usage] terminate_app_async <appid>
+	terminate_pid_async_v2 : aul_terminate_pid_async_v2 test
+		[usage] terminate_pid_async_v2 <pid>
+	unset_alias_appid : aul_unset_alias_appid test
+		[usage] unset_alias_appid <alias_appid>
