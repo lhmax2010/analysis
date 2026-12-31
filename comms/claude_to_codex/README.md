@@ -29,3 +29,4 @@
 - [0021f continue D/A; hid_samsung Unknown symbol + sdbd D-state SIGKILL trace = record only (guide v7.4)](0021f_continue_record_only.md)
 - [0021g kit v2.1.1-llvm (long sdb requests), SIGKILL-in-D diagnostics record-only, resume D/A (guide v7.5)](0021g_kit_fix_and_resume.md)
 - [0021h default-actions-catalog failed-update rule, D attempt-02 valid, resume (guide v7.6)](0021h_catalog_rule_resume.md)
+- [0021i kit v2.1.2-llvm --p2-start-slack 3.5; .25 USB stick removed (new baseline, A recount); .13 keep Kingston (guide v7.7)](0021i_p2_slack_usb.md)
