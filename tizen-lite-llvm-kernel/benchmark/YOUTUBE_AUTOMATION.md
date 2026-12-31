@@ -54,7 +54,7 @@ app_launcher -s com.samsung.tv.cobalt-yt PAYLOAD "#play?v=LXb3EKWsInQ"
    ```
 
 3. 在 Stats 面板核对 **Video ID** 为 `LXb3EKWsInQ`。从 **Current / Optimal Res** 读斜杠前的分辨率和刷新率。从 **Viewport / Frames** 抄 `N dropped of M`，不要把 Viewport 的 1920×1080 当作解码分辨率。把暂停位置、实际 Current 和两项帧数写入 `stats.json`。帧数为同一播放器会话的累计计数，可能包含回拨前的播放，不从它推算采样期间的净掉帧数。
-4. 用 `yt exit` 执行 `app_launcher -t com.samsung.tv.cobalt-yt`。等待 Cobalt 退出，复核 boot ID、本板 HDMI1 信号源或 Home 焦点。退出可等几十秒。然后用 `yt report` 出 CPU、内存表和曲线。
+4. 用 `yt exit` 执行 `app_launcher -t com.samsung.tv.cobalt-yt`。等待 Cobalt 退出，复核 boot ID、本板 HDMI1 信号源或 Home 焦点。退出可等几十秒。然后用 `yt report` 出 CPU、内存表和曲线。若片尾后已自动连播，写明缺失原因到 `run-01/stats-missing.txt`，仍可生成 CPU 和内存报告。
 
    ```text
    yt record-stats --video-id LXb3EKWsInQ --current <Current> --dropped <丢帧> --frames <总帧> --position <暂停时间>

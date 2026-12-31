@@ -137,11 +137,19 @@ def render(out, image, hz, serial):
     run = out/'run-01'
     baseline = json.loads((run/'baseline.json').read_text())
     timing = json.loads((run/'playback-timing.json').read_text())
-    stats = json.loads((run/'stats.json').read_text())
-    dropped, frames = stats['dropped_frames'], stats['total_frames']
-    if stats['video_id'] != 'LXb3EKWsInQ' or frames <= 0 or not 0 <= dropped <= frames:
-        raise ValueError('Incomplete Stats for nerds')
-    post_time = stats['paused_position']
+    stats_path = run/'stats.json'
+    if stats_path.is_file():
+        stats = json.loads(stats_path.read_text())
+        dropped, frames = stats['dropped_frames'], stats['total_frames']
+        if stats['video_id'] != 'LXb3EKWsInQ' or frames <= 0 or not 0 <= dropped <= frames:
+            raise ValueError('Incomplete Stats for nerds')
+        stats_note = (f'- T300 后暂停，截图中的视频位置 **{stats["paused_position"]}**。'
+                      '在 Settings 打开 Stats for nerds，并用 `enlightenment_info -dump_screen` 读取。'
+                      f'Current **{stats["current"]}**，掉帧 **{dropped:,} / {frames:,}**（{dropped/frames:.4%}）。'
+                      '[读数](run-01/stats.json)')
+    else:
+        reason = (run/'stats-missing.txt').read_text().strip()
+        stats_note = f'- T300 后的 Stats for nerds 读数缺失。{reason} [记录](run-01/stats-missing.txt)'
     source = (run/'post-exit.txt').read_text()
     if 'SOURCE_TYPE_HDMI1' not in source and 'native-home' not in source:
         raise ValueError('Exit destination unconfirmed')
@@ -156,18 +164,15 @@ def render(out, image, hz, serial):
         '## 能力验证',
         '',
         '- 用 `app_launcher -s com.samsung.tv.cobalt-yt PAYLOAD "#play?v=LXb3EKWsInQ"` 打开目标视频。'
-        '通过播放器标题确认 COSTA RICA IN 4K 60fps HDR，采样后通过 Stats 的 Video ID 二次确认。',
+        '通过播放器标题确认 COSTA RICA IN 4K 60fps HDR。',
         '- 通过 event1 打开播放器 Settings → Quality，选中并确认 2160p60 HDR。'
         '通过进度条把播放位置回拨到 0:00 并在固定时刻确认。',
-        f'- T300 后用 event1 打开播放器控制并暂停，截图中的视频位置 **{post_time}**。'
-        f'在 Settings 选中 Stats for nerds，并用 `enlightenment_info -dump_screen` 读取。'
-        f'Current **{stats["current"]}**，掉帧 **{dropped:,} / {frames:,}**（{dropped/frames:.4%}）。',
+        stats_note,
         '- 用 `app_launcher -t com.samsung.tv.cobalt-yt` 退出。确认播放器进程退出，回到 HDMI1 或 Home。',
         '',
         '按键和板端时刻见 [event1 记录](run-01/key-actions.txt)。'
-        '采样期间始终未注入按键，Stats 在 T300 采完之后打开。',
-        f'解码核实见 [T030](run-01/T030-decoder.txt) 和 [T300](run-01/T300-decoder.txt)，'
-        f'各点最后一次解码分辨率列于 [Stats 摘要](run-01/stats.json)。',
+        '采样期间未注入按键。'
+        '解码器格式见 [T030](run-01/T030-decoder.txt)、[T270](run-01/T270-decoder.txt) 和 [T300](run-01/T300-decoder.txt)。',
         '',
         '## 内存与 CPU',
         '',
