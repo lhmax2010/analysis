@@ -6,7 +6,7 @@
 - Python 3.10 主机测试 **59/59**。只读 kit checkout 缺两个 DRYRUN 目录，初跑有两个缺文件错误。将目录链接到 analysis 内已有的原始 DRYRUN 证据后，31 个顶层和 28 个 round 测试均通过。kit 文件未改。[顶层](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-test-kit.txt) [round](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-test-round.txt) [原始数据哈希](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021e-preflight/prep-fixture-sha256.txt)
 - 并行检查通过。两个独立 Python 进程各自设置 serial，各自使用 serial/BUILD_ID 目录下的 attempts、counts 和 net 标记。冻结二进制只在工作站读取，板端临时目录分别在各自设备上。没有共用的写入路径、锁文件或新建的固定本地监听端口。显式的 `sdb connect <serial>` 之外，板端命令均带 `-s <serial>`。共享 SDB 服务的可选重启分支默认关闭，当前环境未设置 `R2_RECOVER_HOST_SERVER`。如果看到争用，两块板错开执行。
 
-## Step 0
+## Step 0 初次收据（`0fa9dde`）
 
 | 检查 | .25 / A | .13 / D |
 | --- | --- | --- |
@@ -27,3 +27,22 @@
 ## 测量限制
 
 .25 整轮固定使用 Step 0 的 USB 配置，Logitech 已拔掉。两块板均不运行 H、压力启动或 F。静态对比由 PM 的 x85 提供。
+
+## .13 / D · SDB 恢复后 Step 0
+
+- 用户已恢复标准 LAN SDB。唯一 SDB peer 为 `192.168.107.10`，`sdb root on` 后 UID 0。当前 boot ID 为 `40fa5fea-1fc8-44f1-91b9-258b2fbb0794`。BUILD_ID `T-X24ULJAKUC-0101-PERF-202612310523`，Linux 6.12.60，`A1506LMG`，Clang 和 LLD 22.1.8，`2026-12-30 15:59:41 UTC`，符合 x82 的 D 身份。
+- MT5873 / Revision 0000，1,102,112 kB，System RAM `20000000–44dfffff` 和 `5fc00000–7fffffff`。pnp_done mtime `2026-12-30 23:40:29.340427932 -08:00`，app-boot-manager 为 active (exited)，ExecMainStatus=0。native-home 存在且在前台，两个窗口管理器设置与要求一致。
+- USB 为 `1-2 0951:177f` Kingston DataTraveler Max、`2-1 04e8:211a` MediaTek Wireless_Device，另有内建 xHCI root hub。未枚举外接 hub。这个配置作为 .13 整轮的基线。
+- `utpa2k` 已加载，ALSA 可列出声卡，实际声音未验证。PipelineTV 对应服务 active、NRestarts=0，可读日志无 abort。5 个失败单元均在 v5 名单。dmesg 三类 **0 / 0 / 0**，环形缓冲从 uptime 423.574661 s 起，早期状态待复核。HDMI1 是 `event1`、evdev 363。IPv4 / IPv6 OUTPUT 都是 ACCEPT，无 DPM 跳转。vd_memps 存在，irq_storm 和 bpftool.service 不存在。[原始记录](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/step0/reconnected)
+
+## .25 / A · 停测
+
+首次在线 settle 热重启，boot ID 从 `dba05150-2cb4-440a-a3a7-a5b962327338` 变为 `fbd11ee4-eaf4-43b7-ba25-873c4d4273d8`。标准 `sdb root on` 后确认 UID 0，内核身份仍是 A。早期 dmesg 为 **2 / 1 / 0**：
+
+| Uptime | 收到的内核信息 |
+| ---: | --- |
+| 4.806062 s | `hid_samsung: Unknown symbol hid_is_usb (err -2)` |
+| 28.319277 s | `Call trace:`。紧接在 `sdbd-user[2] … received SIGKILL in 'D' state` 后，栈经过 `ptmx_open` |
+| 34.496782 s | `Call trace:`。紧接在 `sdbd-user[3] … received SIGKILL in 'D' state` 后，栈经过 `ptmx_open` |
+
+命中 guide v7 第 3 和第 5 节的停止条件。A 停在第 1 次 settle，没有正式启动，没有 HDMI1 注入、隔离规则或跑分。根因和 MODS 对照未验证。[完整 dmesg、SDB 命令及退出收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/settle)

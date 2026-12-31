@@ -1,0 +1,3 @@
+ 7487     0       0 /bin/sh -c printf "__0021b_receipt__|BEGIN|root-processes|%s|%s\n" "$(cut -d ' ' -f1 /proc/uptime)" "$(cat /proc/sys/kernel/random/boot_id)"; ( ps -ww -eo pid,uid,etimes,args | grep -E '(/root/[^ ]|/root$)' ) 2>&1; rc=$?; printf "\n__0021b_receipt__|END|root-processes|%s\n" "$rc"
+ 7493     0       0 /bin/sh -c printf "__0021b_receipt__|BEGIN|root-processes|%s|%s\n" "$(cut -d ' ' -f1 /proc/uptime)" "$(cat /proc/sys/kernel/random/boot_id)"; ( ps -ww -eo pid,uid,etimes,args | grep -E '(/root/[^ ]|/root$)' ) 2>&1; rc=$?; printf "\n__0021b_receipt__|END|root-processes|%s\n" "$rc"
+ 7495     0       0 grep -E (/root/[^ ]|/root$)
