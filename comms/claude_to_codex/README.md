@@ -21,3 +21,4 @@
 - [0014d board test of fixed tztv-tuner package](0014d_tuner_package_test.md)
 - [0015 benchmark of the Lite images (HQ ROUND2 format)](0015_benchmark.md)
 - [0021 X24UL board tests on .25/.13 in parallel (guide v7)](0021_x24ul_boards25_13.md)
+- [0021a .13 (A) stuck at "initial": read-only diagnosis](0021a_b13_stuck_initial.md)
