@@ -1,0 +1,19 @@
+/sbin/iptables
+-P OUTPUT ACCEPT
+-A OUTPUT -d 192.168.107.10/32 -o eth0 -p tcp -m tcp --sport 26101 -j ACCEPT
+-A OUTPUT -j DPM-ALLOW
+-A OUTPUT -j DPM-DENY
+Chain OUTPUT (policy ACCEPT 33 packets, 5436 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1          22     3152 ACCEPT     tcp  --  *      eth0    0.0.0.0/0            192.168.107.10       tcp spt:26101
+2         893    97905 DPM-ALLOW  all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+3         886    96873 DPM-DENY   all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+/sbin/ip6tables
+-P OUTPUT ACCEPT
+-A OUTPUT -j DPM-ALLOW
+-A OUTPUT -j DPM-DENY
+Chain OUTPUT (policy ACCEPT 21 packets, 4045 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1          22     4101 DPM-ALLOW  all      *      *       ::/0                 ::/0                
+2          21     4045 DPM-DENY   all      *      *       ::/0                 ::/0                

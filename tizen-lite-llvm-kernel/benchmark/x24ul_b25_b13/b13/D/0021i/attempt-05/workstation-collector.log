@@ -1,0 +1,52 @@
+0.82 authorized reboot fea3ffec-1d93-47ac-bc4c-f29027963474
+5.83 reboot transport Command '['sdb', '-s', '192.168.108.13:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+33.82 reconnected at 29.95 s 7d94a8cd-15aa-4d94-8b7b-be0cf4536565
+35.54 A-root verified UID 0; command output "Switched to 'root' account mode"
+48.11 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+51.37 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+51.73 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+117.89 A tuner passed at 114.02 s
+120.33 HDMI1 press and release at uptime 115.92 s on /dev/input/event1
+237.71 C233 target=233.00 drop=228.28 sample=233.83
+267.54 C263 target=263.00 drop=258.56 sample=263.67
+297.53 C293 target=293.00 drop=288.55 sample=293.65
+327.56 C323 target=323.00 drop=318.56 sample=323.68
+357.65 C353 target=353.00 drop=348.56 sample=353.77
+364.24 C360 target=360.00 drop=355.27 sample=360.37
+387.25 C383 target=383.00 drop=378.27 sample=383.37
+417.55 C413 target=413.00 drop=408.55 sample=413.67
+447.56 C443 target=443.00 drop=438.57 sample=443.68
+477.51 C473 target=473.00 drop=468.56 sample=473.65
+507.52 C503 target=503.00 drop=498.56 sample=503.65
+537.51 C533 target=533.00 drop=528.55 sample=533.64
+567.57 C563 target=563.00 drop=558.56 sample=563.7
+597.56 C593 target=593.00 drop=588.58 sample=593.69
+598.07 C rollups complete
+604.24 B600 target=600.00 drop=595.27 sample=600.36
+624.29 B620 target=620.00 drop=615.28 sample=620.42
+664.29 B660 target=660.00 drop=655.28 sample=660.42
+724.26 B720 target=720.00 drop=715.28 sample=720.39
+784.27 B780 target=780.00 drop=775.28 sample=780.4
+844.29 B840 target=840.00 drop=835.28 sample=840.42
+845.61 B complete
+862.04 D complete
+944.35 E-coremark1 wall=10.83s rates={'coremark_iterations_s': 5172.254549}
+985.70 E-coremark2 wall=10.70s rates={'coremark_iterations_s': 5236.581261}
+1027.09 E-coremark3 wall=10.80s rates={'coremark_iterations_s': 5183.745256}
+1064.01 E-dhry1 wall=6.19s rates={'dhrystones_s_adjusted': 5516955.0, 'dhry_wall_runs_s': 5361873.9903069}
+1100.89 E-dhry2 wall=6.29s rates={'dhrystones_s_adjusted': 5516955.0, 'dhry_wall_runs_s': 5276629.570747058}
+1137.74 E-dhry3 wall=6.25s rates={'dhrystones_s_adjusted': 5491396.25, 'dhry_wall_runs_s': 5310400.0}
+1173.75 E-whet1 wall=5.56s rates={'whetstone_mwips': 2597.7}
+1209.77 E-whet2 wall=5.43s rates={'whetstone_mwips': 2656.9}
+1246.00 E-whet3 wall=5.63s rates={'whetstone_mwips': 2562.9}
+1279.80 E-micro1 wall=3.24s rates={'getpid_ns': 210.41175, 'pipe_switch_us': 12.659121, 'fork_exit_wait_us': 467.3765, 'faults_per_s': 207702.204733, 'read_MB_per_s': 699.216822}
+1313.80 E-micro2 wall=3.39s rates={'getpid_ns': 227.867416, 'pipe_switch_us': 14.038792, 'fork_exit_wait_us': 487.512334, 'faults_per_s': 214691.697206, 'read_MB_per_s': 696.797341}
+1347.66 E-micro3 wall=3.27s rates={'getpid_ns': 222.12975, 'pipe_switch_us': 12.945358, 'fork_exit_wait_us': 449.922332, 'faults_per_s': 210740.6905, 'read_MB_per_s': 692.252605}
+1381.53 E-micro4 wall=3.29s rates={'getpid_ns': 212.855084, 'pipe_switch_us': 12.582644, 'fork_exit_wait_us': 548.840666, 'faults_per_s': 205601.416331, 'read_MB_per_s': 690.089537}
+1417.53 E-micro5 wall=3.17s rates={'getpid_ns': 214.07175, 'pipe_switch_us': 11.89329, 'fork_exit_wait_us': 429.883332, 'faults_per_s': 209257.846052, 'read_MB_per_s': 676.949685}
+1417.53 E complete
+1429.06 INVALID failed unit list changed
+1429.35 G complete
+1431.57 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+1431.71 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+1431.85 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT

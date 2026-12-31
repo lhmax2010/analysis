@@ -1,0 +1,13 @@
+$ sdb -s 192.168.108.13:26101 shell 'set -e
+test "$(id -u)" = 0
+test "$(getconf LONG_BIT)" = 32
+test "$(cat /proc/sys/kernel/random/boot_id)" = fea3ffec-1d93-47ac-bc4c-f29027963474
+test "$(cat /sys/class/input/event1/device/name)" = '"'"'wt61p807 rc device'"'"'
+test -c /dev/input/event1
+read up idle </proc/uptime
+printf '"'"'INJECTION_UPTIME|%s\n'"'"' "$up"
+awk -v up="$up" '"'"'BEGIN {exit !(up >= 0 && up < 200)}'"'"'
+printf '"'"'\000\000\000\000\000\000\000\000\001\000\153\001\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000'"'"' > /dev/input/event1
+sleep 0.2
+printf '"'"'\000\000\000\000\000\000\000\000\001\000\153\001\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000'"'"' > /dev/input/event1
+printf '"'"'HDMI1_PRESS_RELEASE|done\n'"'"''

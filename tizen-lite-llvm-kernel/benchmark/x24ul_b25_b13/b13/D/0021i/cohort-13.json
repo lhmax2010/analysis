@@ -1,0 +1,296 @@
+{
+  "result": "completed",
+  "serial": "192.168.108.13:26101",
+  "build": "T-X24ULJAKUC-0101-PERF-202612310523",
+  "output_dir": ".r3/u11",
+  "settle_cssp": "127.26.12241",
+  "attempts": [
+    {
+      "attempt": 1,
+      "physical": true,
+      "counted": false,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "0afe6954-8295-4ef1-bf2e-58e3bad16830",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "missing",
+        "B-P2": "missing",
+        "E-P2": "missing",
+        "R3-stream-gate": "missing"
+      },
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {}
+      },
+      "issues": [
+        "(['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')"
+      ],
+      "last_output": "RuntimeError: (['sdb', '-s', '192.168.108.13:26101'], 'error: service name too long\\n')",
+      "decision": "exclude: v2.1 SDB request length (v7.5)"
+    },
+    {
+      "attempt": 2,
+      "physical": true,
+      "counted": true,
+      "valid": true,
+      "collector_exit": 1,
+      "boot_id": "6a3ae565-6efb-4508-847c-25cefe50fc3c",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "PASS",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        }
+      },
+      "issues": [
+        "system changed during boot or measurement",
+        "failed unit list changed",
+        "G or collector checks flagged this boot; see issues.txt"
+      ],
+      "last_output": "RuntimeError: G or collector checks flagged this boot; see issues.txt",
+      "install_timing": {
+        "isolation_est_s": 43.52,
+        "changed_apps": [
+          "com.samsung.tv.default-actions-catalog"
+        ],
+        "success_uptime_s": {},
+        "log": ".0021g/update-13-attempt-02",
+        "decision": "PM-review"
+      },
+      "decision": "valid: PM v7.6 catalog-only adjudication"
+    },
+    {
+      "attempt": 3,
+      "physical": true,
+      "counted": false,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "c71f4ffa-9cea-45d3-a3d9-9a02650f667b",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "FAIL",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "issues": [
+        "failed unit list changed",
+        "P1 or P2 failed; E skipped"
+      ],
+      "last_output": "RuntimeError: P1 or P2 failed; E skipped",
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        }
+      },
+      "catalog": {
+        "matched": false,
+        "installed_at_g": "1.12.6",
+        "rows": [],
+        "start_s": [],
+        "fail_s": []
+      },
+      "media_failure": false,
+      "media": [],
+      "decision": "exclude: first P2 sample at 541.51 s (PM v7.7)"
+    },
+    {
+      "attempt": 4,
+      "physical": true,
+      "counted": true,
+      "valid": true,
+      "collector_exit": 0,
+      "boot_id": "fea3ffec-1d93-47ac-bc4c-f29027963474",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "PASS",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "issues": [
+        "failed unit list changed"
+      ],
+      "last_output": "1431.89 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT",
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        }
+      },
+      "catalog": {
+        "matched": false,
+        "installed_at_g": "1.12.6",
+        "rows": [],
+        "start_s": [],
+        "fail_s": []
+      },
+      "media_failure": false,
+      "media": [],
+      "media_cpu": {
+        "B": {
+          "boot_id": "fea3ffec-1d93-47ac-bc4c-f29027963474",
+          "t0_s": 541.5,
+          "t1_s": 601.45,
+          "hz": 250,
+          "processes": [],
+          "one_core_pct": 0,
+          "confirmed_above_10": false,
+          "coverage": "complete"
+        },
+        "E": {
+          "boot_id": "fea3ffec-1d93-47ac-bc4c-f29027963474",
+          "t0_s": 859.14,
+          "t1_s": 918.76,
+          "hz": 250,
+          "processes": [],
+          "one_core_pct": 0,
+          "confirmed_above_10": false,
+          "coverage": "complete"
+        }
+      },
+      "decision": "valid"
+    },
+    {
+      "attempt": 5,
+      "physical": true,
+      "counted": true,
+      "valid": true,
+      "collector_exit": 0,
+      "boot_id": "7d94a8cd-15aa-4d94-8b7b-be0cf4536565",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "PASS",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "issues": [
+        "failed unit list changed"
+      ],
+      "last_output": "1431.85 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT",
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798702593"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703677"
+          }
+        }
+      },
+      "catalog": {
+        "matched": false,
+        "installed_at_g": "1.12.6",
+        "rows": [],
+        "start_s": [],
+        "fail_s": []
+      },
+      "media_failure": false,
+      "media": [],
+      "media_cpu": {
+        "B": {
+          "boot_id": "7d94a8cd-15aa-4d94-8b7b-be0cf4536565",
+          "t0_s": 541.45,
+          "t1_s": 601.33,
+          "hz": 250,
+          "processes": [],
+          "one_core_pct": 0,
+          "confirmed_above_10": false,
+          "coverage": "complete"
+        },
+        "E": {
+          "boot_id": "7d94a8cd-15aa-4d94-8b7b-be0cf4536565",
+          "t0_s": 860.34,
+          "t1_s": 920.05,
+          "hz": 250,
+          "processes": [],
+          "one_core_pct": 0,
+          "confirmed_above_10": false,
+          "coverage": "complete"
+        }
+      },
+      "decision": "valid"
+    }
+  ],
+  "valid": 3,
+  "counted": 3,
+  "media_failures": 0
+}

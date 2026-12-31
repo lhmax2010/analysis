@@ -92,3 +92,7 @@ v2.1.2-llvm 加入 --p2-start-slack，默认 0。本轮两块板指定 3.5 s，B
 D attempt-03 按工具原因不计数，D 保留 1/3。续测前 .13 的 Kingston 未枚举；同一 boot 的内核日志 1272.431727 s 有原设备在 USB 1-2 断开。恢复并核实原 Kingston 基线前暂停 D。[预检](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021i/usb-preflight/README.md)
 
 .25 已核实 Samsung U 盘拔掉，A 旧 USB 基线的历史报告保留。本轮新基线从零开始，有效、计数和物理启动都重新计算。[.25 新 USB 基线](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/USB-BASELINE-v7.7/README.md)
+
+### .13 D · v7.7 完成
+
+用户插回 Kingston 后核实与 Step 0 的 USB 路径和 VID:PID 一致。D 达到 3/3 有效（attempt-02、04、05），attempt-01 和 03 排除。续跑两次在 B/E 的 media-server 均为 0.000%（这些端点未观察到进程），采集器清理临时规则后停在 D。[D 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021i/REPORT.md)

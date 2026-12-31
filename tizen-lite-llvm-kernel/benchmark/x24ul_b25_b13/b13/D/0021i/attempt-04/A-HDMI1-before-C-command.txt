@@ -1,0 +1,10 @@
+$ sdb -s 192.168.108.13:26101 shell '
+current="$(buxton2ctl get memory memory/eden/source/current_source 2>&1)"
+rc=$?
+printf '"'"'CURRENT_SOURCE_RC|%s\nCURRENT_SOURCE|%s\n'"'"' "$rc" "$current"
+source_type="$(buxton2ctl get memory memory/system/source_type 2>&1)"
+rc=$?
+printf '"'"'SOURCE_TYPE_RC|%s\nSOURCE_TYPE|%s\n'"'"' "$rc" "$source_type"
+true
+
+'

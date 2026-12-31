@@ -1,0 +1,11 @@
+$ /sbin/iptables -S DPM-ALLOW
+-N DPM-ALLOW
+
+$ /sbin/iptables -S DPM-DENY
+-N DPM-DENY
+
+$ /sbin/ip6tables -S DPM-ALLOW
+-N DPM-ALLOW
+
+$ /sbin/ip6tables -S DPM-DENY
+-N DPM-DENY
