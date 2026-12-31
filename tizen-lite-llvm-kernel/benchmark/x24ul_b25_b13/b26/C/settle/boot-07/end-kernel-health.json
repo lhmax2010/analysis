@@ -1,0 +1,42 @@
+{
+  "first_s": "21.572806",
+  "last_s": "372.195631",
+  "hid": [],
+  "d_sigkill": [
+    {
+      "uptime_s": "75.970881",
+      "process": "DN_fication-app",
+      "pid": 2682,
+      "tid": 2682,
+      "exec_start_s": "75.970393144",
+      "frames": [
+        "[   75.970920] [<c08f9968>] (schedule) from [<c08feff4>] (schedule_timeout+0x18/0xbc)",
+        "[   75.970953] [<c08fefdc>] (schedule_timeout) from [<c08f9b20>] (io_schedule_timeout+0x1c/0x30)",
+        "[   75.970978] [<c08f9b20>] (io_schedule_timeout) from [<c08fa260>] (__wait_for_common+0x80/0xe8)",
+        "[   75.970994] [<c08fa1e0>] (__wait_for_common) from [<c08f9d80>] (wait_for_completion_io+0x1c/0x20)",
+        "[   75.971024] [<c08f9d64>] (wait_for_completion_io) from [<c031ea54>] (z_erofs_runqueue+0x77c/0x7bc)",
+        "[   75.971043] [<c031e2d8>] (z_erofs_runqueue) from [<c031c9c8>] (z_erofs_read_folio+0xa0/0x168)",
+        "[   75.971074] [<c031c9c8>] (z_erofs_read_folio) from [<c01c25c4>] (filemap_read_folio+0x30/0xb8)",
+        "[   75.971093] [<c01c2594>] (filemap_read_folio) from [<c01c30d4>] (do_read_cache_folio+0x10c/0x1b0)"
+      ],
+      "lines": [
+        "[   75.970881] Pid:2682, Tid:2682, comm: DN_fication-app[2] exec_start[75.970393144] received SIGKILL in 'D' state",
+        "[   75.970907] Call trace: ",
+        "[   75.970920] [<c08f9968>] (schedule) from [<c08feff4>] (schedule_timeout+0x18/0xbc)",
+        "[   75.970953] [<c08fefdc>] (schedule_timeout) from [<c08f9b20>] (io_schedule_timeout+0x1c/0x30)",
+        "[   75.970978] [<c08f9b20>] (io_schedule_timeout) from [<c08fa260>] (__wait_for_common+0x80/0xe8)",
+        "[   75.970994] [<c08fa1e0>] (__wait_for_common) from [<c08f9d80>] (wait_for_completion_io+0x1c/0x20)",
+        "[   75.971024] [<c08f9d64>] (wait_for_completion_io) from [<c031ea54>] (z_erofs_runqueue+0x77c/0x7bc)",
+        "[   75.971043] [<c031e2d8>] (z_erofs_runqueue) from [<c031c9c8>] (z_erofs_read_folio+0xa0/0x168)",
+        "[   75.971074] [<c031c9c8>] (z_erofs_read_folio) from [<c01c25c4>] (filemap_read_folio+0x30/0xb8)",
+        "[   75.971093] [<c01c2594>] (filemap_read_folio) from [<c01c30d4>] (do_read_cache_folio+0x10c/0x1b0)"
+      ],
+      "trace_uptime_s": "75.970907"
+    }
+  ],
+  "other": {
+    "1": [],
+    "2": [],
+    "3": []
+  }
+}
