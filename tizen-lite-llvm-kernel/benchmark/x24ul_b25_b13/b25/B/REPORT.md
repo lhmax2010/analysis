@@ -6,12 +6,13 @@ Linux 6.12.60，A1408LMG，15:52:04 UTC，clang / LLD 22.1.8。X24UL 包装器�
 kit v2.1.2-llvm，工作站 192.168.107.10，参数使用耐受 DPM-ALLOW,DPM-DENY、max-attempts 8、P2 豁免 netflix-app、P2 首样放宽 3.5 s。外层计数限制为 4 次计数和 6 次物理启动。
 CoreMark、Dhrystone、Whetstone 和 micro 的工作站与板端 SHA-256 由 kit 核对。Dhrystone 使用 33,190,000 runs 和板端 CLK_TCK 调整。
 
-有效 **1/2**，计数 **1/4**，物理 **2/6**。
+有效 **2/2**，计数 **2/4**，物理 **3/6**。
 
 | 启动 | 计数 | 有效 | P1 A / E | P2 B / E | CSSP A / G | 判定 |
 | --- | --- | --- | --- | --- | --- | --- |
 | [attempt-01](attempt-01/) | 否 | 否 | PASS / missing | missing / missing | 127.26.12301 / 未验证 | excluded: operator interrupted collection; physical boot only |
 | [attempt-02](attempt-02/REPORT.md) | 是 | 是 | PASS / PASS | PASS / PASS | 127.26.12301 / 127.26.12301 | valid |
+| [attempt-03](attempt-03/REPORT.md) | 是 | 是 | PASS / PASS | PASS / PASS | 127.26.12301 / 127.26.12301 | valid |
 
 H、压力启动和 TPT 按 0021u 计划留空。全量 C600 smaps 保留在工作站。声音未做现场听测。
 

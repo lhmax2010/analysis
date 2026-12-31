@@ -10,6 +10,6 @@
 
 ## B（b684）
 
-按用户更新，CSSP 版本差异只记录。完成 7 次 settle，连续版本稳定 2 次。正式启动有效 1/2，计数 1/4，物理 2/6。采集判定为 in progress。YouTube 尚未入表。
+按用户更新，CSSP 版本差异只记录。完成 7 次 settle，连续版本稳定 2 次。正式启动有效 2/2，计数 2/4，物理 3/6。采集判定为 complete。YouTube 尚未入表。
 
 [B 结果](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/B/REPORT.md) · [同板比较](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/compare.md)

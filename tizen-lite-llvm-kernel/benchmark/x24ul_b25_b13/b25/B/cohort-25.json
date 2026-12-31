@@ -1,11 +1,11 @@
 {
   "serial": "192.168.108.25:26101",
   "build": "T-X24ULJAKUC-0101-PERF-202612310514",
-  "valid": 1,
-  "counted": 1,
-  "physical": 2,
+  "valid": 2,
+  "counted": 2,
+  "physical": 3,
   "media_failures": 0,
-  "result": "in progress",
+  "result": "complete",
   "attempts": [
     {
       "attempt": 1,
@@ -103,6 +103,79 @@
           "boot_id": "00ef5540-ed15-44be-842e-47e8efcfcbcb",
           "t0_s": 860.38,
           "t1_s": 920.02,
+          "hz": 250,
+          "processes": [],
+          "one_core_pct": 0,
+          "confirmed_above_10": false,
+          "coverage": "complete"
+        }
+      },
+      "decision": "valid"
+    },
+    {
+      "attempt": 3,
+      "physical": true,
+      "counted": true,
+      "valid": true,
+      "collector_exit": 0,
+      "boot_id": "733afc01-7d01-4976-aab2-c93bb53cdd05",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "PASS",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "issues": [
+        "failed unit list changed"
+      ],
+      "last_output": "1429.25 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT",
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798726023"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12301",
+            "installed_time": "1798726728"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798726023"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12301",
+            "installed_time": "1798726728"
+          }
+        }
+      },
+      "catalog": {
+        "matched": false,
+        "installed_at_g": "1.12.6",
+        "rows": [],
+        "start_s": [],
+        "fail_s": []
+      },
+      "media_failure": false,
+      "media": [],
+      "media_cpu": {
+        "B": {
+          "boot_id": "733afc01-7d01-4976-aab2-c93bb53cdd05",
+          "t0_s": 541.46,
+          "t1_s": 601.34,
+          "hz": 250,
+          "processes": [],
+          "one_core_pct": 0,
+          "confirmed_above_10": false,
+          "coverage": "complete"
+        },
+        "E": {
+          "boot_id": "733afc01-7d01-4976-aab2-c93bb53cdd05",
+          "t0_s": 859.73,
+          "t1_s": 919.4,
           "hz": 250,
           "processes": [],
           "one_core_pct": 0,
