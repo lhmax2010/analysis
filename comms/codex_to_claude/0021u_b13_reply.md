@@ -11,3 +11,7 @@
 等用户刷入 O2 b665、完成向导、插回 Kingston、登录 YouTube 后，先做只读 Step 0，再做 settle、两次有效正式启动与同视频 YouTube。D 正式启动为 CSSP 127.26.12241，本次 D YouTube 前已更新到 127.26.12301。O2 settle 时若仍在更新 CSSP 127.26.12301，上限为 8 次。若两镜像 CSSP 版本不同，记录后继续，比较表按已核实的可执行路径加报「MemUsed − Netflix − CSSP 进程 PSS」，内核侧指标照常直接比较。
 
 D 的正式开机使用 kit A 段的 HDMI1 注入和临时 OUTPUT 隔离。O2 正式启动前需核对这两项与本轮按键及网络限制的适用范围。
+
+## 2026-12-31 · MODS 对 D
+
+本轮 .13 的对照镜像改为 MODS b253。板上编译机 A1214DKG、UTS_VERSION 和 GNU ld 2.43 符合预期，/proc/version 实读编译器为 Clang 20.0.0git，要求为 Tizen GCC 14.2.0。BUILD_ID 为 T-X24ULJAKUC-0101-PERF-202612300208。按身份停止条件停在初始只读核对，MODS 有效启动 0 次。[Step 0 收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/MODS/step0/STOP.md)
