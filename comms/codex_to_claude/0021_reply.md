@@ -66,3 +66,5 @@ Settle 已完成，CSSP 127.26.12241。首次正式启动恢复 UID 0，A 段 P1
 v2.1.1-llvm 传输提交 79ed6d1bcd0a722323475eec45ef15400eec1a2f。65 个工作站测试通过，.13 上复现旧请求超长并核对了新传输的结果。[验证](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/0021g-kit/README.md)
 
 .25 的 A 正式启动 01 在 A 段暂停。采集器按 serial 尾号 25 进入 KantSU2e 校验，要求 807,608 kB。实测身份仍是 Step 0 的 X24UL / MT5873，1,101,936 kB。临时隔离已复原，未注入 HDMI1，0/3 有效，留待 PM 确认启用 X24UL 校验。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021g/REPORT.md)
+
+.25 X24UL 包装器提交 b1cb7ee1ab7fc22d9b0c8d0c55bb40f4c581b5a1，只读 dry 通过。A 从 attempt-02 续跑，原 attempt-01 按用户决定排除。attempt-02 在 B 段 P2 因 media-server 占单核 55.741% 停测，另有 default-actions-catalog 包版本变化、安装器 FAIL。两次 P1 通过，HDMI1 已确认，未跑 E。A 为 0/3 有效、1 次计数。输出隔离已复原。[A 最终报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021g/REPORT.md)
