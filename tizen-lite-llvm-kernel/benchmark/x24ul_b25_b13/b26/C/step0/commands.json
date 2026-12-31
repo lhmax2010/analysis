@@ -1,0 +1,22 @@
+{
+  "system": "sdb -s 192.168.108.26:26101 shell 'cat /etc/tizen-release /proc/version /proc/sys/kernel/tainted; getconf CLK_TCK'",
+  "board": "sdb -s 192.168.108.26:26101 shell 'for f in /proc/device-tree/model /proc/device-tree/compatible /sys/devices/soc0/{family,machine,soc_id,revision}; do if test -r \"$f\"; then printf '\"'\"'%s: '\"'\"' \"$f\"; tr '\"'\"'\\000'\"'\"' '\"'\"' '\"'\"' < \"$f\"; echo; fi; done; grep '\"'\"'^MemTotal:'\"'\"' /proc/meminfo; grep -E '\"'\"'^(Hardware|Revision|model name)'\"'\"' /proc/cpuinfo'",
+  "iomem": "sdb -s 192.168.108.26:26101 shell 'grep -E '\"'\"'System RAM|Kernel code|Kernel data|Kernel rodata'\"'\"' /proc/iomem'",
+  "usb": "sdb -s 192.168.108.26:26101 shell 'for p in /sys/bus/usb/devices/*; do test -r \"$p/idVendor\" || continue; printf '\"'\"'%s'\"'\"' \"${p##*/}\"; for f in idVendor idProduct bDeviceClass manufacturer product; do printf '\"'\"'|%s='\"'\"' \"$f\"; if test -r \"$p/$f\"; then tr '\"'\"'\\n'\"'\"' '\"'\"' '\"'\"' < \"$p/$f\"; fi; done; printf '\"'\"'\\n'\"'\"'; done'",
+  "usb-storage": "sdb -s 192.168.108.26:26101 shell 'for p in /sys/bus/usb/drivers/usb-storage/* /sys/bus/usb/drivers/uas/*; do test -L \"$p\" && printf \"%s\\n\" \"$p\"; done; true'",
+  "setup": "sdb -s 192.168.108.26:26101 shell 'stat -c '\"'\"'%n %y'\"'\"' /home/owner/share/pnp_done; systemctl show app-boot-manager.service -p ActiveState,SubState,Result,ExecMainStatus'",
+  "topvwins": "sdb -s 192.168.108.26:26101 shell 'enlightenment_info -topvwins'",
+  "focus": "sdb -s 192.168.108.26:26101 shell 'aul_window get_focused_pid; ps -ww -eo pid,etimes,comm | grep '\"'\"'[n]ative-home'\"'\"'; p=$(aul_window get_focused_pid | awk '\"'\"'/result:/ {print $NF}'\"'\"'); if test -r \"/proc/$p/cmdline\"; then tr '\"'\"'\\000'\"'\"' '\"'\"' '\"'\"' < \"/proc/$p/cmdline\"; echo; fi'",
+  "failed": "sdb -s 192.168.108.26:26101 shell 'SYSTEMD_COLORS=0 systemctl --failed --no-pager --no-legend'",
+  "modules": "sdb -s 192.168.108.26:26101 shell lsmod",
+  "cards": "sdb -s 192.168.108.26:26101 shell 'cat /proc/asound/cards'",
+  "pipeline": "sdb -s 192.168.108.26:26101 shell 'systemctl show aaa_tvs_deamon.service -p MainPID,NRestarts,ActiveState\ndmesg | grep -Ei '\"'\"'PipelineTV.*(SIGABRT|abort|coredump)|SIG.*PipelineTV|DVB: registering.*frontend'\"'\"' | cut -c1-250 | tail -30\ndlogutil -d -v threadtime -b main --start-from=0 --end-to=75 '\"'\"'*:V'\"'\"' 2>/dev/null | grep -Ei '\"'\"'tuner_number\\[|tuner count|PipelineTV.*(abort|SIG)'\"'\"' | cut -c1-250 | tail -20\ntrue'",
+  "dmesg": "sdb -s 192.168.108.26:26101 shell dmesg",
+  "kallsyms-count": "sdb -s 192.168.108.26:26101 shell 'wc -l /proc/kallsyms'",
+  "keymap": "sdb -s 192.168.108.26:26101 shell 'enlightenment_info -keymap 2>&1 | grep -E '\"'\"'XF86DiscretHDMI1|XF86DiscretSourceTV'\"'\"''",
+  "input-devices": "sdb -s 192.168.108.26:26101 shell 'for d in /sys/class/input/event*; do echo \"$d\" \"$(cat \"$d/device/name\")\" KEY=$(cat \"$d/device/capabilities/key\"); done'",
+  "source": "sdb -s 192.168.108.26:26101 shell '\ncurrent=\"$(buxton2ctl get memory memory/eden/source/current_source 2>&1)\"\nrc=$?\nprintf '\"'\"'CURRENT_SOURCE_RC|%s\\nCURRENT_SOURCE|%s\\n'\"'\"' \"$rc\" \"$current\"\nsource_type=\"$(buxton2ctl get memory memory/system/source_type 2>&1)\"\nrc=$?\nprintf '\"'\"'SOURCE_TYPE_RC|%s\\nSOURCE_TYPE|%s\\n'\"'\"' \"$rc\" \"$source_type\"\ntrue\n'",
+  "network": "sdb -s 192.168.108.26:26101 shell '/sbin/iptables -S OUTPUT; /sbin/iptables -S DPM-ALLOW; /sbin/iptables -S DPM-DENY; /sbin/ip6tables -S OUTPUT'",
+  "root-entries": "sdb -s 192.168.108.26:26101 shell 'find /root -mindepth 1 -maxdepth 1 -printf '\"'\"'%f\\n'\"'\"' | sort; ps -ww -eo pid,ppid,etime,comm | grep -E '\"'\"'sdbd|coremark|dhry|whet|memhold'\"'\"' || true'",
+  "tools": "sdb -s 192.168.108.26:26101 shell 'command -v vd_memps; ls -ld /etc/debug; ls -l /usr/bin/irq_storm /usr/lib/bpf/irq_storm.bpf.o; systemctl show bpftool.service -p LoadState; true'"
+}

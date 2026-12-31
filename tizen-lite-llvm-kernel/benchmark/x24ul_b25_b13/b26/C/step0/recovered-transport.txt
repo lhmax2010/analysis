@@ -1,0 +1,13 @@
+$ sdb -s 192.168.108.26:26101 root on
+Switched to 'root' account mode
+
+$ sdb -s 192.168.108.26:26101 shell identity
+0
+ed525c21-9e78-45e3-8260-ba2dbe61c910
+2665.80 4374.44
+Tizen10/TV 10.0.0 (arm)
+VERSION = 10.0.0
+CODENAME = TTEN
+BUILD_ID=T-X24ULJAKUC-0101-PERF-202612310530
+Linux version 6.12.60 (abuild@A1112DJG) (clang version 22.1.8, GNU ld (GNU Binutils) 2.43) #1 SMP PREEMPT Wed Dec 30 15:59:18 UTC 2026
+tcp6       0      0 192.168.108.26:26101    192.168.107.10:52806    ESTABLISHED
