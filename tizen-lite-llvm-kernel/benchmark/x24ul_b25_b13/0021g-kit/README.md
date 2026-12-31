@@ -7,3 +7,9 @@
 ## .13 空闲板验证
 
 同一 D 启动上，旧 Netflix 请求 2,467 B，SDB 4.2.36 返回 error: service name too long。新方式执行实际 netflix_presence，走 push 分支。与独立推送、执行的本地解码脚本一致：脚本为 1,812 B，板上独立 SHA-256 与工作站对应文件一致；boot ID、CLK_TCK 和 Netflix 的 PID、starttime、可执行文件路径一致。两个实时采样的 uptime 与瞬时读取错误可以不同。另用 162 B 的 gzip inline 请求验证 1,600 B 的确定输出。验证前后仍是同一 boot，没有重启。结束检查未发现新建的传输临时目录。未动 .25。[板端验证](board13/result.json) · [命令收据](board13/commands.jsonl) · [验证脚本](validate_transport.py)
+
+## .25 X24UL 板配置
+
+用户批准仅在工作站包装器中让 .25 使用与 .13 相同的 X24UL 校验。它只要求 MemTotal 可读，不设数值门槛。其他目标仍调用 kit 原方法，v2.1.1-llvm 未改。之后 .25 的 1229.5 冒烟、B、C、E 和 A 漂移检查统一使用同一源码与 SHA-256。执行包装器须用同一 kit 的 PYTHONPATH，参数原样交给 collect_u11。冒烟检查使用同一包装器中的校验入口。 [源码](x24ul_board_profile.py) · [完整 diff](x24ul_board_profile.diff) · [SHA-256](BOARD-PROFILE-SHA256SUMS)
+
+只读 dry 在 .25 当前 A 启动重现了原校验拒绝。使用包装器后，同一份现场 X24UL / MT5873、1,101,936 kB 读数通过。把已抓取的文本在工作站改成另一正数仍通过，删去 MemTotal 行时按预期拒绝。板子 boot ID 前后一致，没有重启。本轮 A 的原 attempt-01 依用户决定排除计数，沿用已稳定的 settle，从 attempt-02 开始。[干跑收据](board25-profile-dry/result.json)

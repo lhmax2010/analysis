@@ -1,0 +1,18 @@
+[
+  {
+    "command": "id -u; cat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release; cat /proc/version",
+    "output_file": "identity.txt"
+  },
+  {
+    "command": "netstat -nt | grep ':26101 '",
+    "output_file": "peer.txt"
+  },
+  {
+    "command": "tr ' ' '\n' </proc/cmdline | grep -E '^(dtsversion|bdinfo|model)='\nfor p in /proc/device-tree/model /proc/device-tree/compatible; do\n  printf '%s: ' \"$p\"; tr '\u0000' ' ' < \"$p\"; echo\ndone\ngrep '^MemTotal:' /proc/meminfo",
+    "output_file": "A-board.txt"
+  },
+  {
+    "command": "cat /proc/sys/kernel/random/boot_id /proc/uptime /etc/tizen-release",
+    "output_file": "identity-after.txt"
+  }
+]
