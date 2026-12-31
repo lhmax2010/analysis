@@ -1,0 +1,38 @@
+0.82 authorized reboot 6a3ae565-6efb-4508-847c-25cefe50fc3c
+5.83 reboot transport Command '['sdb', '-s', '192.168.108.13:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+33.50 reconnected at 29.63 s c71f4ffa-9cea-45d3-a3d9-9a02650f667b
+33.94 A-root verified UID 0; command output "Switched to 'root' account mode"
+51.67 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+54.15 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+54.34 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+118.55 A tuner passed at 114.68 s
+120.97 HDMI1 press and release at uptime 116.59 s on /dev/input/event1
+237.65 C233 target=233.00 drop=228.29 sample=233.77
+267.55 C263 target=263.00 drop=258.56 sample=263.67
+297.53 C293 target=293.00 drop=288.55 sample=293.65
+327.54 C323 target=323.00 drop=318.56 sample=323.66
+357.64 C353 target=353.00 drop=348.56 sample=353.76
+364.24 C360 target=360.00 drop=355.27 sample=360.37
+387.27 C383 target=383.00 drop=378.27 sample=383.39
+417.53 C413 target=413.00 drop=408.55 sample=413.65
+447.56 C443 target=443.00 drop=438.58 sample=443.69
+477.52 C473 target=473.00 drop=468.56 sample=473.66
+507.52 C503 target=503.00 drop=498.56 sample=503.65
+537.68 C533 target=533.00 drop=528.72 sample=533.81
+567.57 C563 target=563.00 drop=558.57 sample=563.69
+597.56 C593 target=593.00 drop=588.58 sample=593.68
+598.12 C rollups complete
+604.24 B600 target=600.00 drop=595.27 sample=600.36
+624.30 B620 target=620.00 drop=615.28 sample=620.42
+664.28 B660 target=660.00 drop=655.27 sample=660.4
+724.25 B720 target=720.00 drop=715.28 sample=720.38
+784.28 B780 target=780.00 drop=775.28 sample=780.41
+844.27 B840 target=840.00 drop=835.27 sample=840.4
+845.61 B complete
+859.66 D complete
+936.68 INVALID failed unit list changed
+936.96 G complete
+938.25 INVALID P1 or P2 failed; E skipped
+939.23 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+939.37 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+939.51 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT

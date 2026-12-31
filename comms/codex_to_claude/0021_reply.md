@@ -76,3 +76,7 @@ D 的 attempt-02 已通过两次 P1 和 P2，USB 基线、HDMI1 和退出清理�
 ## 0021h / v7.6 · 既往判定复核
 
 两个 attempt-02 的 default-actions-catalog 安装器都只有 START 和 FAIL，FAIL 早于 233 s，G 版本都回到 START 的 1.12.6。D 按 v7.6 计为有效，累计 1/3。A 因 B 段 P2 media-server 单核 55.741% 无效且计数，累计 0/3，也是第 1 次同类 P2 失败。固定采集器原始判定保留。[D](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021g/REPORT.md) · [A](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021g/REPORT.md)
+
+### .13 D · attempt-03
+
+B 段 P2 首样为 541.51 s，比冻结窗口晚 0.01 s。没有非豁免进程超阈值，catalog 未发生更新，E 没跑。该次无效计数，D 保留 1/3 有效、2 次计数，按其他 P2 失败规则暂停。[D 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021h/REPORT.md)

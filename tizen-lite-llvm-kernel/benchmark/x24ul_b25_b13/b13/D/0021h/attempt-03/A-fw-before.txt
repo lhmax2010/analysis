@@ -1,0 +1,17 @@
+/sbin/iptables
+-P OUTPUT ACCEPT
+-A OUTPUT -j DPM-ALLOW
+-A OUTPUT -j DPM-DENY
+Chain OUTPUT (policy ACCEPT 316 packets, 41219 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1         398    52757 DPM-ALLOW  all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+2         373    47244 DPM-DENY   all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+/sbin/ip6tables
+-P OUTPUT ACCEPT
+-A OUTPUT -j DPM-ALLOW
+-A OUTPUT -j DPM-DENY
+Chain OUTPUT (policy ACCEPT 26 packets, 5760 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1          38     7153 DPM-ALLOW  all      *      *       ::/0                 ::/0                
+2          38     7153 DPM-DENY   all      *      *       ::/0                 ::/0                
