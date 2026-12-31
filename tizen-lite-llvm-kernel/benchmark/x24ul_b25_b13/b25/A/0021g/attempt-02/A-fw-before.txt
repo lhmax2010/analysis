@@ -1,0 +1,9 @@
+/sbin/iptables
+-P OUTPUT ACCEPT
+Chain OUTPUT (policy ACCEPT 198 packets, 27610 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+
+/sbin/ip6tables
+-P OUTPUT ACCEPT
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         

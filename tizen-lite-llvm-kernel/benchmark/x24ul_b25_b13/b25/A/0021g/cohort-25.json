@@ -1,11 +1,11 @@
 {
-  "result": "STOP: Collector stopped or validity gate failed: RuntimeError: Board model or MemTotal changed",
+  "result": "STOP: App update requires PM review",
   "settle_cssp": "127.26.12241",
   "attempts": [
     {
       "attempt": 1,
       "physical": true,
-      "counted": true,
+      "counted": false,
       "valid": false,
       "collector_exit": 1,
       "boot_id": "0bd38873-784e-4bcc-b1f0-7cfb4182eef2",
@@ -24,7 +24,63 @@
         "Board model or MemTotal changed"
       ],
       "last_output": "RuntimeError: Board model or MemTotal changed",
-      "decision": "STOP: Collector stopped or validity gate failed: RuntimeError: Board model or MemTotal changed"
+      "decision": "exclude: inherited KantSU2e profile (owner decision)"
+    },
+    {
+      "attempt": 2,
+      "physical": true,
+      "counted": true,
+      "valid": false,
+      "collector_exit": 1,
+      "boot_id": "d0d26776-e688-4373-bf70-58c61c52d76b",
+      "P": {
+        "A-P1": "PASS",
+        "E-P1": "PASS",
+        "B-P2": "FAIL",
+        "E-P2": "PASS",
+        "R3-stream-gate": "PASS: no bms-service CPU above 10% observed"
+      },
+      "packages": {
+        "A": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798701203"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703594"
+          }
+        },
+        "G": {
+          "com.samsung.tv.CSAccount": {
+            "version": "127.26.12281",
+            "installed_time": "1798701203"
+          },
+          "com.samsung.tv.CSSP": {
+            "version": "127.26.12241",
+            "installed_time": "1798703594"
+          }
+        }
+      },
+      "issues": [
+        "A-usb Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAppZiBncmVwIC1xICcgL29wdC9tZWRpYS9VU0JEcml2ZUExICcgL3Byb2MvbW91bnRzOyB0aGVuCmZpbmQgL29wdC9tZWRpYS9VU0JEcml2ZUExIC1tYXhkZXB0aCAxIC10eXBlIGYgXCggLWluYW1lI",
+        "C233 timing",
+        "system changed during boot or measurement",
+        "failed unit list changed",
+        "P1 or P2 failed; E skipped",
+        "OUTPUT changed only by DPM jumps"
+      ],
+      "last_output": "RuntimeError: P1 or P2 failed; E skipped",
+      "install_timing": {
+        "isolation_est_s": 37.61,
+        "changed_apps": [
+          "com.samsung.tv.default-actions-catalog"
+        ],
+        "success_uptime_s": {},
+        "log": ".0021g/update-25-attempt-02",
+        "decision": "PM-review"
+      },
+      "decision": "STOP: App update requires PM review"
     }
   ]
 }

@@ -1,0 +1,42 @@
+1.61 authorized reboot 0bd38873-784e-4bcc-b1f0-7cfb4182eef2
+6.62 reboot transport Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAovdXNyL3NiaW4vcmVib290CikgMj4mMTsgcj0kPzsgZWNobzsgZWNobyBTVEF
+30.86 reconnected at 25.92 s d0d26776-e688-4373-bf70-58c61c52d76b
+31.32 A-root verified UID 0; command output "Switched to 'root' account mode"
+37.97 /sbin/iptables -I OUTPUT 1 -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+42.55 /sbin/iptables -I OUTPUT 2 ! -d 192.168.108.0/24 -o eth0 -j DROP
+42.79 /sbin/ip6tables -I OUTPUT 1 -o eth0 -j DROP
+144.40 INVALID A-usb Command '['sdb', '-s', '192.168.108.25:26101', 'shell', 'printf %s KAppZiBncmVwIC1xICcgL29wdC9tZWRpYS9VU0JEcml2ZUExICcgL3Byb2MvbW91bnRzOyB0aGVuCmZpbmQgL29wdC9tZWRpYS9VU0JEcml2ZUExIC1tYXhkZXB0aCAxIC10eXBlIGYgXCggLWluYW1lI
+145.25 A tuner passed at 140.30 s
+147.76 HDMI1 press and release at uptime 142.46 s on /dev/input/event1
+239.06 C233 target=233.00 drop=228.59 sample=234.13
+239.06 INVALID C233 timing
+268.60 C263 target=263.00 drop=258.57 sample=263.67
+298.61 C293 target=293.00 drop=288.57 sample=293.67
+328.64 C323 target=323.00 drop=318.58 sample=323.69
+358.70 C353 target=353.00 drop=348.59 sample=353.77
+365.36 C360 target=360.00 drop=355.28 sample=360.43
+388.53 C383 target=383.00 drop=378.3 sample=383.57
+418.71 C413 target=413.00 drop=408.57 sample=413.76
+448.71 C443 target=443.00 drop=438.58 sample=443.77
+478.62 C473 target=473.00 drop=468.55 sample=473.68
+508.58 C503 target=503.00 drop=498.55 sample=503.65
+538.64 C533 target=533.00 drop=528.56 sample=533.7
+568.74 C563 target=563.00 drop=558.59 sample=563.8
+598.88 C593 target=593.00 drop=588.66 sample=593.91
+599.45 C rollups complete
+605.35 B600 target=600.00 drop=595.28 sample=600.41
+625.44 B620 target=620.00 drop=615.3 sample=620.51
+665.54 B660 target=660.00 drop=655.29 sample=660.6
+725.37 B720 target=720.00 drop=715.28 sample=720.43
+785.34 B780 target=780.00 drop=775.28 sample=780.41
+845.41 B840 target=840.00 drop=835.28 sample=840.48
+846.79 B complete
+864.09 D complete
+943.53 INVALID system changed during boot or measurement
+943.54 INVALID failed unit list changed
+943.87 G complete
+945.07 INVALID P1 or P2 failed; E skipped
+946.10 /sbin/ip6tables -D OUTPUT -o eth0 -j DROP
+946.25 /sbin/iptables -D OUTPUT ! -d 192.168.108.0/24 -o eth0 -j DROP
+946.41 /sbin/iptables -D OUTPUT -o eth0 -d 192.168.107.10/32 -p tcp --sport 26101 -j ACCEPT
+947.61 INVALID OUTPUT changed only by DPM jumps
