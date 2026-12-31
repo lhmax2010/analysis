@@ -34,3 +34,4 @@
 - [0021k YouTube 4K attended test, 2 runs per image, D and A first (guide v7.9)](0021k_youtube_4k.md)
 - [0021l report fixes: empty benchmark table, stale Dhrystone INVALID, VmallocUsedVirt (after 0021k)](0021l_report_fixes.md)
 - [0021m tonight: 1 YouTube per image; .13 MODS -> O2 overnight; .25 1229.5 smoke -> B -> C overnight; 0021l in parallel (guide v7.10)](0021m_tonight_plan.md)
+- [0021n report tonight: .13 O2 now (MODS tomorrow), .25 B now then C overnight; push after every valid boot (guide v7.11)](0021n_report_order.md)
