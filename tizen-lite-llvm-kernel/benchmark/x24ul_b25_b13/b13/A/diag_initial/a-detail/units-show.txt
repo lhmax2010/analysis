@@ -1,0 +1,25 @@
+__0021a_receipt__BEGIN|900.20|4b750593-5fe0-410a-b6f9-624b0613d84e
+Type=oneshot
+TimeoutStartUSec=infinity
+MainPID=656
+Result=success
+NRestarts=0
+ExecMainPID=656
+ExecMainCode=0
+ExecMainStatus=0
+ExecStart={ path=/usr/bin/app-boot-manager ; argv[]=/usr/bin/app-boot-manager ;
+ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; st
+atus=0/0 }
+Id=app-boot-manager.service
+ActiveState=activating
+SubState=start
+FragmentPath=/usr/lib/systemd/system/app-boot-manager.service
+InactiveExitTimestampMonotonic=5115346
+ActiveEnterTimestampMonotonic=0
+
+Type=simple
+TimeoutStartUSec=1min 30s
+MainPID=0
+Result=exit-code
+NRestarts=9
+--More--
