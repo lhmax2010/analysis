@@ -1,0 +1,49 @@
+{
+  "first_s": "0.000000",
+  "last_s": "38.143048",
+  "hid": [
+    {
+      "uptime_s": "4.775509",
+      "lines": [
+        "[    4.775509] hid_samsung: Unknown symbol hid_is_usb (err -2)"
+      ]
+    }
+  ],
+  "d_sigkill": [
+    {
+      "uptime_s": "28.676704",
+      "process": "sdbd-user",
+      "pid": 1634,
+      "tid": 1634,
+      "exec_start_s": "25.570204548",
+      "frames": [
+        "[   28.676739] [<c08ded30>] (schedule) from [<c08dee08>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   28.676778] [<c08dedec>] (schedule_preempt_disabled) from [<c08dfbc8>] (__mutex_lock+0x174/0x3f8)",
+        "[   28.676802] [<c08dfa54>] (__mutex_lock) from [<c08df6cc>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   28.676831] [<c08df6bc>] (__mutex_lock_slowpath) from [<c08df6b8>] (mutex_lock+0x28/0x2c)",
+        "[   28.676847] [<c08df690>] (mutex_lock) from [<c04e015c>] (ptmx_open+0x9c/0x194)",
+        "[   28.676869] [<c04e015c>] (ptmx_open) from [<c0242f9c>] (chrdev_open+0xb4/0x194)",
+        "[   28.676889] [<c0242f9c>] (chrdev_open) from [<c023ae18>] (do_dentry_open+0x198/0x468)",
+        "[   28.676908] [<c023ac80>] (do_dentry_open) from [<c023b138>] (vfs_open+0x20/0x3c)"
+      ],
+      "lines": [
+        "[   28.676704] Pid:1634, Tid:1634, comm: sdbd-user[1] exec_start[25.570204548] received SIGKILL in 'D' state",
+        "[   28.676727] Call trace: ",
+        "[   28.676739] [<c08ded30>] (schedule) from [<c08dee08>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   28.676778] [<c08dedec>] (schedule_preempt_disabled) from [<c08dfbc8>] (__mutex_lock+0x174/0x3f8)",
+        "[   28.676802] [<c08dfa54>] (__mutex_lock) from [<c08df6cc>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   28.676831] [<c08df6bc>] (__mutex_lock_slowpath) from [<c08df6b8>] (mutex_lock+0x28/0x2c)",
+        "[   28.676847] [<c08df690>] (mutex_lock) from [<c04e015c>] (ptmx_open+0x9c/0x194)",
+        "[   28.676869] [<c04e015c>] (ptmx_open) from [<c0242f9c>] (chrdev_open+0xb4/0x194)",
+        "[   28.676889] [<c0242f9c>] (chrdev_open) from [<c023ae18>] (do_dentry_open+0x198/0x468)",
+        "[   28.676908] [<c023ac80>] (do_dentry_open) from [<c023b138>] (vfs_open+0x20/0x3c)"
+      ],
+      "trace_uptime_s": "28.676727"
+    }
+  ],
+  "other": {
+    "1": [],
+    "2": [],
+    "3": []
+  }
+}

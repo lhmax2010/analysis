@@ -1,5 +1,7 @@
 # D / .13 · 0021s YouTube 与 CPU
 
+**试跑/未完成，不参与对比。** 本次对应 `d59f51f`，只采到 T0。
+
 ## 来源与时序
 
 - 同板 Kingston 0951:177f 基线，约定视频 [COSTA RICA IN 4K 60fps HDR](https://www.youtube.com/watch?v=LXb3EKWsInQ)。
