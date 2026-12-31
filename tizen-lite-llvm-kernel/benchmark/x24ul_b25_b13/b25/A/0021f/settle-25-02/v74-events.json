@@ -1,0 +1,261 @@
+{
+  "hid": [
+    {
+      "uptime_s": "4.454327",
+      "lines": [
+        "[    4.454327] hid_samsung: Unknown symbol hid_is_usb (err -2)"
+      ]
+    }
+  ],
+  "sdb": [
+    {
+      "uptime_s": "27.629983",
+      "trace_uptime_s": "27.630010",
+      "lines": [
+        "[   27.629983] Pid:1504, Tid:1504, comm: sdbd-user[1] exec_start[24.525754546] received SIGKILL in 'D' state",
+        "[   27.630010] Call trace: ",
+        "[   27.630027] [<c08f9968>] (schedule) from [<c08f9a40>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   27.630055]  r10:c40a16c0 r4:d7850000",
+        "[   27.630061] [<c08f9a24>] (schedule_preempt_disabled) from [<c08fa800>] (__mutex_lock+0x174/0x3f8)",
+        "[   27.630078]  r10:c40a16c0 r4:d7850000",
+        "[   27.630083] [<c08fa68c>] (__mutex_lock) from [<c08fa304>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   27.630102]  r10:c40a16c0 r9:c0c81c70 r8:fffff000 r7:00000000 r6:c0f868e8 r5:c246e7f0",
+        "[   27.630108]  r4:c0c81c70",
+        "[   27.630113] [<c08fa2f4>] (__mutex_lock_slowpath) from [<c08fa2f0>] (mutex_lock+0x28/0x2c)",
+        "[   27.630128] [<c08fa2c8>] (mutex_lock) from [<c04e3aa0>] (ptmx_open+0x9c/0x194)",
+        "[   27.630145]  r10:c40a16c0 r4:c9351600",
+        "[   27.630151] [<c04e3aa0>] (ptmx_open) from [<c0247b64>] (chrdev_open+0xb4/0x194)",
+        "[   27.630168] [<c0247b64>] (chrdev_open) from [<c023f784>] (do_dentry_open+0x198/0x468)",
+        "[   27.630183] [<c023f5ec>] (do_dentry_open) from [<c023faa4>] (vfs_open+0x20/0x3c)",
+        "[   27.630198]  r9:c9351600 r8:00000041 r7:00000000 r6:e7fa5f44 r5:e7fa5e90 r4:c9351600",
+        "[   27.630204] [<c023fa84>] (vfs_open) from [<c0250850>] (path_openat+0x990/0xca0)",
+        "[   27.630219]  r5:e7fa5e90 r4:00020002",
+        "[   27.630225] [<c024fec0>] (path_openat) from [<c024fe68>] (do_filp_open+0x6c/0xc4)",
+        "[   27.630243]  r10:00000142 r9:d7850000 r8:c0008588 r7:fffff000 r6:00000000 r5:00000001",
+        "[   27.630249]  r4:e7fa5f44",
+        "[   27.630254] [<c024fdfc>] (do_filp_open) from [<c023ffe0>] (do_sys_openat2+0x80/0xbc)",
+        "[   27.630270]  r10:00000142 r6:00000003 r5:ffffff9c r4:d7898000",
+        "[   27.630276] [<c023ff60>] (do_sys_openat2) from [<c023ff58>] (do_sys_open+0x38/0x40)",
+        "[   27.630290]  r7:00000142 r6:e7fa5f70 r5:ffffff9c r4:004e57d8",
+        "[   27.630295] [<c023ff20>] (do_sys_open) from [<c0240050>] (sys_openat+0x10/0x14)",
+        "[   27.630310]  r10:00000142 r6:00000000 r5:004e57d8 r4:000a0002",
+        "[   27.630315] [<c0240050>] (sys_openat) from [<c0008320>] (ret_fast_syscall+0x0/0x50)",
+        "[   27.630329] Exception stack(0xe7fa5f9c to 0xe7fa5fe4)"
+      ],
+      "sdb_context": {
+        "method": "host time anchored to first confirmed same-boot /proc/uptime; printk and /proc clocks can differ by seconds",
+        "first_confirmed_probe": {
+          "output": "boot-probe-028.txt",
+          "workstation_time": "2026-12-31T00:06:11.851-08:00",
+          "uptime_s": "31.48",
+          "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+          "command": "id -u",
+          "exit_code": 0,
+          "transport_exit": 0,
+          "note": null
+        },
+        "reconnect_in_5s_window": true,
+        "nearby_commands": [
+          {
+            "seconds_from_event_estimate": -14.561,
+            "output": "reconnect-010.txt",
+            "workstation_time": "2026-12-31T00:05:53.440-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": -14.556,
+            "output": "boot-probe-010.txt",
+            "workstation_time": "2026-12-31T00:05:53.445-08:00",
+            "uptime_s": null,
+            "boot_id": null,
+            "command": "id -u",
+            "exit_code": null,
+            "transport_exit": 1,
+            "note": "No remote exit marker"
+          },
+          {
+            "seconds_from_event_estimate": -12.551,
+            "output": "reconnect-012.txt",
+            "workstation_time": "2026-12-31T00:05:55.450-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": -12.547,
+            "output": "boot-probe-012.txt",
+            "workstation_time": "2026-12-31T00:05:55.454-08:00",
+            "uptime_s": null,
+            "boot_id": null,
+            "command": "id -u",
+            "exit_code": null,
+            "transport_exit": 1,
+            "note": "No remote exit marker"
+          },
+          {
+            "seconds_from_event_estimate": -10.541,
+            "output": "reconnect-014.txt",
+            "workstation_time": "2026-12-31T00:05:57.460-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 1,
+            "transport_exit": 1,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": -5.529,
+            "output": "reconnect-019.txt",
+            "workstation_time": "2026-12-31T00:06:02.472-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": -5.523,
+            "output": "boot-probe-019.txt",
+            "workstation_time": "2026-12-31T00:06:02.478-08:00",
+            "uptime_s": null,
+            "boot_id": null,
+            "command": "id -u",
+            "exit_code": null,
+            "transport_exit": 1,
+            "note": "No remote exit marker"
+          },
+          {
+            "seconds_from_event_estimate": -3.517,
+            "output": "reconnect-021.txt",
+            "workstation_time": "2026-12-31T00:06:04.484-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": -3.513,
+            "output": "boot-probe-021.txt",
+            "workstation_time": "2026-12-31T00:06:04.488-08:00",
+            "uptime_s": null,
+            "boot_id": null,
+            "command": "id -u",
+            "exit_code": null,
+            "transport_exit": 1,
+            "note": "No remote exit marker"
+          },
+          {
+            "seconds_from_event_estimate": -1.507,
+            "output": "reconnect-023.txt",
+            "workstation_time": "2026-12-31T00:06:06.494-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": -1.499,
+            "output": "boot-probe-023.txt",
+            "workstation_time": "2026-12-31T00:06:06.502-08:00",
+            "uptime_s": null,
+            "boot_id": null,
+            "command": "id -u",
+            "exit_code": null,
+            "transport_exit": 1,
+            "note": "No remote exit marker"
+          },
+          {
+            "seconds_from_event_estimate": 3.843,
+            "output": "reconnect-028.txt",
+            "workstation_time": "2026-12-31T00:06:11.844-08:00",
+            "uptime_s": "693.83",
+            "boot_id": null,
+            "command": "sdb connect 192.168.108.25:26101",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": 3.85,
+            "output": "boot-probe-028.txt",
+            "workstation_time": "2026-12-31T00:06:11.851-08:00",
+            "uptime_s": "31.48",
+            "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+            "command": "id -u",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": 6.904,
+            "output": "root-on.txt",
+            "workstation_time": "2026-12-31T00:06:14.905-08:00",
+            "uptime_s": "31.48",
+            "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+            "command": "sdb -s 192.168.108.25:26101 root on",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": 7.036,
+            "output": "uid-00.txt",
+            "workstation_time": "2026-12-31T00:06:15.037-08:00",
+            "uptime_s": "34.48",
+            "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+            "command": "id -u",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": 8.847,
+            "output": "peer.txt",
+            "workstation_time": "2026-12-31T00:06:16.848-08:00",
+            "uptime_s": "35.22",
+            "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+            "command": "id -u; netstat -nt 2>/dev/null || ss -tn",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": 9.822,
+            "output": "identity.txt",
+            "workstation_time": "2026-12-31T00:06:17.823-08:00",
+            "uptime_s": "36.56",
+            "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+            "command": "cat /proc/uptime /proc/version /etc/tizen-release",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          },
+          {
+            "seconds_from_event_estimate": 10.843,
+            "output": "early-dmesg.txt",
+            "workstation_time": "2026-12-31T00:06:18.844-08:00",
+            "uptime_s": "37.02",
+            "boot_id": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7",
+            "command": "dmesg",
+            "exit_code": 0,
+            "transport_exit": 0,
+            "note": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -56,3 +56,7 @@
 ## 0021f / v7.4 · .13 D
 
 Settle 已完成，CSSP 127.26.12241。首次正式启动恢复 UID 0，A 段 P1 和 HDMI1 确认通过。随后 Netflix 进程读取的长 SDB 请求被拒绝，原文是 error: service name too long。同一 boot ID 可读，临时隔离规则已由采集器清理。D 为 0/3 有效，1 次计数，已停测。[D 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021f/REPORT.md)
+
+## 0021f / v7.4 · .25 A
+
+第 4 次 settle 在 70.649055 s 记录新的 Call trace。DN_fication-app[1] 在 D 状态收到 SIGKILL，栈经过 z_erofs_runqueue 和 z_erofs_readahead。该事件不属于 v7.4 的两条例外，A 已停测，0/3 有效。HID 和 sdbd-user / ptmx_open 的原文、计数、uptime 及 SDB 重连记录都已归档。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021f/REPORT.md)

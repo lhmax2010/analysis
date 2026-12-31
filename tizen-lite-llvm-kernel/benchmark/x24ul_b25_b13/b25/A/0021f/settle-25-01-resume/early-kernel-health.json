@@ -1,0 +1,89 @@
+{
+  "first_s": "0.000000",
+  "last_s": "42.398378",
+  "hid": [
+    {
+      "uptime_s": "4.806062",
+      "lines": [
+        "[    4.806062] hid_samsung: Unknown symbol hid_is_usb (err -2)"
+      ]
+    }
+  ],
+  "sdb": [
+    {
+      "uptime_s": "28.319248",
+      "trace_uptime_s": "28.319277",
+      "lines": [
+        "[   28.319248] Pid:1543, Tid:1543, comm: sdbd-user[2] exec_start[25.215510797] received SIGKILL in 'D' state",
+        "[   28.319277] Call trace: ",
+        "[   28.319291] [<c08f9968>] (schedule) from [<c08f9a40>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   28.319320]  r10:c490d6c0 r4:d325a900",
+        "[   28.319325] [<c08f9a24>] (schedule_preempt_disabled) from [<c08fa800>] (__mutex_lock+0x174/0x3f8)",
+        "[   28.319343]  r10:c490d6c0 r4:d325a900",
+        "[   28.319348] [<c08fa68c>] (__mutex_lock) from [<c08fa304>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   28.319366]  r10:c490d6c0 r9:c0c81c70 r8:fffff000 r7:00000000 r6:c0f868e8 r5:c24587f0",
+        "[   28.319373]  r4:c0c81c70",
+        "[   28.319377] [<c08fa2f4>] (__mutex_lock_slowpath) from [<c08fa2f0>] (mutex_lock+0x28/0x2c)",
+        "[   28.319392] [<c08fa2c8>] (mutex_lock) from [<c04e3aa0>] (ptmx_open+0x9c/0x194)",
+        "[   28.319410]  r10:c490d6c0 r4:ceac1180",
+        "[   28.319415] [<c04e3aa0>] (ptmx_open) from [<c0247b64>] (chrdev_open+0xb4/0x194)",
+        "[   28.319432] [<c0247b64>] (chrdev_open) from [<c023f784>] (do_dentry_open+0x198/0x468)",
+        "[   28.319447] [<c023f5ec>] (do_dentry_open) from [<c023faa4>] (vfs_open+0x20/0x3c)",
+        "[   28.319462]  r9:ceac1180 r8:00000041 r7:00000000 r6:ea355f44 r5:ea355e90 r4:ceac1180",
+        "[   28.319468] [<c023fa84>] (vfs_open) from [<c0250850>] (path_openat+0x990/0xca0)",
+        "[   28.319484]  r5:ea355e90 r4:00020002",
+        "[   28.319489] [<c024fec0>] (path_openat) from [<c024fe68>] (do_filp_open+0x6c/0xc4)",
+        "[   28.319507]  r10:00000142 r9:d325a900 r8:c0008588 r7:fffff000 r6:00000000 r5:00000001",
+        "[   28.319513]  r4:ea355f44",
+        "[   28.319518] [<c024fdfc>] (do_filp_open) from [<c023ffe0>] (do_sys_openat2+0x80/0xbc)",
+        "[   28.319534]  r10:00000142 r6:00000003 r5:ffffff9c r4:d7215000",
+        "[   28.319539] [<c023ff60>] (do_sys_openat2) from [<c023ff58>] (do_sys_open+0x38/0x40)",
+        "[   28.319553]  r7:00000142 r6:ea355f70 r5:ffffff9c r4:004857d8",
+        "[   28.319559] [<c023ff20>] (do_sys_open) from [<c0240050>] (sys_openat+0x10/0x14)",
+        "[   28.319573]  r10:00000142 r6:00000000 r5:004857d8 r4:000a0002",
+        "[   28.319578] [<c0240050>] (sys_openat) from [<c0008320>] (ret_fast_syscall+0x0/0x50)",
+        "[   28.319598] Exception stack(0xea355f9c to 0xea355fe4)"
+      ]
+    },
+    {
+      "uptime_s": "34.496750",
+      "trace_uptime_s": "34.496782",
+      "lines": [
+        "[   34.496750] Pid:1777, Tid:1777, comm: sdbd-user[3] exec_start[31.763302643] received SIGKILL in 'D' state",
+        "[   34.496782] Call trace: ",
+        "[   34.496796] [<c08f9968>] (schedule) from [<c08f9a40>] (schedule_preempt_disabled+0x1c/0x2c)",
+        "[   34.496827]  r10:c490d6c0 r4:da7ce680",
+        "[   34.496833] [<c08f9a24>] (schedule_preempt_disabled) from [<c08fa800>] (__mutex_lock+0x174/0x3f8)",
+        "[   34.496851]  r10:c490d6c0 r4:da7ce680",
+        "[   34.496856] [<c08fa68c>] (__mutex_lock) from [<c08fa304>] (__mutex_lock_slowpath+0x10/0x14)",
+        "[   34.496874]  r10:c490d6c0 r9:c0c81c70 r8:fffff000 r7:00000001 r6:c0f868e8 r5:c24587f0",
+        "[   34.496880]  r4:c0c81c70",
+        "[   34.496884] [<c08fa2f4>] (__mutex_lock_slowpath) from [<c08fa2f0>] (mutex_lock+0x28/0x2c)",
+        "[   34.496900] [<c08fa2c8>] (mutex_lock) from [<c04e3aa0>] (ptmx_open+0x9c/0x194)",
+        "[   34.496917]  r10:c490d6c0 r4:cd7700c0",
+        "[   34.496922] [<c04e3aa0>] (ptmx_open) from [<c0247b64>] (chrdev_open+0xb4/0x194)",
+        "[   34.496939] [<c0247b64>] (chrdev_open) from [<c023f784>] (do_dentry_open+0x198/0x468)",
+        "[   34.496954] [<c023f5ec>] (do_dentry_open) from [<c023faa4>] (vfs_open+0x20/0x3c)",
+        "[   34.496969]  r9:cd7700c0 r8:00000041 r7:00000000 r6:ed875f44 r5:ed875e90 r4:cd7700c0",
+        "[   34.496975] [<c023fa84>] (vfs_open) from [<c0250850>] (path_openat+0x990/0xca0)",
+        "[   34.496991]  r5:ed875e90 r4:00020002",
+        "[   34.496996] [<c024fec0>] (path_openat) from [<c024fe68>] (do_filp_open+0x6c/0xc4)",
+        "[   34.497022]  r10:00000142 r9:da7ce680 r8:c0008588 r7:fffff000 r6:00000000 r5:00000001",
+        "[   34.497031]  r4:ed875f44",
+        "[   34.497039] [<c024fdfc>] (do_filp_open) from [<c023ffe0>] (do_sys_openat2+0x80/0xbc)",
+        "[   34.497057]  r10:00000142 r6:00000003 r5:ffffff9c r4:da7bb000",
+        "[   34.497062] [<c023ff60>] (do_sys_openat2) from [<c023ff58>] (do_sys_open+0x38/0x40)",
+        "[   34.497076]  r7:00000142 r6:ed875f70 r5:ffffff9c r4:004db7d8",
+        "[   34.497081] [<c023ff20>] (do_sys_open) from [<c0240050>] (sys_openat+0x10/0x14)",
+        "[   34.497095]  r10:00000142 r6:00000000 r5:004db7d8 r4:000a0002",
+        "[   34.497101] [<c0240050>] (sys_openat) from [<c0008320>] (ret_fast_syscall+0x0/0x50)",
+        "[   34.497115] Exception stack(0xed875f9c to 0xed875fe4)"
+      ]
+    }
+  ],
+  "other": {
+    "1": [],
+    "2": [],
+    "3": []
+  }
+}

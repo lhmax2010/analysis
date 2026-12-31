@@ -1,0 +1,17 @@
+.25 settle 1: fbd11ee4-eaf4-43b7-ba25-873c4d4273d8
+{"attempt": 1, "boot": "fbd11ee4-eaf4-43b7-ba25-873c4d4273d8", "resume": true, "version_change": true, "installer_events": 80, "cssp": ["system|com.samsung.tv.CSSP|127.26.12241"], "uptime_s": "693.02", "hid": 1, "sdb": 2, "visible_s": [["0.000000", "42.398378"], ["512.285606", "693.632372"]]}
+.25 settle 2: d724f636-d1f5-4c8e-b3bd-15accb89d3d7
+{"attempt": 2, "boot": "d724f636-d1f5-4c8e-b3bd-15accb89d3d7", "resume": false, "version_change": true, "installer_events": 4, "cssp": ["system|com.samsung.tv.CSSP|127.26.12241"], "uptime_s": "182.57", "hid": 1, "sdb": 1, "visible_s": [["0.011479", "41.553599"], ["4.395817", "184.071490"]]}
+.25 settle 3: b134ef0a-8d46-4236-b9c5-0decbef62148
+{"attempt": 3, "boot": "b134ef0a-8d46-4236-b9c5-0decbef62148", "resume": false, "version_change": false, "installer_events": 4, "cssp": ["system|com.samsung.tv.CSSP|127.26.12241"], "uptime_s": "185.25", "hid": 1, "sdb": 0, "visible_s": [["0.000000", "29.381533"], ["4.789636", "188.717501"]]}
+.25 settle 4: f368f940-76c6-4fda-983d-d2e301c3a671
+Traceback (most recent call last):
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/settle.py", line 136, in <module>
+    main(sys.argv[1])
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/settle.py", line 102, in main
+    end = capture_health(r,'end')
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/settle.py", line 45, in capture_health
+    check_health(result)
+  File "/home/toolchain/Desktop/temp/.work-tmp/lite-board26-0014/.0021f/settle.py", line 53, in check_health
+    raise RuntimeError('Unexpected class 1 or class 2 kernel message')
+RuntimeError: Unexpected class 1 or class 2 kernel message
