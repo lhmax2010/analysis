@@ -1,4 +1,4 @@
-# X24UL 板测指南 v7：两块板并行（192.168.108.25 / .26），LLVM 线（2026-12-30）
+# X24UL 板测指南 v7：两块板并行（192.168.108.25 / .13），LLVM 线（2026-12-30；12-30 22:07 第二块板由 .26 改为 .13）
 
 由 LLVM PM 编写，给 LLVM 线的 Codex（工作站 192.168.107.10，仓库 `lhmax2010/analysis`）使用。
 
@@ -6,7 +6,7 @@
 - v5 正文：`lhmax2010/VD_GCC_Os_Checking` 仓库，commit `1eebb03`，文件 `docs/bench/X24UL_benchmark_guide.md`。只读 clone，不往那个仓库推任何东西。
 - v6 增补：本仓库 `tizen-lite-llvm-kernel/benchmark/X24UL_guide_v6_HQ_coverage_addendum.md`。
 
-v5 里写的 .13、工作站 .11、`analysis_ro` 等路径和地址，按本指南第 2 节替换。标"未验证"的内容不能当结论用。
+v5 里写的工作站 .11、`analysis_ro` 等路径和地址，按本指南第 2 节替换；.13 仍是测试板之一（.13 原来由 GCC -Os 线使用，这一轮由 LLVM 线使用）。标"未验证"的内容不能当结论用。
 
 ---
 
@@ -17,11 +17,11 @@ v5 里写的 .13、工作站 .11、`analysis_ro` 等路径和地址，按本指�
 | 板子 | 用途 | 顺序 |
 |---|---|---|
 | .25 | 内核效果：最优 LLVM 内核对 GCC 内核 | ① D → ② MODS → ③ D2（重编完成、LLVM PM 给出地址后）→ ④ 漂移检查：重新刷回 D |
-| .26 | 单变量对比：MLGO 模型、链接器、ld.lld -O2 | ① A → ②a 1229.5（只做冒烟检查，见第 6 节）→ ② B → ③ C → ④ E → ⑤ 漂移检查：重新刷回 A |
+| .13 | 单变量对比：MLGO 模型、链接器、ld.lld -O2 | ① A → ②a 1229.5（只做冒烟检查，见第 6 节）→ ② B → ③ C → ④ E → ⑤ 漂移检查：重新刷回 A |
 
-**现在先测的两个：.25 测 D，.26 测 A。**
+**现在先测的两个：.25 测 D，.13 测 A。**
 - D 是目前已经编出来的最优方案（ld.lld -O2 + DCE + KEEP + Custom MLGO），用来回答最关键的问题：修好 utpa2k 之后，最优 LLVM 内核能不能正常开机、效果如何。
-- A 是 .26 这串对比的基准镜像，同时也是第二种 LLVM 内核配置（普通 lld、不开 DCE）的开机验证。
+- A 是 .13 这串对比的基准镜像，同时也是第二种 LLVM 内核配置（普通 lld、不开 DCE）的开机验证。
 
 **镜像信息：**
 
@@ -40,6 +40,7 @@ v5 里写的 .13、工作站 .11、`analysis_ro` 等路径和地址，按本指�
 - 除 MODS 和 1229.5 外，其余镜像都用 OBS base `tizen-10.0-base-dev-llvm-standard_20261225.1`，product 都是 X24UL RELEASE_20261223.7。MODS 用 bbs base 1223.5。
 - 所有 LLVM 内核镜像都带 mdp_core_mtk 的修复 shelve 14613380。LLVM PM 已静态核实：perf 版 utpa2k.ko 里的 AUDIOOpen、CECOpen、SYSOpen 都是真实函数，大小分别是 3096、380、412 字节。
 - A 和 E 的内核 .config 完全一样，区别只在顶层 Makefile 的 ld.lld -O2，所以只能靠 BUILD_ID 和 UTS_VERSION 区分。每个镜像的 UTS_VERSION 由 LLVM PM 用 x82 提供，见第 3 节第 2 条。
+- .13 上以前测过的 O2 参考数据（v5 第 11 节）用的是旧 kit，而且没有 netflix 豁免，这一轮的镜像**不和它比**。
 - **刷机由用户完成，Codex 不刷机。** 每刷好一个镜像，用户都会告诉你哪块板刷了哪个镜像。
 
 ---
@@ -49,7 +50,7 @@ v5 里写的 .13、工作站 .11、`analysis_ro` 等路径和地址，按本指�
 | 项目 | 值 |
 |---|---|
 | 工作站 | 192.168.107.10（LLVM 线），即 kit 的默认值；仍然显式写 `--workstation 192.168.107.10` |
-| 板子 | `192.168.108.25:26101`、`192.168.108.26:26101` |
+| 板子 | `192.168.108.25:26101`、`192.168.108.13:26101` |
 | kit | `VD_GCC_Os_Checking@1eebb03` 的 `bench_kit/x24ul_13/kit`，用 kit v2.1 的文件。memhold（v2.2）这一轮不用 |
 | 运行目录 | 你本地的 analysis checkout（collect_u7 需要的 `.0015/bin` 在这里） |
 | 跑分程序 | `.0015/bin` 下的 4 个程序，SHA-256 必须和 kit/build.txt 一致 |
@@ -69,7 +70,7 @@ v5 里写的 .13、工作站 .11、`analysis_ro` 等路径和地址，按本指�
 
 ```sh
 kit=<VD_GCC_Os_Checking 只读 clone>/bench_kit/x24ul_13/kit
-serial=192.168.108.25:26101        # 另一块板用 192.168.108.26:26101
+serial=192.168.108.25:26101        # 另一块板用 192.168.108.13:26101
 PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial" --expected-build "$build_id" \
   --workstation 192.168.107.10 --tolerate-output-jumps DPM-ALLOW,DPM-DENY --max-attempts 8 --p2-exempt netflix-app
 ```
@@ -105,7 +106,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
      - 第 1 项第一类（Oops、BUG、panic、Unable to handle、Call trace）或第二类（Unknown symbol、版本不符等）出现在 LLVM 内核镜像上：停下来，不测量，把 `dmesg` 全文存档后报告。
      - 没有 utpa2k、没有声卡、找不到首页进程：同样处理。
      - 第三类和多出来的失败 unit：先记录；同一个现象 MODS 上没有，就停下来报告。
-4. **每块板第一次刷机后的基线（v5 第 12 节）：**
+4. **每块板第一次刷机后的基线（v5 第 12 节）。** .13 在 v5 里已经有一份基线：event1 "wt61p807 rc device"、DPM 规则、已知失败的 unit。这次重新记录，和 v5 的那份对照；.25 是第一次做：
    - HDMI1 注入用哪个输入设备：遥控器，支持 keycode 363；记录 event 编号；
    - 是否有 DPM 的 OUTPUT 规则；
    - 本来就失败的 unit 名单。
@@ -124,7 +125,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
    - F（4K 播放）。
 
    原因：memhold 的 dry run（r186）停在了强制中止那一步，返回码是 2，预期是 10；H 段也还没有 dry run 通过。不做的项目在报告的"限制"里写明，所有镜像都一样不做，不能只给部分镜像做。
-4. **漂移检查：** 每块板最后重新刷回它的第一个镜像（.25 刷 D，.26 刷 A），做 1 次 settle 和 1 次正式测量，规则同 v5 第 14.4 节。
+4. **漂移检查：** 每块板最后重新刷回它的第一个镜像（.25 刷 D，.13 刷 A），做 1 次 settle 和 1 次正式测量，规则同 v5 第 14.4 节。
 
 ---
 
@@ -138,7 +139,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
 
 ---
 
-## 6. 1229.5 冒烟检查（.26 上，A 测完后、B 之前）
+## 6. 1229.5 冒烟检查（.13 上，A 测完后、B 之前）
 
 1229.5 只给总部用，因为 base 和 product 都和其他镜像不同，**不参与对比，不做 settle 和测量**：
 1. 做第 3 节的 step 0 和健康检查。
@@ -154,9 +155,9 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
 |---|---|---|---|
 | .25 | D 对 MODS | 最优 LLVM 内核对总部的 GCC 内核线（主要结论） | 内核编译器、链接器、DCE、MLGO；base（OBS 1225.1 对 bbs 1223.5） |
 | .25 | D2 对 D | VD_KERNEL_DEV 模型对 custom | 只差 MLGO 模型 |
-| .26 | A 对 B | Custom 对 Official MLGO | 只差 MLGO 模型 |
-| .26 | A 对 C | ld.lld 对 GNU ld | 只差链接器 |
-| .26 | E 对 A | ld.lld -O2 的效果 | 只差链接器优化级别 |
+| .13 | A 对 B | Custom 对 Official MLGO | 只差 MLGO 模型 |
+| .13 | A 对 C | ld.lld 对 GNU ld | 只差链接器 |
+| .13 | E 对 A | ld.lld -O2 的效果 | 只差链接器优化级别 |
 
 - 范围重叠写"无法区分"。
 - 不同板子之间的数字不做比较。
@@ -171,7 +172,7 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
    - 本指南第 3 节第 3 条的健康检查结果。
 2. **每块板测完后：** 交一份同板对比报告，按第 7 节的对比关系写。
 3. **路径：**
-   - 文件放在 `tizen-lite-llvm-kernel/benchmark/x24ul_b25_b26/<板子>/<镜像>/`；
+   - 文件放在 `tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/<板子>/<镜像>/`；
    - 回复写在 `comms/codex_to_claude/0021_reply.md`；
    - 超过 5 MB 的文件不推，C600-smaps.gz 也不推，只在报告里列出来。
 4. **什么时候推送：** 推送后在对话里只回一行 commit hash，不贴内容。在下面这些时间点推送：
@@ -185,4 +186,4 @@ PYTHONPATH="$kit" python3.10 -B -u "$kit/round/collect_u11.py" --serial "$serial
 
 | 版本 | 日期 | 改动 |
 |---|---|---|
-| v7 | 2026-12-30 | LLVM PM：改为 .25/.26 两块板并行，由 LLVM 线 Codex 测（工作站 .10）；新镜像（带 14613380）；开机健康检查；这一轮不做 H 段和压力启动；1229.5 只做冒烟检查；同板对比关系 |
+| v7 | 2026-12-30 | LLVM PM：改为 .25 和 .13 两块板并行（第二块板起初写的是 .26，22:07 按用户要求改为 .13），由 LLVM 线 Codex 测（工作站 .10）；新镜像（带 14613380）；开机健康检查；这一轮不做 H 段和压力启动；1229.5 只做冒烟检查；同板对比关系 |
