@@ -1,0 +1,111 @@
+Module                  Size  Used by
+hid_logitech_hidpp     32768  0
+pms_proc_entry         12288  0
+exfat_fs               24576  1
+exfat_core             65536  1 exfat_fs
+smart_deadlock         16384  56
+emdev                  12288  1
+hid_apple              16384  0
+xpad                   36864  0
+mt7663               2150400  0
+hid_nintendo           28672  0
+hid_generic            12288  0
+hid_nvidia             16384  0
+hid_amazon             12288  0
+hid_playstation        32768  0
+hid_microsoft          16384  0
+hid_sony               20480  0
+led_class              12288  5 xpad,hid_nintendo,hid_sony,hid_apple,hid_playstation
+ff_memless             12288  5 xpad,hid_nintendo,hid_sony,hid_playstation,hid_microsoft
+usbhid                 20480  2 hid_sony,hid_logitech_hidpp
+tztv_audio_amp        700416  2
+btusb                 479232  1
+tztv_audio_amp_api     12288  1 tztv_audio_amp
+usb_storage            49152  1
+ax88179_178a           20480  0
+asix                   28672  0
+phylink                28672  1 asix
+btpcm                  49152  1 btusb
+usbnet                 32768  2 ax88179_178a,asix
+btsbc                  12288  0
+usb_enable             20480  0
+mt7663_prealloc        12288  1 mt7663
+cfg80211              667648  1 mt7663
+xhci_mtk_tv            32768  0
+mtu3                   45056  0
+phy_mtk_tphy_tv        28672  3
+xhci_hcd              180224  1 xhci_mtk_tv
+tztv_jackident         16384  0
+tztv_hdmi_switch      176128  0
+tztv_hdmi_switch_api   438272  2 tztv_hdmi_switch
+usbcore               192512  13 usbnet,usbhid,usb_storage,ax88179_178a,xhci_mtk_tv,xpad,mt7663,hid_sony,btusb,asix,hid_logitech_hidpp,xhci_hcd
+usb_common             12288  3 mtu3,usbcore,xhci_hcd
+mdp_pq                139264  2
+mdp_cec                32768  0
+tztv_tuner_atsc       294912  2
+tztv_tuner_drv_atsc   425984  1 tztv_tuner_atsc
+mdp_demod             278528  1 tztv_tuner_atsc
+mtk_venc              143360  0
+mdp_alsa             1269760  13
+mtk_vdec             1568768  0
+mdp_drm               401408  46 mdp_pq
+mdp_extin             200704  9 tztv_hdmi_switch_api
+mdp_tsd               163840  0
+mdp_codec              94208  0
+mdp_mem                12288  1
+mdp_common_data      1269760  10 mdp_tsd,mtk_venc,mdp_extin,mdp_drm,mdp_codec,mdp_pq,mtk_vdec,mdp_alsa
+ms_adp_utp             57344  7 mdp_common_data,mdp_tsd,mdp_extin,mdp_drm,mdp_demod,mdp_pq,mdp_alsa
+ms_adp_sys             16384  0
+utpa2k               7798784  11 mdp_common_data,mdp_cec,mdp_tsd,mdp_extin,mdp_drm,ms_adp_sys,mdp_demod,ms_adp_utp,mdp_pq,mdp_alsa
+x24ul_frc              69632  0
+temperature_sensor     45056  0
+tztv_frc_tcon         110592  20
+tztv_frc_tcon_api     122880  64 temperature_sensor,tztv_frc_tcon,x24ul_frc
+kdrv_mfc_sys_protect   524288  1 utpa2k
+hdcp1x                 61440  2 mdp_extin,utpa2k
+hdcp2x                217088  2 mdp_extin,utpa2k
+mtk_memory             32768  4 mdp_common_data,mdp_tsd,mdp_drm,utpa2k
+mtk_miup_debug         16384  0
+mtk_kmiup              16384  4 mtk_miup_debug,mdp_tsd,mdp_demod,mtk_memory
+kdrv_alg             1933312  0
+mtk_miup               32768  3 mdp_common_data,mtk_miup_debug,mtk_kmiup
+kdrv_hdr_dataparser   258048  1 kdrv_alg
+mdp_logo              692224  6 mdp_common_data,mdp_extin,mdp_drm,mdp_pq
+ms_klog               303104  9 mdp_common_data,mdp_cec,mdp_extin,mdp_drm,mdp_logo,mdp_codec,ms_adp_sys,ms_adp_utp,mdp_pq
+utpa2k_platform        24576  1 utpa2k
+mtk_dmx                24576  0
+kdrv_xc              1241088  3 kdrv_alg,kdrv_hdr_dataparser,utpa2k
+mdp_misc               24576  1 mdp_common_data
+mdrv_semutex          163840  1 utpa2k
+mdrv_pm                20480  1 utpa2k
+mdrv_mpool             16384  2 mdp_common_data,utpa2k
+mtk_bw                 94208  0
+mtk_smi_tv             40960  3 mdp_logo,mtk_bw,utpa2k_platform
+kdrv_platform          61440  2 kdrv_alg,kdrv_xc
+mali_kbase            540672  29
+feature_config_driver    12288  13 tztv_hdmi_switch_api,tztv_jackident,tztv_tuner_atsc
+mtktv_cpufreq          36864  0
+tzdev                 155648  24 mdp_tsd,mdp_drm,hdcp2x,hdcp1x,emdev
+pre_init               65536  11 ms_klog,mdp_common_data,mdp_tsd,mdp_extin,mdp_drm,mdp_logo,ms_adp_sys,mdp_demod,mdp_pq,mdp_alsa,utpa2k
+mtktv_regulator_mt5876    12288  1
+mtktv_regulator_mt5876_core_power    12288  0
+mtk_efuse              73728  7 mtktv_cpufreq,mdp_logo,ms_adp_sys,kdrv_alg,kdrv_hdr_dataparser,mtk_vdec,utpa2k
+system_drv             20480  24 tztv_audio_amp,tztv_audio_amp_api,tztv_hdmi_switch_api,tztv_jackident
+mdrv_system            24576  7 mdp_common_data,mdp_logo,ms_adp_sys,mdrv_mpool,kdrv_platform,kdrv_xc,utpa2k
+videobuf2_vmalloc      12288  3 mdp_extin,mdp_codec
+videobuf2_v4l2         20480  2 mdp_extin,mdp_codec
+videobuf2_memops       12288  1 videobuf2_vmalloc
+videobuf2_common       49152  5 mdp_extin,mdp_codec,videobuf2_vmalloc,videobuf2_memops,videobuf2_v4l2
+tztv_micom             69632  19 tztv_hdmi_switch_api
+mtk_micom              49152  10 mdp_common_data,mdp_cec,mdp_extin,tztv_micom,mtu3,utpa2k,mtk_miup
+mtk_gmac_mt5896        69632  1 mtk_micom
+mtk_pm                 12288  3 mdrv_pm,mtk_gmac_mt5896,utpa2k
+tztv_eeprom            77824  50 hdcp2x
+ext4                  679936  0
+mbcache                12288  1 ext4
+jbd2                  106496  1 ext4
+kfactory_drv           24576  28 tztv_audio_amp,mdp_common_data,mdp_extin,mdp_drm,tztv_hdmi_switch_api,tztv_jackident,tztv_tuner_atsc,system_drv
+lwipc                  16384  0
+logger                188416  0
+
+exit_code=0

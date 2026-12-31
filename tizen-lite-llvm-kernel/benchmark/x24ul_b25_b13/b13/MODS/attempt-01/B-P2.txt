@@ -1,0 +1,74 @@
+PASS
+t0=541.41 t1=601.35 CLK_TCK=250
+CPU t0: cpu  54783 15578 84831 361677 2192 0 1283 0 0 0
+CPU t1: cpu  56539 16380 89563 411913 2315 0 1327 0 0 0
+PIDs lost before t1: 8
+PSI t0: some avg2=4.94 avg6=4.08 avg10=3.83 total=95983364; full avg2=0.00 avg6=0.00 avg10=0.00 total=0
+PSI t1: some avg2=10.42 avg6=8.32 avg10=7.29 total=99115565; full avg2=0.00 avg6=0.00 avg10=0.00 total=0
+top 15 percent of one core (pid | comm | percent | exclusion)
+2910 | GIBBON_MAIN | 10.063 | exempt (B3 netflix-app by exe)
+690 | avocd | 5.499 | -
+51 | printk | 3.584 | kernel
+716 | security-soluti | 3.277 | -
+414 | irq/57-vtrig_int | 2.236 | kernel
+246 | enlightenment | 1.995 | -
+377 | irq/54-scaler | 1.969 | kernel
+643 | tvs-daemon | 1.782 | -
+353 | sugov:0 | 1.468 | kernel
+485 | monitorvideo | 1.028 | kernel
+5586 | kworker/2:1-OP1_IRQ_WQ | 1.008 | kernel
+3042 | primevideo | 0.901 | -
+577 | MStar ACM Buffer Info Thread | 0.874 | kernel
+266 | boot-helper-dyb | 0.861 | -
+1125 | home-mainhub | 0.821 | -
+netflix-app | t0=present | t1=present | 10.063% of one core
+UnifiedPlayer.dll | t0=absent | t1=absent | CPU unavailable
+bms-service | t0=present | t1=present | 0.027% of one core
+primevideo | t0=present | t1=present | 0.901% of one core
+over 10% exempted: 2910 exempt (B3 netflix-app by exe)
+Netflix by exe | PID | comm | t0 | t1 | percent of one core
+PID | 2910 | GIBBON_MAIN | yes | yes | 10.063%
+Thread | 2910 | 2910 | GIBBON_MAIN | 0.213%
+Thread | 2910 | 2925 | PSF_playerCtrl | 0.253%
+Thread | 2910 | 2926 | PSF_playerCtrl | 0.253%
+Thread | 2910 | 2927 | PSF_playerCtrl | 0.253%
+Thread | 2910 | 2928 | PSF_playerCtrl | 0.240%
+Thread | 2910 | 2931 | pool-spawner | 0.000%
+Thread | 2910 | 2932 | gmain | 0.000%
+Thread | 2910 | 2933 | gkdbus | 0.000%
+Thread | 2910 | 2934 | PSF_atmosSetter | 0.000%
+Thread | 2910 | 2936 | netflix | 1.220%
+Thread | 2910 | 2937 | GIBBON_MAIN | 0.000%
+Thread | 2910 | 2938 | GIBBON_MAIN | 0.000%
+Thread | 2910 | 2939 | GIBBON_MAIN | 0.000%
+Thread | 2910 | 2940 | Evas-scale-sam | 0.000%
+Thread | 2910 | 2941 | NICESPAWNER0 | 0.000%
+Thread | 2910 | 2942 | signal | 0.000%
+Thread | 2910 | 2944 | GIBBON_SURFACE_ | 0.000%
+Thread | 2910 | 2945 | GIBBON_SURFACE_ | 0.000%
+Thread | 2910 | 2946 | GIBBON_SURFACE_ | 0.000%
+Thread | 2910 | 2947 | animation | 4.920%
+Thread | 2910 | 2948 | INSTRUMENTATION | 0.000%
+Thread | 2910 | 2949 | aul+ | 0.040%
+Thread | 2910 | 2953 | mali-utility-wo | 0.000%
+Thread | 2910 | 2954 | mali-utility-wo | 0.000%
+Thread | 2910 | 2955 | mali-utility-wo | 0.000%
+Thread | 2910 | 2956 | mali-utility-wo | 0.000%
+Thread | 2910 | 2957 | Gamepad | 0.000%
+Thread | 2910 | 2959 | mali-cmar-backe | 1.487%
+Thread | 2910 | 2960 | NRD_AM_MIXER | 0.000%
+Thread | 2910 | 2961 | wl_egl_thread | 0.973%
+Thread | 2910 | 2962 | NRD_AM_NOTIFIER | 0.000%
+Thread | 2910 | 2963 | NRD_AM_COMMAND | 0.000%
+Thread | 2910 | 2964 | mali-frag-thr | 0.000%
+Thread | 2910 | 2965 | dpi network | 0.120%
+Thread | 2910 | 2966 | netflix | 0.000%
+Thread | 2910 | 2967 | PSF_appRM | 0.000%
+Thread | 2910 | 2968 | DNS_MANAGER | 0.087%
+Thread | 2910 | 2971 | DRMSYSTEM0 | 0.027%
+Thread | 2910 | 5475 | milo | 0.067%
+Thread | 2910 | 5845 | NBP_POOL4 | 0.060%
+Thread | 2910 | 6363 | NBP_POOL2 | 0.053%
+Thread | 2910 | 7478 | NBP_POOL2 | unverified
+Thread | 2910 | 7482 | NBP_POOL3 | unverified
+Thread | 2910 | 7483 | NBP_POOL4 | unverified

@@ -15,3 +15,7 @@ D 的正式开机使用 kit A 段的 HDMI1 注入和临时 OUTPUT 隔离。O2 �
 ## 2026-12-31 · MODS 对 D
 
 本轮 .13 的对照镜像改为 MODS b253。板上编译机 A1214DKG、UTS_VERSION 和 GNU ld 2.43 符合预期，/proc/version 实读编译器为 Clang 20.0.0git，要求为 Tizen GCC 14.2.0。BUILD_ID 为 T-X24ULJAKUC-0101-PERF-202612300208。按身份停止条件停在初始只读核对，MODS 有效启动 0 次。[Step 0 收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/MODS/step0/STOP.md)
+
+## MODS 续测
+
+用户更正后身份核对通过。Step 0 后已做 3 次 settle，MODS 正式启动 1/2 有效。[MODS 收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/MODS/REPORT.md)

@@ -1,0 +1,361 @@
+{
+  "metrics": {
+    "MemAvailable": [
+      511228,
+      505232,
+      514928
+    ],
+    "vd_MemUsed": [
+      767452,
+      758708,
+      790004
+    ],
+    "vd_MemUsed_minus_Netflix_PSS": [
+      699038,
+      690195,
+      721462
+    ],
+    "vd_MemUsed_minus_Netflix_CSSP_PSS": [
+      699038,
+      690195,
+      721462
+    ],
+    "vd_total_pss": [
+      440552,
+      436892,
+      459981
+    ],
+    "CSSP_PSS": [
+      0,
+      0,
+      0
+    ],
+    "D1": [
+      474027.0,
+      470667.0,
+      493011.0
+    ],
+    "zram": [
+      36288.0,
+      35756.0,
+      36632.0
+    ],
+    "KernelStack": [
+      10200,
+      10172,
+      10260
+    ],
+    "Slab": [
+      73484,
+      73056,
+      76716
+    ],
+    "SUnreclaim": [
+      55740,
+      55596,
+      55992
+    ],
+    "PageTables": [
+      14848,
+      14744,
+      14928
+    ],
+    "CmaTotal": [
+      303104,
+      303104,
+      303104
+    ],
+    "CmaFree": [
+      31840,
+      23816,
+      33748
+    ],
+    "VmallocUsedVirt": [
+      179532,
+      178448,
+      180568
+    ],
+    "kernel code": [
+      9577,
+      9577,
+      9577
+    ],
+    "rwdata": [
+      774,
+      774,
+      774
+    ],
+    "rodata": [
+      2628,
+      2628,
+      2628
+    ],
+    "init": [
+      428,
+      428,
+      428
+    ],
+    "bss": [
+      3948,
+      3948,
+      3948
+    ],
+    "reserved": [
+      471604,
+      471604,
+      471604
+    ],
+    "cma-reserved": [
+      303104,
+      303104,
+      303104
+    ],
+    "loaded_modules": [
+      108,
+      108,
+      108
+    ],
+    "lsmod_B": [
+      28459008,
+      28459008,
+      28459008
+    ],
+    "pre_userspace": [
+      3.408931,
+      3.408931,
+      3.408931
+    ],
+    "userspace": [
+      109.108607,
+      109.108607,
+      109.108607
+    ],
+    "finish": [
+      112.517538,
+      112.517538,
+      112.517538
+    ],
+    "coremark_iterations_s": [
+      5160.339108,
+      5129.144532,
+      5237.070981
+    ],
+    "dhrystones_s": [
+      5505972.5,
+      5498675.0,
+      5513289.5
+    ],
+    "whetstone_mwips": [
+      2659.3,
+      2517.5,
+      2661.3
+    ],
+    "getpid_ns": [
+      218.922666,
+      212.628833,
+      221.55
+    ],
+    "pipe_switch_us": [
+      11.300236,
+      10.952523,
+      11.674495
+    ],
+    "fork_exit_wait_us": [
+      490.2875,
+      394.281666,
+      532.0855
+    ],
+    "faults_per_s": [
+      219832.170535,
+      208356.82551,
+      229377.032197
+    ],
+    "read_MB_per_s": [
+      717.626574,
+      679.493909,
+      726.313919
+    ]
+  },
+  "modules": [
+    "asix",
+    "ax88179_178a",
+    "btpcm",
+    "btsbc",
+    "btusb",
+    "cfg80211",
+    "emdev",
+    "exfat_core",
+    "exfat_fs",
+    "ext4",
+    "feature_config_driver",
+    "ff_memless",
+    "hdcp1x",
+    "hdcp2x",
+    "hid_amazon",
+    "hid_apple",
+    "hid_generic",
+    "hid_logitech_hidpp",
+    "hid_microsoft",
+    "hid_nintendo",
+    "hid_nvidia",
+    "hid_playstation",
+    "hid_sony",
+    "jbd2",
+    "kdrv_alg",
+    "kdrv_hdr_dataparser",
+    "kdrv_mfc_sys_protect",
+    "kdrv_platform",
+    "kdrv_xc",
+    "kfactory_drv",
+    "led_class",
+    "logger",
+    "lwipc",
+    "mali_kbase",
+    "mbcache",
+    "mdp_alsa",
+    "mdp_cec",
+    "mdp_codec",
+    "mdp_common_data",
+    "mdp_demod",
+    "mdp_drm",
+    "mdp_extin",
+    "mdp_logo",
+    "mdp_mem",
+    "mdp_misc",
+    "mdp_pq",
+    "mdp_tsd",
+    "mdrv_mpool",
+    "mdrv_pm",
+    "mdrv_semutex",
+    "mdrv_system",
+    "ms_adp_sys",
+    "ms_adp_utp",
+    "ms_klog",
+    "mt7663",
+    "mt7663_prealloc",
+    "mtk_bw",
+    "mtk_dmx",
+    "mtk_efuse",
+    "mtk_gmac_mt5896",
+    "mtk_kmiup",
+    "mtk_memory",
+    "mtk_micom",
+    "mtk_miup",
+    "mtk_miup_debug",
+    "mtk_pm",
+    "mtk_smi_tv",
+    "mtk_vdec",
+    "mtk_venc",
+    "mtktv_cpufreq",
+    "mtktv_regulator_mt5876",
+    "mtktv_regulator_mt5876_core_power",
+    "mtu3",
+    "phy_mtk_tphy_tv",
+    "phylink",
+    "pms_proc_entry",
+    "pre_init",
+    "smart_deadlock",
+    "system_drv",
+    "temperature_sensor",
+    "tzdev",
+    "tztv_audio_amp",
+    "tztv_audio_amp_api",
+    "tztv_eeprom",
+    "tztv_frc_tcon",
+    "tztv_frc_tcon_api",
+    "tztv_hdmi_switch",
+    "tztv_hdmi_switch_api",
+    "tztv_jackident",
+    "tztv_micom",
+    "tztv_tuner_atsc",
+    "tztv_tuner_drv_atsc",
+    "usb_common",
+    "usb_enable",
+    "usb_storage",
+    "usbcore",
+    "usbhid",
+    "usbnet",
+    "utpa2k",
+    "utpa2k_platform",
+    "videobuf2_common",
+    "videobuf2_memops",
+    "videobuf2_v4l2",
+    "videobuf2_vmalloc",
+    "x24ul_frc",
+    "xhci_hcd",
+    "xhci_mtk_tv",
+    "xpad"
+  ],
+  "memory_samples": [
+    {
+      "sample": "B600",
+      "vd_total_pss": 436892,
+      "zram": 36632.0,
+      "collector_pss": 2629,
+      "display_mapping_pss": 228,
+      "D1": 470667.0,
+      "MemAvailable": 511228,
+      "vd_MemUsed": 790004,
+      "Netflix_PSS": 68542,
+      "CSSP_PSS": 0,
+      "vd_MemUsed_minus_Netflix_PSS": 721462,
+      "vd_MemUsed_minus_Netflix_CSSP_PSS": 721462
+    },
+    {
+      "sample": "B660",
+      "vd_total_pss": 440552,
+      "zram": 36328.0,
+      "collector_pss": 2625,
+      "display_mapping_pss": 228,
+      "D1": 474027.0,
+      "MemAvailable": 514144,
+      "vd_MemUsed": 758708,
+      "Netflix_PSS": 68513,
+      "CSSP_PSS": 0,
+      "vd_MemUsed_minus_Netflix_PSS": 690195,
+      "vd_MemUsed_minus_Netflix_CSSP_PSS": 690195
+    },
+    {
+      "sample": "B720",
+      "vd_total_pss": 439296,
+      "zram": 36288.0,
+      "collector_pss": 2632,
+      "display_mapping_pss": 228,
+      "D1": 472724.0,
+      "MemAvailable": 514928,
+      "vd_MemUsed": 759920,
+      "Netflix_PSS": 68500,
+      "CSSP_PSS": 0,
+      "vd_MemUsed_minus_Netflix_PSS": 691420,
+      "vd_MemUsed_minus_Netflix_CSSP_PSS": 691420
+    },
+    {
+      "sample": "B780",
+      "vd_total_pss": 459981,
+      "zram": 35888.0,
+      "collector_pss": 2630,
+      "display_mapping_pss": 228,
+      "D1": 493011.0,
+      "MemAvailable": 505232,
+      "vd_MemUsed": 778484,
+      "Netflix_PSS": 68527,
+      "CSSP_PSS": 0,
+      "vd_MemUsed_minus_Netflix_PSS": 709957,
+      "vd_MemUsed_minus_Netflix_CSSP_PSS": 709957
+    },
+    {
+      "sample": "B840",
+      "vd_total_pss": 448468,
+      "zram": 35756.0,
+      "collector_pss": 2636,
+      "display_mapping_pss": 228,
+      "D1": 481360.0,
+      "MemAvailable": 506584,
+      "vd_MemUsed": 767452,
+      "Netflix_PSS": 68414,
+      "CSSP_PSS": 0,
+      "vd_MemUsed_minus_Netflix_PSS": 699038,
+      "vd_MemUsed_minus_Netflix_CSSP_PSS": 699038
+    }
+  ]
+}
