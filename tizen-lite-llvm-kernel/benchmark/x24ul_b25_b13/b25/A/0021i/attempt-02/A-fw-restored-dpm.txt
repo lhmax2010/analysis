@@ -1,0 +1,12 @@
+--- before /sbin/iptables
++++ restored /sbin/iptables
+@@ -1 +1,3 @@
+ -P OUTPUT ACCEPT
++-A OUTPUT -j DPM-ALLOW
++-A OUTPUT -j DPM-DENY
+--- before /sbin/ip6tables
++++ restored /sbin/ip6tables
+@@ -1 +1,3 @@
+ -P OUTPUT ACCEPT
++-A OUTPUT -j DPM-ALLOW
++-A OUTPUT -j DPM-DENY

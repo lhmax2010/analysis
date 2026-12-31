@@ -96,3 +96,7 @@ D attempt-03 按工具原因不计数，D 保留 1/3。续测前 .13 的 Kingsto
 ### .13 D · v7.7 完成
 
 用户插回 Kingston 后核实与 Step 0 的 USB 路径和 VID:PID 一致。D 达到 3/3 有效（attempt-02、04、05），attempt-01 和 03 排除。续跑两次在 B/E 的 media-server 均为 0.000%（这些端点未观察到进程），采集器清理临时规则后停在 D。[D 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/0021i/REPORT.md)
+
+### .25 A · v7.7 完成
+
+.25 按无 U 盘新基线从零计数，attempt-01、02、03 达到 3/3 有效。六个 P2 窗口的 media-server 均为单核 0.000%（端点未观察到进程）。该对照结果与旧基线的 U 盘扫描推断一致。两板均达到 3/3；.13 的 D 在 7f67439，.25 留在 A。[A 报告](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/0021i/REPORT.md)
