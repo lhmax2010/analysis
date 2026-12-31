@@ -46,3 +46,9 @@
 | 34.496782 s | `Call trace:`。紧接在 `sdbd-user[3] … received SIGKILL in 'D' state` 后，栈经过 `ptmx_open` |
 
 命中 guide v7 第 3 和第 5 节的停止条件。A 停在第 1 次 settle，没有正式启动，没有 HDMI1 注入、隔离规则或跑分。根因和 MODS 对照未验证。[完整 dmesg、SDB 命令及退出收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/settle)
+
+## .13 / D · 停测
+
+首次在线 settle 热重启，boot ID 从 `40fa5fea-1fc8-44f1-91b9-258b2fbb0794` 变为 `ed89b936-5fe1-4447-9ed6-218390780ab6`。标准 `sdb root on` 后确认 UID 0，内核身份仍是 D。早期 dmesg 为 **0 / 1 / 0**，在 uptime 4.212055 s 出现 `hid_samsung: Unknown symbol hid_is_usb (err -2)`，命中与 A 相同的第二类停止条件。D 停在第 1 次 settle。当前两块板均为 **0/3 有效启动**，未进入正式测量。该符号报错是否也出现在同板 MODS，以及它与两条 A 的 SDB call trace 是否相关，均未验证。[完整 dmesg、SDB 命令及退出收据](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/settle)
+
+两块板的 Step 0 可读环形缓冲都已经覆盖了这一时间段，因此此前的 0 计数只适用于当时仍然保留的日志。首次 settle 捕获的内核 `Memory:` 行已分别保存。[A](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b25/A/settle/boot-01/early-memory-line.txt) · [D](../../tizen-lite-llvm-kernel/benchmark/x24ul_b25_b13/b13/D/settle/boot-01/early-memory-line.txt)
